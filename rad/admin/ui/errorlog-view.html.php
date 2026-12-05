@@ -394,9 +394,11 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                                         <button class="btn btn-outline-secondary btn-sm copy-error" data-entry="<?php echo $entryJson; ?>">
                                             <i class="bi bi-clipboard"></i> Copy Details
                                         </button>
+<?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
                                         <button class="btn btn-outline-primary btn-sm ai-insight-btn" data-entry="<?php echo $entryJson; ?>">
                                             <i class="bi bi-stars"></i> AI Fix Advice
                                         </button>
+<?php } ?>
                                     </div>
                                     <div class="ai-response alert alert-secondary d-none mb-0"></div>
                                 </div>

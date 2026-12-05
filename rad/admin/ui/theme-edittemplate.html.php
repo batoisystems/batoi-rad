@@ -9,6 +9,7 @@ $tplName = $this->runData['data']['templateFileName'].'.tpl.php';
 $tplPath = $this->runData['config']['dir']['theme'] . '/' . $this->runData['data']['templateFileName'] . '.tpl.php';
 ?>
 
+<?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
 <div class="alert alert-light border d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
     <div class="d-flex align-items-center gap-2">
         <span class="text-primary"><i class="bi bi-stars"></i></span>
@@ -25,6 +26,7 @@ $tplPath = $this->runData['config']['dir']['theme'] . '/' . $this->runData['data
     </div>
 </div>
 
+<?php } ?>
 <div class="row">
     <div class="col-md-12">
         <!-- Load Tab Content -->

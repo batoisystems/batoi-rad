@@ -29,9 +29,9 @@
     var controllerEditorShellEl = document.getElementById('controller-editor-shell');
     var controllerFullscreenButton = document.getElementById('controller-fullscreen-btn');
     var controllerFullscreenIcon = document.getElementById('controller-fullscreen-icon');
-    var controllerAgentContextUrl = <?php echo json_encode($agentContextUrl); ?>;
-    var controllerAgentPlanUrl = <?php echo json_encode($agentPlanUrl); ?>;
-    var controllerAgentPatchUrl = <?php echo json_encode($agentPatchUrl); ?>;
+    var controllerAgentContextUrl = <?php echo json_encode(!empty($this->runData['config']['sys']['ai_code_assist_enabled']) ? $agentContextUrl : ''); ?>;
+    var controllerAgentPlanUrl = <?php echo json_encode(!empty($this->runData['config']['sys']['ai_code_assist_enabled']) ? $agentPlanUrl : ''); ?>;
+    var controllerAgentPatchUrl = <?php echo json_encode(!empty($this->runData['config']['sys']['ai_code_assist_enabled']) ? $agentPatchUrl : ''); ?>;
     var controllerCsrfToken = <?php echo json_encode($this->runData['request']->csrf_token ?? ''); ?>;
     var controllerAgentRefreshBtn = document.getElementById('controller-agent-refresh');
     var controllerAgentPlanBtn = document.getElementById('controller-agent-plan');
@@ -99,7 +99,7 @@
         [editorClass].forEach(editor => {
             editor.onKeyUp(function(e) {
                 // Check for Shift + Space
-                if (e.shiftKey && e.code === 'Space') {
+                if (controllerAiButton && e.shiftKey && e.code === 'Space') {
                     e.preventDefault();
                     e.stopPropagation();
                     requestCodeAssistance(editor);

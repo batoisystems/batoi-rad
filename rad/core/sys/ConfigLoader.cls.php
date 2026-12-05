@@ -84,14 +84,15 @@ class ConfigLoader {
 
     public function setEnvConfig() {
         // Display errors if we're in a development environment
-        if ($this->get('sys.display_errors')) {
+        $displayErrors = filter_var(getenv('RAD_DISPLAY_ERRORS') ?: '0', FILTER_VALIDATE_BOOL);
+        if ($displayErrors && filter_var($this->get('sys.display_errors'), FILTER_VALIDATE_BOOL)) {
             ini_set('display_errors', 1);
             ini_set('display_startup_errors', 1);
             error_reporting(E_ALL);
         } else {
             ini_set('display_errors', 0);
             ini_set('display_startup_errors', 0);
-            error_reporting(0);
+            error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
         }
 
         // Set the timezone
@@ -116,7 +117,9 @@ class ConfigLoader {
     }
 
     public function fetchDbConfig($db) {
-        $dbConfigRows = $db->select('s_config', ['livestatus' => '1'], false);
+        $dbConfigRows = $db->query(
+            "SELECT s_config_origin, s_config_handle, s_config_value FROM s_config WHERE livestatus = '1'"
+        );
         $dbConfig = ['sys' => [], 'app' => []];
         
         // Organize the config data into separate 'sys' and 'app' arrays

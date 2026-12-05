@@ -59,6 +59,19 @@ class QueueService {
     }
 
     public function runDueJobs(?string $jobName = null): array {
+        $lock = "CONCAT('rad.queue.', SHA1(DATABASE()))";
+        $rows = $this->db->query("SELECT GET_LOCK($lock, 0) AS acquired");
+        if ((int)($rows[0]['acquired'] ?? 0) !== 1) {
+            return [];
+        }
+        try {
+            return $this->runDueJobsWithLock($jobName);
+        } finally {
+            $this->db->query("SELECT RELEASE_LOCK($lock)");
+        }
+    }
+
+    private function runDueJobsWithLock(?string $jobName): array {
         $this->ensureBuiltinJobs();
         $now = date('Y-m-d H:i:s');
         $params = [];

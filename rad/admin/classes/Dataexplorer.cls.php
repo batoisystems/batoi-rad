@@ -15,6 +15,9 @@ class Dataexplorer {
     }
 
     public function view() {
+        if ((int)($this->runData['entity']['id'] ?? 0) !== 1) {
+            throw new \Exception('Access denied', 403);
+        }
         $this->runData['route']['h1'] = 'Data Explorer';
         $this->runData['route']['meta_title'] = 'Workspace Data Explorer';
         $this->runData['route']['breadcrumb'] = [

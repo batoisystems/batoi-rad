@@ -37,7 +37,7 @@ require(['vs/editor/editor.main'], function() {
     });
 
     editorTpl.onKeyUp(function(e) {
-        if (e.shiftKey && e.code === 'Space') {
+        if (themeAiButton && e.shiftKey && e.code === 'Space') {
             e.preventDefault();
             e.stopPropagation();
             requestCodeAssistance(editorTpl);

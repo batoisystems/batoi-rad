@@ -66,6 +66,7 @@ class ErrorHandler {
             $line = 'Unknown Line';
         }
     
+        $code = $code >= 400 && $code <= 599 ? $code : 500;
         $reference = substr(hash('sha1', $code . $msg . $file . $line . microtime(true)), 0, 10);
 
         $this->logger->logError(
@@ -87,11 +88,14 @@ class ErrorHandler {
             exit;
         }
 
+        $publicMessage = $code >= 500 && !filter_var(ini_get('display_errors'), FILTER_VALIDATE_BOOL)
+            ? $this->lastError
+            : $msg;
         if ($this->view && is_array($this->contextRunData)) {
             try {
-                $this->prepareContextualErrorData($code, $msg, [
-                    'file' => $file,
-                    'line' => $line,
+                $this->prepareContextualErrorData($code, $publicMessage, [
+                    'file' => $publicMessage === $msg ? $file : null,
+                    'line' => $publicMessage === $msg ? $line : null,
                     'reference' => $reference,
                 ]);
                 $this->view->render($this->contextRunData);
@@ -104,7 +108,7 @@ class ErrorHandler {
         if (!headers_sent()) {
             header('Content-Type: text/html; charset=UTF-8');
         }
-        $this->renderInlineErrorPage($code, $msg);
+        $this->renderInlineErrorPage($code, $publicMessage);
     }
 
     public function handleSqlError($errno, $errstr, $errfile, $errline, $sql) {
@@ -119,7 +123,7 @@ class ErrorHandler {
 
     private function prepareContextualErrorData(int $code, string $message, array $context = []): void {
         $alertClass = $this->mapAlertClass($code);
-        $path = $_SERVER['REQUEST_URI'] ?? ($this->contextRunData['route']['path'] ?? '');
+        $path = Logger::safeRequestPath($_SERVER['REQUEST_URI'] ?? ($this->contextRunData['route']['path'] ?? ''));
         $baseUrl = $this->contextRunData['config']['sys']['base_url'] ?? '';
         $method = $_SERVER['REQUEST_METHOD'] ?? 'CLI';
         $host = $_SERVER['HTTP_HOST'] ?? ($this->contextRunData['config']['sys']['base_host'] ?? '');
@@ -149,7 +153,7 @@ class ErrorHandler {
         $routeRef['error_meta'] = [
             'method' => $method,
             'host' => $host,
-            'referer' => $_SERVER['HTTP_REFERER'] ?? '',
+            'referer' => Logger::safeRequestPath($_SERVER['HTTP_REFERER'] ?? ''),
             'user_id' => $_SESSION['entity_id'] ?? '',
             'user_name' => $_SESSION['fullname'] ?? '',
             'timestamp' => $timestamp,
@@ -176,7 +180,7 @@ class ErrorHandler {
     private function renderInlineErrorPage(int $code, string $message): void {
         $safeCode = htmlspecialchars((string)$code, ENT_QUOTES, 'UTF-8');
         $safeMessage = htmlspecialchars($message ?: 'Unexpected error', ENT_QUOTES, 'UTF-8');
-        $requestUri = isset($_SERVER['REQUEST_URI']) ? htmlspecialchars($_SERVER['REQUEST_URI'], ENT_QUOTES, 'UTF-8') : '';
+        $requestUri = htmlspecialchars(Logger::safeRequestPath($_SERVER['REQUEST_URI'] ?? ''), ENT_QUOTES, 'UTF-8');
         $home = isset($_SERVER['HTTP_HOST']) ? (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] : '';
         $backLabel = $home ? 'Back to Home' : 'Back';
 

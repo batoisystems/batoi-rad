@@ -111,6 +111,11 @@ class AccessLogQuery {
         if (!is_array($data)) {
             return null;
         }
+        foreach (['uri', 'path', 'referer'] as $field) {
+            if (isset($data[$field])) {
+                $data[$field] = \Core\Sys\Logger::safeRequestPath((string)$data[$field]);
+            }
+        }
         if (empty($data['ip'])) {
             $data['ip'] = $data['ip_address'] ?? ($data['remote_addr'] ?? ($data['client_ip'] ?? ''));
         }

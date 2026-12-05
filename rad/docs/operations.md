@@ -6,8 +6,8 @@
 - Use HTTPS, secure/HTTP-only cookies, trusted proxy configuration, and a
   restrictive firewall.
 - Give the web process write access only to required runtime directories.
-- Keep `developer_tools_enabled` and `ai_code_assist_enabled` off unless a
-  trusted administrator explicitly needs them.
+- Use Lite on production deployments. Enable developer tools on trusted
+  development deployments and enable Batoi AIF only for applications that use it.
 - Run `composer audit`, `composer test`, `composer analyse`, and
   `php rad/bin/doctor.php` before promotion.
 

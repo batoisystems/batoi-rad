@@ -18,10 +18,14 @@ $navLinks = [
         'url' => $radAdminUrl . '/config/view/D'
     ]
 ];
+$canManageSystem = (new \Core\Sys\PrivilegeService($this->runData['config'], $this->runData['entity']))->role() === 'system_admin';
+if (!$canManageSystem) {
+    $navLinks = array_intersect_key($navLinks, ['A' => true]);
+}
 $meta = [
     'A' => [
         'title' => 'Application Parameters',
-        'subtitle' => 'Values scoped to this deployment. Add feature flags, API keys, or custom toggles as needed.',
+        'subtitle' => 'Manage application settings and feature flags. Store credentials in deployment configuration.',
         'badge' => 'Application',
         'cta' => 'Add Application Parameter'
     ],
@@ -193,13 +197,14 @@ $statusMap = [
                                         <button type="button" class="btn btn-outline-secondary" title="Copy reference" data-copy="<?php echo htmlspecialchars($copyReference, ENT_QUOTES); ?>">
                                             <i class="bi bi-clipboard"></i>
                                         </button>
+                                        <?php if (empty($configParam['secret'])) { ?>
                                         <a href="<?php echo $radAdminUrl; ?>/config/edit/<?php echo $configParam['uid']; ?>" class="btn btn-outline-primary" title="Edit parameter">
                                             <i class="bi bi-pencil-square"></i>
                                         </a>
                                         <button type="button" class="btn btn-outline-secondary" title="View history" data-history-trigger data-history-url="<?php echo $historyBase . '/' . $configParam['uid']; ?>">
                                             <i class="bi bi-clock-history"></i>
                                         </button>
-                                        <?php if ($origin === 'A') { ?>
+                                        <?php if ($origin === 'A' && $canManageSystem) { ?>
                                             <?php if ($status === '2') { ?>
                                                 <a href="<?php echo $radAdminUrl; ?>/config/activate/<?php echo $configParam['uid']; ?>" class="btn btn-outline-success" title="Activate">
                                                     <i class="bi bi-arrow-counterclockwise"></i>
@@ -209,6 +214,7 @@ $statusMap = [
                                                     <i class="bi bi-archive"></i>
                                                 </a>
                                             <?php } ?>
+                                        <?php } ?>
                                         <?php } ?>
                                     </div>
                                 </td>

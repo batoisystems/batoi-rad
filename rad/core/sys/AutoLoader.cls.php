@@ -12,7 +12,7 @@ class AutoLoader {
 
         // Batoi AIF is shipped as a Composer-independent RAD drop-in.
         $aifAutoload = $vendorDir . '/batoi/aif/autoload.php';
-        if (is_file($aifAutoload)) {
+        if (filter_var(getenv('RAD_APP_AIF_ENABLED'), FILTER_VALIDATE_BOOL) && is_file($aifAutoload)) {
             require_once $aifAutoload;
         }
     }

@@ -7,6 +7,8 @@ require_once dirname(__DIR__) . '/core/sys/ReadOnlySqlPolicy.cls.php';
 require_once dirname(__DIR__) . '/core/app/FileStore.cls.php';
 require_once dirname(__DIR__) . '/core/sys/PrivilegeService.cls.php';
 require_once dirname(__DIR__) . '/core/sys/DeveloperToolPolicy.cls.php';
+require_once dirname(__DIR__) . '/core/sys/Logger.cls.php';
+require_once dirname(__DIR__) . '/admin/classes/RadAdminCommunity.cls.php';
 
 use Core\Sys\ReadOnlySqlPolicy;
 use Core\Sys\SafePath;
@@ -56,12 +58,28 @@ try {
         RuntimeException::class
     );
 
-    $disabledTools = new DeveloperToolPolicy(['sys' => ['developer_tools_enabled' => 'N']], ['id' => 1]);
+    putenv('RAD_ADMIN_PROFILE');
+    $actor = ['id' => 1];
+    $settings = ['sys' => ['developer_tools_enabled' => 'Y', 'ai_code_assist_enabled' => 'Y']];
+    $liteTools = new DeveloperToolPolicy($settings, $actor);
+    assertSecuritySame(false, $liteTools->allowsTool('source_write'), 'Lite developer tool policy');
+    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('config', 'view', 'GET', $settings, $actor), 'Lite settings access');
+    assertSecuritySame(405, \RadAdmin\RadAdminCommunity::accessStatus('config', 'archive', 'GET', $settings, $actor), 'Lite settings method');
+    assertSecuritySame(404, \RadAdmin\RadAdminCommunity::accessStatus('controller', 'viewall', 'GET', $settings, $actor), 'Lite source route policy');
+
+    putenv('RAD_ADMIN_PROFILE=developer');
+    $disabledTools = new DeveloperToolPolicy(['sys' => ['developer_tools_enabled' => 'N']], $actor);
     assertSecuritySame(false, $disabledTools->allowsTool('source_write'), 'disabled developer tool policy');
-    $enabledAdminTools = new DeveloperToolPolicy(['sys' => ['developer_tools_enabled' => 'Y']], ['id' => 1]);
+    $enabledAdminTools = new DeveloperToolPolicy($settings, $actor);
     assertSecuritySame(true, $enabledAdminTools->allowsTool('source_write'), 'system administrator tool policy');
     $unprivilegedTools = new DeveloperToolPolicy(['sys' => ['developer_tools_enabled' => 'Y']], ['id' => 999]);
     assertSecuritySame(false, $unprivilegedTools->allowsTool('source_write'), 'unprivileged developer tool policy');
+    assertSecuritySame(false, $enabledAdminTools->allowsAi('code_assist_chat'), 'Admin AI disabled across profiles');
+    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('controller', 'viewall', 'GET', $settings, $actor), 'developer source route policy');
+    assertSecuritySame(404, \RadAdmin\RadAdminCommunity::accessStatus('route', 'help-generate', 'POST', $settings, $actor), 'developer AI route policy');
+    assertSecuritySame(403, \RadAdmin\RadAdminCommunity::accessStatus('appdata', 'browse', 'GET', $settings, ['id' => 999]), 'database browser permission');
+    assertSecuritySame('/login/forgotpassword', \Core\Sys\Logger::safeRequestPath('/login/forgotpassword/fixture'), 'reset log redaction');
+    assertSecuritySame('/appdata/view', \Core\Sys\Logger::safeRequestPath('/appdata/view?page=2'), 'route log normalization');
     $zip->open($zipPath);
     assertSecurityThrows(static fn () => SafeZipExtractor::extract($zip, $root . '/core'), 'ZIP traversal rejection', RuntimeException::class);
     $zip->close();

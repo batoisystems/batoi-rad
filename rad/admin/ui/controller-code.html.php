@@ -497,19 +497,21 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
     </div>
 <?php } ?>
 <div class="row">
-    <div class="col-xl-8 controller-workspace-left">
+    <div class="<?php echo !empty($this->runData['config']['sys']['ai_code_assist_enabled']) ? 'col-xl-8' : 'col-12'; ?> controller-workspace-left">
         <ul class="nav nav-tabs controller-workspace-nav mb-3" id="controller-workspace-tabs" role="tablist">
             <li class="nav-item" role="presentation">
                 <button class="nav-link active" type="button" id="controller-tab-editor" data-controller-tab="editor" aria-selected="true">
                     <i class="bi bi-code-square me-1"></i>Code Editor
                 </button>
             </li>
+<?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
             <li class="nav-item" role="presentation">
                 <button class="nav-link" type="button" id="controller-tab-patch" data-controller-tab="patch" aria-selected="false">
                     <i class="bi bi-file-diff me-1"></i>Patch Review
                     <span class="badge bg-secondary ms-1 d-none" id="controller-tab-patch-badge">Ready</span>
                 </button>
             </li>
+<?php } ?>
             <li class="nav-item" role="presentation">
                 <button class="nav-link" type="button" id="controller-tab-versions" data-controller-tab="versions" aria-selected="false">
                     <i class="bi bi-clock-history me-1"></i>Version History
@@ -558,6 +560,7 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
             </div>
         </div>
 
+<?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
         <div class="controller-tab-pane" id="controller-pane-patch">
             <div class="card" id="controller-agent-diff-panel">
                 <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
@@ -584,6 +587,7 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
             </div>
         </div>
 
+<?php } ?>
         <div class="controller-tab-pane" id="controller-pane-versions">
             <div class="card controller-version-card" id="controller-version-history">
                 <div class="card-body">
@@ -635,6 +639,7 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
             </div>
         </div>
     </div>
+<?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
     <div class="col-xl-4 mt-3 mt-xl-0">
         <div class="controller-workspace-sidebar">
         <div class="card controller-agent-card mb-3">
@@ -731,4 +736,5 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         </div>
         </div>
     </div>
+<?php } ?>
 </div>

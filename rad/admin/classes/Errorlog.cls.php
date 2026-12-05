@@ -289,7 +289,7 @@ class Errorlog{
             'line_number' => $parsed['line_number'],
             'message' => $parsed['message'],
             'hour' => (int)substr($parsed['timestamp'], 11, 2),
-            'request_uri' => $context['uri'] ?? '',
+            'request_uri' => \Core\Sys\Logger::safeRequestPath((string)($context['uri'] ?? '')),
             'request_method' => $context['method'] ?? '',
             'request_host' => $context['host'] ?? '',
             'referer' => $context['referer'] ?? '',

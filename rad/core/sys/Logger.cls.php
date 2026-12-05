@@ -37,6 +37,9 @@ class Logger {
         if (!empty($extraContext)) {
             $context = array_merge($context, $extraContext);
         }
+        foreach (['uri', 'referer'] as $field) {
+            $context[$field] = self::safeRequestPath((string)$context[$field]);
+        }
         $contextJson = json_encode($context);
         $this->log('error.log', $message . ' || ' . $contextJson);
     }
@@ -45,7 +48,7 @@ class Logger {
         $dateTime = date('Y-m-d H:i:s');
         $ipAddress = $_SERVER['REMOTE_ADDR'] ?? '';
         $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
-        $requestUri = $_SERVER['REQUEST_URI'] ?? '';
+        $requestUri = self::safeRequestPath($_SERVER['REQUEST_URI'] ?? '');
         $requestMethod = $_SERVER['REQUEST_METHOD'] ?? '';
         $executionTime = round($executionTime, 3);
         $message = [
@@ -88,6 +91,18 @@ class Logger {
 
         // $message = "IP=$ipAddress, UA=$userAgent, URI=$requestUri, METHOD=$requestMethod, EXECUTION_TIME=$executionTime sec";
         $this->log('access.log', $message);
+    }
+
+    public static function safeRequestPath(string $uri): string {
+        $path = parse_url($uri, PHP_URL_PATH);
+        if (!is_string($path)) {
+            return '';
+        }
+        $decoded = rawurldecode($path);
+        if (preg_match('~(?:^|/)login/forgotpassword(?:/|$)~i', $decoded)) {
+            return '/login/forgotpassword';
+        }
+        return $path;
     }
 
     private function log($fileName, $message) {

@@ -411,6 +411,9 @@ class Queue {
     }
 
     public function run() {
+        if ($this->runData['request']->method !== 'POST') {
+            throw new \Exception('This operation requires POST.', 405);
+        }
         $priv = new \Core\Sys\PrivilegeService($this->runData['config'] ?? [], $this->runData['entity'] ?? []);
         if (!$priv->can('idm_manage')) {
             throw new \Exception('Access denied.', 403);
@@ -429,8 +432,6 @@ class Queue {
     }
 
     private function loadQueues(): array {
-        $svc = new \Core\Sys\QueueService($this->db, $this->runData['logger'], $this->runData['config']);
-        $svc->ensureBuiltinJobs();
         return $this->db->select('s_queue', [], true, ['s_next_execution' => 'ASC']);
     }
 
@@ -550,29 +551,15 @@ class Queue {
     }
 
     private function buildCronInfo(): array {
-        $baseUrl = rtrim($this->runData['config']['sys']['base_url'] ?? '', '/');
-        if ($baseUrl === '') {
-            $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-            $host = $_SERVER['HTTP_HOST'] ?? ($_SERVER['SERVER_NAME'] ?? 'localhost');
-            $baseUrl = $scheme . '://' . $host;
-        }
-        $queueUrl = $baseUrl . '/queue/run';
-        $token = $this->resolveQueueToken();
-        $tokenSuffix = $token !== '' ? '&token=' . $token : '';
+        $root = $this->runData['config']['dir']['rad'];
+        $command = 'php ' . escapeshellarg($root . '/bin/queue.php');
         return [
-            'base_url' => $baseUrl,
-            'queue_url' => $queueUrl,
-            'token' => $token,
-            'has_token' => $token !== '',
-            'run_all' => $queueUrl . ($token !== '' ? '?token=' . $token : ''),
-            'run_activity' => $queueUrl . '?job=activity_ingest' . $tokenSuffix,
+            'run_all' => $command,
+            'run_activity' => $command . ' activity_ingest',
         ];
     }
 
     private function buildCronJobs(array $queues, array $builtins, array $cronInfo): array {
-        $queueUrl = $cronInfo['queue_url'] ?? '';
-        $token = $cronInfo['token'] ?? '';
-        $tokenSuffix = $token !== '' ? '&token=' . $token : '';
         $jobs = [];
         foreach ($queues as $queue) {
             $script = $queue['s_queue_script_name'] ?? '';
@@ -587,8 +574,7 @@ class Queue {
                 'status' => $queue['s_queue_status'] ?? '',
                 'livestatus' => $queue['livestatus'] ?? '',
                 'is_builtin' => in_array($script, $builtins, true),
-                'run' => $queueUrl . '?job=' . rawurlencode($script) . $tokenSuffix,
-                'wget' => '/usr/bin/wget -qO- "' . $queueUrl . '?job=' . rawurlencode($script) . $tokenSuffix . '" >/dev/null 2>&1',
+                'run' => $cronInfo['run_all'] . ' ' . escapeshellarg($script),
             ];
         }
         return $jobs;
@@ -610,18 +596,6 @@ class Queue {
             'daily' => '0 0 * * *',
         ];
         return $map[$freq] ?? '';
-    }
-
-    private function resolveQueueToken(): string {
-        $token = $this->runData['config']['sys']['queue_token'] ?? '';
-        if ($token !== '') {
-            return (string)$token;
-        }
-        $rows = $this->db->select('s_config', ['s_config_handle' => 'sys.queue_token'], true);
-        if (!empty($rows[0]['s_config_value'])) {
-            return (string)$rows[0]['s_config_value'];
-        }
-        return '';
     }
 
     private function canManageQueue(): bool {

@@ -108,7 +108,7 @@ class HomeDashboardService {
         if (!is_dir($dir)) {
             @mkdir($dir, 0775, true);
         }
-        return $dir . '/home-dashboard.json';
+        return $dir . '/home-dashboard-redacted.json';
     }
 
     private function getCachedDashboard(): ?array {
@@ -230,9 +230,21 @@ class HomeDashboardService {
         if (!preg_match('/^\[(.*?)\]:\s*(.*)$/', trim($line), $matches)) {
             return null;
         }
+        $payload = $matches[2];
+        $separator = strrpos($payload, ' || ');
+        $contextOffset = $separator === false ? 0 : $separator + 4;
+        $context = json_decode(substr($payload, $contextOffset), true);
+        if (is_array($context)) {
+            foreach (['uri', 'referer'] as $field) {
+                if (isset($context[$field])) {
+                    $context[$field] = Logger::safeRequestPath((string)$context[$field]);
+                }
+            }
+            $payload = substr($payload, 0, $contextOffset) . \Batoi\Rad\Http\JsonResponse::encode($context);
+        }
         return [
             'timestamp' => $matches[1],
-            'payload' => $matches[2],
+            'payload' => $payload,
         ];
     }
 

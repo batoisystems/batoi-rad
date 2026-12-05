@@ -43,7 +43,7 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 50);
                         <div><?php echo htmlspecialchars($summary['type'] ?? '—'); ?></div>
                     </div>
                     <div class="col-6 col-md-3">
-                        <div class="fw-semibold text-dark">Rows affected</div>
+                        <div class="fw-semibold text-dark">Rows returned</div>
                         <div><?php echo isset($summary['rows']) ? number_format((int)$summary['rows']) : '—'; ?></div>
                     </div>
                     <div class="col-6 col-md-3">
@@ -125,11 +125,11 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 50);
                 <ul class="small mb-0 ps-3">
                     <li>Table names must start with 'a_'. Fields to be added/removed must start with 'a_'.</li>
                     <li>You can modify records in tables starting with 'a_', but schema changes are only allowed for tables and fields starting with 'a_'.</li>    
-                    <li>Only tables prefixed <code>a_</code> are accepted in SELECT/INSERT/UPDATE/DELETE statements.</li>
+                    <li>Use SELECT or WITH queries against tables allowed by the read-only database account.</li>
                     <li>Schema changes are limited to <code>a_</code> tables/columns; core system/entity tables remain read-only.</li>
                     <li><strong>DROP TABLE</strong> and table listing commands (<code>SHOW TABLES</code>, <code>information_schema</code>, etc.) are disabled.</li>
                     <li>Renaming or editing protected system tables is not permitted.</li>
-                    <li>Standard DML/DDL verbs (SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER) are available within these rules.</li>
+                    <li>Results are limited to 500 rows.</li>
                 </ul>
             </div>
         </div>

@@ -7,7 +7,6 @@ namespace Core\Sys;
  */
 class ApiController {
     private $db;
-    private $view;
     private $session;
     private $errorHandler;
     private $runData = [];
@@ -24,7 +23,6 @@ class ApiController {
     public function __construct(array $runData, \Core\Sys\ErrorHandler $errorHandler) {
         $this->runData = $runData;
         $this->db = $runData['db'];
-        $this->view = $runData['view'];
         $this->session = $runData['session'];
         $this->errorHandler = $errorHandler;
         $this->routeIndex = [];
@@ -180,6 +178,10 @@ class ApiController {
                 $service = new VendorApiService();
                 return $service->execute($endpoint, $this->payload['params'] ?? []);
             case 'ai':
+                if (!filter_var(getenv('RAD_APP_AIF_ENABLED'), FILTER_VALIDATE_BOOL)
+                    || !class_exists(\Batoi\Aif\Rad\RadAifService::class)) {
+                    $this->respondError(503, 'Batoi AIF is disabled or unavailable.');
+                }
                 $aiClient = new \Batoi\Aif\Rad\RadAifService($this->runData['config']);
                 $service = new \Batoi\Aif\Rad\RadApiGatewayService($aiClient, $this->errorHandler);
                 return $service->execute($endpoint, $this->payload['params'] ?? []);

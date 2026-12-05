@@ -121,7 +121,7 @@ class All {
                 require_once $communityClass;
             }
         }
-        $sections = \RadAdmin\RadAdminCommunity::filterNavSections($sections, $this->runData['config'] ?? []);
+        $sections = \RadAdmin\RadAdminCommunity::filterNavSections($sections, $this->runData['config'] ?? [], $this->runData['entity'] ?? []);
 
         $this->runData['data']['sections'] = $sections;
         return $this->runData;

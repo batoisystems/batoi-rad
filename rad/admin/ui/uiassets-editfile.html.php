@@ -37,6 +37,7 @@ $aiUrl = $this->runData['config']['sys']['base_url'] . '/rad-admin/uiassets/aias
         </div>
     </div>
 
+<?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
     <div class="alert alert-light border d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div class="d-flex align-items-center gap-2">
             <span class="text-primary"><i class="bi bi-magic"></i></span>
@@ -53,6 +54,7 @@ $aiUrl = $this->runData['config']['sys']['base_url'] . '/rad-admin/uiassets/aias
         </div>
     </div>
 
+<?php } ?>
     <div class="card">
             <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div class="btn-group btn-group-sm" role="group">

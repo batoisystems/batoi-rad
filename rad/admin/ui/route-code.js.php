@@ -79,7 +79,7 @@
         // Only trigger AI assist on Shift+Space for each editor
         [editorLoad, editorPagepart, editorPrepart, editorPostpart].forEach(editor => {
             editor.onKeyUp(function(e) {
-                if (e.shiftKey && e.code === 'Space') {
+                if (routeAiButton && e.shiftKey && e.code === 'Space') {
                     e.preventDefault();
                     e.stopPropagation();
                     requestCodeAssistance(editor);

@@ -78,10 +78,14 @@ The canonical install inputs are `schema.sql` and `seed.community.sql`.
 `sys_core.sql` is a generated compatibility artifact. CI verifies its content
 and the hashes recorded in `schema-manifest.json`.
 
-## Default AI and Developer Safety
+## RAD Admin Profiles
 
-Batoi AIF and Batoi UIF ship with the distribution, but AI code assistance and
-source/SQL developer tools are disabled by default. A system administrator may
-enable `ai_code_assist_enabled` or `developer_tools_enabled` deliberately after
-configuring privileges and provider credentials. Provider code must remain in
-Batoi AIF adapters.
+Batoi RAD installs with RAD Admin Lite. Set `RAD_ADMIN_PROFILE=developer` on
+development or staging hosts to make the non-AI developer tools available to
+authorized users. Application AIF use has its own switch,
+`RAD_APP_AIF_ENABLED=1`. See [Configuration](configuration.md).
+
+Admin static assets are available at `/rad-admin/assets/`. RAD's fallback serves
+these before database and session initialization. Deployments can serve that
+prefix from a dedicated static location restricted to the published asset files
+and with script execution disabled.

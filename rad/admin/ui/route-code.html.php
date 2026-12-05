@@ -122,6 +122,7 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
     </div>
 <?php } ?>
 <div class="alert alert-light border d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+<?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
     <div class="d-flex align-items-center gap-2">
         <span class="text-primary"><i class="bi bi-stars"></i></span>
         <div>
@@ -129,13 +130,16 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
             <div class="small text-muted">Press <kbd>Shift</kbd> + <kbd>Space</kbd> in any editor for inline help.</div>
         </div>
     </div>
+<?php } ?>
     <div class="d-flex flex-column align-items-end gap-1 text-end">
+<?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="btn btn-outline-primary btn-sm" id="route-ai-btn">
                 <i class="bi bi-stars me-1"></i>Ask AI
             </button>
             <small class="text-muted" id="route-ai-status">Ready.</small>
         </div>
+<?php } ?>
         <small class="text-muted" id="route-save-status">All changes saved.</small>
         <button type="button" class="btn btn-warning btn-sm mt-1" id="route-version-btn">
             <i class="bi bi-save"></i> Save & Version

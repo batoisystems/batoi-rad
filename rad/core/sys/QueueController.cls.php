@@ -27,21 +27,24 @@ class QueueController {
     }
 
     private function run(): void {
-        $token = $this->runData['config']['sys']['queue_token'] ?? '';
-        if ($token !== '') {
-            $provided = $this->runData['request']->get['token'] ?? $this->runData['request']->post['token'] ?? '';
-            if (!hash_equals($token, (string)$provided)) {
-                header('Content-Type: application/json', true, 403);
-                echo json_encode(['error' => 'Unauthorized']);
-                exit;
-            }
+        $token = getenv('RAD_QUEUE_TOKEN');
+        if (!filter_var(getenv('RAD_QUEUE_HTTP_ENABLED'), FILTER_VALIDATE_BOOL) || !is_string($token) || $token === '') {
+            \Batoi\Rad\Http\JsonResponse::error('Queue endpoint is disabled.', 404);
         }
-
-        $job = $this->runData['request']->get['job'] ?? $this->runData['request']->post['job'] ?? null;
+        if ($this->runData['request']->method !== 'POST') {
+            header('Allow: POST');
+            \Batoi\Rad\Http\JsonResponse::error('This operation requires POST.', 405);
+        }
+        $authorization = $this->runData['request']->headerItem['Authorization'] ?? '';
+        if (!str_starts_with($authorization, 'Bearer ') || !hash_equals($token, substr($authorization, 7))) {
+            \Batoi\Rad\Http\JsonResponse::error('Unauthorized.', 403);
+        }
+        $job = $this->runData['request']->post['job'] ?? null;
+        if ($job !== null && (!is_string($job) || !preg_match('/^[A-Za-z0-9_-]+$/D', $job))) {
+            \Batoi\Rad\Http\JsonResponse::error('Invalid queue job.', 400);
+        }
         $service = new QueueService($this->db, $this->logger, $this->runData['config']);
-        $result = $service->runDueJobs($job ? (string)$job : null);
-        header('Content-Type: application/json');
-        echo json_encode(['status' => 'ok', 'jobs' => $result], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        exit;
+        $result = $service->runDueJobs($job);
+        \Batoi\Rad\Http\JsonResponse::send(['status' => 'ok', 'jobs' => $result]);
     }
 }

@@ -8,7 +8,7 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
     <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
             <h2 class="h5 mb-1">Cron Setup</h2>
-            <p class="text-muted mb-0">Use cPanel or server cron to trigger the queue runner endpoint.</p>
+            <p class="text-muted mb-0">Run the queue from the server scheduler.</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
             <a href="<?php echo $radAdminUrl; ?>/queue/overview" class="btn btn-outline-secondary btn-sm">Overview</a>
@@ -20,37 +20,21 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
 <div class="card shadow-sm mb-4">
     <div class="card-body">
         <h3 class="h6">Recommended cron commands</h3>
-        <p class="text-muted small">Use curl or wget in cPanel. Configure frequency (e.g., every 5 minutes).</p>
+        <p class="text-muted small">Set the frequency in the server scheduler.</p>
         <div class="mb-3">
             <div class="small text-muted mb-1">Run all due jobs</div>
             <div class="d-flex flex-wrap align-items-start gap-2">
-                <pre class="bg-light border rounded p-2 small mb-0 flex-grow-1"><code id="cron-all">/usr/bin/curl -s "<?php echo htmlspecialchars($cron['run_all'] ?? ''); ?>" >/dev/null 2>&1</code></pre>
+                <pre class="bg-light border rounded p-2 small mb-0 flex-grow-1"><code id="cron-all"><?php echo htmlspecialchars($cron['run_all'] ?? ''); ?></code></pre>
                 <button type="button" class="btn btn-outline-secondary btn-sm" data-copy="#cron-all">Copy</button>
             </div>
         </div>
         <div class="mb-3">
             <div class="small text-muted mb-1">Run activity ingest only</div>
             <div class="d-flex flex-wrap align-items-start gap-2">
-                <pre class="bg-light border rounded p-2 small mb-0 flex-grow-1"><code id="cron-activity">/usr/bin/curl -s "<?php echo htmlspecialchars($cron['run_activity'] ?? ''); ?>" >/dev/null 2>&1</code></pre>
+                <pre class="bg-light border rounded p-2 small mb-0 flex-grow-1"><code id="cron-activity"><?php echo htmlspecialchars($cron['run_activity'] ?? ''); ?></code></pre>
                 <button type="button" class="btn btn-outline-secondary btn-sm" data-copy="#cron-activity">Copy</button>
             </div>
         </div>
-        <div class="mb-0">
-            <div class="small text-muted mb-1">wget alternative</div>
-            <div class="d-flex flex-wrap align-items-start gap-2">
-                <pre class="bg-light border rounded p-2 small mb-0 flex-grow-1"><code id="cron-wget">/usr/bin/wget -qO- "<?php echo htmlspecialchars($cron['run_activity'] ?? ''); ?>" >/dev/null 2>&1</code></pre>
-                <button type="button" class="btn btn-outline-secondary btn-sm" data-copy="#cron-wget">Copy</button>
-            </div>
-        </div>
-        <?php if (!empty($cron['has_token'])) { ?>
-            <div class="alert alert-info mt-3 small mb-0">
-                Token is enabled. Use only the token value after <code>token=</code>. Do not paste the full URL as the token.
-            </div>
-        <?php } else { ?>
-            <div class="alert alert-warning mt-3 small mb-0">
-                No queue token configured. For security, add <code>sys.queue_token</code> in <code>s_config</code>.
-            </div>
-        <?php } ?>
     </div>
 </div>
 
@@ -90,7 +74,7 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
                                 <td>
                                     <?php $codeId = 'cron-job-' . $index; ?>
                                     <div class="d-flex flex-wrap align-items-start gap-2">
-                                        <pre class="bg-light border rounded p-2 small mb-0 flex-grow-1"><code id="<?php echo $codeId; ?>">/usr/bin/curl -s "<?php echo htmlspecialchars($job['run'] ?? ''); ?>" >/dev/null 2>&1</code></pre>
+                                        <pre class="bg-light border rounded p-2 small mb-0 flex-grow-1"><code id="<?php echo $codeId; ?>"><?php echo htmlspecialchars($job['run'] ?? ''); ?></code></pre>
                                         <button type="button" class="btn btn-outline-secondary btn-sm" data-copy="#<?php echo $codeId; ?>">Copy</button>
                                     </div>
                                 </td>

@@ -4,6 +4,8 @@ parameters:
     scanDirectories:
         - core/sys
         - vendor/batoi/aif/src
+    scanFiles:
+        - admin/classes/RadAdminCommunity.cls.php
     paths:
         - bin
         - src

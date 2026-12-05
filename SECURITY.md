@@ -19,6 +19,8 @@ fix, and publish an advisory when appropriate.
 
 - Serve only `public_html/` as the web document root.
 - Keep `rad/config/`, `rad/data/`, and `rad/log/` outside public routing.
-- Leave AI code assistance and developer tools disabled unless explicitly
-  needed and restricted to trusted administrators.
+- Use RAD Admin Lite on production deployments. Enable the developer profile
+  only where trusted users need its source and schema tools.
+- Enable Batoi AIF only for applications that use it. Configure provider
+  credentials outside RAD Admin.
 - Run `php rad/bin/doctor.php` after installation or upgrade.

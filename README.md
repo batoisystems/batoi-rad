@@ -8,7 +8,7 @@ This repository contains the reusable framework source. It is not intended to be
 
 - PHP application runtime with a public entry point under `public_html/`.
 - Microservice-style module and route definitions.
-- RAD Admin console for framework management workflows.
+- RAD Admin Lite for configuration, application data, identity, and operations, with an opt-in developer profile.
 - API gateway for application and system-level requests.
 - PDO-based database access helpers.
 - Configuration loading from filesystem and database-backed sources.
@@ -95,13 +95,14 @@ RAD includes two first-party distributions by default:
   from `public_html/assets/uif/`. RAD Admin keeps a synchronized runtime copy in
   `rad/admin/assets/uif/` for its separate admin asset route.
 - Batoi AIF is a PHP library and is shipped under `rad/vendor/batoi/aif/`. Its
-  autoloader is registered automatically, while provider credentials and AIF
-  execution remain opt-in.
+  autoloader is registered when the deployment sets `RAD_APP_AIF_ENABLED=1`.
+  Applications can then use AIF with explicitly configured providers.
 
-All AI provider calls, inference, embeddings, RAD code assistance, and AI API
-endpoints pass through Batoi AIF. RAD core contains no provider clients or AI
-transport implementations. Additional providers must be supplied as Batoi AIF
-provider adapters. See `rad/docs/aif-integration.md`.
+Application inference, embeddings, and AI API endpoints pass through Batoi AIF.
+RAD Admin has no AI actions in either profile. The existing non-AI development
+tools are available when `RAD_ADMIN_PROFILE=developer`. See
+[Configuration](rad/docs/configuration.md) and
+[Batoi AIF Integration](rad/docs/aif-integration.md).
 
 Composer continues to create all other `rad/vendor/` content. MCP Audit is not
 bundled because it is a platform-specific development and CI security tool,
