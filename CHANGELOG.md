@@ -4,6 +4,14 @@ All notable changes to Batoi RAD will be documented here.
 
 ## [Unreleased]
 
+## [3.0.3] - 2026-12-06
+
+- Use explicit columns for frequently used framework queries to avoid schema
+  lookups on public routes, Admin requests, and authenticated API requests.
+- On the local RAD testsite, the home page went from 2 SQL queries to 1,
+  dynamic public routes from 4 to 2, the Admin dashboard from 8 to 6,
+  the system API from 4 to 3, and the application API from 8 to 5.
+
 ## [3.0.2] - 2026-12-06
 
 - Add opt-in configuration snapshot caching for a single RAD installation.
