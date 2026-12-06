@@ -89,7 +89,7 @@ try {
             'seed_sha256' => hash_file('sha256', $stage . '/rad/install/seed.community.sql'),
             'sys_core_sha256' => hash_file('sha256', $stage . '/rad/install/sys_core.sql'),
         ],
-        'include' => ['public_html/**', 'rad/core/**', 'rad/vendor/**', 'rad/theme/**', 'rad/install/**', 'rad/upgrades/**', 'rad/bin/install.php', 'rad/bin/doctor.php', 'rad/bin/upgrade.php', 'rad/bin/queue.php', 'rad/autoload.php', 'rad/config/sys.inc.php.example'],
+        'include' => ['public_html/**', 'rad/core/**', 'rad/vendor/**', 'rad/theme/**', 'rad/install/**', 'rad/upgrades/**', 'rad/bin/install.php', 'rad/bin/doctor.php', 'rad/bin/upgrade.php', 'rad/bin/queue.php', 'rad/bin/rotate-api-secret.php', 'rad/autoload.php', 'rad/config/sys.inc.php.example'],
         'exclude' => ['rad/admin/**', 'rad/core/sys/RadAdminController.cls.php', 'rad/ms/**', 'rad/config/sys.inc.php', '.env', 'rad/data/**', 'rad/log/**'],
         'files' => $inventory,
     ];
@@ -140,7 +140,7 @@ function headlessIncluded(string $path): bool
     if (str_starts_with($path, 'rad/vendor/batoi/')) return true;
     if (preg_match('#(^|/)(?:\.env(?:\.|$)|\.DS_Store|tests?|docs?|\.git)(?:/|$)#i', $path)) return false;
     if ($path === 'rad/core/sys/RadAdminController.cls.php') return false;
-    if (in_array($path, ['LICENSE', 'NOTICE', 'VERSION', 'rad/autoload.php', 'rad/contracts/headless-app-v1.json', 'rad/composer.json', 'rad/composer.lock', 'rad/config/sys.inc.php.example', 'rad/bin/install.php', 'rad/bin/doctor.php', 'rad/bin/upgrade.php', 'rad/bin/queue.php'], true)) return true;
+    if (in_array($path, ['LICENSE', 'NOTICE', 'VERSION', 'rad/autoload.php', 'rad/contracts/headless-app-v1.json', 'rad/composer.json', 'rad/composer.lock', 'rad/config/sys.inc.php.example', 'rad/bin/install.php', 'rad/bin/doctor.php', 'rad/bin/upgrade.php', 'rad/bin/queue.php', 'rad/bin/rotate-api-secret.php'], true)) return true;
     foreach (['public_html/assets/uif/', 'public_html/assets/css/', 'public_html/assets/js/', 'public_html/assets/img/', 'rad/core/', 'rad/src/', 'rad/vendor/batoi/', 'rad/theme/', 'rad/upgrades/'] as $prefix) {
         if (str_starts_with($path, $prefix)) return true;
     }
