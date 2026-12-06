@@ -1,62 +1,156 @@
 <?php
 declare(strict_types=1);
 
-$logRoot = $argv[1] ?? dirname(__DIR__) . '/log';
-$latest = null;
-$iterator = new RecursiveIteratorIterator(
-    new RecursiveDirectoryIterator($logRoot, FilesystemIterator::SKIP_DOTS)
-);
-foreach ($iterator as $file) {
-    if ($file->isFile() && $file->getFilename() === 'access.log') {
-        if ($latest === null || $file->getMTime() > $latest->getMTime()) {
-            $latest = $file;
+const SAMPLE_COUNT = 20;
+const ROUTES = [
+    'public' => ['GET', '/', false],
+    'api' => ['POST', '/api', false],
+    'dashboard' => ['GET', '/rad-admin/home/view', true],
+    'database' => ['GET', '/rad-admin/appdata/browse/a_benchmark_records', true],
+];
+// Use the slower local HTTPS and CI-server measurements when choosing timing headroom.
+const RELEASE_BUDGETS = [
+    'public' => [
+        'browser_p50_ms' => 150, 'browser_p95_ms' => 350, 'php_p95_ms' => 75,
+        'queries_max' => 2, 'duplicate_queries_max' => 2,
+        'memory_max_bytes' => 6 * 1024 * 1024, 'transfer_max_bytes' => 768 * 1024,
+    ],
+    'api' => [
+        'browser_p50_ms' => 50, 'browser_p95_ms' => 125, 'php_p95_ms' => 50,
+        'queries_max' => 5, 'duplicate_queries_max' => 2,
+        'memory_max_bytes' => 4 * 1024 * 1024, 'transfer_max_bytes' => 2 * 1024,
+    ],
+    'dashboard' => [
+        'browser_p50_ms' => 175, 'browser_p95_ms' => 400, 'php_p95_ms' => 100,
+        'queries_max' => 8, 'duplicate_queries_max' => 2,
+        'memory_max_bytes' => 8 * 1024 * 1024, 'transfer_max_bytes' => 1280 * 1024,
+    ],
+    'database' => [
+        'browser_p50_ms' => 200, 'browser_p95_ms' => 450, 'php_p95_ms' => 125,
+        'queries_max' => 10, 'duplicate_queries_max' => 2,
+        'memory_max_bytes' => 8 * 1024 * 1024, 'transfer_max_bytes' => 1280 * 1024,
+    ],
+];
+
+if (($argc !== 3 && $argc !== 4) || ($argc === 4 && $argv[3] !== '--measure')) {
+    throw new InvalidArgumentException('Usage: php RuntimePerformanceLogTest.php LOG_ROOT BROWSER_REPORT [--measure]');
+}
+
+$logRoot = $argv[1];
+$rawReport = file_get_contents($argv[2]);
+if ($rawReport === false) {
+    throw new RuntimeException('The browser performance report could not be read.');
+}
+$report = json_decode($rawReport, true, flags: JSON_THROW_ON_ERROR);
+$markers = [];
+foreach (ROUTES as $name => $route) {
+    $samples = $report[$name] ?? null;
+    if (!is_array($samples) || count($samples) !== SAMPLE_COUNT) {
+        throw new RuntimeException("Expected " . SAMPLE_COUNT . " browser samples for $name.");
+    }
+    foreach ($samples as $sample) {
+        $marker = $sample['marker'] ?? '';
+        if (!is_string($marker) || !preg_match('/\ABatoiRAD-bench-[a-f0-9]{16}-' . $name . '-[0-9]+\z/', $marker)
+            || isset($markers[$marker])
+        ) {
+            throw new RuntimeException("Invalid or duplicate browser marker for $name.");
+        }
+        number($sample, 'ms', 0.001);
+        number($sample, 'bytes', 1);
+        $markers[$marker] = $name;
+    }
+}
+
+$requests = findRequests($logRoot, $markers);
+$summary = [];
+$violations = [];
+foreach (ROUTES as $name => [$method, $uri, $needsAdmin]) {
+    $browser = $php = $queries = $duplicates = $memory = $bytes = [];
+    foreach ($report[$name] as $sample) {
+        $request = $requests[$sample['marker']] ?? null;
+        if ($request === null || ($request['method'] ?? '') !== $method || ($request['uri'] ?? '') !== $uri
+            || ($needsAdmin && (int)($request['user_id'] ?? 0) !== 1)
+        ) {
+            throw new RuntimeException("Missing or unexpected RAD access log entry for $name.");
+        }
+        if (array_key_exists('session_key', $request)) {
+            throw new RuntimeException('Access logs must not contain a raw session key.');
+        }
+        $browser[] = number($sample, 'ms', 0.001);
+        $bytes[] = number($sample, 'bytes', 1);
+        $php[] = 1000 * number($request, 'execution_time');
+        $queries[] = number($request, 'query_count');
+        $duplicates[] = number($request, 'duplicate_query_count');
+        $memory[] = number($request, 'peak_memory_bytes', 1);
+    }
+    $summary[$name] = [
+        'browser_p50_ms' => median($browser),
+        'browser_p95_ms' => percentile95($browser),
+        'php_p50_ms' => median($php),
+        'php_p95_ms' => percentile95($php),
+        'queries_max' => max($queries),
+        'duplicate_queries_max' => max($duplicates),
+        'memory_max_bytes' => max($memory),
+        'transfer_median_bytes' => median($bytes),
+        'transfer_max_bytes' => max($bytes),
+    ];
+    if ($argc === 3) {
+        foreach (RELEASE_BUDGETS[$name] as $metric => $limit) {
+            if ($summary[$name][$metric] > $limit) {
+                $violations[] = "$name $metric exceeded $limit (measured {$summary[$name][$metric]}).";
+            }
         }
     }
 }
 
-if ($latest === null) {
-    throw new RuntimeException('No access log is available for the runtime performance gate.');
+echo json_encode($summary, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR) . PHP_EOL;
+if ($violations !== []) {
+    throw new RuntimeException(implode(PHP_EOL, $violations));
 }
 
-$dashboard = null;
-foreach (file($latest->getPathname(), FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
-    $jsonStart = strpos($line, '{');
-    if ($jsonStart === false) {
-        continue;
+function number(array $data, string $key, float $minimum = 0): float
+{
+    $value = $data[$key] ?? null;
+    if ((!is_int($value) && !is_float($value)) || !is_finite($value) || $value < $minimum) {
+        throw new RuntimeException("Missing or invalid performance metric $key.");
     }
-    $entry = json_decode(substr($line, $jsonStart), true);
-    if (is_array($entry) && ($entry['uri'] ?? '') === '/rad-admin/home/view') {
-        $dashboard = $entry;
+    return $value;
+}
+
+function median(array $values): float
+{
+    sort($values, SORT_NUMERIC);
+    $midpoint = intdiv(SAMPLE_COUNT, 2);
+    return ($values[$midpoint - 1] + $values[$midpoint]) / 2;
+}
+
+function percentile95(array $values): float
+{
+    sort($values, SORT_NUMERIC);
+    return $values[(int)ceil(SAMPLE_COUNT * 0.95) - 1];
+}
+
+function findRequests(string $root, array $markers): array
+{
+    $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
+    $requests = [];
+    foreach ($files as $file) {
+        if (!$file->isFile() || $file->getFilename() !== 'access.log') {
+            continue;
+        }
+        foreach (new SplFileObject($file->getPathname()) as $line) {
+            if (!is_string($line) || !str_contains($line, 'BatoiRAD-bench-') || ($jsonStart = strpos($line, '{')) === false) {
+                continue;
+            }
+            $entry = json_decode(substr($line, $jsonStart), true);
+            $marker = $entry['user_agent'] ?? '';
+            if (is_string($marker) && isset($markers[$marker])) {
+                if (isset($requests[$marker])) {
+                    throw new RuntimeException("Duplicate RAD access log entry for {$markers[$marker]}.");
+                }
+                $requests[$marker] = $entry;
+            }
+        }
     }
+    return $requests;
 }
-
-if ($dashboard === null) {
-    throw new RuntimeException('No authenticated dashboard request was recorded for the runtime performance gate.');
-}
-
-$limits = [
-    'execution_time' => 4.0,
-    'query_count' => 200,
-    'duplicate_query_count' => 50,
-    'peak_memory_bytes' => 64 * 1024 * 1024,
-];
-foreach ($limits as $metric => $limit) {
-    if (!array_key_exists($metric, $dashboard)) {
-        throw new RuntimeException('Dashboard log is missing performance metric: ' . $metric);
-    }
-    if ((float)$dashboard[$metric] > $limit) {
-        throw new RuntimeException(sprintf('Dashboard %s exceeds its budget: %s > %s.', $metric, $dashboard[$metric], $limit));
-    }
-}
-
-if (array_key_exists('session_key', $dashboard)) {
-    throw new RuntimeException('Access logs must not contain a raw session key.');
-}
-
-echo sprintf(
-    "Runtime performance gate passed: %.3fs, %d queries (%d duplicate), %.1f MiB peak memory.\n",
-    (float)$dashboard['execution_time'],
-    (int)$dashboard['query_count'],
-    (int)$dashboard['duplicate_query_count'],
-    (int)$dashboard['peak_memory_bytes'] / 1024 / 1024
-);
