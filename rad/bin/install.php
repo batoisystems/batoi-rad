@@ -19,6 +19,7 @@ $options = getopt('', [
     'db-password::',
     'db-password-file::',
     'base-url:',
+    'local-base-url',
     'admin-name::',
     'admin-username::',
     'admin-email::',
@@ -32,6 +33,7 @@ if (isset($options['help'])) {
     exit(0);
 }
 $nonInteractive = isset($options['non-interactive']);
+$localBaseUrl = isset($options['local-base-url']);
 
 try {
     if (isset($options['check'])) {
@@ -78,7 +80,9 @@ try {
         if ($freshInstall) {
             baselineBundledMigrations($pdo, $radDir . '/upgrades', releaseVersion($projectRoot));
         }
-        updateBaseUrl($pdo, $baseUrl);
+        if (!$localBaseUrl) {
+            updateBaseUrl($pdo, $baseUrl);
+        }
         provisionAdministrator($pdo, $adminName, $adminUsername, $adminEmail, $adminPassword);
     } catch (Throwable $exception) {
         if ($freshInstall) {
@@ -95,7 +99,7 @@ try {
         'user' => $dbUser,
         'password' => $dbPassword,
         'enable_sql_log' => false,
-    ]);
+    ], $localBaseUrl ? $baseUrl : null);
     if (!$freshInstall) {
         runDatabaseUpgrades($radDir);
     }
@@ -283,12 +287,15 @@ function createRuntimeDirectories(string $radDir): void
 }
 
 /** @param array<string, mixed> $database */
-function writeConfig(string $path, array $database): void
+function writeConfig(string $path, array $database, ?string $localBaseUrl): void
 {
     $config = [
         'database' => $database,
         'auth' => ['sso_role' => 'disabled'],
     ];
+    if ($localBaseUrl !== null) {
+        $config['deployment']['base_url'] = $localBaseUrl;
+    }
     $contents = "<?php\ndeclare(strict_types=1);\n\nreturn " . var_export($config, true) . ";\n";
     $temporary = $path . '.tmp-' . bin2hex(random_bytes(6));
     if (file_put_contents($temporary, $contents, LOCK_EX) === false) {
@@ -378,6 +385,7 @@ Options:
   --db-password=SECRET            Database password (RAD_DB_PASSWORD)
   --db-password-file=PATH         Read database password from file (RAD_DB_PASSWORD_FILE)
   --base-url=URL                  Site base URL (RAD_BASE_URL)
+  --local-base-url                Store the base URL in the local deployment config
   --admin-name=NAME               Administrator display name (RAD_ADMIN_NAME)
   --admin-username=USER           Administrator username (RAD_ADMIN_USERNAME)
   --admin-email=EMAIL             Administrator email (RAD_ADMIN_EMAIL)

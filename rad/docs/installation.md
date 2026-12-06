@@ -30,6 +30,8 @@ Keep `rad/config`, `rad/data`, `rad/log`, and `rad/ms` outside public routing.
 For a subdirectory install, mount `public_html/` at the full public URL and
 pass that URL as `--base-url`. The web server's script name must include the
 mount path. Keep the sibling `rad/` directory outside the public mount.
+When a local test copy shares an existing RAD database, add `--local-base-url`
+to keep the database's configured base URL for the original installation.
 
 ## Install
 

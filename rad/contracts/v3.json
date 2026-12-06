@@ -17,7 +17,7 @@
     "microservicelet_types": ["DYN"],
     "installer_options": [
         "db-host", "db-port", "db-socket", "db-ssl-ca", "db-name", "db-user",
-        "db-password", "db-password-file", "base-url", "admin-name", "admin-username",
+        "db-password", "db-password-file", "base-url", "local-base-url", "admin-name", "admin-username",
         "admin-password", "admin-password-file", "non-interactive", "skip-composer",
         "check", "dry-run", "json"
     ],

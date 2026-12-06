@@ -58,6 +58,9 @@ class ConfigLoader {
     public function getAll($dbConfig) {
         $this->config = array_merge($this->config, $dbConfig);
         unset($this->config['database']);  // remove the 'database' key
+        if (!empty($this->config['deployment']['base_url'])) {
+            $this->config['sys']['base_url'] = $this->config['deployment']['base_url'];
+        }
         $basePath = parse_url((string)($this->config['sys']['base_url'] ?? ''), PHP_URL_PATH);
         $this->config['sys']['session_cookie_path'] = rtrim((string)$basePath, '/') . '/';
         $this->getDirs();
