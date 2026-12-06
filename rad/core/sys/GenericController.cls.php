@@ -2,6 +2,12 @@
 namespace Core\Sys;
 
 class GenericController {
+    private const MICROSERVICE_COLUMNS = [
+        'id', 'uid', 's_name', 's_type', 's_definition', 's_scope', 's_default_route_id', 's_tpl_name',
+    ];
+    private const ROUTE_COLUMNS = ['id', 'uid', 's_name', 's_service_definition'];
+    private const WORKSPACE_COLUMNS = ['id', 'uid', 's_slug', 's_name', 's_definition'];
+
     private $db;
     private $view;
     private $session;
@@ -42,12 +48,12 @@ class GenericController {
             $workspacePrefix = null;
         }
         if ($workspacePrefix && ($pathparts[0] ?? '') === $workspacePrefix && isset($pathparts[2])) {
-            $workspaceDyn = $this->db->select('s_ms', [
+            $workspaceDyn = $this->db->selectColumns('s_ms', self::MICROSERVICE_COLUMNS, [
                 'livestatus' => '1',
                 's_name' => $pathparts[2],
                 's_scope' => 'workspace',
                 's_type' => 'DYN',
-            ], true);
+            ]);
             if (count($workspaceDyn) === 1) {
                 $spaceSlug = $pathparts[1] ?? null;
                 $msName = $pathparts[2];
@@ -56,18 +62,18 @@ class GenericController {
             }
         }
         if (empty($msDetails) && $msName !== '') {
-            $directMsDetails = $this->db->select('s_ms', ['livestatus' => '1', 's_name' => $msName], true);
+            $directMsDetails = $this->db->selectColumns('s_ms', self::MICROSERVICE_COLUMNS, ['livestatus' => '1', 's_name' => $msName]);
             if (count($directMsDetails) === 1) {
                 $msDetails = $directMsDetails;
             }
         }
         if (empty($msDetails) && !$workspacePrefix && isset($pathparts[1])) {
-            $workspaceDyn = $this->db->select('s_ms', [
+            $workspaceDyn = $this->db->selectColumns('s_ms', self::MICROSERVICE_COLUMNS, [
                 'livestatus' => '1',
                 's_name' => $pathparts[1],
                 's_scope' => 'workspace',
                 's_type' => 'DYN',
-            ], true);
+            ]);
             if (count($workspaceDyn) === 1) {
                 $spaceSlug = $pathparts[0] ?? null;
                 $msName = $pathparts[1];
@@ -106,7 +112,7 @@ class GenericController {
         $this->routeIndex = $routePartsAfterMs;
         if (count($this->routeIndex) == 0) {
             // Get route details from default route id
-            $routeDetails = $this->db->select('s_msroute', ['livestatus'=>'1','id' => $this->runData['ms']['default_route_id'],'s_ms_id'=> $this->runData['ms']['id'] ], true);
+            $routeDetails = $this->db->selectColumns('s_msroute', self::ROUTE_COLUMNS, ['livestatus'=>'1','id' => $this->runData['ms']['default_route_id'],'s_ms_id'=> $this->runData['ms']['id'] ]);
             if(count($routeDetails) != 1) {
                 $this->errorHandler->handleException('No default route found.');
             }
@@ -114,17 +120,17 @@ class GenericController {
         else {
             $routeName = $this->routeIndex[0] ?? null;
             if (!$routeName) {
-                $routeDetails = $this->db->select('s_msroute', [
+                $routeDetails = $this->db->selectColumns('s_msroute', self::ROUTE_COLUMNS, [
                     'livestatus' => '1',
                     'id' => $this->runData['ms']['default_route_id'],
                     's_ms_id' => $this->runData['ms']['id']
-                ], true);
+                ]);
                 if (count($routeDetails) != 1) {
                     $this->errorHandler->handleException('No default route found.');
                 }
                 $routeName = $routeDetails[0]['s_name'] ?? '';
             } else {
-                $routeDetails = $this->db->select('s_msroute', ['livestatus'=>'1','s_name' => $routeName,'s_ms_id'=> $this->runData['ms']['id'] ], true);
+                $routeDetails = $this->db->selectColumns('s_msroute', self::ROUTE_COLUMNS, ['livestatus'=>'1','s_name' => $routeName,'s_ms_id'=> $this->runData['ms']['id'] ]);
                 if(count($routeDetails) != 1) {
                     $this->errorHandler->handleException('No Dynamic route found.');
                 }
@@ -171,7 +177,7 @@ class GenericController {
                 $this->renderSpaceError('Workspace space slug is required for SaaS routes.');
             }
 
-            $spaceLookup = $this->db->select('s_space', ['s_slug' => $spaceSlug], true);
+            $spaceLookup = $this->db->selectColumns('s_space', self::WORKSPACE_COLUMNS, ['s_slug' => $spaceSlug]);
             if (empty($spaceLookup)) {
                 $this->renderSpaceError('Workspace not found for the provided identifier.');
             }
@@ -383,13 +389,13 @@ class GenericController {
             if ($slug === null || $slug === '') {
                 $this->renderSpaceError('Workspace space slug is required for SaaS routes.');
             }
-            $spaceDetails = $this->db->select('s_space', ['livestatus' => '1', 's_slug' => $slug], true);
+            $spaceDetails = $this->db->selectColumns('s_space', self::WORKSPACE_COLUMNS, ['livestatus' => '1', 's_slug' => $slug]);
             if (count($spaceDetails) !== 1) {
                 $this->errorHandler->handleException('Space not found.');
             }
             $spaceId = (int)$spaceDetails[0]['id'];
         } else {
-            $spaceDetails = $this->db->select('s_space', ['livestatus' => '1', 'id' => $spaceId], true);
+            $spaceDetails = $this->db->selectColumns('s_space', self::WORKSPACE_COLUMNS, ['livestatus' => '1', 'id' => $spaceId]);
             if (count($spaceDetails) !== 1) {
                 $this->errorHandler->handleException('Space not found.');
             }

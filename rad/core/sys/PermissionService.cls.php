@@ -238,7 +238,7 @@ class PermissionService {
         $scope = 'platform';
         try {
             if ($objectType === 'ms') {
-                $rows = $this->db->select('s_ms', ['id' => $objectId], true);
+                $rows = $this->db->selectColumns('s_ms', ['s_scope'], ['id' => $objectId]);
                 $scope = strtolower((string)($rows[0]['s_scope'] ?? 'platform'));
             } elseif ($objectType === 'route') {
                 $rows = $this->db->query(
@@ -264,7 +264,7 @@ class PermissionService {
         }
 
         try {
-            $rows = $this->db->select('s_entity', ['id' => $entityId], true);
+            $rows = $this->db->selectColumns('s_entity', ['s_nonsaas_role_id'], ['id' => $entityId]);
         } catch (\Throwable $e) {
             error_log('PermissionService.fetchGlobalRoles error: ' . $e->getMessage());
             return $this->entityRoleCache[$entityId] = [];

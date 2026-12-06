@@ -107,7 +107,11 @@ class SessionManager {
         // check if session is valid, e.g. by checking `s_user_session` table in the database
         $sessionId = session_id();
         // print '<pre>';print_r($sessionId);print '</pre>';exit;
-        $userSession = $this->db->select('s_entity_session', ['s_session_key' => $sessionId, 'livestatus' => '1'], false);
+        $userSession = $this->db->selectColumns(
+            's_entity_session',
+            ['id'],
+            ['s_session_key' => $sessionId, 'livestatus' => '1']
+        );
 
         // print '<pre>';print $sessionId;print_r($userSession);print '</pre>';exit;
         // if there is no such session or it's expired, return false

@@ -30,7 +30,11 @@ class HomeController {
                 $this->runData['route']['content_id'][0] = $home_page_content[1];
                 $this->runData['route']['content_tpl'] = 'N';
                 // get content from s_content table for id = $this->runData['route']['content_id'][0]
-                $contentRows = $this->db->select('s_content', ['id' => $this->runData['route']['content_id'][0]]);
+                $contentRows = $this->db->selectColumns(
+                    's_content',
+                    ['s_content', 's_meta_title', 's_meta_description'],
+                    ['id' => $this->runData['route']['content_id'][0]]
+                );
                 // print '<pre>';print_r($contentRows);print '</pre>';die('Reached Home Controller');
                 $this->runData['route']['content'] = $contentRows[0]['s_content'];
                 $this->runData['route']['content_title'] = $contentRows[0]['s_meta_title'];
