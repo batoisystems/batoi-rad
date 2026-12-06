@@ -64,6 +64,7 @@ jobs:
           php rad/bin/build-release.php --output=/tmp/batoi-rad-1.zip
           php rad/bin/build-release.php --output=/tmp/batoi-rad-2.zip
           cmp /tmp/batoi-rad-1.zip /tmp/batoi-rad-2.zip
+          php rad/tests/AdminAssetArchiveTest.php /tmp/batoi-rad-1.zip
       - name: Clean install and readiness check
         run: >-
           php rad/bin/install.php
