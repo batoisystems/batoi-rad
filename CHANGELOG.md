@@ -4,6 +4,17 @@ All notable changes to Batoi RAD will be documented here.
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-06
+
+- Speed up API authentication for RAD-generated 256-bit secrets. Existing
+  and manually supplied credentials continue to use their password hashes.
+- Add `php rad/bin/rotate-api-secret.php <api-key>` to the standard and headless
+  distributions. Upgrade all gateway workers before rotating an active
+  credential. Rotation takes effect immediately.
+- Document the HTTPS benchmark and credential rotation procedure. The
+  authenticated one-row lookup measured 2.53 ms p95 with a generated
+  credential and 2,969.4 ms p95 on v3.0.0 with bcrypt in the same setup.
+
 ## [3.0.0] - 2026-12-06
 
 - Make RAD Admin Lite the default. Enable non-AI development tools with
