@@ -4,6 +4,17 @@ All notable changes to Batoi RAD will be documented here.
 
 ## [Unreleased]
 
+## [3.0.6] - 2026-12-07
+
+- Serve RAD Admin assets directly from a content-versioned directory in the
+  standard ZIP. The packaged Apache rules advertise a one-year immutable
+  cache lifetime and support conditional and byte-range requests.
+- Retain the PHP asset handler for source checkouts and existing Admin asset
+  URLs. Verify the versioned directory and its checksums in release CI.
+- On the local HTTPS testsite, RAD Admin CSS p95 time to first byte fell
+  from 0.607 ms to 0.231 ms compared with v3.0.5.
+  See the [Apache setup](rad/docs/installation.md#versioned-admin-assets).
+
 ## [3.0.5] - 2026-12-06
 
 - Enforce release performance budgets for the public home page, authenticated
