@@ -22,3 +22,13 @@ The DYN-only database migration does not convert legacy records or rename their
 files. It stops if `s_ms` contains a type other than `DYN`. Remove or rebuild
 those microservicelets as DYN before retrying the upgrade. There is no legacy
 routing fallback.
+
+## HTTP Response and File Boundaries
+
+Use the API gateway or give a rendered route an explicit `json_response`
+payload containing only the fields it may return. A page without that payload
+returns HTTP 406 for JSON-only requests.
+
+Legacy `/fs-store/` paths serve private downloads to the platform administrator.
+Applications should authorize tenant downloads in their own routes and publish
+intentionally public files through `public_html/`.

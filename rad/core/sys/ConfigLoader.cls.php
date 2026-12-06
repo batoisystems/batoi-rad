@@ -58,6 +58,11 @@ class ConfigLoader {
     public function getAll($dbConfig) {
         $this->config = array_merge($this->config, $dbConfig);
         unset($this->config['database']);  // remove the 'database' key
+        if (!empty($this->config['deployment']['base_url'])) {
+            $this->config['sys']['base_url'] = $this->config['deployment']['base_url'];
+        }
+        $basePath = parse_url((string)($this->config['sys']['base_url'] ?? ''), PHP_URL_PATH);
+        $this->config['sys']['session_cookie_path'] = rtrim((string)$basePath, '/') . '/';
         $this->getDirs();
         return $this->config;
     }
@@ -84,14 +89,15 @@ class ConfigLoader {
 
     public function setEnvConfig() {
         // Display errors if we're in a development environment
-        if ($this->get('sys.display_errors')) {
+        $displayErrors = filter_var(getenv('RAD_DISPLAY_ERRORS') ?: '0', FILTER_VALIDATE_BOOL);
+        if ($displayErrors && filter_var($this->get('sys.display_errors'), FILTER_VALIDATE_BOOL)) {
             ini_set('display_errors', 1);
             ini_set('display_startup_errors', 1);
             error_reporting(E_ALL);
         } else {
             ini_set('display_errors', 0);
             ini_set('display_startup_errors', 0);
-            error_reporting(0);
+            error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
         }
 
         // Set the timezone
@@ -108,7 +114,7 @@ class ConfigLoader {
         // Set the session cookie parameters
         session_set_cookie_params(
             $this->get('sys.session_lifetime'),
-            $this->get('dir.session'),
+            $this->get('sys.session_cookie_path'),
             $this->get('sys.session_domain'),
             $this->get('sys.session_secure'),
             $this->get('sys.session_httponly')
@@ -116,7 +122,9 @@ class ConfigLoader {
     }
 
     public function fetchDbConfig($db) {
-        $dbConfigRows = $db->select('s_config', ['livestatus' => '1'], false);
+        $dbConfigRows = $db->query(
+            "SELECT s_config_origin, s_config_handle, s_config_value FROM s_config WHERE livestatus = '1'"
+        );
         $dbConfig = ['sys' => [], 'app' => []];
         
         // Organize the config data into separate 'sys' and 'app' arrays

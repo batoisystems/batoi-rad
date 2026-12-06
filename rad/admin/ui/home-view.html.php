@@ -1,4 +1,27 @@
 <?php
+if (!empty($this->runData['data']['lite_dashboard'])) {
+    $links = [
+        'Application settings' => '/config/view',
+        'Application database' => '/appdata/view',
+        'Users' => '/user/view',
+        'Roles' => '/role/view',
+        'System health' => '/governance/health',
+        'Upgrade status' => '/upgrade/view',
+    ];
+    $adminUrl = $this->runData['route']['rad_admin_url'];
+    ?>
+    <div class="list-group">
+        <?php foreach ($links as $label => $path) {
+            if (\RadAdmin\RadAdminCommunity::pathAllowed($path, $this->runData['config'], $this->runData['entity'])) { ?>
+                <a class="list-group-item list-group-item-action" href="<?php echo htmlspecialchars($adminUrl . $path, ENT_QUOTES, 'UTF-8'); ?>">
+                    <?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?>
+                </a>
+            <?php }
+        } ?>
+    </div>
+    <?php
+    return;
+}
 $dashboard = $this->runData['data']['dashboard'] ?? [];
 $metrics = $dashboard['metrics']['counts'] ?? ['access' => 0, 'error' => 0, 'sql' => 0];
 $logDate = $dashboard['metrics']['date'] ?? '';

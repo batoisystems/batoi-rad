@@ -26,6 +26,22 @@ class Request {
     public $get;
     public $csrf_token;
 
+    public static function applicationUri(string $uri, string $scriptName): string {
+        if (!str_starts_with($scriptName, '/') || !str_ends_with($scriptName, '/index.php')) {
+            return $uri;
+        }
+        $mount = substr($scriptName, 0, -strlen('/index.php'));
+        if ($mount === '') {
+            return $uri;
+        }
+        [$path, $query] = array_pad(explode('?', $uri, 2), 2, null);
+        if ($path !== $mount && !str_starts_with($path, $mount . '/')) {
+            return $uri;
+        }
+        $relative = substr($path, strlen($mount)) ?: '/';
+        return $relative . ($query === null ? '' : '?' . $query);
+    }
+
     public function __construct() {
         $this->headers = getallheaders();
         $this->body = file_get_contents('php://input');

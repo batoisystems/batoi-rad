@@ -13,7 +13,7 @@
         "ext-pdo": "*",
         "ext-pdo_mysql": "*",
         "ext-zip": "*",
-        "league/commonmark": "^2.8.3",
+        "league/commonmark": "^2.10.2",
         "mailgun/mailgun-php": "^4.5",
         "nyholm/psr7": "^1.8"
     },

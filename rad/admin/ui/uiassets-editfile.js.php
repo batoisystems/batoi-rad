@@ -112,7 +112,7 @@
         });
 
         editorInstance.onKeyUp(function (event) {
-            if (event.shiftKey && event.code === 'Space') {
+            if (aiBtn && event.shiftKey && event.code === 'Space') {
                 event.preventDefault();
                 requestAiSuggestion();
             }

@@ -7,7 +7,7 @@ class RadAdminController {
         'cancelsync', 'deactivate', 'delete', 'deletefield', 'deletenavset',
         'deleterole', 'deletelog', 'emptytrash', 'markread', 'previewstart',
         'previewstop', 'purge', 'purgearchive', 'removeuser', 'resetpassword',
-        'restore', 'restoreversion',
+        'restore', 'restoreversion', 'run', 'runsync', 'save',
     ];
     private $db;
     private $view;
@@ -46,60 +46,57 @@ class RadAdminController {
         }
     }
 
-    public function loadRadAsset() {
-        array_shift($this->routeIndex);
-        array_shift($this->routeIndex);
-        if (count($this->routeIndex) == 0) {
-            $this->errorHandler->handleException('Invalid asset path');
-        }
-        $fileNameWithPath = implode('/', $this->routeIndex);
-        $filePath = $this->runData['config']['dir']['admin'].'/assets/'.$fileNameWithPath;
+    public function loadRadAsset(): void {
+        self::serveAssetRequest($this->runData['config']['dir']['admin'] . '/assets');
+    }
 
-        if (file_exists($filePath)) {
-            $ext = pathinfo($filePath, PATHINFO_EXTENSION);
-            switch ($ext) {
-                case 'css':
-                    header('Content-Type: text/css');
-                    break;
-                case 'js':
-                    header('Content-Type: application/javascript');
-                    break;
-                case 'jpg':
-                case 'jpeg':
-                    header('Content-Type: image/jpeg');
-                    break;
-                case 'png':
-                    header('Content-Type: image/png');
-                    break;
-                case 'svg':
-                    header('Content-Type: image/svg+xml');
-                    break;
-                case 'gif':
-                    header('Content-Type: image/gif');
-                    break;
-                case 'ttf':
-                    header('Content-Type: font/ttf');
-                    break;
-                case 'woff':
-                    header('Content-Type: font/woff');
-                    break;
-                case 'woff2':
-                    header('Content-Type: font/woff2');
-                    break;
-                default:
-                    header('Content-Type: application/octet-stream');
-            }
-            readfile($filePath);
-        } else {
-            header("HTTP/1.0 404 Not Found");
-            echo "File not found: {$this->runData['config']['sys']['base_url']}/rad-admin/assets/{$fileNameWithPath}";
+    public static function serveAssetRequest(string $base): void {
+        $uri = explode('?', $_SERVER['REQUEST_URI'] ?? '', 2)[0];
+        $prefix = '/rad-admin/assets/';
+        $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+        if (!in_array($method, ['GET', 'HEAD'], true)) {
+            header('Allow: GET, HEAD', true, 405);
+            exit;
         }
+        $relative = str_starts_with($uri, $prefix) ? rawurldecode(substr($uri, strlen($prefix))) : '';
+        $path = is_dir($base) ? (new SafePath($base))->existing($relative) : null;
+        $type = $path === null ? null : ([
+            'css' => 'text/css', 'js' => 'application/javascript',
+            'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png',
+            'svg' => 'image/svg+xml', 'gif' => 'image/gif', 'webp' => 'image/webp',
+            'ttf' => 'font/ttf', 'woff' => 'font/woff', 'woff2' => 'font/woff2',
+            'json' => 'application/json',
+        ][strtolower(pathinfo($path, PATHINFO_EXTENSION))] ?? null);
+        if ($type === null || $path === null || !is_file($path) || !is_readable($path)) {
+            http_response_code(404);
+            exit;
+        }
+
+        $stat = stat($path);
+        if ($stat === false) {
+            http_response_code(404);
+            exit;
+        }
+        $etag = '"' . hash('sha256', $relative . ':' . $stat['mtime'] . ':' . $stat['size']) . '"';
+        header('Content-Type: ' . $type);
+        header('X-Content-Type-Options: nosniff');
+        header('Cache-Control: public, max-age=3600');
+        header('ETag: ' . $etag);
+        if (trim($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag) {
+            http_response_code(304);
+            exit;
+        }
+        header('Content-Length: ' . $stat['size']);
+        if ($method === 'GET') {
+            readfile($path);
+        }
+        exit;
     }
 
     public function loadAdminRoute() {
         // Determine module first to allow login screen without auth
         if (isset($this->routeIndex[1]) && $this->routeIndex[1] != '') {
-            $moduleName = $this->routeIndex[1];
+            $moduleName = strtolower($this->routeIndex[1]);
         } else {
             $redirectUrl = $this->runData['config']['sys']['base_url'].'/rad-admin/home/view';
             header("Location: {$redirectUrl}"); exit;
@@ -108,20 +105,37 @@ class RadAdminController {
         // Allow the dedicated admin login screen to load without auth
         if ($moduleName !== 'login') {
             $this->checkUserAccess();
+        }
+
+        $eventName = $this->routeIndex[2] ?? '';
+        if (!preg_match('/^[a-z][a-z0-9]*$/D', $moduleName)
+            || ($eventName !== '' && !preg_match('/^[a-z][a-z0-9_-]*$/iD', $eventName))) {
+            throw new \Exception('RAD Admin action not found.', 404);
+        }
+        require_once $this->runData['config']['dir']['admin'].'/classes/RadAdminCommunity.cls.php';
+        $method = strtoupper((string)$this->runData['request']->method);
+        $status = \RadAdmin\RadAdminCommunity::accessStatus(
+            $moduleName,
+            $eventName === '' ? 'view' : $eventName,
+            $method,
+            $this->runData['config'],
+            $this->runData['entity']
+        );
+        if ($status !== 200) {
+            $message = match ($status) {
+                403 => 'Access denied.',
+                405 => 'This HTTP method is not allowed for the action.',
+                default => 'RAD Admin action not found.',
+            };
+            throw new \Exception($message, $status);
+        }
+        if ($moduleName !== 'login') {
             $this->enforceCsrfForMutation();
             unset($this->runData['session']);
         }
 
         $moduleClassName = ($moduleName === 'login') ? 'Adminlogin' : ucfirst($moduleName);
         $moduleClass = '\RadAdmin\\' . $moduleClassName;
-        $communityHelperPath = $this->runData['config']['dir']['admin'].'/classes/RadAdminCommunity.cls.php';
-        if (!class_exists('RadAdmin\\RadAdminCommunity', false) && file_exists($communityHelperPath)) {
-            require_once $communityHelperPath;
-        }
-        if (class_exists('RadAdmin\\RadAdminCommunity', false)
-            && !\RadAdmin\RadAdminCommunity::moduleAllowed($moduleName, $this->runData['config'] ?? [])) {
-            throw new \Exception('This RAD Admin module is not included in Community Edition.', 404);
-        }
         // Ensure shared admin traits are loaded once before module classes reference them
         $traitPath = $this->runData['config']['dir']['admin'].'/classes/AiAssistAware.cls.php';
         if (!trait_exists('RadAdmin\\AiAssistAware', false) && file_exists($traitPath)) {
@@ -139,8 +153,7 @@ class RadAdminController {
         if (!file_exists($moduleFile)) {
             throw new \Exception("Module {$moduleName} not found", 404);
         }
-        require $moduleFile;
-        $moduleObject = new $moduleClass($this->runData);
+        require_once $moduleFile;
         // print '<pre>';print_r($moduleObject);print '</pre>';exit;
         if (isset($this->routeIndex[2]) && $this->routeIndex[2] != '') {
             $eventName = $this->routeIndex[2];
@@ -162,20 +175,22 @@ class RadAdminController {
         $reflection = null;
         foreach ($candidates as $candidate) {
             try {
-                $reflection = new \ReflectionMethod($moduleObject, $candidate);
+                $reflection = new \ReflectionMethod($moduleClass, $candidate);
                 $eventName = $candidate;
                 break;
             } catch (\ReflectionException $e) {
                 continue;
             }
         }
-        if ($reflection === null) {
+        if ($reflection === null || !$reflection->isPublic() || $reflection->isStatic()
+            || $reflection->getNumberOfRequiredParameters() !== 0 || str_starts_with($reflection->getName(), '__')) {
             throw new \Exception("Module method {$eventName} not found", 404);
         }
         if (in_array(strtolower($eventName), self::MUTATING_EVENTS, true)
             && strtoupper((string)$this->runData['request']->method) !== 'POST') {
             throw new \Exception('This operation requires POST.', 405);
         }
+        $moduleObject = new $moduleClass($this->runData);
 
         $start = microtime(true);
         $trustedIp = $this->runData['route']['client_ip'] ?? null;
@@ -472,7 +487,7 @@ class RadAdminController {
 
     public function loadRadConfig() {
         $radConfigFile = $this->runData['config']['dir']['admin'] . '/rad.config.php';
-        $radConfig = include($radConfigFile);
+        $radConfig = is_file($radConfigFile) ? include $radConfigFile : [];
         if (!is_array($radConfig)) {
             $radConfig = [];
         }
@@ -526,6 +541,8 @@ class RadAdminController {
                 }
             }
         }
+        $this->runData['config']['sys']['ai_code_assist_enabled'] = false;
+        $this->runData['config']['app']['ai_code_assist_enabled'] = false;
     }
 
     /**

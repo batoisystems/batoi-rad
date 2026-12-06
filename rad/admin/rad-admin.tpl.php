@@ -224,7 +224,7 @@ if ($role !== 'system_admin') {
         return $item['path'] !== '/notifications/settings';
     }));
 }
-$navSections = \RadAdmin\RadAdminCommunity::filterNavSections($navSections, $this->runData['config'] ?? []);
+$navSections = \RadAdmin\RadAdminCommunity::filterNavSections($navSections, $this->runData['config'] ?? [], $this->runData['entity'] ?? []);
 $currentPath = '/' . ($this->runData['route']['pathparts'][1] ?? 'home');
 if (!empty($this->runData['route']['pathparts'][2])) {
     $currentPath .= '/' . $this->runData['route']['pathparts'][2];

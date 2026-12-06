@@ -22,12 +22,14 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
             <div class="mb-3">
                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
                     <label class="form-label mb-0">Upgrade Code</label>
+<?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
                     <div class="d-flex align-items-center gap-2">
                         <button type="button" class="btn btn-sm btn-outline-primary" id="upgrade-ai-btn">
                             <i class="bi bi-stars me-1"></i>Ask AI
                         </button>
                         <small class="text-muted" id="upgrade-ai-status">Shift+Space inside the editor for inline suggestions.</small>
                     </div>
+<?php } ?>
                 </div>
                 <div id="upgrade-editor" style="height: 420px; border: 1px solid #dee2e6;"></div>
                 <textarea name="code" id="upgrade_code" class="form-control d-none"><?php echo htmlspecialchars($form['code']); ?></textarea>
@@ -179,7 +181,7 @@ window.addEventListener('load', function() {
         });
 
         upgradeEditor.onKeyUp(function(e) {
-            if (e.shiftKey && e.code === 'Space') {
+            if (aiButton && e.shiftKey && e.code === 'Space') {
                 e.preventDefault();
                 e.stopPropagation();
                 triggerUpgradeAiSuggestion();

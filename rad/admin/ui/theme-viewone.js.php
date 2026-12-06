@@ -13,9 +13,9 @@
     var themeModal;
     var themeSaveUrl = <?php echo json_encode($saveUrl); ?>;
     var themeAiUrl = <?php echo json_encode($aiUrl); ?>;
-    var themeAgentContextUrl = <?php echo json_encode($agentContextUrl); ?>;
-    var themeAgentPlanUrl = <?php echo json_encode($agentPlanUrl); ?>;
-    var themeAgentPatchUrl = <?php echo json_encode($agentPatchUrl); ?>;
+    var themeAgentContextUrl = <?php echo json_encode(!empty($this->runData['config']['sys']['ai_code_assist_enabled']) ? $agentContextUrl : ''); ?>;
+    var themeAgentPlanUrl = <?php echo json_encode(!empty($this->runData['config']['sys']['ai_code_assist_enabled']) ? $agentPlanUrl : ''); ?>;
+    var themeAgentPatchUrl = <?php echo json_encode(!empty($this->runData['config']['sys']['ai_code_assist_enabled']) ? $agentPatchUrl : ''); ?>;
     var themeCsrfToken = <?php echo json_encode($this->runData['request']->csrf_token ?? ''); ?>;
     var themeAiStatusEl = document.getElementById('theme-ai-status');
     var themeAiButton = document.getElementById('theme-ai-btn');
@@ -103,7 +103,7 @@
         });
 
         themeEditor.onKeyUp(function(e) {
-            if (e.shiftKey && e.code === 'Space') {
+            if (themeAiButton && e.shiftKey && e.code === 'Space') {
                 e.preventDefault();
                 e.stopPropagation();
                 requestThemeAiAssist();

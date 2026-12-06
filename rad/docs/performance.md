@@ -22,3 +22,10 @@ request-level execution time, total/unique/duplicate query counts, peak memory,
 and a one-way session fingerprint; they never record SQL text, parameters, or a
 raw session identifier. New work should not increase a route baseline without a
 documented reason.
+
+RAD measures dynamic requests from PHP entry through request shutdown. Admin
+assets are served before database and session initialization and support
+conditional requests. Lite's dashboard avoids workspace and log aggregation
+on initial load. Its table catalog and record browser use bounded database
+queries with cursor pagination. Use a production-like workload to set p50
+and p95 budgets for public pages, API calls, and authenticated Admin routes.

@@ -2,10 +2,9 @@
 
 ## Boundary
 
-Batoi AIF is the only AI execution layer in Batoi RAD. RAD controllers and
-administrative screens may collect prompts, configuration, and display results,
-but they must not implement provider HTTP clients, response parsing, model
-routing, policy enforcement, or audit behavior.
+Batoi AIF is the AI execution layer for applications. Enable the bundled
+autoloader with `RAD_APP_AIF_ENABLED=1` in the deployment environment. RAD Admin
+does not expose AI code assistance or AI provider setup in either profile.
 
 The RAD adapter is under `rad/vendor/batoi/aif/src/Rad/`:
 
@@ -18,12 +17,12 @@ The RAD adapter is under `rad/vendor/batoi/aif/src/Rad/`:
 
 ## Configuration
 
-RAD Admin writes local provider settings to `rad/config/ai-config.php`. This
-file is ignored by Git and must not be committed. The default adapter is
+Manage local provider settings in `rad/config/ai-config.php` as part of
+deployment. This file is ignored by Git. The default adapter is
 OpenAI-compatible and supports Responses and Chat Completions endpoints.
 
-Provider credentials remain opt-in. A configured provider is not invoked until
-an application or administrator explicitly requests an AI operation.
+Execution requires deployment enablement and an application request. AI API
+endpoints return an unavailable response when the library is disabled.
 
 ## Additional Providers
 

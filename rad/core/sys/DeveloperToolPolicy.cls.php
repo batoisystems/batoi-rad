@@ -12,17 +12,24 @@ final class DeveloperToolPolicy
 
     public function allowsAi(string $capability): bool
     {
-        return $this->flag('ai_code_assist_enabled') && $this->privileges->can($capability);
+        return false;
     }
 
     public function allowsTool(string $capability): bool
     {
-        return $this->flag('developer_tools_enabled') && $this->privileges->can($capability);
+        return self::isDeveloperProfile()
+            && $this->flag('developer_tools_enabled')
+            && $this->privileges->can($capability);
+    }
+
+    public static function isDeveloperProfile(): bool
+    {
+        return strtolower(trim((string)getenv('RAD_ADMIN_PROFILE'))) === 'developer';
     }
 
     private function flag(string $name): bool
     {
-        $value = $this->config['sys'][$name] ?? $this->config['app'][$name] ?? false;
+        $value = $this->config['sys'][$name] ?? false;
         if (is_bool($value)) {
             return $value;
         }

@@ -198,6 +198,16 @@ compares every asset, revalidates the downloaded ZIP independently, then publish
 latest stable. Existing releases/assets are never replaced; failed drafts are
 retained for inspection. This task does not authorize tag rewrites.
 
+Starting with 3.0.0, the release also includes the standard ZIP signature
+(`batoi-rad-VERSION.zip.sig`), the stable index (`latest.json` and
+`latest.json.sig`), and the public-key inventory. Both signatures cover the
+exact file bytes and use the pinned RAD Ed25519 key. Verify a downloaded
+release directory before extracting the standard ZIP or updating a mirror.
+
+```sh
+php rad/bin/release-index.php --verify --directory=/path/to/assets --commit=FULL_TAG_COMMIT
+```
+
 The `v2.0.1` tag remains unchanged after its publication workflow failed before
 asset upload: checkout had materialized the tag as a commit ref. Version 2.0.2
 explicitly fetches the signed tag object before verification and retains the

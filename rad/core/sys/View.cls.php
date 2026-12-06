@@ -16,8 +16,7 @@ class View {
         $responseType = $this->negotiateResponseType($accept);
 
         if ($responseType === 'json') {
-            header('Content-Type: application/json');
-            echo json_encode($this->runData);
+            $this->renderJSON();
             return;
         }
         if ($responseType === 'xml') {
@@ -34,8 +33,15 @@ class View {
     }
 
     public function renderJSON() {
-        header('Content-Type: application/json');
-        echo json_encode($this->runData['data'] ?? []);
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        header('Vary: Accept', false);
+        if (!array_key_exists('json_response', $this->runData)) {
+            http_response_code(406);
+            echo \Batoi\Rad\Http\JsonResponse::encode(['error' => 'This page does not provide a JSON response.']);
+            return;
+        }
+        echo \Batoi\Rad\Http\JsonResponse::encode($this->runData['json_response']);
     }
 
     /**

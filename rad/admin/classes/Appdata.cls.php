@@ -15,6 +15,23 @@ class Appdata{
         // print '<pre>';print_r($this->runData['data']);print '</pre>';die('here');
     }
     public function view() {
+        if (!\Core\Sys\DeveloperToolPolicy::isDeveloperProfile()) {
+            $after = $this->runData['request']->get['after'] ?? '';
+            if (!is_string($after) || ($after !== '' && !preg_match('/^a_[a-z0-9_]{1,62}$/iD', $after))) {
+                throw new \Exception('Invalid table cursor.', 400);
+            }
+            $tables = $this->db->query(
+                "SELECT TABLE_NAME AS name FROM information_schema.TABLES
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'
+                   AND LEFT(TABLE_NAME, 2) = 'a_' AND TABLE_NAME > :after
+                 ORDER BY TABLE_NAME LIMIT 26",
+                [':after' => $after]
+            );
+            $this->runData['route']['h1'] = 'Application Database';
+            $this->runData['data']['lite_tables'] = array_slice(array_column($tables, 'name'), 0, 25);
+            $this->runData['data']['more_tables'] = count($tables) > 25;
+            return $this->runData;
+        }
         if(!$this->runData['route']['alert_from_request']) {
             $this->runData['route']['alert'] = 'info';
             $this->runData['route']['alert_message'] = 'The following table is the list of application data tables.';
@@ -63,20 +80,10 @@ class Appdata{
                 $hiddenControllers[] = $controller;
             }
         }
-        // Orphan a_* tables (no controller)
-        // Collect a_* tables using multiple strategies to avoid driver quirks
-        $tables = [];
-        $tablesResult = $this->runData['db']->query('SHOW TABLES LIKE \'a\_%\'');
-        if (is_array($tablesResult)) {
-            foreach ($tablesResult as $row) {
-                $tables[] = reset($row);
-            }
-        }
-        // Merge with db helper list
-        if (method_exists($this->runData['db'], 'getTables')) {
-            $tables = array_merge($tables, (array)$this->runData['db']->getTables('a'));
-        }
-        $tables = array_values(array_unique(array_filter($tables)));
+        $tables = array_values(array_filter(
+            $this->db->getTables('a'),
+            static fn (string $table): bool => str_starts_with($table, 'a_')
+        ));
         $controllersByTable = [];
         foreach ($allControllers as $controller) {
             $controllersByTable['a_' . $controller['s_name']] = true;
@@ -170,6 +177,90 @@ class Appdata{
 
         $this->runData['data']['list_mode'] = $listMode;
         $this->runData['data']['filters'] = $filters;
+        return $this->runData;
+    }
+
+    public function browse(): array {
+        $privileges = new \Core\Sys\PrivilegeService($this->runData['config'], $this->runData['entity']);
+        if (!$privileges->can('data_view')) {
+            throw new \Exception('Access denied.', 403);
+        }
+        $table = $this->runData['route']['pathparts'][3] ?? '';
+        if (!preg_match('/^a_[a-z0-9_]{1,62}$/iD', $table)) {
+            throw new \Exception('Application table not found.', 404);
+        }
+        $columns = $this->db->query(
+            "SELECT c.COLUMN_NAME AS name, c.COLUMN_KEY AS key_type, c.DATA_TYPE AS data_type
+             FROM information_schema.COLUMNS c
+             JOIN information_schema.TABLES t USING (TABLE_SCHEMA, TABLE_NAME)
+             WHERE c.TABLE_SCHEMA = DATABASE() AND c.TABLE_NAME = :name AND t.TABLE_TYPE = 'BASE TABLE'
+             ORDER BY c.ORDINAL_POSITION",
+            [':name' => $table]
+        );
+        if ($columns === []) {
+            throw new \Exception('Application table not found.', 404);
+        }
+        $primary = array_values(array_filter($columns, static fn (array $column): bool => $column['key_type'] === 'PRI'));
+        $hasId = count($primary) === 1 && $primary[0]['name'] === 'id'
+            && in_array($primary[0]['data_type'], ['tinyint', 'smallint', 'mediumint', 'int', 'bigint'], true);
+        $columnNames = array_column($columns, 'name');
+        $visible = array_values(array_filter($columnNames, static fn (string $name): bool =>
+            preg_match('/^[a-z_][a-z0-9_]*$/iD', $name)
+            && !preg_match('/secret|password|token|credential|(?:api|private|signing|encryption)_?key/i', $name)
+        ));
+        $request = $this->runData['request'];
+        $workspace = filter_var($request->get['workspace'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        $after = filter_var($request->get['after'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ((($request->get['workspace'] ?? '') !== '' && $workspace === false)
+            || (isset($request->get['after']) && $after === false)) {
+            throw new \Exception('Invalid workspace or record cursor.', 400);
+        }
+        $hasWorkspace = in_array('space_id', $columnNames, true);
+        $scope = $hasWorkspace && $workspace !== false ? ['space_id' => $workspace] : [];
+        $allowed = json_decode((string)getenv('RAD_ADMIN_EDITABLE_FIELDS'), true);
+        $configuredFields = is_array($allowed[$table] ?? null) ? $allowed[$table] : [];
+        $editable = $hasId && $privileges->can('data_edit') && (!$hasWorkspace || $scope !== [])
+            ? array_values(array_filter($visible, static fn (string $name): bool =>
+                str_starts_with($name, 'a_') && in_array($name, $configuredFields, true)
+            ))
+            : [];
+        if ($request->method === 'POST') {
+            $id = filter_var($request->post['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            $field = $request->post['field'] ?? '';
+            $value = $request->post['value'] ?? null;
+            if ($id === false || !in_array($field, $editable, true) || !is_string($value) || strlen($value) > 2048) {
+                throw new \Exception('Invalid or unauthorized data edit.', 400);
+            }
+            $this->db->update($table, [$field => $value], ['id' => $id] + $scope);
+            $request->setAlert('Application data saved.', 'success');
+            $query = http_build_query(array_filter(['workspace' => $workspace, 'after' => $after]));
+            $url = $this->runData['route']['rad_admin_url'] . '/appdata/browse/' . $table;
+            header('Location: ' . $url . ($query !== '' ? '?' . $query : ''), true, 303);
+            exit;
+        }
+
+        $rows = [];
+        if ($hasId) {
+            $projection = array_map(static fn (string $name): string => $name === 'id'
+                ? 'id'
+                : "LEFT(`{$name}`, 2048) AS `{$name}`", $visible);
+            $where = $after === false ? '1 = 1' : 'id > :after';
+            $params = $after === false ? [] : [':after' => $after];
+            if ($scope !== []) {
+                $where .= ' AND space_id = :space_id';
+                $params[':space_id'] = $workspace;
+            }
+            $rows = $this->db->query(
+                'SELECT ' . implode(', ', $projection) . " FROM `{$table}` WHERE {$where} ORDER BY id LIMIT 26",
+                $params
+            );
+        }
+        $this->runData['route']['h1'] = $table;
+        $this->runData['data']['table'] = [
+            'name' => $table, 'columns' => $columns, 'visible' => $visible, 'editable' => $editable,
+            'workspace' => $workspace, 'has_workspace' => $hasWorkspace, 'has_id' => $hasId,
+            'rows' => array_slice($rows, 0, 25), 'more' => count($rows) > 25, 'after' => $after,
+        ];
         return $this->runData;
     }
 
@@ -267,6 +358,7 @@ class Appdata{
      * Add a application data table
      */
     public function add() {
+        $this->assertDeveloperCapability('controller_add');
         $scope = strtolower($this->runData['request']->get['scope'] ?? '');
         if ($scope !== 'global') {
             $scope = 'scoped';
@@ -354,6 +446,7 @@ class Appdata{
      * Create a Global Data Controller (s_ms_id = 0)
      */
     public function addglobal() {
+        $this->assertDeveloperCapability('controller_add');
         $this->runData['route']['h1'] = 'Create Global Data Controller';
         $this->runData['route']['meta_title'] = 'Create Global Data Controller';
         $this->runData['route']['backlink'] = $this->runData['route']['rad_admin_url'] . '/appdata/view';
@@ -432,6 +525,7 @@ class Appdata{
      * Import a database table as a MSController
      */
     public function import() {
+        $this->assertDeveloperCapability('controller_add');
         // get the table name from the 3rd element of the pathparts array
         $tableName = $this->runData['route']['pathparts'][3];
         // print $tableName;die('here');
@@ -527,6 +621,7 @@ class Appdata{
      * Edit a Microservice
      */
     public function edit() {
+        $this->assertDeveloperCapability('controller_edit');
         // print '<pre>';print_r($this->runData['request']->post);print '</pre>';die('here - post loaded');
         // add alert and alert_message to runData - information to be displayed to the user
         $this->runData['route']['alert'] = 'info';
@@ -584,6 +679,7 @@ class Appdata{
      * Archive a Microservice
      */
     public function archive() {
+        $this->assertDeveloperCapability('controller_edit');
         $priv = new \Core\Sys\PrivilegeService($this->runData['config'] ?? [], $this->runData['entity'] ?? []);
         if ($priv->role() === 'developer' || !$priv->can('microservice_edit')) {
             throw new \Exception('Access denied for this action.', 403);
@@ -616,6 +712,7 @@ class Appdata{
      * Activate a Microservice
      */
     public function activate() {
+        $this->assertDeveloperCapability('controller_edit');
         $priv = new \Core\Sys\PrivilegeService($this->runData['config'] ?? [], $this->runData['entity'] ?? []);
         if ($priv->role() === 'developer' || !$priv->can('microservice_edit')) {
             throw new \Exception('Access denied for this action.', 403);
@@ -648,215 +745,87 @@ class Appdata{
      * Execute SQL
      */
     public function executesql() {
-        // Set up initial runData values for the view with validation guidelines
-        $this->runData['route']['alert'] = 'info';
-        $this->runData['route']['alert_message'] = 'This console works only with application data tables prefixed with "a_". Dropping tables, listing schema metadata, or touching protected system tables is blocked by design.';
-        $this->runData['route']['h1'] = 'Execute SQL';
-        $this->runData['route']['meta_title'] = 'Execute SQL';
+        $this->assertDeveloperCapability('sql_read');
+        $this->runData['route']['h1'] = 'Read-only SQL';
+        $this->runData['route']['meta_title'] = 'Read-only SQL';
         $this->runData['data']['per_page_pref'] = $this->getProfilePerPage(50);
 
-        $this->purgeSqlResults();
-
-        $resultToken = $this->runData['request']->get['result_token'] ?? '';
-        $payload = $resultToken ? $this->loadSqlResult($resultToken) : null;
-        if (empty($payload) && !empty($_SESSION['appdata_exec_result'])) {
-            $payload = $_SESSION['appdata_exec_result'];
-            unset($_SESSION['appdata_exec_result']);
-        }
-        if (!empty($payload)) {
-            if (!empty($payload['summary'])) {
-                $this->runData['route']['sql_summary'] = $payload['summary'];
+        $request = $this->runData['request'];
+        if ($request->method === 'POST') {
+            if (!$request->checkCSRFToken($request->post['csrf_token'] ?? '')) {
+                throw new \Exception('Invalid CSRF token.', 419);
             }
-            if (array_key_exists('message', $payload)) {
-                $this->runData['route']['sql_message'] = $payload['message'];
+            $sql = $_POST['sql_query'] ?? '';
+            $encoded = $_POST['sql_query_b64'] ?? '';
+            if ($sql === '' && is_string($encoded) && strlen($encoded) <= 14000) {
+                $sql = base64_decode($encoded, true);
             }
-            if (array_key_exists('table', $payload)) {
-                $this->runData['route']['sql_table_html'] = $payload['table'];
-            }
-            if (array_key_exists('debug', $payload)) {
-                $this->runData['route']['sql_debug'] = $payload['debug'];
-            }
-            if (!empty($payload['alert']) && is_array($payload['alert'])) {
-                $this->runData['route']['alert'] = $payload['alert']['type'] ?? 'info';
-                $this->runData['route']['alert_message'] = $payload['alert']['message'] ?? '';
-            }
-        } elseif (!empty($resultToken)) {
-            $this->runData['route']['alert'] = 'warning';
-            $this->runData['route']['alert_message'] = 'SQL result payload expired or missing. Please run the query again.';
-        }
-    
-        // Check if a SQL query has been submitted
-        $sqlInput = $this->runData['request']->post['sql_query'] ?? ($_POST['sql_query'] ?? null);
-        $sqlB64 = $this->runData['request']->post['sql_query_b64'] ?? ($_POST['sql_query_b64'] ?? null);
-        if (($sqlInput === null || $sqlInput === '') && is_string($sqlB64) && $sqlB64 !== '') {
-            $decoded = base64_decode($sqlB64, true);
-            if ($decoded !== false) {
-                $sqlInput = $decoded;
-            }
-        }
-        $debugEnabled = $this->isDebugEnabled();
-        $debug = [
-            'method' => $this->runData['request']->method ?? '',
-            'post_seen' => $sqlInput !== null,
-            'post_len' => is_string($sqlInput) ? strlen($sqlInput) : 0,
-            'token_present' => $resultToken !== '',
-            'session_payload' => !empty($_SESSION['appdata_exec_result']),
-            'b64_present' => is_string($sqlB64) && $sqlB64 !== '',
-            'content_length' => $_SERVER['CONTENT_LENGTH'] ?? null,
-            'content_type' => $_SERVER['CONTENT_TYPE'] ?? null,
-            'post_keys' => array_keys($_POST ?? []),
-            'request_post_keys' => array_keys($this->runData['request']->post ?? []),
-        ];
-        if ($sqlInput !== null) {
-            $csrfToken = $this->runData['request']->post['csrf_token'] ?? ($_POST['csrf_token'] ?? '');
-            $csrfOk = $this->runData['request']->checkCSRFToken($csrfToken);
-            if ($debugEnabled) {
-                $debug['csrf_present'] = $csrfToken !== '';
-                $debug['csrf_ok'] = $csrfOk;
-            }
-            if (!$csrfOk) {
-                $this->runData['route']['alert'] = 'danger';
-                $this->runData['route']['alert_message'] = 'Missing or invalid CSRF token. Please refresh and try again.';
-                $this->runData['request']->setAlert($this->runData['route']['alert_message'], $this->runData['route']['alert']);
-                $_SESSION['appdata_exec_result'] = [
-                    'summary' => [],
-                    'message' => '',
-                    'table' => '',
-                    'alert' => [
-                        'type' => $this->runData['route']['alert'],
-                        'message' => $this->runData['route']['alert_message'],
-                    ],
-                ];
-                if ($debugEnabled) {
-                    $_SESSION['appdata_exec_result']['debug'] = $debug;
-                }
-                $token = $this->storeSqlResult($_SESSION['appdata_exec_result']);
-                $redirectUrl = $this->runData['route']['url'] ?? ($this->runData['route']['rad_admin_url'] . '/appdata/executesql');
-                if ($token) {
-                    $redirectUrl .= (strpos($redirectUrl, '?') === false ? '?' : '&') . 'result_token=' . urlencode($token);
-                }
-                header('Location: ' . $redirectUrl);
-                exit;
-            }
-            $sqlQuery = $this->restoreRawSql($sqlInput);
-            if ($debugEnabled) {
-                $debug['query_type'] = strtoupper(strtok(ltrim($sqlQuery), " \n\t")) ?: 'UNKNOWN';
-                $debug['query_snippet'] = substr(preg_replace('/\s+/', ' ', $sqlQuery), 0, 120);
-            }
-            $queryType = strtoupper(strtok(ltrim($sqlQuery), " \n\t"));
-            $queryType = $queryType ?: 'UNKNOWN';
             $summary = [
-                'query' => $sqlQuery,
-                'type' => $queryType,
-                'status' => 'pending',
+                'query' => is_string($sql) ? substr($sql, 0, 10000) : '',
+                'status' => 'error',
                 'executed_at' => date('Y-m-d H:i:s'),
-                'duration_ms' => null,
-                'rows' => null,
             ];
-            $this->runData['route']['sql_summary'] = $summary;
-    
-            // Validate table names and field names in the SQL query
-            $validationResult = $this->validateSQL($sqlQuery);
-            if ($validationResult === true) {
-                try {
-                    $startedAt = microtime(true);
-                    // Execute the SQL query
-                    $result = $this->runData['db']->query($sqlQuery);
-                    $durationMs = round((microtime(true) - $startedAt) * 1000, 2);
-                    $summary['duration_ms'] = $durationMs;
-                    $summary['status'] = 'success';
-                    $message = '';
-                    $tableHtml = '';
-    
-                    // Provide user-friendly output based on the type of query
-                    if (stripos($sqlQuery, 'select') === 0) {
-                        if (is_array($result) && count($result) > 0) {
-                            $summary['rows'] = count($result);
-                            $message = 'Query executed successfully. Retrieved ' . count($result) . ' record(s).';
-                            $tableHtml = $this->formatSelectResults($result);
-                        } else {
-                            $summary['rows'] = 0;
-                            $message = 'Query executed successfully. No records found.';
-                        }
-                    } elseif (stripos($sqlQuery, 'insert') === 0) {
-                        $summary['rows'] = 1;
-                        $message = 'Query executed successfully. Record inserted.';
-                    } elseif (stripos($sqlQuery, 'update') === 0) {
-                        $affectedRows = is_numeric($result) ? (int)$result : 0;
-                        $summary['rows'] = $affectedRows;
-                        $message = 'Query executed successfully. ' . $affectedRows . ' record(s) updated.';
-                    } elseif (stripos($sqlQuery, 'delete') === 0) {
-                        $affectedRows = is_numeric($result) ? (int)$result : 0;
-                        $summary['rows'] = $affectedRows;
-                        $message = 'Query executed successfully. ' . $affectedRows . ' record(s) deleted.';
-                    } elseif (stripos($sqlQuery, 'create') === 0 || stripos($sqlQuery, 'alter') === 0 || stripos($sqlQuery, 'drop') === 0) {
-                        $message = 'Schema modification query executed successfully.';
-                    } else {
-                        $message = 'Query executed successfully.';
-                    }
-                    $this->runData['route']['sql_message'] = $message;
-                    $this->runData['route']['sql_table_html'] = $tableHtml;
-                    $this->runData['route']['sql_result'] = $tableHtml ? $message . $tableHtml : $message;
-                    $this->runData['route']['sql_summary'] = $summary;
-                    if ($debugEnabled) {
-                        $debug['exec_result_type'] = is_array($result) ? 'array' : gettype($result);
-                        $debug['exec_duration_ms'] = $durationMs;
-                    }
-                } catch (\Exception $e) {
-                    // Handle SQL errors
-                    $this->runData['route']['alert'] = 'danger';
-                    $this->runData['route']['alert_message'] = 'Error executing SQL: ' . $e->getMessage();
-                    $summary['status'] = 'error';
-                    $summary['error'] = $e->getMessage();
-                    $this->runData['route']['sql_summary'] = $summary;
-                    $this->runData['request']->setAlert($this->runData['route']['alert_message'], $this->runData['route']['alert']);
-                    if ($debugEnabled) {
-                        $debug['exec_error'] = $e->getMessage();
-                    }
-                }
-            } else {
-                // Validation failed, set error message with detailed validation feedback
-                $this->runData['route']['alert'] = 'danger';
-                $this->runData['route']['alert_message'] = 'Invalid SQL query: ' . $validationResult;
-                $summary['status'] = 'error';
-                $summary['error'] = $validationResult;
-                $this->runData['route']['sql_summary'] = $summary;
-                $this->runData['request']->setAlert($this->runData['route']['alert_message'], $this->runData['route']['alert']);
-                if ($debugEnabled) {
-                    $debug['validation_error'] = $validationResult;
-                }
+            $table = '';
+            try {
+                $sql = \Core\Sys\ReadOnlySqlPolicy::assertSafe($summary['query'] === $sql ? $sql : '');
+                $started = microtime(true);
+                $rows = $this->queryReadOnly($sql);
+                $summary['type'] = 'SELECT';
+                $summary['status'] = 'success';
+                $summary['rows'] = count($rows);
+                $summary['duration_ms'] = round((microtime(true) - $started) * 1000, 2);
+                $message = 'Returned ' . count($rows) . ' rows (up to 500).';
+                $table = $rows === [] ? '' : $this->formatSelectResults($rows);
+            } catch (\InvalidArgumentException $error) {
+                $message = $error->getMessage();
+            } catch (\RuntimeException $error) {
+                $message = 'The read-only database is unavailable or rejected the query.';
             }
-
             $_SESSION['appdata_exec_result'] = [
-                'summary' => $this->runData['route']['sql_summary'] ?? [],
-                'message' => $this->runData['route']['sql_message'] ?? '',
-                'table' => $this->runData['route']['sql_table_html'] ?? '',
+                'summary' => $summary, 'message' => $message, 'table' => $table,
             ];
-            if (!empty($this->runData['route']['alert_message'])) {
-                $_SESSION['appdata_exec_result']['alert'] = [
-                    'type' => $this->runData['route']['alert'] ?? 'info',
-                    'message' => $this->runData['route']['alert_message'],
-                ];
-            }
-            $token = $this->storeSqlResult($_SESSION['appdata_exec_result']);
-            $redirectUrl = $this->runData['route']['url'] ?? ($this->runData['route']['rad_admin_url'] . '/appdata/executesql');
-            if ($token) {
-                $redirectUrl .= (strpos($redirectUrl, '?') === false ? '?' : '&') . 'result_token=' . urlencode($token);
-            }
-            if ($debugEnabled) {
-                $_SESSION['appdata_exec_result']['debug'] = $debug;
-            }
-            header('Location: ' . $redirectUrl);
+            header('Location: ' . $this->runData['route']['rad_admin_url'] . '/appdata/executesql', true, 303);
             exit;
         }
 
-        if ($debugEnabled && empty($this->runData['route']['sql_debug'])) {
-            $this->runData['route']['sql_debug'] = $debug;
-        }
-    
+        $result = $_SESSION['appdata_exec_result'] ?? [];
+        unset($_SESSION['appdata_exec_result']);
+        $this->runData['route']['sql_summary'] = $result['summary'] ?? [];
+        $this->runData['route']['sql_message'] = $result['message'] ?? '';
+        $this->runData['route']['sql_table_html'] = $result['table'] ?? '';
         return $this->runData;
-    }    
-    
+    }
+
+    private function queryReadOnly(string $sql): array {
+        $dsn = getenv('RAD_DEV_DB_DSN');
+        $user = getenv('RAD_DEV_DB_USER');
+        if (!is_string($dsn) || !str_starts_with($dsn, 'mysql:') || !is_string($user) || $user === '') {
+            throw new \RuntimeException('Read-only database is not configured.');
+        }
+        $options = [
+            \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
+            \PDO::ATTR_EMULATE_PREPARES => false,
+            \PDO::MYSQL_ATTR_MULTI_STATEMENTS => false,
+        ];
+        $ca = getenv('RAD_DEV_DB_SSL_CA');
+        if (is_string($ca) && $ca !== '') {
+            $options[\PDO::MYSQL_ATTR_SSL_CA] = $ca;
+            $options[\PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+        }
+        $connection = new \PDO($dsn, $user, (string)getenv('RAD_DEV_DB_PASSWORD'), $options);
+        $connection->exec('SET SESSION max_execution_time = 2000');
+        $connection->exec('SET SESSION TRANSACTION READ ONLY');
+        $statement = $connection->query('SELECT * FROM (' . $sql . ') AS rad_console_rows LIMIT 500');
+        return $statement->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    private function assertDeveloperCapability(string $capability): void {
+        $policy = new \Core\Sys\DeveloperToolPolicy($this->runData['config'], $this->runData['entity']);
+        if (!$policy->allowsTool($capability)) {
+            throw new \Exception('Access denied', 403);
+        }
+    }
+
     /**
      * Format the SELECT query results into a nice HTML table.
      * @param array $result
@@ -892,153 +861,6 @@ class Appdata{
         return $output;
     }        
     
-    /**
-     * Validate the SQL query to ensure it follows the naming conventions.
-     * @param string $sqlQuery
-     * @return bool|string
-     */
-    private function validateSQL($sqlQuery) {
-        $sqlQuery = trim($sqlQuery);
-        if ($sqlQuery === '') {
-            return 'SQL query cannot be empty.';
-        }
-        // Convert to lowercase clone for pattern checks
-        $normalized = strtolower($sqlQuery);
-
-        if (preg_match('/\bshow\s+(full\s+)?tables\b/', $normalized) || preg_match('/\bshow\s+table\s+status\b/', $normalized) || strpos($normalized, 'information_schema.tables') !== false) {
-            return 'Listing database tables is not permitted within this tool.';
-        }
-
-        if (preg_match('/\bdrop\s+table\b/', $normalized)) {
-            return 'Dropping tables is not allowed from this console.';
-        }
-
-        if (preg_match('/\b(alter|create)\s+table\s+`?(s_[a-z0-9_]+)`?/', $normalized)) {
-            return "Protected system tables cannot be created or altered here.";
-        }
-
-        if (preg_match('/\brename\s+table\s+`?(s_[a-z0-9_]+)`?/', $normalized) || preg_match('/\balter\s+table\s+`?(s_[a-z0-9_]+)`?\s+rename\b/', $normalized)) {
-            return "Protected system tables cannot be renamed.";
-        }
-
-        if (preg_match('/\b(s_entity|s_entity_session)\b/', $normalized)) {
-            return "Direct access to the RAD entity store is not permitted.";
-        }
-    
-        // Define patterns for validation
-        $tablePattern = '/\b(?:from|into|update|join|table|alter\s+table|create\s+table)\s+`?([a-z0-9_]+)`?/i';
-        $fieldPattern = '/\b(?:add|change|drop|alter|modify)\s+column\s+`?([a-z0-9_]+)`?/i';
-    
-        // Check for table names
-        if (preg_match_all($tablePattern, $normalized, $matches)) {
-            foreach ($matches[1] as $tableName) {
-                if (strpos($tableName, 'a_') !== 0) {
-                    return "Table names must start with 'a_'. Invalid table name found: '$tableName'.";
-                }
-            }
-        } else {
-            return "No valid table name found in the query.";
-        }
-    
-        // Check for field names in schema modifications
-        if (preg_match_all($fieldPattern, $normalized, $matches)) {
-            foreach ($matches[1] as $fieldName) {
-                if (strpos($fieldName, 'a_') !== 0) {
-                    return "Fields being added or removed must start with 'a_'. Invalid field name found: '$fieldName'.";
-                }
-            }
-        }
-
-        // If no issues, return true
-        return true;
-    }                                                         
-
-    private function restoreRawSql($value) {
-        if (!is_string($value)) {
-            return '';
-        }
-        return html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-    }
-
-    private function isDebugEnabled(): bool {
-        $rows = $this->runData['db']->select('s_config', ['s_config_handle' => 'dev_debug_flag'], true);
-        if (empty($rows)) {
-            return false;
-        }
-        $value = strtolower((string)($rows[0]['s_config_value'] ?? ''));
-        return in_array($value, ['1', 'y', 'yes', 'true'], true);
-    }
-
-    private function storeSqlResult(array $payload): ?string {
-        $dir = rtrim($this->runData['config']['dir']['rad'] ?? '', '/') . '/data/temp/sqlconsole';
-        if ($dir === '/data/temp/sqlconsole') {
-            return null;
-        }
-        if (!is_dir($dir) && !@mkdir($dir, 0775, true)) {
-            return null;
-        }
-        $token = bin2hex(random_bytes(16));
-        $payload['_meta'] = [
-            'created_at' => time(),
-        ];
-        $json = json_encode($payload);
-        if ($json === false) {
-            return null;
-        }
-        if (strlen($json) > 2 * 1024 * 1024) {
-            return null;
-        }
-        $path = $dir . '/' . $token . '.json';
-        if (@file_put_contents($path, $json) === false) {
-            return null;
-        }
-        return $token;
-    }
-
-    private function loadSqlResult(string $token): ?array {
-        $token = preg_replace('/[^a-f0-9]/', '', strtolower($token));
-        if ($token === '' || strlen($token) < 16) {
-            return null;
-        }
-        $dir = rtrim($this->runData['config']['dir']['rad'] ?? '', '/') . '/data/temp/sqlconsole';
-        $path = $dir . '/' . $token . '.json';
-        if (!is_file($path)) {
-            return null;
-        }
-        $json = file_get_contents($path);
-        if ($json === false || $json === '') {
-            return null;
-        }
-        $data = json_decode($json, true);
-        if (!is_array($data)) {
-            return null;
-        }
-        $created = (int)($data['_meta']['created_at'] ?? 0);
-        if ($created > 0 && (time() - $created) > 300) {
-            @unlink($path);
-            return null;
-        }
-        @unlink($path);
-        return $data;
-    }
-
-    private function purgeSqlResults(int $maxAgeSeconds = 600): void {
-        $dir = rtrim($this->runData['config']['dir']['rad'] ?? '', '/') . '/data/temp/sqlconsole';
-        if (!is_dir($dir)) {
-            return;
-        }
-        $cutoff = time() - max(60, $maxAgeSeconds);
-        foreach (glob($dir . '/*.json') as $file) {
-            if (!is_file($file)) {
-                continue;
-            }
-            $mtime = filemtime($file);
-            if ($mtime !== false && $mtime < $cutoff) {
-                @unlink($file);
-            }
-        }
-    }
-
     private function generateSyncReport(): array {
         $controllers = $this->filterControllersByMs(
             $this->db->select('s_mscontroller', ['s_type' => 'DM'], true, ['s_name' => 'ASC'])
@@ -1453,6 +1275,10 @@ class Appdata{
     }
 
     public function runsync() {
+        $this->assertDeveloperCapability('controller_edit');
+        if ($this->runData['request']->method !== 'POST') {
+            throw new \Exception('This operation requires POST.', 405);
+        }
         $request = $this->runData['request'];
         $action = $request->post['action'] ?? '';
         if ($action === '') {
@@ -1497,6 +1323,7 @@ class Appdata{
     }
 
     public function cancelsync() {
+        $this->assertDeveloperCapability('controller_edit');
         $this->clearPendingSyncAction();
         $this->runData['request']->setAlert('Pending sync action cancelled.', 'info');
         $this->redirectToSync();

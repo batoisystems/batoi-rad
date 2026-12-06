@@ -15,6 +15,8 @@ class Config{
         // print '<pre>';print_r($this->runData['data']);print '</pre>';die('here');
     }
     public function view() {
+        $this->assertSettingsAccess(($this->runData['route']['pathparts'][3] ?? '') !== ''
+            && ($this->runData['route']['pathparts'][3] ?? '') !== 'A');
         if(!$this->runData['route']['alert_from_request']) {
             $this->runData['route']['alert'] = 'info';
             $this->runData['route']['alert_message'] = 'Configuration Parameters are displayed below. You can add new application parameters only. System parameters can only be edited by clicking on the edit button. The directory parameters are not editable. You can copy the parameter names by clicking on the copy button.';
@@ -24,7 +26,7 @@ class Config{
         // Select config parameters from s_config table
         // if there is no additional route pathparts > 3, then select all config parameters of type 'A' - application parameters
         // print '<pre>';print_r($this->runData['route']['pathparts']);print '</pre>';die('here');
-        if (!isset($this->runData['route']['pathparts'][3]) || $this->runData['route']['pathparts'][3] == '') {
+        if (in_array($this->runData['route']['pathparts'][3] ?? '', ['', 'A'], true)) {
             $this->runData['data']['config_origin'] = 'A';
             $this->runData['data']['configParams'] = $this->runData['db']->select('s_config', ['s_config_origin' => 'A'], true, ['s_config_handle' => 'ASC']);
         }
@@ -124,6 +126,12 @@ class Config{
             $this->runData['data']['config_origin']
         );
 
+        foreach ($this->runData['data']['configParams'] ?? [] as $index => $param) {
+            if (self::isSecretHandle((string)$param['s_config_handle'])) {
+                $this->runData['data']['configParams'][$index]['s_config_value'] = '••••••';
+                $this->runData['data']['configParams'][$index]['secret'] = true;
+            }
+        }
         return $this->runData;
     }
     
@@ -131,18 +139,21 @@ class Config{
      * Add a Config Parameter
      */
     public function add() {
+        $this->assertSettingsAccess();
         // add alert and alert_message to runData - information to be displayed to the user
         $this->runData['route']['alert'] = 'info';
         $this->runData['route']['alert_message'] = 'The following form is meant to add an Application Parameter.';
         $this->runData['route']['h1'] = 'Add Application Parameter';
         // print '<pre>';print_r($this->runData['request']->post);print '</pre>';die('here');
         // Check if the form has been submitted from the same URL
-        if (isset($this->runData['request']->post['s_config_handle'])) {
+        if ($this->runData['request']->method === 'POST') {
+            $this->assertScalarParameters($this->runData['request']->post);
             // remove any spaces and special characters from the s_config_handle except underscore (_)
             $this->runData['request']->post['s_config_handle'] = str_replace(' ', '', $this->runData['request']->post['s_config_handle']);
             $this->runData['request']->post['s_config_handle'] = preg_replace('/[^A-Za-z0-9\_]/', '', $this->runData['request']->post['s_config_handle']);
             // Check if the form fields are not empty
-            if (empty($this->runData['request']->post['s_config_handle']) || empty($this->runData['request']->post['s_config_value'])) {
+            $this->assertEditableHandle($this->runData['request']->post['s_config_handle']);
+            if ($this->runData['request']->post['s_config_handle'] === '' || ($this->runData['request']->post['s_config_value'] ?? '') === '') {
                 // Add alert and alert_message to runData - information to be displayed to the user
                 $this->runData['route']['alert'] = 'danger';
                 $this->runData['route']['alert_message'] = 'Parameter Name and Value cannot be empty.';
@@ -162,7 +173,7 @@ class Config{
                         's_config_handle' => $this->runData['request']->post['s_config_handle'],
                         's_config_value' => $this->runData['request']->post['s_config_value'],
                         's_config_origin' => 'A',
-                        's_description' => $this->runData['request']->post['s_description']
+                        's_description' => $this->runData['request']->post['s_description'] ?? ''
                     ]);
                     if ($newConfigParamId == 0) {
                         // Add alert and alert_message to runData - information to be displayed to the user
@@ -187,6 +198,7 @@ class Config{
     }
 
     public function systemtables() {
+        $this->assertSettingsAccess(true);
         $this->runData['route']['h1'] = 'System Tables Inventory';
         $this->runData['route']['meta_title'] = 'System Tables Inventory';
         $this->runData['route']['breadcrumb'] = [
@@ -393,31 +405,25 @@ class Config{
      * Edit a Config Parameter
      */
     public function edit() {
-        $isSystemParam = false;
-        // find the parameter from the s_config table with the uid from the pathparts array 3rd element
-        if ( !isset($this->runData['route']['pathparts'][3]) && ($this->runData['route']['pathparts'][3] == '') ) {
-            throw new \Exception('Invalid Config Parameter', 404);
-        }
-        $configRow = $this->runData['db']->select('s_config', ['uid' => $this->runData['route']['pathparts'][3]], true);
-        if (count($configRow) != 1) {
-            throw new \Exception('Invalid Config Parameter', 404);
-        }
-        $isSystemParam = ($configRow[0]['s_config_origin'] ?? '') === 'S';
-        if ($isSystemParam && $this->priv->role() !== 'system_admin') {
-            throw new \Exception('Access denied', 403);
-        }
+        $configRow = [$this->editableRecord()];
+        $recordId = (int)$configRow[0]['id'];
         // print '<pre>';print_r($configRow);print '</pre>';die('here');
         // add alert and alert_message to runData - information to be displayed to the user
         $this->runData['route']['alert'] = 'info';
         $this->runData['route']['alert_message'] = 'The following form is meant to edit the parameter.';
         $this->runData['route']['h1'] = 'Edit Parameter - <code>'.$configRow[0]['s_config_handle'].'</code>';
         // Check if the form has been submitted from the same URL
-        if (isset($this->runData['request']->post['config_id'])) {
+        if ($this->runData['request']->method === 'POST') {
+            $this->assertScalarParameters($this->runData['request']->post);
             // remove any spaces and special characters from the s_config_handle except underscore (_)
-            $this->runData['request']->post['s_config_handle'] = str_replace(' ', '', $this->runData['request']->post['s_config_handle']);
+            $this->runData['request']->post['s_config_handle'] = str_replace(' ', '', $this->runData['request']->post['s_config_handle'] ?? '');
             $this->runData['request']->post['s_config_handle'] = preg_replace('/[^A-Za-z0-9\_]/', '', $this->runData['request']->post['s_config_handle']);
             // Check if the form fields are not empty
-            if (empty($this->runData['request']->post['s_config_handle']) || empty($this->runData['request']->post['s_config_value'])) {
+            if ($configRow[0]['s_config_origin'] === 'S') {
+                $this->runData['request']->post['s_config_handle'] = $configRow[0]['s_config_handle'];
+            }
+            $this->assertEditableHandle($this->runData['request']->post['s_config_handle']);
+            if ($this->runData['request']->post['s_config_handle'] === '' || ($this->runData['request']->post['s_config_value'] ?? '') === '') {
                 // Add alert and alert_message to runData - information to be displayed to the user
                 $this->runData['route']['alert'] = 'danger';
                 $this->runData['route']['alert_message'] = 'Parameter Name and Value cannot be empty.';
@@ -426,26 +432,17 @@ class Config{
                 // Check if the s_config_handle is not blank and is not the same as the existing s_config_handle except for the current config_id
                 $configParam = $this->runData['db']->select('s_config', ['s_config_handle' => $this->runData['request']->post['s_config_handle']], true);
                 // print '<pre>';print_r($configParam);print_r($this->runData['request']->post);print '</pre>';die('here - configParam found.');
-                if (count($configParam) == 1 && $configParam[0]['id'] != $this->runData['request']->post['config_id']) {
+                if (count($configParam) == 1 && (int)$configParam[0]['id'] !== $recordId) {
                     // Add alert and alert_message to runData - information to be displayed to the user
                     $this->runData['route']['alert'] = 'danger';
                     $this->runData['route']['alert_message'] = 'Application Parameter already exists.';
                 }
                 else {
-                    if ($isSystemParam && $this->priv->role() !== 'system_admin') {
-                        $this->runData['route']['alert'] = 'danger';
-                        $this->runData['route']['alert_message'] = 'System parameters can only be edited by system administrators.';
-                        return $this->runData;
-                    }
-                    // Update the config parameter into the s_config table. If the config parameter is of type 'S' - system parameter, then the s_config_handle is readonly so skip its update
-                    if ($configRow[0]['s_config_origin'] == 'S') {
-                        $this->runData['request']->post['s_config_handle'] = $configRow[0]['s_config_handle'];
-                    }
                     $this->runData['db']->update('s_config', [
                         's_config_handle' => $this->runData['request']->post['s_config_handle'],
                         's_config_value' => $this->runData['request']->post['s_config_value'],
-                        's_description' => $this->runData['request']->post['s_description']
-                    ], ['id' => $this->runData['request']->post['config_id']]);
+                        's_description' => $this->runData['request']->post['s_description'] ?? ''
+                    ], ['id' => $recordId]);
                     // Add alert and alert_message to runData - information to be displayed to the user
                     $this->runData['route']['alert'] = 'success';
                     $this->runData['route']['alert_message'] = 'Application Parameter <code>'. $this->runData['request']->post['s_config_handle'] .'</code> edited successfully.';
@@ -471,21 +468,8 @@ class Config{
      * Archive a Config Parameter - only application parameters can be archived
      */
     public function archive() {
-        if (!$this->priv->can('settings')) {
-            throw new \Exception('Access denied', 403);
-        }
+        $configRow = [$this->editableRecord()];
         if ($this->priv->role() === 'developer') {
-            throw new \Exception('Access denied', 403);
-        }
-        // check if the config parameter exists from the s_config table and with route id from the pathparts array 3rd element
-        if ( !isset($this->runData['route']['pathparts'][3]) && ($this->runData['route']['pathparts'][3] == '') ) {
-            throw new \Exception('Invalid Config Parameter', 404);
-        }
-        $configRow = $this->runData['db']->select('s_config', ['uid' => $this->runData['route']['pathparts'][3]], true);
-        if (count($configRow) != 1) {
-            throw new \Exception('Invalid Config Parameter', 404);
-        }
-        if (($configRow[0]['s_config_origin'] ?? '') === 'S' && $this->priv->role() !== 'system_admin') {
             throw new \Exception('Access denied', 403);
         }
         // print '<pre>';print_r($configRow);print '</pre>';die('here');
@@ -509,13 +493,9 @@ class Config{
      * Activate a Microservice
      */
     public function activate() {
-        // check if the config parameter exists from the s_config table and with route id from the pathparts array 3rd element
-        if ( !isset($this->runData['route']['pathparts'][3]) && ($this->runData['route']['pathparts'][3] == '') ) {
-            throw new \Exception('Invalid Config Parameter', 404);
-        }
-        $configRow = $this->runData['db']->select('s_config', ['uid' => $this->runData['route']['pathparts'][3]], true);
-        if (count($configRow) != 1) {
-            throw new \Exception('Invalid Config Parameter', 404);
+        $configRow = [$this->editableRecord()];
+        if ($this->priv->role() === 'developer') {
+            throw new \Exception('Access denied', 403);
         }
         // print '<pre>';print_r($configRow);print '</pre>';die('here');
         // check if the config parameter is of type 'A' - application parameter
@@ -535,6 +515,7 @@ class Config{
     }
 
     public function history() {
+        $this->assertSettingsAccess();
         $reference = $this->runData['route']['pathparts'][3] ?? '';
         if ($reference === '') {
             $this->renderHistoryResponse(['error' => 'Config reference missing.'], 404);
@@ -547,8 +528,54 @@ class Config{
             return;
         }
 
+        $this->assertSettingsAccess(($record['s_config_origin'] ?? '') !== 'A');
+        $this->assertEditableHandle((string)$record['s_config_handle']);
         $entries = $this->fetchHistoryEntries('s_config', (int)$record['id']);
+        foreach ($entries as &$entry) {
+            $snapshot = json_decode($entry['snapshot'], true);
+            $handle = is_array($snapshot) ? ($snapshot['s_config_handle'] ?? '') : '';
+            if (self::isSecretHandle((string)$handle)) {
+                $entry['snapshot'] = '••••••';
+            }
+            unset($entry['s_data_record_dump']);
+        }
         $this->renderHistoryResponse(['entries' => $entries]);
+    }
+
+    private function editableRecord(): array {
+        $this->assertSettingsAccess();
+        $reference = $this->runData['route']['pathparts'][3] ?? '';
+        $record = $reference === '' ? null : $this->locateConfigRecord($reference);
+        if ($record === null) {
+            throw new \Exception('Invalid Config Parameter', 404);
+        }
+        $this->assertSettingsAccess(($record['s_config_origin'] ?? '') !== 'A');
+        $this->assertEditableHandle((string)$record['s_config_handle']);
+        return $record;
+    }
+
+    private function assertSettingsAccess(bool $system = false): void {
+        if (!$this->priv->can('settings') || ($system && $this->priv->role() !== 'system_admin')) {
+            throw new \Exception('Access denied', 403);
+        }
+    }
+
+    private function assertEditableHandle(string $handle): void {
+        if (self::isSecretHandle($handle)) {
+            throw new \Exception('Manage this credential through deployment configuration.', 403);
+        }
+    }
+
+    private function assertScalarParameters(array $post): void {
+        foreach (['s_config_handle', 's_config_value', 's_description'] as $name) {
+            if (isset($post[$name]) && !is_string($post[$name])) {
+                throw new \Exception('Invalid configuration value.', 400);
+            }
+        }
+    }
+
+    private static function isSecretHandle(string $handle): bool {
+        return (bool)preg_match('/secret|password|token|credential|(?:api|private|signing|encryption)[_.-]?key/i', $handle);
     }
 
     private function renderHistoryResponse(array $payload, int $code = 200): void {
@@ -670,7 +697,7 @@ class Config{
         if ($inflated === false) {
             return '';
         }
-        $data = @unserialize($inflated);
+        $data = @unserialize($inflated, ['allowed_classes' => false]);
         if (is_array($data) && isset($data[0])) {
             $data = $data[0];
         }

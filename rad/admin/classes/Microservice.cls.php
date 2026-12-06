@@ -18,11 +18,7 @@ class Microservice{
         $this->db = $runData['db'];
         $this->errorHandler = $runData['errorHandler'];
         $this->priv = new PrivilegeService($runData['config'] ?? [], $runData['entity'] ?? []);
-        try {
-            $this->aiService = new \Batoi\Aif\Rad\RadAifService($runData['config'] ?? []);
-        } catch (\Throwable $e) {
-            $this->aiService = null;
-        }
+        $this->aiService = null;
         $this->ipAccessService = new \Core\Sys\IpAccessService();
         $this->zipTempDir = rtrim($runData['config']['dir']['data'] ?? sys_get_temp_dir(), '/') . '/temp';
         $tpPath = $runData['config']['dir']['admin'].'/classes/Testplan.cls.php';

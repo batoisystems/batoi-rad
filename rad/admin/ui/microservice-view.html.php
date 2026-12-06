@@ -66,9 +66,11 @@ if ($numberOfMesh > 0) {
             <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/devguide/diagrams" class="btn btn-outline-primary">
                 <i class="bi bi-diagram-3 me-1"></i>Architecture Diagrams
             </a>
+            <?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
             <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/microservice/aiwizard" class="btn btn-outline-info">
                 <i class="bi bi-stars me-1"></i>AI Wizard
             </a>
+            <?php } ?>
             <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/microservice/add" class="btn btn-primary">
                 <i class="bi bi-plus-circle-fill me-1"></i>Add Microservicelet
             </a>

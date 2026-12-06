@@ -305,7 +305,8 @@ class Accesslog{
     }
 
     private function decorateEntry(array $entry, string $baseUrl): array {
-        $uriValue = $entry['uri'] ?? '/';
+        $uriValue = \Core\Sys\Logger::safeRequestPath((string)($entry['uri'] ?? '/'));
+        $entry['uri'] = $uriValue;
         $relative = $uriValue === '' ? '/' : $uriValue;
         $parsed = parse_url($relative);
         $path = $parsed['path'] ?? $relative;

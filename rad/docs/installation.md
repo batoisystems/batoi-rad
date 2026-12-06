@@ -2,7 +2,7 @@
 
 ## Supported Platform
 
-Batoi RAD 1.0 targets PHP 8.3 and 8.4 with MySQL 8.0 or 8.4. MariaDB
+Batoi RAD supports PHP 8.3 and 8.4 with MySQL 8.0 or 8.4. MariaDB
 compatibility is not guaranteed until it is added to CI. Required PHP
 extensions are `curl`, `fileinfo`, `json`, `mbstring`, `openssl`, `pdo`,
 `pdo_mysql`, and `zip`.
@@ -26,6 +26,12 @@ location ~ \.php$ {
 ```
 
 Keep `rad/config`, `rad/data`, `rad/log`, and `rad/ms` outside public routing.
+
+For a subdirectory install, mount `public_html/` at the full public URL and
+pass that URL as `--base-url`. The web server's script name must include the
+mount path. Keep the sibling `rad/` directory outside the public mount.
+When a local test copy shares an existing RAD database, add `--local-base-url`
+to keep the database's configured base URL for the original installation.
 
 ## Install
 
@@ -78,10 +84,14 @@ The canonical install inputs are `schema.sql` and `seed.community.sql`.
 `sys_core.sql` is a generated compatibility artifact. CI verifies its content
 and the hashes recorded in `schema-manifest.json`.
 
-## Default AI and Developer Safety
+## RAD Admin Profiles
 
-Batoi AIF and Batoi UIF ship with the distribution, but AI code assistance and
-source/SQL developer tools are disabled by default. A system administrator may
-enable `ai_code_assist_enabled` or `developer_tools_enabled` deliberately after
-configuring privileges and provider credentials. Provider code must remain in
-Batoi AIF adapters.
+Batoi RAD installs with RAD Admin Lite. Set `RAD_ADMIN_PROFILE=developer` on
+development or staging hosts to make the non-AI developer tools available to
+authorized users. Application AIF use has its own switch,
+`RAD_APP_AIF_ENABLED=1`. See [Configuration](configuration.md).
+
+Admin static assets are available at `/rad-admin/assets/`. RAD's fallback serves
+these before database and session initialization. Deployments can serve that
+prefix from a dedicated static location restricted to the published asset files
+and with script execution disabled.

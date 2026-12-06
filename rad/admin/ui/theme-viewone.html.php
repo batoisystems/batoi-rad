@@ -341,12 +341,14 @@ $availableTemplates = $detail['available_templates'] ?? [];
                     <i class="bi bi-code-square me-1"></i>Code Editor
                 </button>
             </li>
+<?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
             <li class="nav-item" role="presentation">
                 <button class="nav-link" type="button" id="theme-tab-patch" data-theme-tab="patch" aria-selected="false">
                     <i class="bi bi-file-diff me-1"></i>Patch Review
                     <span class="badge bg-secondary ms-1 d-none" id="theme-tab-patch-badge">Ready</span>
                 </button>
             </li>
+<?php } ?>
             <li class="nav-item" role="presentation">
                 <button class="nav-link" type="button" id="theme-tab-versions" data-theme-tab="versions" aria-selected="false">
                     <i class="bi bi-clock-history me-1"></i>Version History
@@ -395,6 +397,7 @@ $availableTemplates = $detail['available_templates'] ?? [];
             </div>
         </div>
 
+<?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
         <div class="theme-tab-pane" id="theme-pane-patch">
             <div class="card theme-workspace-card">
                 <div class="card-header d-flex justify-content-between align-items-center gap-2">
@@ -421,6 +424,7 @@ $availableTemplates = $detail['available_templates'] ?? [];
             </div>
         </div>
 
+<?php } ?>
         <div class="theme-tab-pane" id="theme-pane-versions">
             <div class="card theme-workspace-card">
                 <div class="card-body">
@@ -475,6 +479,7 @@ $availableTemplates = $detail['available_templates'] ?? [];
 
     <div class="theme-workspace-aside">
         <div class="theme-workspace-sidebar">
+<?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
             <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <div>
@@ -557,6 +562,7 @@ $availableTemplates = $detail['available_templates'] ?? [];
                 </div>
             </div>
 
+<?php } ?>
             <div class="card mb-3">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-2">

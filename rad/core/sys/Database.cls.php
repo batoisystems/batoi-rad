@@ -231,20 +231,18 @@ class Database {
         $this->dbh->beginTransaction();
     
         try {
-            // Get the schema of the table
             $fields = $this->getSchema($table);
-            // Filter and prefix the input data according to the table's schema and prefix
-    
-            // Filter and prefix the where clause according to the table's schema and prefix
-    
-            // Fetch the existing record before it's updated
-            $existingRecord = $this->select($table, $where, true);
-            if (empty($existingRecord)) {
+            $parameters = [];
+            foreach ($where as $field => $value) {
+                $parameters[':' . $field] = $value;
+            }
+            $records = $this->query("SELECT * FROM `{$table}` WHERE " . $this->whereClause($where) . ' FOR UPDATE', $parameters);
+            if ($records === []) {
                 throw new \Exception('Record not found for provided WHERE clause.');
             }
-    
-            // Save the current version of the data that is about to be updated
-            $this->saveVersion($table, $existingRecord[0], $where);
+            foreach ($records as $record) {
+                $this->saveVersion($table, $record);
+            }
     
             // Start constructing the SQL query
             $sql = "UPDATE " . $table . " SET ";
@@ -255,20 +253,15 @@ class Database {
                 $setParts[] = "$field = :$field";
             }
             
-            // Always increment versioncode by 1
-            $setParts[] = "versioncode = versioncode + 1";
-
-            // first get the updatedby value from the state_data
-            if(array_key_exists('updatedby', $state_data)) {
-                $updatedby = $state_data['updatedby'];
+            if (in_array('versioncode', $fields, true)) {
+                $setParts[] = 'versioncode = versioncode + 1';
             }
-            else {
-                $updatedby = 1;
+            if (in_array('updatedby', $fields, true)) {
+                $setParts[] = 'updatedby = ' . (int)($state_data['updatedby'] ?? 1);
             }
-            // then set the updatedby value
-            $setParts[] = "updatedby = $updatedby";
-            // then set the updatestamp value
-            $setParts[] = "updatestamp = '" . date('Y-m-d H:i:s') . "'";
+            if (in_array('updatestamp', $fields, true)) {
+                $setParts[] = "updatestamp = '" . date('Y-m-d H:i:s') . "'";
+            }
     
             $sql .= implode(", ", $setParts);
     
@@ -301,7 +294,7 @@ class Database {
     
             // Return the number of updated rows
             return $stmt->rowCount();
-        } catch (Exception $e) {
+        } catch (\Throwable $e) {
             // An error occurred; rollback the transaction
             $this->dbh->rollback();
             throw $e; // Rethrow the exception for the caller to handle
@@ -490,32 +483,12 @@ class Database {
         return (int)$limit;
     }
 
-    private function saveVersion($table, $data, $where) {
-        // Ensure that the data and where arrays are not empty
-        if (empty($data)) {
-            throw new \InvalidArgumentException('The data array in a saveVersion query cannot be empty.');
-        }
-    
-        if (empty($where)) {
-            throw new \InvalidArgumentException('The WHERE clause in a saveVersion query cannot be empty.');
-        }
-    
-        // Validate that 'id' key exists in data array
+    private function saveVersion($table, array $data): void {
         if (!array_key_exists('id', $data)) {
             throw new \InvalidArgumentException('The data array in a saveVersion query must contain an "id" key.');
         }
-
-        // Fetch the current state of the record to be updated
-        $currentRecord = $this->select($table, $where, true);
-        if (empty($currentRecord)) {
-            throw new \Exception('Unable to fetch current record state for versioning.');
-        }
-    
-        // Prepare data for insertion into version_history table
-        // Serialize, compress, and encode data
-        $dataDump = base64_encode(gzcompress(serialize($currentRecord)));
-
-        $versionNumber = $currentRecord[0]['versioncode'];
+        $dataDump = base64_encode(gzcompress(serialize([$data])));
+        $versionNumber = $data['versioncode'] ?? null;
         // If session user id exists, use it, otherwise use 0
         $modifiedBy = isset($_SESSION['entity_id']) ? $_SESSION['entity_id'] : 0;
     
@@ -572,7 +545,7 @@ class Database {
             foreach ($where as $field => $value) {
                 $selectParts[] = "$field = :$field";
             }
-            $sqlSelect = "SELECT * FROM " . $table . " WHERE " . implode(" AND ", $selectParts);
+            $sqlSelect = "SELECT * FROM " . $table . " WHERE " . implode(" AND ", $selectParts) . ' FOR UPDATE';
             $stmtSelect = $this->dbh->prepare($sqlSelect);
             foreach ($where as $field => &$value) {
                 $stmtSelect->bindParam(':' . $field, $value);
@@ -583,7 +556,7 @@ class Database {
     
             // Save the current version of each record that is about to be updated
             foreach ($currentData as $data) {
-                $this->saveVersion($table, $data, $where);
+                $this->saveVersion($table, $data);
             }
     
             // Start constructing the SQL query
@@ -610,7 +583,7 @@ class Database {
     
             // Return the number of updated rows
             return $stmt->rowCount();
-        } catch (Exception $e) {
+        } catch (\Throwable $e) {
             // An error occurred; rollback the transaction
             $this->dbh->rollback();
             throw $e; // Rethrow the exception for the caller to handle

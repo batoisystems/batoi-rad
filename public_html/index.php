@@ -26,6 +26,17 @@ $autoloader->addDirectory(dirname(__DIR__) . '/rad');
 
 $autoloader->register();
 
+$_SERVER['REQUEST_URI'] = Request::applicationUri(
+    $_SERVER['REQUEST_URI'] ?? '/',
+    $_SERVER['SCRIPT_NAME'] ?? ''
+);
+
+if (str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/rad-admin/assets/')) { // Admin asset fast path
+    RadAdminController::serveAssetRequest(dirname(__DIR__) . '/rad/admin/assets');
+} // End Admin asset fast path
+
+$requestStarted = (float)($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true));
+
 // Load the configuration
 $configLoader = new \Core\Sys\ConfigLoader(__DIR__ . '/../rad/config/sys.inc.php');
 
@@ -38,6 +49,15 @@ $errorHandler = new \Core\Sys\ErrorHandler($logger);
 
 // Create a new Database instance
 $db = new \Core\Sys\Database($configInit['database'], $errorHandler);
+
+register_shutdown_function(static function () use ($requestStarted, $logger, $db): void {
+    $logger->logAccess(microtime(true) - $requestStarted, [
+        'query_count' => $db->getQueryCount(),
+        'unique_query_count' => $db->getUniqueQueryCount(),
+        'duplicate_query_count' => $db->getDuplicateQueryCount(),
+        'peak_memory_bytes' => memory_get_peak_usage(true),
+    ]);
+});
 
 // Clear the sensitive data in the configInit array
 $configInit = [];
@@ -77,15 +97,13 @@ class IndexController {
             'name' => $this->config['sys']['session_name'],
             'lifetime' => $this->config['sys']['session_lifetime'],
             'domain' => $this->config['sys']['session_domain'],
+            'path' => $this->config['sys']['session_cookie_path'],
             'secure' => $this->config['sys']['session_secure'],
             'httponly' => $this->config['sys']['session_httponly'],
             'idle_timeout' => $this->config['sys']['session_idle_timeout'],
         ];
         $this->session = new \Core\Sys\SessionManager($db, $sessionParams);
         $this->session->start();
-
-        // Measure the request execution time
-        $requestStartTime = microtime(true);
 
         $this->runData['errorHandler'] = $this->errorHandler;
         $this->runData['logger'] = $this->logger;
@@ -100,9 +118,6 @@ class IndexController {
           // Handle the incoming request
           $this->handleRequest();
   
-          // Calculate the execution time
-          $executionTime = microtime(true) - $requestStartTime;
-
           $activityContext = [];
           if (class_exists('\\Core\\Sys\\ActivityContext')) {
               $activityContext = \Core\Sys\ActivityContext::get();
@@ -127,13 +142,6 @@ class IndexController {
               }
           }
   
-          // Log the access with the execution time
-          $this->logger->logAccess($executionTime, [
-              'query_count' => $this->db->getQueryCount(),
-              'unique_query_count' => $this->db->getUniqueQueryCount(),
-              'duplicate_query_count' => $this->db->getDuplicateQueryCount(),
-              'peak_memory_bytes' => memory_get_peak_usage(true),
-          ]);
       }
   
       private function registerGateways() {
@@ -158,8 +166,7 @@ class IndexController {
               $controllerName = '\\Core\\Sys\\HomeController';
           } else {
               foreach ($this->baseRoutes as $baseRoute => $controller) {
-                  $baseRoute = preg_quote($baseRoute, '#');
-                  if (preg_match("#^$baseRoute#", $url)) {
+                  if ($url === $baseRoute || str_starts_with($url, $baseRoute . '/')) {
                       $controllerName = '\\Core\\Sys\\'.$controller;
                       break;
                   }

@@ -55,7 +55,7 @@ jobs:
           composer analyse --working-dir=rad
           composer quality --working-dir=rad
           php rad/bin/verify-release.php
-      - name: Build both distributions and sign headless manifest
+      - name: Build and verify signed distributions
         working-directory: source
         env:
           RAD_HEADLESS_SIGNING_KEY: ${{ secrets.RAD_HEADLESS_SIGNING_KEY }}
@@ -74,6 +74,8 @@ jobs:
           php rad/bin/build-release.php --profile=headless-app --signing-key-file="$keyfile" --output="$RUNNER_TEMP/repeat/batoi-rad-headless-app.zip"
           cmp "$RUNNER_TEMP/release/batoi-rad-headless-app.zip" "$RUNNER_TEMP/repeat/batoi-rad-headless-app.zip"
           php rad/bin/verify-headless-release.php --tag="$GITHUB_REF_NAME" --commit="$(git rev-parse HEAD)" --archive="$RUNNER_TEMP/release/batoi-rad-headless-app.zip"
+          php rad/bin/release-index.php --directory="$RUNNER_TEMP/release" --commit="$(git rev-parse HEAD)" --released-at="$(git for-each-ref --format='%(taggerdate:iso-strict)' "refs/tags/$GITHUB_REF_NAME")" --signing-key-file="$keyfile"
+          php rad/bin/release-index.php --verify --directory="$RUNNER_TEMP/release" --commit="$(git rev-parse HEAD)"
       - name: Publish new stable release and verify downloaded bytes
         working-directory: source
         env:
@@ -83,10 +85,13 @@ jobs:
           # Never upload to an existing release or replace an asset. Fail on API errors too.
           gh api --paginate repos/batoisystems/batoi-rad/releases --jq '.[].tag_name' > "$RUNNER_TEMP/existing-tags"
           if grep -Fx "$GITHUB_REF_NAME" "$RUNNER_TEMP/existing-tags"; then exit 1; fi
-          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/release/"* --verify-tag --draft --title "Batoi RAD $GITHUB_REF_NAME" --notes-file rad/docs/distributions.md
+          awk -v section="## [$(cat VERSION)]" 'index($0, section " - ") == 1 { found=1; next } found && /^## / { exit } found { print }' CHANGELOG.md > "$RUNNER_TEMP/release-notes"
+          test -s "$RUNNER_TEMP/release-notes"
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/release/"* --verify-tag --draft --title "Batoi RAD $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/release-notes"
           mkdir "$RUNNER_TEMP/downloaded"
           gh release download "$GITHUB_REF_NAME" --dir "$RUNNER_TEMP/downloaded"
           for asset in "$RUNNER_TEMP/release/"*; do cmp "$asset" "$RUNNER_TEMP/downloaded/$(basename "$asset")"; done
           php rad/bin/verify-headless-release.php --tag="$GITHUB_REF_NAME" --commit="$(git rev-parse HEAD)" --archive="$RUNNER_TEMP/downloaded/batoi-rad-headless-app.zip"
+          php rad/bin/release-index.php --verify --directory="$RUNNER_TEMP/downloaded" --commit="$(git rev-parse HEAD)"
           gh release edit "$GITHUB_REF_NAME" --draft=false --latest
           gh release view "$GITHUB_REF_NAME" --json url,tagName,assets

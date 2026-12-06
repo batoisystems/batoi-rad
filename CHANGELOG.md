@@ -4,6 +4,22 @@ All notable changes to Batoi RAD will be documented here.
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-06
+
+- Make RAD Admin Lite the default. Enable non-AI development tools with
+  `RAD_ADMIN_PROFILE=developer` and application AIF with `RAD_APP_AIF_ENABLED=1`.
+- Require explicit JSON response payloads and authorize private file downloads.
+  Move queue scheduling to the CLI by default and require authentication for
+  the opt-in HTTP runner.
+- Scope settings and application data writes. Use a separate read-only MySQL
+  account for Developer SQL, and redact credentials from request paths in logs.
+- Serve Admin assets before database and session startup. Paginate the
+  application table browser and keep log aggregation off the Lite dashboard.
+- Support subdirectory installs and publish signed standard ZIPs and release
+  indexes alongside the existing signed headless distribution.
+- Update `league/commonmark` to 2.10.2 for GHSA-97jj-33gv-5xf9 and
+  GHSA-3q6v-r5mr-hxv8.
+
 ## [2.0.2] - 2026-09-15
 
 - Fetch the signed tag object explicitly before stable release verification.
