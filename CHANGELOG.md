@@ -4,6 +4,18 @@ All notable changes to Batoi RAD will be documented here.
 
 ## [Unreleased]
 
+## [3.0.4] - 2026-12-06
+
+- Refresh Developer dashboard summaries in the background. Run
+  `php rad/bin/queue.php --refresh-dashboard` once per installation, then
+  schedule it every minute as the PHP web-worker account.
+- Show the last successful snapshot with an overdue label when its freshness
+  threshold passes. The existing `home_dashboard_cache_ttl` setting defaults
+  to 120 seconds and has a 30-second minimum.
+- In the local HTTPS benchmark with an expired snapshot, query count fell
+  from 19 to 7 and p95 fell from 1,559 ms to 173 ms. With a fresh snapshot,
+  both builds made 7 queries and the candidate recorded a higher HTTPS p95.
+
 ## [3.0.3] - 2026-12-06
 
 - Use explicit columns for frequently used framework queries to avoid schema
