@@ -227,7 +227,11 @@ class IndexController {
                   $roleIds = [];
                   $workspaceRoles = [];
 
-                  $entityRows = $this->db->select('s_entity', ['id' => (int)$this->runData['entity']['id']], true);
+                  $entityRows = $this->db->selectColumns(
+                      's_entity',
+                      ['s_nonsaas_role_id', 's_definition'],
+                      ['id' => (int)$this->runData['entity']['id']]
+                  );
                   if (!empty($entityRows)) {
                       $nonSaasRoleId = (int)($entityRows[0]['s_nonsaas_role_id'] ?? 0);
                       $this->runData['entity']['nonsaas_role_id'] = $nonSaasRoleId > 0 ? $nonSaasRoleId : null;

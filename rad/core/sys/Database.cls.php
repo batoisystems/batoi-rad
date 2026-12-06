@@ -103,6 +103,27 @@ class Database {
                 return strpos($field, 'a_') === 0 || strpos($field, 's_') === 0;
             });
         }
+        return $this->selectFields($table, $fields, $where, $order, $limit, $join, $group);
+    }
+
+    /**
+     * Select a fixed projection from a known table without schema discovery.
+     *
+     * @param list<string> $columns Static, unqualified column names.
+     */
+    public function selectColumns(string $table, array $columns, array $where = []): array
+    {
+        if ($columns === []) {
+            throw new \InvalidArgumentException('At least one column must be selected.');
+        }
+        $table = $this->assertIdentifier($table);
+        $this->assertIdentifierMap($where);
+        $fields = array_map(fn (string $column): string => '`' . $this->assertIdentifier($column) . '`', $columns);
+        return $this->selectFields($table, $fields, $where);
+    }
+
+    private function selectFields(string $table, array $fields, array $where, $order = [], $limit = null, $join = null, $group = null): array
+    {
         $sql = "SELECT " . implode(", ", $fields) . " FROM " . $table;
 
         if($join) {

@@ -6,6 +6,8 @@ namespace Core\Sys;
  * and routes them to the correct microservice + route combination.
  */
 class ApiController {
+    private const ROUTE_COLUMNS = ['id', 'uid', 's_name', 's_entity_scope', 's_service_definition'];
+
     private $db;
     private $session;
     private $errorHandler;
@@ -117,10 +119,13 @@ class ApiController {
             $this->respondError(401, 'API key and security key are required.');
         }
 
-        $apiRows = $this->db->select(
+        $apiRows = $this->db->selectColumns(
             's_entity',
-            ['livestatus' => '1', 's_type' => 'A', 's_identity' => $apiKey],
-            true
+            [
+                'id', 's_identity_secret', 's_access_ips', 's_api_types',
+                's_api_allowed_endpoints', 's_api_system_tables', 's_api_system_services',
+            ],
+            ['livestatus' => '1', 's_type' => 'A', 's_identity' => $apiKey]
         );
         if (count($apiRows) !== 1) {
             $this->respondError(401, 'Invalid API key.');
@@ -242,6 +247,7 @@ class ApiController {
     }
 
     private function loadMeshDetails(string $msName): array {
+        // Application API responses can include version columns from older schemas.
         $msRows = $this->db->select('s_ms', ['livestatus' => '1', 's_name' => $msName], true);
         if (count($msRows) !== 1) {
             $this->respondError(404, 'Microservicelet not found.', ['ms' => $msName]);
@@ -257,8 +263,8 @@ class ApiController {
             'parent_id' => 0,
             'name' => $ms['s_name'],
             'type' => 'DYN',
-            'version_number' => $ms['s_version_number'],
-            'version_type' => $ms['version_type'],
+            'version_number' => $ms['s_version_number'] ?? null,
+            'version_type' => $ms['version_type'] ?? null,
             'scope' => $ms['s_scope'],
             'access_scope' => (strtolower($ms['s_scope'] ?? '') === 'global') ? 'public' : 'private',
             'access_role_ids' => [],
@@ -282,11 +288,11 @@ class ApiController {
         $this->serviceArgs = count($this->routeIndex) > 1 ? array_slice($this->routeIndex, 1) : [];
 
         if ($this->serviceName === '') {
-            $routeRows = $this->db->select('s_msroute', [
+            $routeRows = $this->db->selectColumns('s_msroute', self::ROUTE_COLUMNS, [
                 'livestatus' => '1',
                 'id' => $ms['s_default_route_id'],
                 's_ms_id' => $ms['id']
-            ], true);
+            ]);
             if (count($routeRows) !== 1) {
                 $this->respondError(404, 'Default route not found for the microservice.', ['ms' => $ms['s_name']]);
             }
@@ -298,11 +304,11 @@ class ApiController {
         }
 
         $routeName = $this->serviceName;
-        $routeRows = $this->db->select('s_msroute', [
+        $routeRows = $this->db->selectColumns('s_msroute', self::ROUTE_COLUMNS, [
             'livestatus' => '1',
             's_name' => $routeName,
             's_ms_id' => $ms['id']
-        ], true);
+        ]);
 
         if (count($routeRows) !== 1) {
             $this->respondError(404, 'Dynamic route not found.', ['route' => $routeName]);
@@ -368,11 +374,11 @@ class ApiController {
             return ['message' => 'Dynamic service definition missing.'];
         }
 
-        $serviceRows = $this->db->select('s_mscontroller', [
+        $serviceRows = $this->db->selectColumns('s_mscontroller', ['s_type'], [
             'livestatus' => '1',
             's_name' => $this->serviceName,
             's_ms_id' => $this->runData['ms']['id']
-        ], true);
+        ]);
 
         if (count($serviceRows) !== 1) {
             return ['message' => 'Service definition not found for the requested dynamic route.'];
