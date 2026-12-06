@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+require_once dirname(__DIR__) . '/core/sys/ApiCredential.cls.php';
 require_once dirname(__DIR__) . '/core/sys/SafePath.cls.php';
 require_once dirname(__DIR__) . '/core/sys/SafeZipExtractor.cls.php';
 require_once dirname(__DIR__) . '/core/sys/ReadOnlySqlPolicy.cls.php';
@@ -10,6 +11,7 @@ require_once dirname(__DIR__) . '/core/sys/DeveloperToolPolicy.cls.php';
 require_once dirname(__DIR__) . '/core/sys/Logger.cls.php';
 require_once dirname(__DIR__) . '/admin/classes/RadAdminCommunity.cls.php';
 
+use Core\Sys\ApiCredential;
 use Core\Sys\ReadOnlySqlPolicy;
 use Core\Sys\SafePath;
 use Core\Sys\SafeZipExtractor;
@@ -23,6 +25,17 @@ file_put_contents($root . '/core/example.php', '<?php');
 file_put_contents($outside . '/secret.txt', 'secret');
 
 try {
+    $issued = ApiCredential::issue();
+    $rotation = ApiCredential::issue();
+    assertSecuritySame(1, preg_match('/\Arad_api_[a-f0-9]{64}\z/', $issued['secret']), 'generated API token format');
+    assertSecuritySame(true, ApiCredential::verify($issued['secret'], $issued['verifier']), 'generated API token');
+    assertSecuritySame(false, ApiCredential::verify($issued['verifier'], $issued['verifier']), 'API verifier replay rejection');
+    assertSecuritySame(false, ApiCredential::verify($issued['secret'], $rotation['verifier']), 'old API token after rotation');
+    assertSecuritySame(false, ApiCredential::verify($issued['secret'] . "\n", $issued['verifier']), 'malformed generated API token');
+    $legacy = password_hash($issued['secret'], PASSWORD_BCRYPT, ['cost' => 4]);
+    assertSecuritySame(true, ApiCredential::verify($issued['secret'], $legacy), 'legacy API token verification');
+    assertSecuritySame(false, ApiCredential::verify($rotation['secret'], $legacy), 'incorrect legacy API token');
+
     $paths = new SafePath($root);
     assertSecuritySame(realpath($root . '/core/example.php'), $paths->existing('core/example.php'), 'existing path');
     assertSecuritySame(null, $paths->existing('../' . basename($outside) . '/secret.txt'), 'traversal rejection');

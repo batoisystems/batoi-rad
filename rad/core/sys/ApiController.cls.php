@@ -113,7 +113,7 @@ class ApiController {
     private function authenticateCaller(string $apiType): array {
         $apiKey = $this->payload['api_key'] ?? '';
         $securityKey = $this->payload['security_key'] ?? '';
-        if ($apiKey === '' || $securityKey === '') {
+        if (!is_string($apiKey) || !is_string($securityKey) || $apiKey === '' || $securityKey === '') {
             $this->respondError(401, 'API key and security key are required.');
         }
 
@@ -127,9 +127,10 @@ class ApiController {
         }
 
         $api = $apiRows[0];
-        if (!password_verify($securityKey, $api['s_identity_secret'])) {
+        if (!ApiCredential::verify($securityKey, $api['s_identity_secret'])) {
             $this->respondError(401, 'Invalid security key.');
         }
+        unset($api['s_identity_secret']);
         $authInfo = [
             'access_ips' => $api['s_access_ips'] ?? '',
             'api_types' => $this->decodeJsonField($api['s_api_types'] ?? null),
