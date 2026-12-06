@@ -11,6 +11,7 @@ class Database {
     private $enableSqlLog;
     private array $schemaCache = [];
     private QueryProfiler $queryProfiler;
+    private ?ConfigSnapshotCache $configurationCache = null;
 
     public function __construct($configDb, \Core\Sys\ErrorHandler $errorHandler) {
         // print '<pre>';print_r($configDb);print '</pre>';print $configDb['enable_sql_log'];
@@ -59,6 +60,13 @@ class Database {
             // print $this->enableSqlLog;die('ok');
             $this->errorHandler->logSql($log);
         }
+    }
+
+    public function readConfiguration(ConfigSnapshotCache $cache, callable $read): array
+    {
+        $this->configurationCache = $cache;
+        // A caller's uncommitted settings must never enter the shared snapshot.
+        return $this->dbh->inTransaction() ? $read() : $cache->remember($read);
     }
 
     public function getQueryCount(): int {
@@ -208,8 +216,7 @@ class Database {
             $stmt->bindParam(':' . $field, $value);
         }
         $this->logQuery($sql, $data);
-        // Execute the prepared statement
-        $stmt->execute();
+        $this->executeTableWrite($table, static fn () => $stmt->execute());
         // Return the ID of the inserted row
         return $this->dbh->lastInsertId();
     }
@@ -286,12 +293,11 @@ class Database {
             }
     
             $this->logQuery($sql, array_merge($data, $where));
-            // Execute the prepared statement
-            $stmt->execute();
-    
-            // Commit the transaction
-            $this->dbh->commit();
-    
+            $this->executeTableWrite($table, function () use ($stmt): void {
+                $stmt->execute();
+                $this->dbh->commit();
+            });
+
             // Return the number of updated rows
             return $stmt->rowCount();
         } catch (\Throwable $e) {
@@ -331,9 +337,8 @@ class Database {
         }
     
         $this->logQuery($sql, $where);
-        // Execute the prepared statement
-        $stmt->execute();
-    
+        $this->executeTableWrite($table, static fn () => $stmt->execute());
+
         // Return the number of deleted rows
         return $stmt->rowCount();
     }
@@ -367,9 +372,16 @@ class Database {
             // Log the query and parameters for debugging
             $this->logQuery($sql, $params);
     
-            // Execute the prepared statement
-            $stmt->execute();
-    
+            $execute = static fn () => $stmt->execute();
+            // Raw configuration writes and explicit transaction commits can change the snapshot.
+            if ($this->configurationCache !== null
+                && !preg_match('/^\s*(?:SELECT|SHOW|DESCRIBE|EXPLAIN)\b/i', $sql)
+                && preg_match('/\bs_config\b|^\s*(?:COMMIT|CALL)\b/i', $sql)) {
+                $this->configurationCache->invalidateAround($execute);
+            } else {
+                $execute();
+            }
+
             // Return results based on the type of SQL operation
             if (stripos($sql, 'select') === 0) {
                 return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -385,6 +397,15 @@ class Database {
             throw new \Exception("Error executing SQL: " . $e->getMessage());
         }
     }              
+
+    private function executeTableWrite(string $table, callable $write): void
+    {
+        if ($this->configurationCache !== null && strcasecmp($table, 's_config') === 0) {
+            $this->configurationCache->invalidateAround($write);
+            return;
+        }
+        $write();
+    }
 
     private function getSchema($table) {
         $table = $this->assertIdentifier((string)$table);
@@ -574,12 +595,11 @@ class Database {
                 $stmt->bindParam(':' . $field, $value);
             }
 
-            // Execute the prepared statement
             $this->queryProfiler->record($sql);
-            $stmt->execute();
-    
-            // Commit the transaction
-            $this->dbh->commit();
+            $this->executeTableWrite($table, function () use ($stmt): void {
+                $stmt->execute();
+                $this->dbh->commit();
+            });
     
             // Return the number of updated rows
             return $stmt->rowCount();

@@ -14,6 +14,21 @@ query parameters, or a fragment. Production deployments should use HTTPS and
 set secure session cookies. Keep `display_errors` and SQL logging disabled in
 production.
 
+## Configuration Snapshot Cache
+
+Set `deployment.config_cache_ttl` in `rad/config/sys.inc.php` to enable the
+cache for a single installation. The value is in seconds. Use a value from
+1 to 60, or leave it at 0 to read settings from MySQL on every request.
+
+Web requests and RAD CLI workers must use the same installation directory
+and be able to write the private `rad/data/config-cache/` directory. Keep
+caching disabled when multiple installation directories or servers write
+to the same database. RAD invalidates the snapshot when runtime settings
+such as application parameters are saved, activated, or archived. Changes
+made directly in MySQL become visible when the snapshot expires. If the
+cache cannot be read, requests load settings from MySQL. Settings writes
+that cannot invalidate a configured snapshot fail before committing.
+
 ## RAD Admin
 
 Lite is the default. It provides settings, an application table catalog and
