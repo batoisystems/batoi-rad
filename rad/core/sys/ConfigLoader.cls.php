@@ -4,6 +4,7 @@ namespace Core\Sys;
 class ConfigLoader {
     private $config;
     private $siteRootPath;
+    private ?ConfigSnapshotCache $configurationCache = null;
 
     public function __construct($configPath) {
         // load the default configuration file
@@ -121,7 +122,23 @@ class ConfigLoader {
         );
     }
 
+    private function configurationCache(): ConfigSnapshotCache
+    {
+        return $this->configurationCache ??= new ConfigSnapshotCache(
+            $this->siteRootPath . '/rad/data/config-cache',
+            $this->config['database'] ?? [],
+            (int)($this->config['deployment']['config_cache_ttl'] ?? 0),
+        );
+    }
+
     public function fetchDbConfig($db) {
+        if ($db instanceof Database) {
+            return $db->readConfiguration($this->configurationCache(), fn (): array => $this->readDbConfig($db));
+        }
+        return $this->readDbConfig($db);
+    }
+
+    private function readDbConfig($db): array {
         $dbConfigRows = $db->query(
             "SELECT s_config_origin, s_config_handle, s_config_value FROM s_config WHERE livestatus = '1'"
         );

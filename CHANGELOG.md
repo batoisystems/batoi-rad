@@ -4,6 +4,16 @@ All notable changes to Batoi RAD will be documented here.
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-06
+
+- Add opt-in configuration snapshot caching for a single RAD installation.
+  Set `deployment.config_cache_ttl` in `rad/config/sys.inc.php` to 1–60
+  seconds. The default of 0 keeps caching off.
+- Refresh the snapshot after settings change through RAD. Direct MySQL
+  edits are picked up at expiry.
+- On the local testsite, the home page used one SQL query on a cold request
+  and none on five subsequent warm requests with a 30-second TTL.
+
 ## [3.0.1] - 2026-12-06
 
 - Speed up API authentication for RAD-generated 256-bit secrets. Existing

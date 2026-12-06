@@ -6,6 +6,7 @@ $tests = [
     __DIR__ . '/SecurityBoundaryTest.php',
     __DIR__ . '/PublicationBoundaryTest.php',
     __DIR__ . '/CompatibilityContractTest.php',
+    __DIR__ . '/ConfigSnapshotCacheTest.php',
     __DIR__ . '/PerformanceBudgetTest.php',
     __DIR__ . '/QueryProfilerTest.php',
     __DIR__ . '/HttpBoundaryTest.php',
