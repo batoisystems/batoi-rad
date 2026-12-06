@@ -31,8 +31,8 @@ $_SERVER['REQUEST_URI'] = Request::applicationUri(
     $_SERVER['SCRIPT_NAME'] ?? ''
 );
 
-if (str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/rad-admin/assets/')) { // Admin asset fast path
-    RadAdminController::serveAssetRequest(dirname(__DIR__) . '/rad/admin/assets');
+if (preg_match('#^/(?:rad-admin/assets|assets/rad-admin)/#', $_SERVER['REQUEST_URI'] ?? '')) { // Admin asset fast path
+    RadAdminController::serveAssetRequest(dirname(__DIR__));
 } // End Admin asset fast path
 
 $requestStarted = (float)($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true));

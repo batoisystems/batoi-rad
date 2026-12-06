@@ -91,7 +91,21 @@ development or staging hosts to make the non-AI developer tools available to
 authorized users. Application AIF use has its own switch,
 `RAD_APP_AIF_ENABLED=1`. See [Configuration](configuration.md).
 
-Admin static assets are available at `/rad-admin/assets/`. RAD's fallback serves
-these before database and session initialization. Deployments can serve that
-prefix from a dedicated static location restricted to the published asset files
-and with script execution disabled.
+### Versioned Admin assets
+
+The standard ZIP places Admin browser assets under
+`/assets/rad-admin/<sha256>/` in `public_html`. The asset URLs include a digest
+of their paths and contents. Apache can serve them directly using the packaged
+`.htaccess` rules. Enable `mod_rewrite` and `mod_headers` and allow the asset
+directory rules through Apache's override configuration. The asset directory
+allows read requests, disables script execution and directory listing, and
+advertises a one-year immutable cache lifetime.
+
+For other web servers, serve the versioned directory as static files under the
+installation's base path. Disable script execution, allow GET and HEAD, and set
+`Cache-Control: public, max-age=31536000, immutable` on successful asset responses.
+Keep earlier digest directories during a deployment overlap if their HTML is
+still being served.
+
+Source checkouts and legacy `/rad-admin/assets/` URLs use a PHP handler that
+serves assets before database and session initialization.

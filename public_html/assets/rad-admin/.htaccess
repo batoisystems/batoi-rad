@@ -1,0 +1,16 @@
+Options -Indexes -ExecCGI -Includes -MultiViews
+SetHandler default-handler
+AcceptPathInfo Off
+
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$
+RewriteRule ^ - [R=405,L]
+
+<FilesMatch "(?i)^(?![a-z0-9_-][a-z0-9_. -]*\.(?:css|js|jpg|jpeg|png|svg|gif|webp|ttf|woff|woff2|json)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set Allow "GET, HEAD" "expr=%{REQUEST_STATUS} == 405"
+    Header always set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_STATUS} =~ /^(200|206|304)$/"
+</IfModule>

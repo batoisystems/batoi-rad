@@ -13,6 +13,26 @@ stylesheets.
 | Release ZIP | 12 MiB |
 | Release-boundary PHP peak memory | 32 MiB |
 
+## Admin asset delivery against v3.0.5
+
+Compared the signed v3.0.5 package with the versioned-asset candidate on the
+same Apache 2.4.66 HTTPS testsite. The baseline served assets through PHP
+8.5.2. Each asset had 30 interleaved requests per build after five warm-ups.
+Time to first byte excludes connection setup. The returned bytes matched
+for both builds.
+
+| Asset | v3.0.5 p50 / p95 | Versioned static p50 / p95 |
+| --- | ---: | ---: |
+| RAD Admin CSS | 0.500 / 0.607 ms | 0.192 / 0.231 ms |
+| Bootstrap CSS | 0.530 / 0.676 ms | 0.204 / 0.245 ms |
+| Bootstrap JS | 0.504 / 1.267 ms | 0.202 / 0.245 ms |
+| Bootstrap Icons WOFF2 | 0.512 / 0.765 ms | 0.208 / 0.221 ms |
+
+Apache returned byte ranges directly for versioned files and advertised
+`max-age=31536000, immutable`. The legacy URL advertised a one-hour lifetime.
+HEAD and conditional GET worked on both paths. See
+[installation guidance](installation.md#versioned-admin-assets).
+
 ## v3.0.4 four-route baseline
 
 Measured the signed v3.0.4 package over HTTPS on the local RAD testsite,

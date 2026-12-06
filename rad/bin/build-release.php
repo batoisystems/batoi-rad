@@ -2,6 +2,8 @@
 <?php
 declare(strict_types=1);
 
+use Core\Sys\RadAdminController;
+
 $root = dirname(__DIR__, 2);
 $options = getopt('', ['output::', 'allow-dirty', 'profile:', 'prepare', 'signature-file:', 'signing-key-file:', 'test-mode']);
 if (($options['profile'] ?? '') === 'headless-app') {
@@ -27,7 +29,9 @@ if ($verifyStatus !== 0) {
     exit($verifyStatus);
 }
 
+require_once $root . '/rad/core/sys/RadAdminController.cls.php';
 $files = [];
+$assets = [];
 $iterator = new RecursiveIteratorIterator(
     new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
 );
@@ -35,13 +39,38 @@ foreach ($iterator as $file) {
     if (!$file->isFile()) {
         continue;
     }
-    $relative = substr($file->getPathname(), strlen($root) + 1);
+    $source = $file->getPathname();
+    $relative = substr($source, strlen($root) + 1);
     if (releaseExcluded($relative, basename($output))) {
         continue;
     }
-    $files[] = $relative;
+
+    $asset = adminAssetName($relative);
+    if ($asset !== null) {
+        if ($file->isLink()) {
+            throw new RuntimeException('Symlink in RAD Admin asset input: ' . $relative);
+        }
+        $assets[$asset] = $source;
+        if (str_starts_with($relative, 'rad/admin/assets/')) {
+            continue;
+        }
+    }
+    $files[$relative] = $source;
 }
-sort($files, SORT_STRING);
+
+if (!isset($assets['rad-admin.css'], $assets['uif/uif.iife.js'])) {
+    throw new RuntimeException('Missing required RAD Admin static assets.');
+}
+ksort($assets, SORT_STRING);
+$digest = hash_init('sha256');
+foreach ($assets as $name => $source) {
+    hash_update($digest, $name . "\0" . hash_file('sha256', $source) . "\n");
+}
+$revision = hash_final($digest);
+foreach ($assets as $name => $source) {
+    $files['public_html' . RadAdminController::STATIC_ASSET_PREFIX . $revision . '/' . $name] = $source;
+}
+ksort($files, SORT_STRING);
 
 $epoch = (int)(getenv('SOURCE_DATE_EPOCH') ?: 0);
 if ($epoch <= 0) {
@@ -54,8 +83,7 @@ if ($zip->open($temporary, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true)
     throw new RuntimeException('Unable to create release archive: ' . $temporary);
 }
 $manifestFiles = [];
-foreach ($files as $relative) {
-    $source = $root . '/' . $relative;
+foreach ($files as $relative => $source) {
     if (!$zip->addFile($source, $relative)) {
         throw new RuntimeException('Unable to add release file: ' . $relative);
     }
@@ -64,23 +92,15 @@ foreach ($files as $relative) {
     $zip->setExternalAttributesName($relative, ZipArchive::OPSYS_UNIX, $mode << 16);
     $manifestFiles[$relative] = hash_file('sha256', $source);
 }
-$uifSourceRoot = $root . '/public_html/assets/uif';
-$uifIterator = new RecursiveIteratorIterator(
-    new RecursiveDirectoryIterator($uifSourceRoot, FilesystemIterator::SKIP_DOTS)
-);
-foreach ($uifIterator as $file) {
-    if (!$file->isFile()) {
-        continue;
-    }
-    $uifRelative = substr($file->getPathname(), strlen($uifSourceRoot) + 1);
-    $destination = 'rad/admin/assets/uif/' . $uifRelative;
-    if (!$zip->addFile($file->getPathname(), $destination)) {
-        throw new RuntimeException('Unable to generate RAD Admin UIF asset: ' . $uifRelative);
-    }
-    $zip->setMtimeName($destination, $epoch);
-    $zip->setExternalAttributesName($destination, ZipArchive::OPSYS_UNIX, 0100644 << 16);
-    $manifestFiles[$destination] = hash_file('sha256', $file->getPathname());
+$revisionFile = RadAdminController::ASSET_REVISION_FILE;
+$revisionContents = $revision . "\n";
+if (!$zip->addFromString($revisionFile, $revisionContents)) {
+    throw new RuntimeException('Unable to record the RAD Admin asset revision.');
 }
+$zip->setMtimeName($revisionFile, $epoch);
+$zip->setExternalAttributesName($revisionFile, ZipArchive::OPSYS_UNIX, 0100644 << 16);
+$manifestFiles[$revisionFile] = hash('sha256', $revisionContents);
+
 $sbomFile = tempnam(sys_get_temp_dir(), 'batoi-rad-sbom-');
 if ($sbomFile === false) {
     throw new RuntimeException('Unable to allocate temporary SBOM file.');
@@ -124,6 +144,28 @@ file_put_contents($output . '.sha256', $checksum . '  ' . basename($output) . "\
 echo 'Built ' . $output . PHP_EOL;
 echo 'SHA-256 ' . $checksum . PHP_EOL;
 
+function adminAssetName(string $path): ?string
+{
+    $uif = 'public_html/assets/uif/';
+    if (str_starts_with($path, $uif)) {
+        $relative = 'uif/' . substr($path, strlen($uif));
+    } else {
+        $admin = 'rad/admin/assets/';
+        if (!str_starts_with($path, $admin)) {
+            return null;
+        }
+        $relative = substr($path, strlen($admin));
+        if ($relative !== 'rad-admin.css' && !preg_match(
+            '#\A(?:img/|jquery/|monaco/min/vs/|bootstrap/bootstrap-[^/]+/dist/|bootstrap/bootstrap-icons-[^/]+/font/)#',
+            $relative
+        )) {
+            return null;
+        }
+    }
+
+    return RadAdminController::isPublicAsset($relative) ? $relative : null;
+}
+
 function releaseExcluded(string $path, string $outputName): bool
 {
     if ($path === $outputName || $path === $outputName . '.sha256'
@@ -152,6 +194,12 @@ function releaseExcluded(string $path, string $outputName): bool
         if (str_starts_with($path, $prefix)) {
             return true;
         }
+    }
+    $static = 'public_html' . RadAdminController::STATIC_ASSET_PREFIX;
+    if ($path === RadAdminController::ASSET_REVISION_FILE
+        || (str_starts_with($path, $static) && $path !== $static . '.htaccess')
+    ) {
+        return true;
     }
     if (str_starts_with($path, 'rad/admin/assets/uif/')) {
         return true;

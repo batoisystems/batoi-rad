@@ -2,6 +2,18 @@
 namespace Core\Sys;
 
 class RadAdminController {
+    public const LEGACY_ASSET_PREFIX = '/rad-admin/assets/';
+    public const STATIC_ASSET_PREFIX = '/assets/rad-admin/';
+    public const ASSET_REVISION_FILE = 'rad/admin/assets.version';
+
+    private const ASSET_TYPES = [
+        'css' => 'text/css', 'js' => 'application/javascript',
+        'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png',
+        'svg' => 'image/svg+xml', 'gif' => 'image/gif', 'webp' => 'image/webp',
+        'ttf' => 'font/ttf', 'woff' => 'font/woff', 'woff2' => 'font/woff2',
+        'json' => 'application/json',
+    ];
+
     private const MUTATING_EVENTS = [
         'activate', 'archive', 'branchcreate', 'branchdiscard', 'branchmerge',
         'cancelsync', 'deactivate', 'delete', 'deletefield', 'deletenavset',
@@ -29,7 +41,10 @@ class RadAdminController {
         $baseUrl = $this->resolveBaseUrl();
         $this->runData['config']['sys']['base_url'] = $baseUrl;
         $this->runData['route']['url'] = rtrim($baseUrl, '/') . $this->runData['route']['path_full'];
-        $this->runData['route']['rad_assets_url'] = rtrim($baseUrl, '/') . '/rad-admin/assets';
+        $revision = self::assetRevision($this->runData['config']['dir']['site']);
+        $this->runData['route']['rad_assets_url'] = rtrim($baseUrl, '/') . ($revision === null
+            ? rtrim(self::LEGACY_ASSET_PREFIX, '/')
+            : self::STATIC_ASSET_PREFIX . $revision);
         $this->runData['route']['rad_admin_url'] = rtrim($baseUrl, '/') . '/rad-admin';
         // Allow assets to load even when the IP is blocked so error pages can be styled.
         if (!isset($this->routeIndex[1]) || $this->routeIndex[1] !== 'assets') {
@@ -47,26 +62,54 @@ class RadAdminController {
     }
 
     public function loadRadAsset(): void {
-        self::serveAssetRequest($this->runData['config']['dir']['admin'] . '/assets');
+        self::serveAssetRequest($this->runData['config']['dir']['site']);
     }
 
-    public static function serveAssetRequest(string $base): void {
+    public static function isPublicAsset(string $relative): bool {
+        return preg_match('#\A(?:[a-z0-9_-][a-z0-9_. -]*/)*[a-z0-9_-][a-z0-9_. -]*\z#i', $relative) === 1
+            && isset(self::ASSET_TYPES[strtolower(pathinfo($relative, PATHINFO_EXTENSION))]);
+    }
+
+    private static function assetRevision(string $root): ?string {
+        $file = $root . '/' . self::ASSET_REVISION_FILE;
+        $revision = is_file($file) ? trim((string)file_get_contents($file)) : '';
+        return self::validAssetRevision($revision)
+            && is_dir($root . '/public_html' . self::STATIC_ASSET_PREFIX . $revision)
+            ? $revision : null;
+    }
+
+    private static function validAssetRevision(string $revision): bool {
+        return preg_match('/\A[a-f0-9]{64}\z/', $revision) === 1;
+    }
+
+    public static function serveAssetRequest(string $root): void {
         $uri = explode('?', $_SERVER['REQUEST_URI'] ?? '', 2)[0];
-        $prefix = '/rad-admin/assets/';
         $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
         if (!in_array($method, ['GET', 'HEAD'], true)) {
             header('Allow: GET, HEAD', true, 405);
             exit;
         }
-        $relative = str_starts_with($uri, $prefix) ? rawurldecode(substr($uri, strlen($prefix))) : '';
-        $path = is_dir($base) ? (new SafePath($base))->existing($relative) : null;
-        $type = $path === null ? null : ([
-            'css' => 'text/css', 'js' => 'application/javascript',
-            'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png',
-            'svg' => 'image/svg+xml', 'gif' => 'image/gif', 'webp' => 'image/webp',
-            'ttf' => 'font/ttf', 'woff' => 'font/woff', 'woff2' => 'font/woff2',
-            'json' => 'application/json',
-        ][strtolower(pathinfo($path, PATHINFO_EXTENSION))] ?? null);
+        $base = $root . '/public_html' . rtrim(self::STATIC_ASSET_PREFIX, '/');
+        $static = str_starts_with($uri, self::STATIC_ASSET_PREFIX);
+        if ($static) {
+            [$revision, $relative] = array_pad(
+                explode('/', rawurldecode(substr($uri, strlen(self::STATIC_ASSET_PREFIX))), 2),
+                2,
+                ''
+            );
+        } else {
+            $revision = self::assetRevision($root) ?? '';
+            $relative = str_starts_with($uri, self::LEGACY_ASSET_PREFIX)
+                ? rawurldecode(substr($uri, strlen(self::LEGACY_ASSET_PREFIX))) : '';
+        }
+
+        $path = self::validAssetRevision($revision) && self::isPublicAsset($relative) && is_dir($base)
+            ? (new SafePath($base))->existing($revision . '/' . $relative) : null;
+        $legacyBase = $root . '/rad/admin/assets';
+        if ($path === null && !$static && is_dir($legacyBase)) {
+            $path = (new SafePath($legacyBase))->existing($relative);
+        }
+        $type = $path === null ? null : (self::ASSET_TYPES[strtolower(pathinfo($path, PATHINFO_EXTENSION))] ?? null);
         if ($type === null || $path === null || !is_file($path) || !is_readable($path)) {
             http_response_code(404);
             exit;
@@ -77,10 +120,10 @@ class RadAdminController {
             http_response_code(404);
             exit;
         }
-        $etag = '"' . hash('sha256', $relative . ':' . $stat['mtime'] . ':' . $stat['size']) . '"';
+        $etag = '"' . hash('sha256', $revision . ':' . $relative . ':' . $stat['mtime'] . ':' . $stat['size']) . '"';
         header('Content-Type: ' . $type);
         header('X-Content-Type-Options: nosniff');
-        header('Cache-Control: public, max-age=3600');
+        header('Cache-Control: ' . ($static ? 'public, max-age=31536000, immutable' : 'public, max-age=3600'));
         header('ETag: ' . $etag);
         if (trim($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag) {
             http_response_code(304);

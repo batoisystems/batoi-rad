@@ -9,10 +9,10 @@ other content below `rad/vendor`. The release builder installs ordinary locked
 packages separately and deliberately preserves the pinned AIF tree.
 
 Batoi UIF is a browser library. Its public distribution is
-`public_html/assets/uif`; RAD Admin has a synchronized copy under
-`rad/admin/assets/uif` for its isolated asset route. `integrity.json` verifies
-both copies. A future packaging simplification may generate both destinations
-from one release input, but the v1 artifact verifies that they are identical.
+`public_html/assets/uif`. The standard ZIP builds the Admin UIF copy from that
+same input inside the versioned Admin asset directory. The release manifest
+records the asset checksums, and the archive test verifies the asset digest and
+that the two UIF bundles match.
 
 MCP Audit is not shipped. It is development/CI security tooling rather than a
 RAD web-runtime dependency and should be installed separately where needed.
