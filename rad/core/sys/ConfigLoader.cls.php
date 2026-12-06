@@ -58,6 +58,8 @@ class ConfigLoader {
     public function getAll($dbConfig) {
         $this->config = array_merge($this->config, $dbConfig);
         unset($this->config['database']);  // remove the 'database' key
+        $basePath = parse_url((string)($this->config['sys']['base_url'] ?? ''), PHP_URL_PATH);
+        $this->config['sys']['session_cookie_path'] = rtrim((string)$basePath, '/') . '/';
         $this->getDirs();
         return $this->config;
     }
@@ -109,7 +111,7 @@ class ConfigLoader {
         // Set the session cookie parameters
         session_set_cookie_params(
             $this->get('sys.session_lifetime'),
-            $this->get('dir.session'),
+            $this->get('sys.session_cookie_path'),
             $this->get('sys.session_domain'),
             $this->get('sys.session_secure'),
             $this->get('sys.session_httponly')

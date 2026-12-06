@@ -25,7 +25,7 @@ class SessionManager {
             $lifetimeSeconds = max(60, (int)($this->sessionParams['lifetime'] ?? 1800));
             $cookieParams = [
                 'lifetime' => $lifetimeSeconds,
-                'path' => '/',
+                'path' => $this->sessionParams['path'] ?? '/',
                 'domain' => $this->sessionParams['domain'],
                 'secure' => $this->sessionParams['secure'], 
                 'httponly' => $this->sessionParams['httponly'], 

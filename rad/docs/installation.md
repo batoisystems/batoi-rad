@@ -2,7 +2,7 @@
 
 ## Supported Platform
 
-Batoi RAD 1.0 targets PHP 8.3 and 8.4 with MySQL 8.0 or 8.4. MariaDB
+Batoi RAD supports PHP 8.3 and 8.4 with MySQL 8.0 or 8.4. MariaDB
 compatibility is not guaranteed until it is added to CI. Required PHP
 extensions are `curl`, `fileinfo`, `json`, `mbstring`, `openssl`, `pdo`,
 `pdo_mysql`, and `zip`.
@@ -26,6 +26,10 @@ location ~ \.php$ {
 ```
 
 Keep `rad/config`, `rad/data`, `rad/log`, and `rad/ms` outside public routing.
+
+For a subdirectory install, mount `public_html/` at the full public URL and
+pass that URL as `--base-url`. The web server's script name must include the
+mount path. Keep the sibling `rad/` directory outside the public mount.
 
 ## Install
 

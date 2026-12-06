@@ -4,7 +4,7 @@ The repository-root `VERSION` file is the authoritative Batoi RAD version.
 Stable releases use Semantic Versioning (`MAJOR.MINOR.PATCH`); prereleases use
 standard suffixes such as `1.0.0-rc.1`.
 
-For the 1.x series, documented configuration keys, installer options, migration
+Within each stable major version, documented configuration keys, installer options, migration
 ledger format, public routes/API payloads, and supported extension points will
 remain backward compatible within the same major version. New optional fields
 and capabilities may be added in minor releases. Security and correctness fixes

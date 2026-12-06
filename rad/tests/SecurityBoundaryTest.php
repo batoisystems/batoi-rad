@@ -65,6 +65,11 @@ try {
     assertSecuritySame(false, $liteTools->allowsTool('source_write'), 'Lite developer tool policy');
     assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('config', 'view', 'GET', $settings, $actor), 'Lite settings access');
     assertSecuritySame(405, \RadAdmin\RadAdminCommunity::accessStatus('config', 'archive', 'GET', $settings, $actor), 'Lite settings method');
+    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('space', 'setowner', 'GET', $settings, $actor), 'Workspace owner form');
+    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('space', 'setowner', 'POST', $settings, $actor), 'Workspace owner submission');
+    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('sso', 'issue', 'POST', $settings, $actor), 'SSO issue submission');
+    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('sso', 'configassistant', 'POST', $settings, $actor), 'SSO assistant submission');
+    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('ssoclient', 'view', 'POST', $settings, $actor), 'SSO client submission');
     assertSecuritySame(404, \RadAdmin\RadAdminCommunity::accessStatus('controller', 'viewall', 'GET', $settings, $actor), 'Lite source route policy');
 
     putenv('RAD_ADMIN_PROFILE=developer');

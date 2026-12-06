@@ -7,7 +7,7 @@ class RadAdminController {
         'cancelsync', 'deactivate', 'delete', 'deletefield', 'deletenavset',
         'deleterole', 'deletelog', 'emptytrash', 'markread', 'previewstart',
         'previewstop', 'purge', 'purgearchive', 'removeuser', 'resetpassword',
-        'restore', 'restoreversion', 'run', 'runsync', 'save', 'setowner',
+        'restore', 'restoreversion', 'run', 'runsync', 'save',
     ];
     private $db;
     private $view;

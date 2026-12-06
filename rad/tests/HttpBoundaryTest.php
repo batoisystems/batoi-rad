@@ -2,10 +2,12 @@
 declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
+require dirname(__DIR__) . '/core/sys/Request.cls.php';
 
 use Batoi\Rad\Http\CsrfToken;
 use Batoi\Rad\Http\JsonRequest;
 use Batoi\Rad\Http\JsonResponse;
+use Core\Sys\Request;
 
 function assertHttpBoundary(bool $condition, string $message): void
 {
@@ -27,6 +29,10 @@ foreach (['{', '[]', 'null'] as $invalid) {
 }
 
 assertHttpBoundary(JsonResponse::encode(['path' => '/rad/✓']) === '{"path":"/rad/✓"}', 'JSON responses must preserve slashes and Unicode.');
+assertHttpBoundary(Request::applicationUri('/example/public_html/rad-admin?tab=1', '/example/public_html/index.php') === '/rad-admin?tab=1', 'Mounted requests keep their route and query.');
+assertHttpBoundary(Request::applicationUri('/example/public_html/', '/example/public_html/index.php') === '/', 'A mounted application has a home route.');
+assertHttpBoundary(Request::applicationUri('/example/public_html-other/', '/example/public_html/index.php') === '/example/public_html-other/', 'Only the exact mount is removed.');
+assertHttpBoundary(Request::applicationUri('/rad-admin', '/index.php') === '/rad-admin', 'Root installs keep their original route.');
 
 $request = new class {
     public array $headers = ['X-CSRF-Token' => 'header-token'];

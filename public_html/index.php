@@ -26,6 +26,11 @@ $autoloader->addDirectory(dirname(__DIR__) . '/rad');
 
 $autoloader->register();
 
+$_SERVER['REQUEST_URI'] = Request::applicationUri(
+    $_SERVER['REQUEST_URI'] ?? '/',
+    $_SERVER['SCRIPT_NAME'] ?? ''
+);
+
 if (str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/rad-admin/assets/')) { // Admin asset fast path
     RadAdminController::serveAssetRequest(dirname(__DIR__) . '/rad/admin/assets');
 } // End Admin asset fast path
@@ -92,6 +97,7 @@ class IndexController {
             'name' => $this->config['sys']['session_name'],
             'lifetime' => $this->config['sys']['session_lifetime'],
             'domain' => $this->config['sys']['session_domain'],
+            'path' => $this->config['sys']['session_cookie_path'],
             'secure' => $this->config['sys']['session_secure'],
             'httponly' => $this->config['sys']['session_httponly'],
             'idle_timeout' => $this->config['sys']['session_idle_timeout'],
