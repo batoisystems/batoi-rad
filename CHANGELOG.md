@@ -4,6 +4,16 @@ All notable changes to Batoi RAD will be documented here.
 
 ## [Unreleased]
 
+## [3.0.5] - 2026-12-06
+
+- Enforce release performance budgets for the public home page, authenticated
+  system API, RAD Admin Lite dashboard, and paginated database list.
+- Check browser p50 and p95 latency, PHP p95, SQL queries and duplicate
+  queries, peak PHP memory, and same-origin transfer using matched RAD
+  access log entries.
+- Document the signed v3.0.4 baseline and how to reproduce the benchmark in
+  [Performance Budgets](rad/docs/performance.md).
+
 ## [3.0.4] - 2026-12-06
 
 - Refresh Developer dashboard summaries in the background. Run
