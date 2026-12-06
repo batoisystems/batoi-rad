@@ -1,8 +1,6 @@
 <?php
 namespace Core\Sys;
 
-use DateTime;
-
 class HomeDashboardService {
     private $config;
     private $workspaceService;
@@ -16,25 +14,62 @@ class HomeDashboardService {
         $this->db = $db;
     }
 
-    public function getDashboardData(bool $forceRefresh = false, string $scope = 'all'): array {
-        $cache = $this->getCachedDashboard();
-        if ($scope === 'logs' && $cache !== null) {
-            $latestDay = $this->findLatestLogDay();
-            $logs = $latestDay ? $this->loadDailyLogs($latestDay) : ['access' => [], 'error' => [], 'sql' => []];
-            $cache['metrics'] = $this->buildMetrics($latestDay);
-            $cache['recent_activity'] = $this->buildRecentActivity($logs);
-            $cache['daily_series'] = $this->buildDailySeries();
-            $cache['log_health'] = $this->buildLogHealth($latestDay);
-            $cache['generated_at'] = (new \DateTimeImmutable('now'))->format('Y-m-d H:i:s');
-            $cache['cached'] = false;
-            $cache['cache_ttl'] = $this->getCacheTtl();
-            $this->storeCachedDashboard($cache);
-            return $cache;
+    /** @phpstan-impure Reads the current on-disk snapshot. */
+    public static function readSnapshot(array $config): ?array {
+        $path = self::snapshotPath($config);
+        if ($path === null || !is_file($path) || !is_readable($path)) {
+            return null;
         }
-        if (!$forceRefresh && $cache !== null) {
-            return $cache;
+        $stream = @fopen($path, 'rb');
+        if ($stream === false) {
+            return null;
         }
 
+        try {
+            $raw = stream_get_contents($stream);
+            $stat = fstat($stream);
+        } finally {
+            fclose($stream);
+        }
+
+        $snapshot = json_decode($raw === false ? '' : $raw, true);
+        if (!is_string($snapshot['generated_at'] ?? null) || $stat === false) {
+            return null;
+        }
+        $ttl = (int)($config['sys']['home_dashboard_cache_ttl'] ?? 0);
+        $snapshot['stale'] = time() - $stat['mtime'] > ($ttl > 0 ? max(30, $ttl) : 120);
+        return $snapshot;
+    }
+
+    public function refreshSnapshot(): bool {
+        $path = self::snapshotPath($this->config);
+        if ($path === null) {
+            throw new \RuntimeException('Dashboard snapshot directory is not configured.');
+        }
+        $directory = dirname($path);
+        if (!is_dir($directory) && !@mkdir($directory, 0700, true) && !is_dir($directory)) {
+            throw new \RuntimeException('Unable to create the dashboard snapshot directory.');
+        }
+        $lock = @fopen($path . '.lock', 'c');
+        if ($lock === false) {
+            throw new \RuntimeException('Unable to open the dashboard refresh lock.');
+        }
+
+        try {
+            if (!flock($lock, LOCK_EX | LOCK_NB, $wouldBlock)) {
+                if ($wouldBlock) {
+                    return false;
+                }
+                throw new \RuntimeException('Unable to lock the dashboard snapshot.');
+            }
+            $this->storeSnapshot($path, $this->buildSnapshot());
+            return true;
+        } finally {
+            fclose($lock);
+        }
+    }
+
+    private function buildSnapshot(): array {
         $latestDay = $this->findLatestLogDay();
         $logs = $latestDay ? $this->loadDailyLogs($latestDay) : ['access' => [], 'error' => [], 'sql' => []];
         $metrics = $this->buildMetrics($latestDay);
@@ -49,7 +84,7 @@ class HomeDashboardService {
         $topWorkspaces = array_slice($workspaceSummaries, 0, 5);
         $topWorkspaces = $this->attachOwnerInfo($topWorkspaces);
 
-        $data = [
+        return [
             'metrics' => $metrics,
             'recent_activity' => $recentActivity,
             'top_workspaces' => $topWorkspaces,
@@ -60,11 +95,7 @@ class HomeDashboardService {
             'binding_integrity' => $bindingIntegrity,
             'log_health' => $logHealth,
             'generated_at' => (new \DateTimeImmutable('now'))->format('Y-m-d H:i:s'),
-            'cached' => false,
-            'cache_ttl' => $this->getCacheTtl(),
         ];
-        $this->storeCachedDashboard($data);
-        return $data;
     }
 
     private function findLatestLogDay(): ?array {
@@ -99,65 +130,30 @@ class HomeDashboardService {
         return null;
     }
 
-    private function getCachePath(): ?string {
-        $dataDir = rtrim($this->config['dir']['data'] ?? '', '/');
-        if ($dataDir === '') {
-            return null;
-        }
-        $dir = $dataDir . '/temp';
-        if (!is_dir($dir)) {
-            @mkdir($dir, 0775, true);
-        }
-        return $dir . '/home-dashboard-redacted.json';
+    private static function snapshotPath(array $config): ?string {
+        $directory = rtrim((string)($config['dir']['data_temp'] ?? ''), '/');
+        return $directory === '' ? null : $directory . '/home-dashboard-redacted.json';
     }
 
-    private function getCachedDashboard(): ?array {
-        $cachePath = $this->getCachePath();
-        if ($cachePath === null || !is_file($cachePath)) {
-            return null;
+    private function storeSnapshot(string $path, array $snapshot): void {
+        $data = json_encode($snapshot, JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
+        $temporary = @tempnam(dirname($path), 'home-dashboard-');
+        if ($temporary === false) {
+            throw new \RuntimeException('Unable to stage the dashboard snapshot.');
         }
-        $ttl = $this->getCacheTtl();
-        $ttl = $ttl < 30 ? 30 : $ttl;
-        $age = time() - filemtime($cachePath);
-        if ($age > $ttl) {
-            return null;
-        }
-        $raw = file_get_contents($cachePath);
-        $decoded = json_decode($raw ?: '', true);
-        if (!is_array($decoded)) {
-            return null;
-        }
-        $decoded['cached'] = true;
-        $decoded['cache_ttl'] = $this->getCacheTtl();
-        return $decoded;
-    }
 
-    private function storeCachedDashboard(array $data): void {
-        $cachePath = $this->getCachePath();
-        if ($cachePath === null) {
-            return;
-        }
-        file_put_contents($cachePath, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-    }
-
-    private function getCacheTtl(): int {
-        $ttl = (int)($this->config['sys']['home_dashboard_cache_ttl'] ?? 0);
-        if ($ttl > 0) {
-            return $ttl;
-        }
-        if (!$this->db) {
-            return 120;
-        }
         try {
-            $rows = $this->db->select('s_config', ['s_config_handle' => 'home_dashboard_cache_ttl'], true);
-            if (!empty($rows[0]['s_config_value'])) {
-                $ttl = (int)$rows[0]['s_config_value'];
-                return $ttl > 0 ? $ttl : 120;
+            if (dirname($temporary) !== dirname($path)
+                || @file_put_contents($temporary, $data) !== strlen($data)
+                || !@rename($temporary, $path)
+            ) {
+                throw new \RuntimeException('Unable to publish the dashboard snapshot.');
             }
-        } catch (\Throwable $e) {
-            return 120;
+        } finally {
+            if (is_file($temporary)) {
+                @unlink($temporary);
+            }
         }
-        return 120;
     }
 
     private function buildLogHealth(?array $latestDay): array {

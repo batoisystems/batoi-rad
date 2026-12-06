@@ -65,6 +65,19 @@ name to run one job. For HTTP scheduling over HTTPS, set
 configuration. The runner accepts POST with the token in an
 `Authorization: Bearer` header and an optional form field named `job`.
 
+### Developer dashboard summaries
+
+Run `php rad/bin/queue.php --refresh-dashboard` once when enabling the
+Developer dashboard, then schedule it every minute with the same user and
+environment as the PHP web workers. The command refreshes log, workspace,
+access control, and upgrade summaries. Schedule it for each installation
+that has its own directory and logs.
+
+The dashboard shows when the last snapshot was generated. The existing
+`home_dashboard_cache_ttl` system setting controls when it is marked overdue
+(default 120 seconds, minimum 30). The last snapshot remains visible during
+a missed refresh. The Lite dashboard shows navigation links.
+
 ## Batoi AIF
 
 Set `RAD_APP_AIF_ENABLED=1` to load the bundled AIF library for applications.
