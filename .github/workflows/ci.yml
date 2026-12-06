@@ -104,12 +104,18 @@ jobs:
             sleep 1
           done
           bash rad/tests/http-smoke.sh
-      - name: Chromium RAD Admin smoke
+      - name: Chromium RAD Admin smoke and route performance budgets
         if: matrix.php == '8.4' && matrix.mysql == '8.4'
         env:
           RAD_TEST_ADMIN_PASSWORD: CiReleaseTest123!
+          RAD_ADMIN_PROFILE: lite
         run: |
-          php -S 127.0.0.1:8080 -t public_html public_html/index.php >/tmp/batoi-rad-browser-server.log 2>&1 &
+          umask 077
+          performance_dir=$(mktemp -d "$RUNNER_TEMP/rad-route-performance.XXXXXX")
+          export RAD_TEST_PERFORMANCE_FIXTURE="$performance_dir/api.json"
+          export RAD_TEST_PERFORMANCE_REPORT="$performance_dir/browser.json"
+          php rad/tests/RoutePerformanceFixture.php > "$RAD_TEST_PERFORMANCE_FIXTURE"
+          php -S 127.0.0.1:8080 -t public_html rad/tests/browser/router.php >/tmp/batoi-rad-browser-server.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
           for attempt in {1..20}; do
@@ -117,7 +123,7 @@ jobs:
             sleep 1
           done
           npm test --prefix rad/tests/browser
-          php rad/tests/RuntimePerformanceLogTest.php rad/log
+          php rad/tests/RuntimePerformanceLogTest.php rad/log "$RAD_TEST_PERFORMANCE_REPORT"
 
   headless:
     uses: ./.github/workflows/headless.yml

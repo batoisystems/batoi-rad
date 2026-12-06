@@ -1,34 +1,77 @@
 # Performance Budgets
 
-The v1 release gates deliberately use broad, reproducible budgets. They catch
-large regressions without pretending that localhost timings predict production.
+The release checks cap shipped asset sizes, browser work, and dynamic request
+cost. The Chromium smoke test also checks that authenticated dashboard
+navigation completes within 4 seconds and uses fewer than 50 scripts and
+stylesheets.
 
-| Boundary | v1 budget |
+| Package boundary | Budget |
 | --- | ---: |
 | Public UIF tree | 4 MiB |
 | RAD Admin asset tree | 28 MiB |
 | Bundled AIF tree | 3 MiB |
 | Release ZIP | 12 MiB |
 | Release-boundary PHP peak memory | 32 MiB |
-| Local authenticated dashboard navigation | 4 seconds |
-| Authenticated dashboard database work | no more than 200 queries |
-| Authenticated dashboard duplicate work | no more than 50 repeated query fingerprints |
-| Authenticated dashboard PHP peak memory | 64 MiB |
-| Dashboard stylesheets and scripts | fewer than 50 |
 
-`PerformanceBudgetTest.php`, `RuntimePerformanceLogTest.php`, the browser smoke
-test, and the release verifier enforce these budgets. Access logs record
-request-level execution time, total/unique/duplicate query counts, peak memory,
-and a one-way session fingerprint; they never record SQL text, parameters, or a
-raw session identifier. New work should not increase a route baseline without a
-documented reason.
+## v3.0.4 four-route baseline
 
-RAD measures dynamic requests from PHP entry through request shutdown. Admin
-assets are served before database and session initialization and support
-conditional requests. Lite's dashboard avoids workspace and log aggregation
-on initial load. Its table catalog and record browser use bounded database
-queries with cursor pagination. Use a production-like workload to set p50
-and p95 budgets for public pages, API calls, and authenticated Admin routes.
+Measured the signed v3.0.4 package over HTTPS on the local RAD testsite,
+using Apache 2.4.66, PHP 8.4.17, MySQL 8.0.44, and the locked Chromium build.
+Three runs each used 20 samples per route after three warm-ups. The isolated
+fixture used RAD Admin Lite and 1,000 synthetic application records. The API
+used a RAD-generated credential to read one row, and the database list showed
+the first 25 rows with a next-page cursor. The configuration cache was off.
+
+Navigation latency runs through the browser load event. API latency includes
+reading and decoding the JSON response. Browser caching was disabled and
+external resources were blocked. Transfer sums the document and same-origin
+resources started by the load event, or the API response alone. PHP time,
+SQL counts, and memory came from the matching access log entry for each sample.
+
+| Route | Browser p50 | Browser p95 | PHP p95 | Max SQL queries | Peak PHP memory | Same-origin transfer |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Public home `GET /` | 21.9–22.6 ms | 24.2–28.7 ms | 4–5 ms | 1 | 2 MiB | 679.3 KiB |
+| System API `POST /api` | 10.1–13.3 ms | 12.3–15.8 ms | 7–9 ms | 4 | 2 MiB | 416 B |
+| Lite dashboard `GET /rad-admin/home/view` | 41.7–43.4 ms | 46.0–49.7 ms | 8–10 ms | 7 | 2 MiB | 1,143.0 KiB |
+| Database list `GET /rad-admin/appdata/browse/a_benchmark_records` | 47.1–48.8 ms | 49.5–53.4 ms | 14–17 ms | 9 | 2 MiB | 1,146.0 KiB |
+
+The CI-style loopback PHP server produced the same query counts and similar
+transfer sizes. Its highest browser p95 across two checks was 102.1 ms on the
+dashboard, and peak PHP memory reached 4 MiB on the Admin pages.
+
+## Route release budgets
+
+The PHP 8.4 and MySQL 8.4 Chromium CI job checks these limits on pull requests
+and during stable releases. Browser and PHP time limits allow for shared-runner
+variation. SQL limits allow one extra query above the v3.0.4 fixture, with
+at most two duplicate queries per request. Every sample must have a matching
+RAD access log record.
+
+| Route | Browser p50 / p95 | PHP p95 | Max SQL queries | Peak PHP memory | Max same-origin transfer |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Public home | 150 / 350 ms | 75 ms | 2 | 6 MiB | 768 KiB |
+| System API | 50 / 125 ms | 50 ms | 5 | 4 MiB | 2 KiB |
+| Lite dashboard | 175 / 400 ms | 100 ms | 8 | 8 MiB | 1,280 KiB |
+| Database list | 200 / 450 ms | 125 ms | 10 | 8 MiB | 1,280 KiB |
+
+To reproduce the benchmark locally, use a fresh RAD install with a disposable
+local database named `rad_route_perf_<12 lowercase hexadecimal characters>`.
+Use the Lite profile and the default configuration cache setting of zero. Set `RAD_TEST_BASE_URL` to that install, use its administrator credentials in
+`RAD_TEST_ADMIN_USERNAME` and `RAD_TEST_ADMIN_PASSWORD`, and run from this
+checkout with Chromium installed.
+
+```sh
+umask 077
+rad_perf_dir=$(mktemp -d)
+export RAD_TEST_PERFORMANCE_FIXTURE="$rad_perf_dir/api.json"
+export RAD_TEST_PERFORMANCE_REPORT="$rad_perf_dir/browser.json"
+php rad/tests/RoutePerformanceFixture.php /path/to/test-install/rad > "$RAD_TEST_PERFORMANCE_FIXTURE"
+npm test --prefix rad/tests/browser -- route-performance.spec.mjs
+php rad/tests/RuntimePerformanceLogTest.php /path/to/test-install/rad/log "$RAD_TEST_PERFORMANCE_REPORT"
+```
+
+Use `--measure` on the last command when collecting a baseline. Running
+without that flag enforces the limits and reports each violation.
 
 ## API authentication profile
 
