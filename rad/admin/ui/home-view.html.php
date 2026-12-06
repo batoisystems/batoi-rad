@@ -22,7 +22,16 @@ if (!empty($this->runData['data']['lite_dashboard'])) {
     <?php
     return;
 }
-$dashboard = $this->runData['data']['dashboard'] ?? [];
+$dashboard = $this->runData['data']['dashboard'] ?? null;
+if ($dashboard === null) {
+    ?>
+    <div class="alert alert-info">
+        Dashboard summaries will appear after the first scheduled refresh.
+        To refresh now, run <code>php rad/bin/queue.php --refresh-dashboard</code>.
+    </div>
+    <?php
+    return;
+}
 $metrics = $dashboard['metrics']['counts'] ?? ['access' => 0, 'error' => 0, 'sql' => 0];
 $logDate = $dashboard['metrics']['date'] ?? '';
 $recentErrors = $dashboard['recent_activity']['errors'] ?? [];
@@ -33,9 +42,7 @@ $pendingUpgrades = $dashboard['pending_upgrades'] ?? [];
 $acSummary = $dashboard['ac_summary'] ?? ['users_missing_primary' => 0, 'private_ms_unbound' => 0, 'private_route_unbound' => 0];
 $bindingIntegrity = $dashboard['binding_integrity'] ?? ['routes_unbound' => 0, 'controllers_unbound' => 0];
 $generatedAt = $dashboard['generated_at'] ?? null;
-$isCached = (bool)($dashboard['cached'] ?? false);
 $logHealth = $dashboard['log_health'] ?? [];
-$cacheTtl = (int)($dashboard['cache_ttl'] ?? 0);
 $latestSeries = $dailySeries[0] ?? null;
 $prevSeries = $dailySeries[1] ?? null;
 $deltaAccess = ($latestSeries && $prevSeries) ? ((int)$latestSeries['access'] - (int)$prevSeries['access']) : null;
@@ -59,27 +66,12 @@ $sparkOptions = [
 <div class="card border-0 shadow-sm mb-3">
     <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div class="text-muted small">
-            <?php if (!empty($generatedAt)) { ?>
-                Last updated <?php echo htmlspecialchars($generatedAt); ?>
-                <?php if ($isCached) { ?>
-                    <span class="badge bg-light text-dark ms-1">cached</span>
-                <?php } ?>
-                <?php if ($cacheTtl > 0) { ?>
-                    <span class="text-muted ms-1">TTL <?php echo (int)$cacheTtl; ?>s</span>
-                <?php } ?>
-            <?php } else { ?>
-                Dashboard refresh pending.
+            Last updated <?php echo htmlspecialchars($generatedAt); ?>
+            <?php if ($dashboard['stale']) { ?>
+                <span class="badge bg-warning-subtle text-warning ms-1">Refresh overdue</span>
             <?php } ?>
         </div>
-        <div class="d-flex flex-wrap gap-2">
-            <span class="badge <?php echo $logStatusClass; ?>"><?php echo $logStatusLabel; ?></span>
-            <a class="btn btn-sm btn-outline-secondary" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/home/view?refresh=Y">
-                <i class="bi bi-arrow-repeat me-1"></i>Refresh all
-            </a>
-            <a class="btn btn-sm btn-outline-secondary" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/home/view?refresh=Y&amp;scope=logs">
-                <i class="bi bi-journal-text me-1"></i>Refresh logs
-            </a>
-        </div>
+        <span class="badge <?php echo $logStatusClass; ?>"><?php echo $logStatusLabel; ?></span>
     </div>
 </div>
 <?php if (!empty($logHealth) && (empty($logHealth['log_dir_exists']) || empty($logHealth['latest_day_found']))) { ?>
@@ -165,7 +157,7 @@ $sparkOptions = [
                         <i class="bi bi-key me-1"></i>Bindings
                     </a>
                 </div>
-                <p class="text-muted small mb-2">Snapshot from live tables. Global-scoped microservicelets and routes do not require bindings.</p>
+                <p class="text-muted small mb-2">The last dashboard snapshot reflects the permission tables. Global-scoped microservicelets and routes do not require bindings.</p>
                 <div class="mb-3">
                     <div class="text-muted text-uppercase small mb-2">Bindings</div>
                     <div class="row g-1 row-cols-1 row-cols-sm-2 row-cols-lg-3">

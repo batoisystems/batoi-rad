@@ -52,3 +52,24 @@ the same API account, permissions, and response after
 [rotating its secret](operations.md#api-credential-rotation). The comparison
 uses synthetic data to isolate authentication cost. Deployments should
 measure their own endpoints and traffic before setting latency budgets.
+
+## Developer dashboard refresh profile
+
+Measured v3.0.3 and the background-refresh candidate over HTTPS on the same
+local Apache, PHP 8.4, and MySQL testsite. The fixture used one workspace and
+200,000 synthetic access-log entries across four days. Each row summarizes 20
+authenticated requests per build, interleaved with the other build. The
+configuration cache was off in both builds to isolate dashboard aggregation.
+
+| Dashboard snapshot | Build | SQL queries | PHP p50 | PHP p95 | HTTPS p50 | HTTPS p95 | Peak PHP memory |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Expired | v3.0.3 | 19 | 648.5 ms | 1,500 ms | 744.15 ms | 1,558.77 ms | 2 MiB |
+| Overdue | Background refresh | 7 | 20 ms | 58 ms | 87.11 ms | 173.18 ms | 2 MiB |
+| Fresh | v3.0.3 | 7 | 16.5 ms | 37 ms | 63.03 ms | 284.17 ms | 2 MiB |
+| Fresh | Background refresh | 7 | 14.5 ms | 36 ms | 50.45 ms | 541.24 ms | 2 MiB |
+
+v3.0.3 rebuilt expired snapshots during the request. The candidate displayed
+the last summary with an overdue label and rebuilt it through the
+[scheduled CLI command](configuration.md#developer-dashboard-summaries).
+One CLI refresh took 1.10 seconds. With fresh snapshots, PHP timings and query
+counts were similar, and HTTPS p95 was higher for the candidate in this run.
