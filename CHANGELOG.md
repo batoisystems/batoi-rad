@@ -4,6 +4,17 @@ All notable changes to Batoi RAD will be documented here.
 
 ## [Unreleased]
 
+## [3.0.7] - 2026-12-07
+
+- Use Batoi UIF in RAD Admin Lite and Developer. The standard ZIP
+  omits Bootstrap, jQuery, and Bootstrap Icons.
+- Use SVG icons from UIF, native dialogs, and browser file handling
+  in Admin. Keep Monaco scoped to editor screens.
+- On the local HTTPS testsite, four routine Admin pages each made
+  three fewer resource requests and transferred about 508 KiB less
+  per uncached visit. The standard ZIP fell from 7.22 MiB to 4.76 MiB.
+  See the [local comparison](rad/docs/performance.md#uif-only-admin-against-v306).
+
 ## [3.0.6] - 2026-12-07
 
 - Serve RAD Admin assets directly from a content-versioned directory in the
