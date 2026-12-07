@@ -40,10 +40,10 @@ $buildUrl = function (array $overrides = [], array $removals = []) use ($radAdmi
     return $radAdminUrl . '/space/view' . ($queryString !== '' ? ('?' . $queryString) : '');
 };
 $statusCards = [
-    ['label' => 'All Workspaces', 'value' => (int)($stats['total'] ?? 0), 'status' => '', 'tone' => 'primary', 'icon' => 'bi-buildings'],
-    ['label' => 'Active', 'value' => (int)($stats['active'] ?? 0), 'status' => '1', 'tone' => 'success', 'icon' => 'bi-check-circle'],
-    ['label' => 'Archived', 'value' => (int)($stats['archived'] ?? 0), 'status' => '2', 'tone' => 'secondary', 'icon' => 'bi-archive'],
-    ['label' => 'Suspended', 'value' => (int)($stats['suspended'] ?? 0), 'status' => '3', 'tone' => 'warning', 'icon' => 'bi-pause-circle'],
+    ['label' => 'All Workspaces', 'value' => (int)($stats['total'] ?? 0), 'status' => '', 'tone' => 'primary', 'icon' => 'building'],
+    ['label' => 'Active', 'value' => (int)($stats['active'] ?? 0), 'status' => '1', 'tone' => 'success', 'icon' => 'check-circle'],
+    ['label' => 'Archived', 'value' => (int)($stats['archived'] ?? 0), 'status' => '2', 'tone' => 'secondary', 'icon' => 'archive'],
+    ['label' => 'Suspended', 'value' => (int)($stats['suspended'] ?? 0), 'status' => '3', 'tone' => 'warning', 'icon' => 'pause'],
 ];
 $issueChips = [
     ['label' => 'Missing owner', 'count' => (int)($stats['missing_owner'] ?? 0), 'key' => 'missing_owner'],
@@ -64,18 +64,18 @@ $sortOptions = [
 ];
 ?>
 
-<div class="card border-0 shadow-sm mb-4 bg-body-tertiary">
-    <div class="card-body p-4">
-        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
-            <div class="me-3">
-                <div class="text-uppercase text-muted small fw-semibold mb-2">Workspace Operations</div>
-                <h2 class="h3 mb-2">Manage workspace inventory with cleaner diagnostics</h2>
-                <p class="text-muted mb-0">Review health, ownership, membership coverage, and lifecycle state without drilling into each record first.</p>
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4 uif-bg-muted">
+    <div class="uif-card-body uif-p-4">
+        <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-start uif-gap-3">
+            <div class="rad-me-3">
+                <div class="rad-text-uppercase uif-text-muted uif-text-sm rad-fw-semibold uif-mb-2">Workspace Operations</div>
+                <h2 class="rad-h3 uif-mb-2">Manage workspace inventory with cleaner diagnostics</h2>
+                <p class="uif-text-muted rad-mb-0">Review health, ownership, membership coverage, and lifecycle state without drilling into each record first.</p>
             </div>
             <?php if ($canManage) { ?>
-                <div class="d-flex flex-wrap gap-2">
-                    <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/add'); ?>" class="btn btn-primary">
-                        <i class="bi bi-plus-circle me-1"></i>New Workspace
+                <div class="uif-flex uif-flex-wrap uif-gap-2">
+                    <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/add'); ?>" class="uif-btn rad-btn-primary">
+                        <span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span>New Workspace
                     </a>
                 </div>
             <?php } ?>
@@ -83,34 +83,34 @@ $sortOptions = [
     </div>
 </div>
 
-<div class="row g-3 mb-4">
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
     <?php foreach ($statusCards as $card) {
         $isActive = ($filters['status'] ?? '') === $card['status'] || ($card['status'] === '' && ($filters['status'] ?? '') === '');
         $href = $card['status'] === ''
             ? $buildUrl(['status' => null, 'page' => null])
             : $buildUrl(['status' => $card['status'], 'page' => 1]);
     ?>
-        <div class="col-12 col-sm-6 col-xl-3">
-            <a href="<?php echo htmlspecialchars($href); ?>" class="card border-0 shadow-sm h-100 text-decoration-none <?php echo $isActive ? 'ring ring-' . $card['tone'] : ''; ?>">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <span class="badge text-bg-<?php echo htmlspecialchars($card['tone']); ?>"><?php echo htmlspecialchars($card['label']); ?></span>
-                        <i class="bi <?php echo htmlspecialchars($card['icon']); ?> text-muted"></i>
+        <div class="uif-col-12 rad-col-sm-6 rad-col-xl-3">
+            <a href="<?php echo htmlspecialchars($href); ?>" class="uif-card rad-border-0 uif-shadow-sm rad-h-full rad-text-decoration-none <?php echo $isActive ? 'ring ring-' . $card['tone'] : ''; ?>">
+                <div class="uif-card-body">
+                    <div class="uif-flex uif-justify-between uif-items-start uif-mb-3">
+                        <span class="uif-badge rad-tone-<?php echo htmlspecialchars($card['tone']); ?>"><?php echo htmlspecialchars($card['label']); ?></span>
+                        <span data-uif-icon="<?php echo htmlspecialchars($card['icon'], ENT_QUOTES, 'UTF-8'); ?>" class="uif-text-muted" aria-hidden="true"></span>
                     </div>
-                    <div class="display-6 mb-1 text-body"><?php echo number_format($card['value']); ?></div>
-                    <div class="text-muted small"><?php echo $card['status'] === '' ? 'Across all lifecycle states' : 'Filter to this lifecycle state'; ?></div>
+                    <div class="rad-display-6 uif-mb-1 rad-text-body"><?php echo number_format($card['value']); ?></div>
+                    <div class="uif-text-muted uif-text-sm"><?php echo $card['status'] === '' ? 'Across all lifecycle states' : 'Filter to this lifecycle state'; ?></div>
                 </div>
             </a>
         </div>
     <?php } ?>
 </div>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-start uif-gap-3 uif-mb-3">
             <div>
-                <h3 class="h5 mb-1">Workspace Inventory</h3>
-                <div class="text-muted small">
+                <h3 class="rad-h5 uif-mb-1">Workspace Inventory</h3>
+                <div class="uif-text-muted uif-text-sm">
                     <?php if ($totalCount > 0) { ?>
                         Showing <?php echo number_format($rangeStart); ?>-<?php echo number_format($rangeEnd); ?> of <?php echo number_format($totalCount); ?> matching workspaces
                     <?php } else { ?>
@@ -118,33 +118,33 @@ $sortOptions = [
                     <?php } ?>
                 </div>
             </div>
-            <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="uif-flex uif-flex-wrap uif-items-center uif-gap-2">
                 <?php foreach ($issueChips as $chip) {
                     $active = !empty($filters[$chip['key']]);
                     $chipUrl = $buildUrl([$chip['key'] => $active ? null : 1, 'page' => 1]);
                 ?>
-                    <a href="<?php echo htmlspecialchars($chipUrl); ?>" class="btn btn-sm <?php echo $active ? 'btn-dark' : 'btn-outline-secondary'; ?>">
+                    <a href="<?php echo htmlspecialchars($chipUrl); ?>" class="uif-btn uif-btn-sm <?php echo $active ? 'uif-btn-neutral' : 'uif-btn-outline-neutral'; ?>">
                         <?php echo htmlspecialchars($chip['label']); ?>
-                        <span class="ms-1 badge <?php echo $active ? 'text-bg-light' : 'text-bg-secondary'; ?>"><?php echo number_format($chip['count']); ?></span>
+                        <span class="rad-ms-1 uif-badge <?php echo $active ? 'rad-text-bg-light' : 'rad-text-bg-secondary'; ?>"><?php echo number_format($chip['count']); ?></span>
                     </a>
                 <?php } ?>
                 <?php if ($hasFilters) { ?>
-                    <a class="btn btn-link btn-sm text-decoration-none" href="<?php echo htmlspecialchars($radAdminUrl . '/space/view'); ?>">Reset all</a>
+                    <a class="uif-btn rad-btn-link uif-btn-sm rad-text-decoration-none" href="<?php echo htmlspecialchars($radAdminUrl . '/space/view'); ?>">Reset all</a>
                 <?php } ?>
             </div>
         </div>
 
-        <form class="row g-2 align-items-end" method="get" action="<?php echo htmlspecialchars($radAdminUrl . '/space/view'); ?>">
-            <div class="col-12 col-lg-4">
-                <label for="space_q" class="form-label small text-muted mb-1">Search</label>
-                <div class="input-group">
-                    <span class="input-group-text"><i class="bi bi-search"></i></span>
-                    <input type="text" id="space_q" name="q" class="form-control" placeholder="Name, UID, slug, owner, description" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>">
+        <form class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end" method="get" action="<?php echo htmlspecialchars($radAdminUrl . '/space/view'); ?>">
+            <div class="uif-col-12 rad-col-lg-4">
+                <label for="space_q" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Search</label>
+                <div class="uif-input-group">
+                    <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
+                    <input type="text" id="space_q" name="q" class="uif-input" placeholder="Name, UID, slug, owner, description" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>">
                 </div>
             </div>
-            <div class="col-6 col-lg-2">
-                <label for="space_status" class="form-label small text-muted mb-1">Status</label>
-                <select id="space_status" name="status" class="form-select">
+            <div class="uif-col-6 rad-col-lg-2">
+                <label for="space_status" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Status</label>
+                <select id="space_status" name="status" class="uif-input">
                     <option value="">All statuses</option>
                     <option value="0" <?php echo ($filters['status'] ?? '') === '0' ? 'selected' : ''; ?>>Inactive</option>
                     <option value="1" <?php echo ($filters['status'] ?? '') === '1' ? 'selected' : ''; ?>>Active</option>
@@ -152,38 +152,38 @@ $sortOptions = [
                     <option value="3" <?php echo ($filters['status'] ?? '') === '3' ? 'selected' : ''; ?>>Suspended</option>
                 </select>
             </div>
-            <div class="col-6 col-lg-2">
-                <label for="space_sort" class="form-label small text-muted mb-1">Sort</label>
-                <select id="space_sort" name="sort" class="form-select">
+            <div class="uif-col-6 rad-col-lg-2">
+                <label for="space_sort" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Sort</label>
+                <select id="space_sort" name="sort" class="uif-input">
                     <?php foreach ($sortOptions as $key => $label) { ?>
                         <option value="<?php echo htmlspecialchars($key); ?>" <?php echo ($pagination['sort'] ?? '') === $key ? 'selected' : ''; ?>><?php echo htmlspecialchars($label); ?></option>
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-6 col-lg-2">
-                <label for="space_per_page" class="form-label small text-muted mb-1">Page size</label>
-                <select id="space_per_page" name="per_page" class="form-select">
+            <div class="uif-col-6 rad-col-lg-2">
+                <label for="space_per_page" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Page size</label>
+                <select id="space_per_page" name="per_page" class="uif-input">
                     <?php foreach ([20, 25, 50, 100, 200] as $pp) { ?>
                         <option value="<?php echo $pp; ?>" <?php echo $perPage === $pp ? 'selected' : ''; ?>><?php echo $pp; ?>/page</option>
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-6 col-lg-2 d-grid">
-                <button type="submit" class="btn btn-outline-primary">Apply filters</button>
+            <div class="uif-col-6 rad-col-lg-2 rad-display-grid">
+                <button type="submit" class="uif-btn uif-btn-outline-primary">Apply filters</button>
             </div>
-            <div class="col-12">
-                <div class="d-flex flex-wrap gap-3 pt-2">
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="1" id="missing_owner" name="missing_owner" <?php echo !empty($filters['missing_owner']) ? 'checked' : ''; ?>>
-                        <label class="form-check-label small" for="missing_owner">Only workspaces missing an owner</label>
+            <div class="uif-col-12">
+                <div class="uif-flex uif-flex-wrap uif-gap-3 rad-pt-2">
+                    <div class="rad-form-check">
+                        <input class="rad-form-check-input" type="checkbox" value="1" id="missing_owner" name="missing_owner" <?php echo !empty($filters['missing_owner']) ? 'checked' : ''; ?>>
+                        <label class="rad-form-check-label uif-text-sm" for="missing_owner">Only workspaces missing an owner</label>
                     </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="1" id="missing_slug" name="missing_slug" <?php echo !empty($filters['missing_slug']) ? 'checked' : ''; ?>>
-                        <label class="form-check-label small" for="missing_slug">Only workspaces missing a slug</label>
+                    <div class="rad-form-check">
+                        <input class="rad-form-check-input" type="checkbox" value="1" id="missing_slug" name="missing_slug" <?php echo !empty($filters['missing_slug']) ? 'checked' : ''; ?>>
+                        <label class="rad-form-check-label uif-text-sm" for="missing_slug">Only workspaces missing a slug</label>
                     </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="1" id="no_members" name="no_members" <?php echo !empty($filters['no_members']) ? 'checked' : ''; ?>>
-                        <label class="form-check-label small" for="no_members">Only workspaces with no members</label>
+                    <div class="rad-form-check">
+                        <input class="rad-form-check-input" type="checkbox" value="1" id="no_members" name="no_members" <?php echo !empty($filters['no_members']) ? 'checked' : ''; ?>>
+                        <label class="rad-form-check-label uif-text-sm" for="no_members">Only workspaces with no members</label>
                     </div>
                 </div>
             </div>
@@ -192,16 +192,16 @@ $sortOptions = [
 </div>
 
 <?php if ($count > 0) { ?>
-    <div class="row g-3">
+    <div class="uif-form-grid-12 rad-grid rad-g-3">
         <?php foreach ($workspaces as $workspace) {
             $status = (int)($workspace['livestatus'] ?? 1);
             $statusMap = [
-                1 => ['label' => 'Active', 'class' => 'text-bg-success'],
-                2 => ['label' => 'Archived', 'class' => 'text-bg-secondary'],
-                3 => ['label' => 'Suspended', 'class' => 'text-bg-warning'],
-                0 => ['label' => 'Inactive', 'class' => 'text-bg-light'],
+                1 => ['label' => 'Active', 'class' => 'rad-text-bg-success'],
+                2 => ['label' => 'Archived', 'class' => 'rad-text-bg-secondary'],
+                3 => ['label' => 'Suspended', 'class' => 'rad-text-bg-warning'],
+                0 => ['label' => 'Inactive', 'class' => 'rad-text-bg-light'],
             ];
-            $badge = $statusMap[$status] ?? ['label' => 'Unknown', 'class' => 'text-bg-light'];
+            $badge = $statusMap[$status] ?? ['label' => 'Unknown', 'class' => 'rad-text-bg-light'];
             $memberCount = (int)($workspace['member_count'] ?? 0);
             $bindingCount = (int)($workspace['binding_count'] ?? 0);
             $missingOwner = empty($workspace['s_owner_entity_id']);
@@ -220,111 +220,111 @@ $sortOptions = [
                 $ownerLabel .= ' (@' . $workspace['owner_identity'] . ')';
             }
         ?>
-            <div class="col-12 col-xl-6">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="card-body d-flex flex-column gap-3">
-                        <div class="d-flex justify-content-between align-items-start gap-3">
-                            <div class="flex-grow-1">
-                                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                                    <span class="badge <?php echo htmlspecialchars($badge['class']); ?>"><?php echo htmlspecialchars($badge['label']); ?></span>
+            <div class="uif-col-12 rad-col-xl-6">
+                <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+                    <div class="uif-card-body uif-flex uif-flex-col uif-gap-3">
+                        <div class="uif-flex uif-justify-between uif-items-start uif-gap-3">
+                            <div class="rad-flex-grow-1">
+                                <div class="uif-flex uif-flex-wrap uif-items-center uif-gap-2 uif-mb-2">
+                                    <span class="uif-badge <?php echo htmlspecialchars($badge['class']); ?>"><?php echo htmlspecialchars($badge['label']); ?></span>
                                     <?php if ($issueCount > 0) { ?>
-                                        <span class="badge rounded-pill text-bg-dark"><?php echo number_format($issueCount); ?> issue<?php echo $issueCount === 1 ? '' : 's'; ?></span>
+                                        <span class="uif-badge rad-rounded-pill rad-text-bg-dark"><?php echo number_format($issueCount); ?> issue<?php echo $issueCount === 1 ? '' : 's'; ?></span>
                                     <?php } else { ?>
-                                        <span class="badge rounded-pill text-bg-success">Healthy</span>
+                                        <span class="uif-badge rad-rounded-pill rad-text-bg-success">Healthy</span>
                                     <?php } ?>
                                 </div>
-                                <h4 class="h5 mb-1"><?php echo htmlspecialchars($workspace['s_name'] ?? 'Workspace'); ?></h4>
+                                <h4 class="rad-h5 uif-mb-1"><?php echo htmlspecialchars($workspace['s_name'] ?? 'Workspace'); ?></h4>
                                 <?php if (!empty($workspace['s_description'])) { ?>
-                                    <p class="text-muted mb-2"><?php echo htmlspecialchars($workspace['s_description']); ?></p>
+                                    <p class="uif-text-muted uif-mb-2"><?php echo htmlspecialchars($workspace['s_description']); ?></p>
                                 <?php } ?>
-                                <div class="small text-muted d-flex flex-wrap gap-3">
+                                <div class="uif-text-sm uif-text-muted uif-flex uif-flex-wrap uif-gap-3">
                                     <span>UID: <?php echo htmlspecialchars($workspace['uid']); ?></span>
                                     <span>Slug: <?php echo htmlspecialchars($workspace['s_slug'] ?? '—'); ?></span>
                                     <span>Owner: <?php echo htmlspecialchars($ownerLabel); ?></span>
                                 </div>
                             </div>
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="rad-menu" data-uif="dropdown">
+                                <button class="uif-btn uif-btn-sm uif-btn-outline-neutral rad-menu-trigger" type="button" data-uif-role="trigger" aria-expanded="false">
                                     More
                                 </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/viewone/' . urlencode($workspace['uid'])); ?>">Overview</a></li>
-                                    <li><a class="dropdown-item" href="<?php echo htmlspecialchars($radAdminUrl . '/membership/view?space_id=' . (int)$workspace['id']); ?>">Memberships</a></li>
-                                    <li><a class="dropdown-item" href="<?php echo htmlspecialchars($radAdminUrl . '/permissionbindings/view?space_id=' . (int)$workspace['id']); ?>">Permissions</a></li>
+                                <ul class="uif-menu-surface rad-menu-end" data-uif-role="panel" hidden>
+                                    <li><a class="uif-menu-item" data-uif-role="item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/viewone/' . urlencode($workspace['uid'])); ?>">Overview</a></li>
+                                    <li><a class="uif-menu-item" data-uif-role="item" href="<?php echo htmlspecialchars($radAdminUrl . '/membership/view?space_id=' . (int)$workspace['id']); ?>">Memberships</a></li>
+                                    <li><a class="uif-menu-item" data-uif-role="item" href="<?php echo htmlspecialchars($radAdminUrl . '/permissionbindings/view?space_id=' . (int)$workspace['id']); ?>">Permissions</a></li>
                                     <?php if ($canManage) { ?>
-                                        <li><hr class="dropdown-divider"></li>
-                                        <li><a class="dropdown-item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/edit/' . urlencode($workspace['uid'])); ?>">Edit workspace</a></li>
-                                        <li><a class="dropdown-item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/setowner/' . urlencode($workspace['uid'])); ?>">Set owner</a></li>
-                                        <li><a class="dropdown-item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/adduser/' . urlencode($workspace['uid'])); ?>">Add member</a></li>
+                                        <li><hr class="uif-menu-separator"></li>
+                                        <li><a class="uif-menu-item" data-uif-role="item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/edit/' . urlencode($workspace['uid'])); ?>">Edit workspace</a></li>
+                                        <li><a class="uif-menu-item" data-uif-role="item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/setowner/' . urlencode($workspace['uid'])); ?>">Set owner</a></li>
+                                        <li><a class="uif-menu-item" data-uif-role="item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/adduser/' . urlencode($workspace['uid'])); ?>">Add member</a></li>
                                         <?php if ($status !== 1) { ?>
-                                            <li><a class="dropdown-item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/activate/' . urlencode($workspace['uid'])); ?>" onclick="return confirm('Activate this workspace?');">Activate</a></li>
+                                            <li><a class="uif-menu-item" data-uif-role="item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/activate/' . urlencode($workspace['uid'])); ?>" onclick="return confirm('Activate this workspace?');">Activate</a></li>
                                         <?php } ?>
                                         <?php if ($status === 1) { ?>
-                                            <li><a class="dropdown-item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/suspend/' . urlencode($workspace['uid'])); ?>" onclick="return confirm('Suspend this workspace?');">Suspend</a></li>
+                                            <li><a class="uif-menu-item" data-uif-role="item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/suspend/' . urlencode($workspace['uid'])); ?>" onclick="return confirm('Suspend this workspace?');">Suspend</a></li>
                                         <?php } ?>
-                                        <li><a class="dropdown-item text-danger" href="<?php echo htmlspecialchars($radAdminUrl . '/space/archive/' . urlencode($workspace['uid'])); ?>" onclick="return confirm('Archive this workspace?');">Archive</a></li>
+                                        <li><a class="uif-menu-item uif-text-danger" data-uif-role="item" href="<?php echo htmlspecialchars($radAdminUrl . '/space/archive/' . urlencode($workspace['uid'])); ?>" onclick="return confirm('Archive this workspace?');">Archive</a></li>
                                     <?php } ?>
                                 </ul>
                             </div>
                         </div>
 
-                        <div class="row g-3">
-                            <div class="col-4">
-                                <div class="border rounded-3 p-3 h-100">
-                                    <div class="text-uppercase small text-muted mb-1">Members</div>
-                                    <div class="fs-3 fw-semibold"><?php echo number_format($memberCount); ?></div>
-                                    <div class="small text-muted">Assigned memberships</div>
+                        <div class="uif-form-grid-12 rad-grid rad-g-3">
+                            <div class="uif-col-4">
+                                <div class="uif-border uif-rounded-lg uif-p-3 rad-h-full">
+                                    <div class="rad-text-uppercase uif-text-sm uif-text-muted uif-mb-1">Members</div>
+                                    <div class="rad-fs-3 rad-fw-semibold"><?php echo number_format($memberCount); ?></div>
+                                    <div class="uif-text-sm uif-text-muted">Assigned memberships</div>
                                 </div>
                             </div>
-                            <div class="col-4">
-                                <div class="border rounded-3 p-3 h-100">
-                                    <div class="text-uppercase small text-muted mb-1">Bindings</div>
-                                    <div class="fs-3 fw-semibold"><?php echo number_format($bindingCount); ?></div>
-                                    <div class="small text-muted">Permission records</div>
+                            <div class="uif-col-4">
+                                <div class="uif-border uif-rounded-lg uif-p-3 rad-h-full">
+                                    <div class="rad-text-uppercase uif-text-sm uif-text-muted uif-mb-1">Bindings</div>
+                                    <div class="rad-fs-3 rad-fw-semibold"><?php echo number_format($bindingCount); ?></div>
+                                    <div class="uif-text-sm uif-text-muted">Permission records</div>
                                 </div>
                             </div>
-                            <div class="col-4">
-                                <div class="border rounded-3 p-3 h-100">
-                                    <div class="text-uppercase small text-muted mb-1">Updated</div>
-                                    <div class="fw-semibold small"><?php echo htmlspecialchars($updatedLabel); ?></div>
-                                    <div class="small text-muted">Created <?php echo htmlspecialchars($createdLabel); ?></div>
+                            <div class="uif-col-4">
+                                <div class="uif-border uif-rounded-lg uif-p-3 rad-h-full">
+                                    <div class="rad-text-uppercase uif-text-sm uif-text-muted uif-mb-1">Updated</div>
+                                    <div class="rad-fw-semibold uif-text-sm"><?php echo htmlspecialchars($updatedLabel); ?></div>
+                                    <div class="uif-text-sm uif-text-muted">Created <?php echo htmlspecialchars($createdLabel); ?></div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="d-flex flex-wrap gap-2">
+                        <div class="uif-flex uif-flex-wrap uif-gap-2">
                             <?php if ($missingOwner) { ?>
-                                <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/setowner/' . urlencode($workspace['uid'])); ?>" class="badge rounded-pill text-bg-warning text-decoration-none">Missing owner</a>
+                                <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/setowner/' . urlencode($workspace['uid'])); ?>" class="uif-badge rad-rounded-pill rad-text-bg-warning rad-text-decoration-none">Missing owner</a>
                             <?php } ?>
                             <?php if ($missingSlug) { ?>
-                                <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/edit/' . urlencode($workspace['uid'])); ?>" class="badge rounded-pill text-bg-warning text-decoration-none">Missing slug</a>
+                                <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/edit/' . urlencode($workspace['uid'])); ?>" class="uif-badge rad-rounded-pill rad-text-bg-warning rad-text-decoration-none">Missing slug</a>
                             <?php } ?>
                             <?php if ($noMembers) { ?>
-                                <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/adduser/' . urlencode($workspace['uid'])); ?>" class="badge rounded-pill text-bg-light text-decoration-none">No members</a>
+                                <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/adduser/' . urlencode($workspace['uid'])); ?>" class="uif-badge rad-rounded-pill rad-text-bg-light rad-text-decoration-none">No members</a>
                             <?php } ?>
                             <?php if ($status === 2) { ?>
-                                <span class="badge rounded-pill text-bg-secondary">Archived workspace</span>
+                                <span class="uif-badge rad-rounded-pill rad-text-bg-secondary">Archived workspace</span>
                             <?php } elseif ($status === 3) { ?>
-                                <span class="badge rounded-pill text-bg-warning">Suspended workspace</span>
+                                <span class="uif-badge rad-rounded-pill rad-text-bg-warning">Suspended workspace</span>
                             <?php } elseif ($status === 0) { ?>
-                                <span class="badge rounded-pill text-bg-light">Inactive workspace</span>
+                                <span class="uif-badge rad-rounded-pill rad-text-bg-light">Inactive workspace</span>
                             <?php } ?>
                         </div>
 
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-1">
-                            <div class="small text-muted">
-                                <i class="bi bi-clock-history me-1"></i>Last member activity: <?php echo htmlspecialchars($lastActivityLabel); ?>
+                        <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-2 rad-pt-1">
+                            <div class="uif-text-sm uif-text-muted">
+                                <span class="rad-me-1" data-uif-icon="history" aria-hidden="true"></span>Last member activity: <?php echo htmlspecialchars($lastActivityLabel); ?>
                             </div>
-                            <div class="d-flex flex-wrap gap-2">
-                                <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/viewone/' . urlencode($workspace['uid'])); ?>" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-eye me-1"></i>Overview
+                            <div class="uif-flex uif-flex-wrap uif-gap-2">
+                                <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/viewone/' . urlencode($workspace['uid'])); ?>" class="uif-btn rad-btn-primary uif-btn-sm">
+                                    <span class="rad-me-1" data-uif-icon="eye" aria-hidden="true"></span>Overview
                                 </a>
-                                <a href="<?php echo htmlspecialchars($radAdminUrl . '/membership/view?space_id=' . (int)$workspace['id']); ?>" class="btn btn-outline-secondary btn-sm">
-                                    <i class="bi bi-people me-1"></i>Memberships
+                                <a href="<?php echo htmlspecialchars($radAdminUrl . '/membership/view?space_id=' . (int)$workspace['id']); ?>" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                                    <span class="rad-me-1" data-uif-icon="users" aria-hidden="true"></span>Memberships
                                 </a>
                                 <?php if ($canManage) { ?>
-                                    <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/edit/' . urlencode($workspace['uid'])); ?>" class="btn btn-outline-secondary btn-sm">
-                                        <i class="bi bi-pencil-square me-1"></i>Edit
+                                    <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/edit/' . urlencode($workspace['uid'])); ?>" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                                        <span class="rad-me-1" data-uif-icon="edit" aria-hidden="true"></span>Edit
                                     </a>
                                 <?php } ?>
                             </div>
@@ -335,19 +335,19 @@ $sortOptions = [
         <?php } ?>
     </div>
 <?php } else { ?>
-    <div class="card border-0 shadow-sm">
-        <div class="card-body text-center py-5">
-            <i class="bi bi-buildings text-muted" style="font-size:4.5rem;"></i>
+    <div class="uif-card rad-border-0 uif-shadow-sm">
+        <div class="uif-card-body uif-text-center rad-py-5">
+            <span class="uif-text-muted" data-uif-icon="building" style="font-size:4.5rem;" aria-hidden="true"></span>
             <?php if ($hasFilters) { ?>
-                <h2 class="h4 mt-3">No workspaces match these filters</h2>
-                <p class="text-muted">Adjust the search, status, or issue filters to broaden the result set.</p>
-                <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/view'); ?>" class="btn btn-outline-secondary">Clear filters</a>
+                <h2 class="rad-h4 uif-mt-3">No workspaces match these filters</h2>
+                <p class="uif-text-muted">Adjust the search, status, or issue filters to broaden the result set.</p>
+                <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/view'); ?>" class="uif-btn uif-btn-outline-neutral">Clear filters</a>
             <?php } else { ?>
-                <h2 class="h4 mt-3">No workspaces yet</h2>
-                <p class="text-muted">Create the first workspace to start assigning members, permissions, and microservicelets.</p>
+                <h2 class="rad-h4 uif-mt-3">No workspaces yet</h2>
+                <p class="uif-text-muted">Create the first workspace to start assigning members, permissions, and microservicelets.</p>
                 <?php if ($canManage) { ?>
-                    <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/add'); ?>" class="btn btn-primary">
-                        <i class="bi bi-plus-circle me-1"></i>Create Workspace
+                    <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/add'); ?>" class="uif-btn rad-btn-primary">
+                        <span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span>Create Workspace
                     </a>
                 <?php } ?>
             <?php } ?>
@@ -359,22 +359,22 @@ $sortOptions = [
     $windowStart = max(1, $page - 2);
     $windowEnd = min($pages, $page + 2);
 ?>
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
-        <div class="small text-muted">
+    <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-3 uif-mt-4">
+        <div class="uif-text-sm uif-text-muted">
             Page <?php echo number_format($page); ?> of <?php echo number_format($pages); ?>
         </div>
         <nav aria-label="Workspace pagination">
-            <ul class="pagination pagination-sm mb-0">
-                <li class="page-item <?php echo $page <= 1 ? 'disabled' : ''; ?>">
-                    <a class="page-link" href="<?php echo htmlspecialchars($buildUrl(['page' => max(1, $page - 1)])); ?>">Prev</a>
+            <ul class="uif-pagination rad-pagination-sm rad-mb-0">
+                <li class="rad-page-item <?php echo $page <= 1 ? 'disabled' : ''; ?>">
+                    <a class="rad-page-link" href="<?php echo htmlspecialchars($buildUrl(['page' => max(1, $page - 1)])); ?>">Prev</a>
                 </li>
                 <?php for ($i = $windowStart; $i <= $windowEnd; $i++) { ?>
-                    <li class="page-item <?php echo $i === $page ? 'active' : ''; ?>">
-                        <a class="page-link" href="<?php echo htmlspecialchars($buildUrl(['page' => $i])); ?>"><?php echo number_format($i); ?></a>
+                    <li class="rad-page-item <?php echo $i === $page ? 'active' : ''; ?>">
+                        <a class="rad-page-link" href="<?php echo htmlspecialchars($buildUrl(['page' => $i])); ?>"><?php echo number_format($i); ?></a>
                     </li>
                 <?php } ?>
-                <li class="page-item <?php echo $page >= $pages ? 'disabled' : ''; ?>">
-                    <a class="page-link" href="<?php echo htmlspecialchars($buildUrl(['page' => min($pages, $page + 1)])); ?>">Next</a>
+                <li class="rad-page-item <?php echo $page >= $pages ? 'disabled' : ''; ?>">
+                    <a class="rad-page-link" href="<?php echo htmlspecialchars($buildUrl(['page' => min($pages, $page + 1)])); ?>">Next</a>
                 </li>
             </ul>
         </nav>

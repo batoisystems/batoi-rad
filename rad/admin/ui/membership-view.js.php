@@ -29,17 +29,17 @@
             const targetId = this.dataset.target;
             const msSelect = document.getElementById(targetId);
             const roleSelect = this.closest('form')?.querySelector('.role-selector');
-            const msWrapper = msSelect?.closest('.col-6') || msSelect?.closest('.col-md-6') || msSelect?.parentElement;
+            const msWrapper = msSelect?.closest('.uif-col-6') || msSelect?.closest('.rad-col-md-6') || msSelect?.parentElement;
             if (this.value === 'ms') {
-                msSelect?.classList.remove('d-none');
+                msSelect?.classList.remove('uif-hidden');
                 if (msWrapper) {
-                    msWrapper.classList.remove('d-none');
+                    msWrapper.classList.remove('uif-hidden');
                 }
                 filterMsOptions(msSelect, msSelect?.dataset.spaceId || '');
             } else {
-                msSelect?.classList.add('d-none');
+                msSelect?.classList.add('uif-hidden');
                 if (msWrapper) {
-                    msWrapper.classList.add('d-none');
+                    msWrapper.classList.add('uif-hidden');
                 }
                 if (msSelect) {
                     msSelect.selectedIndex = 0;
@@ -86,7 +86,7 @@
         const isRole = bulkAction?.value === 'set_role';
         [bulkRole, bulkScope, bulkMs, bulkFrom, bulkTo].forEach(el => {
             if (!el) return;
-            el.classList.toggle('d-none', !isRole);
+            el.classList.toggle('uif-hidden', !isRole);
         });
         if (bulkRole) {
             bulkRole.required = isRole;
@@ -95,9 +95,9 @@
             const scope = bulkScope?.value || 'workspace';
             filterRoleOptions(bulkRole, scope);
             if (scope === 'ms') {
-                bulkMs?.classList.remove('d-none');
+                bulkMs?.classList.remove('uif-hidden');
             } else {
-                bulkMs?.classList.add('d-none');
+                bulkMs?.classList.add('uif-hidden');
                 if (bulkMs) bulkMs.selectedIndex = 0;
             }
         }
@@ -107,9 +107,9 @@
     bulkScope?.addEventListener('change', () => {
         filterRoleOptions(bulkRole, bulkScope.value);
         if (bulkScope.value === 'ms') {
-            bulkMs?.classList.remove('d-none');
+            bulkMs?.classList.remove('uif-hidden');
         } else {
-            bulkMs?.classList.add('d-none');
+            bulkMs?.classList.add('uif-hidden');
             if (bulkMs) bulkMs.selectedIndex = 0;
         }
     });
@@ -158,7 +158,7 @@
     const clearInviteResults = () => {
         if (!inviteResults) return;
         inviteResults.innerHTML = '';
-        inviteResults.classList.add('d-none');
+        inviteResults.classList.add('uif-hidden');
     };
 
     const setInviteSelection = (id, label) => {
@@ -178,13 +178,13 @@
         items.forEach(item => {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'list-group-item list-group-item-action d-flex justify-content-between align-items-center';
+            btn.className = 'rad-list-group-item rad-list-group-item-action uif-flex uif-justify-between uif-items-center';
             const label = `${item.s_name || 'User'} (@${item.s_identity || ''}) — #${item.id}`;
             btn.textContent = label;
             btn.addEventListener('click', () => setInviteSelection(item.id, label));
             inviteResults.appendChild(btn);
         });
-        inviteResults.classList.remove('d-none');
+        inviteResults.classList.remove('uif-hidden');
     };
 
     const searchInviteEntities = async (term) => {
@@ -211,7 +211,7 @@
     const clearAddMemberResults = () => {
         if (!addMemberResults) return;
         addMemberResults.innerHTML = '';
-        addMemberResults.classList.add('d-none');
+        addMemberResults.classList.add('uif-hidden');
     };
 
     const renderAddMemberResults = (items) => {
@@ -224,7 +224,7 @@
         items.forEach(item => {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'list-group-item list-group-item-action d-flex justify-content-between align-items-center';
+            btn.className = 'rad-list-group-item rad-list-group-item-action uif-flex uif-justify-between uif-items-center';
             const label = `${item.s_name || 'User'} (@${item.s_identity || ''}) — #${item.id}`;
             btn.textContent = label;
             btn.addEventListener('click', () => {
@@ -235,7 +235,7 @@
             });
             addMemberResults.appendChild(btn);
         });
-        addMemberResults.classList.remove('d-none');
+        addMemberResults.classList.remove('uif-hidden');
     };
 
     const searchAddMemberEntities = async (term) => {
@@ -264,14 +264,14 @@
         const spaceId = inviteSpaceSelect.value;
         const entityId = inviteEntityId?.value || inviteEntityInput?.value.trim();
         if (!/^\d+$/.test(entityId || '') || !spaceId) {
-            inviteWarning.classList.add('d-none');
+            inviteWarning.classList.add('uif-hidden');
             return;
         }
         const match = document.querySelector(`tr[data-entity-id="${entityId}"][data-space-id="${spaceId}"]`);
         if (match) {
-            inviteWarning.classList.remove('d-none');
+            inviteWarning.classList.remove('uif-hidden');
         } else {
-            inviteWarning.classList.add('d-none');
+            inviteWarning.classList.add('uif-hidden');
         }
     };
 
@@ -279,11 +279,11 @@
         if (!addMemberWarning) return;
         const entityId = addMemberEntityId?.value || addMemberInput?.value.trim();
         if (!/^\d+$/.test(entityId || '') || !addMemberSpaceId) {
-            addMemberWarning.classList.add('d-none');
+            addMemberWarning.classList.add('uif-hidden');
             return;
         }
         const match = document.querySelector(`tr[data-entity-id="${entityId}"][data-space-id="${addMemberSpaceId}"]`);
-        addMemberWarning.classList.toggle('d-none', !match);
+        addMemberWarning.classList.toggle('uif-hidden', !match);
     };
 
     inviteEntityInput?.addEventListener('input', () => {
@@ -326,19 +326,19 @@
     inviteScopeSelect?.addEventListener('change', function () {
         if (!inviteMsSelect || !inviteMsWrapper) return;
         if (this.value === 'ms') {
-            inviteMsWrapper.classList.remove('d-none');
+            inviteMsWrapper.classList.remove('uif-hidden');
             filterMsOptions(inviteMsSelect, inviteSpaceSelect?.value || '');
         } else {
-            inviteMsWrapper.classList.add('d-none');
+            inviteMsWrapper.classList.add('uif-hidden');
             inviteMsSelect.selectedIndex = 0;
         }
     });
 
     inviteCreateToggle?.addEventListener('change', function () {
         const isCreating = this.checked;
-        invitePicker?.classList.toggle('d-none', isCreating);
+        invitePicker?.classList.toggle('uif-hidden', isCreating);
         [inviteNewName, inviteNewIdentity, inviteNewEmail, inviteNewPassword].forEach(el => {
-            el?.classList.toggle('d-none', !isCreating);
+            el?.classList.toggle('uif-hidden', !isCreating);
         });
         const newNameInput = document.querySelector('[name="invite_new_name"]');
         const newIdentityInput = document.querySelector('[name="invite_new_identity"]');
@@ -388,26 +388,6 @@
             inviteAutoPass.dispatchEvent(new Event('change'));
         }
 
-        if (!inviteModal) return;
-
-        const moveInviteModalToBody = () => {
-            if (inviteModal.parentElement !== document.body) {
-                document.body.appendChild(inviteModal);
-            }
-        };
-
-        moveInviteModalToBody();
-        inviteModal.addEventListener('show.bs.modal', moveInviteModalToBody);
-        inviteModal.addEventListener('shown.bs.modal', () => {
-            document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-                backdrop.classList.add('invite-members-backdrop');
-            });
-        });
-        inviteModal.addEventListener('hidden.bs.modal', () => {
-            document.querySelectorAll('.modal-backdrop.invite-members-backdrop').forEach(backdrop => {
-                backdrop.classList.remove('invite-members-backdrop');
-            });
-        });
     });
 })();
 </script>

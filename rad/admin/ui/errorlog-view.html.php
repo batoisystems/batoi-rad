@@ -32,15 +32,15 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
 <style>
 .pagination-hidden { display: none !important; }
 .error-analytics canvas { pointer-events: none !important; }
-.error-analytics .card-body { position: relative; z-index: 0; }
-.error-analytics .btn-outline-danger:hover,
-.error-analytics .btn-outline-danger:focus {
+.error-analytics .uif-card-body { position: relative; z-index: 0; }
+.error-analytics .uif-btn-outline-danger:hover,
+.error-analytics .uif-btn-outline-danger:focus {
     color: #dc3545 !important;
     background-color: rgba(220,53,69,0.08) !important;
     border-color: #dc3545 !important;
 }
-.error-analytics .btn-danger:hover,
-.error-analytics .btn-danger:focus {
+.error-analytics .uif-btn-danger:hover,
+.error-analytics .uif-btn-danger:focus {
     background-color: #c82333;
     border-color: #bd2130;
 }
@@ -54,30 +54,30 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
 </style>
 
 <div class="error-analytics" style="position:relative;z-index:0;">
-<div class="card mb-4">
-    <div class="card-body">
-        <form class="row g-3 align-items-end">
-            <div class="col-md-4">
-                <label for="error-log-date" class="form-label">Select Date</label>
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <form class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
+            <div class="rad-col-md-4">
+                <label for="error-log-date" class="uif-label">Select Date</label>
                 <input type="date"
                        id="error-log-date"
-                       class="form-control"
+                       class="uif-input"
                        name="date"
                        value="<?php echo htmlspecialchars($selectedDate); ?>"
                        min="<?php echo htmlspecialchars($minDate); ?>"
                        max="<?php echo htmlspecialchars($maxDate); ?>">
             </div>
-            <div class="col-md-2">
-                <label class="form-label">Last N days</label>
-                <select class="form-select" name="range_days">
+            <div class="rad-col-md-2">
+                <label class="uif-label">Last N days</label>
+                <select class="uif-input" name="range_days">
                     <?php foreach ([1, 3, 7, 14, 30] as $opt) { ?>
                         <option value="<?php echo $opt; ?>" <?php echo $rangeDays === $opt ? 'selected' : ''; ?>><?php echo $opt; ?></option>
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-2">
-                <label class="form-label">Hour</label>
-                <select class="form-select" name="hour">
+            <div class="rad-col-md-2">
+                <label class="uif-label">Hour</label>
+                <select class="uif-input" name="hour">
                     <option value="">All</option>
                     <?php for ($h = 0; $h < 24; $h++) { ?>
                         <?php $label = sprintf('%02d:00', $h); ?>
@@ -85,41 +85,41 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-4">
-                <label class="form-label">Search</label>
-                <input type="text" name="q" class="form-control" placeholder="Message, file, request" value="<?php echo htmlspecialchars($searchQuery); ?>">
+            <div class="rad-col-md-4">
+                <label class="uif-label">Search</label>
+                <input type="text" name="q" class="uif-input" placeholder="Message, file, request" value="<?php echo htmlspecialchars($searchQuery); ?>">
             </div>
-            <div class="col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search me-1"></i>Load</button>
+            <div class="rad-col-md-2 uif-flex uif-gap-2">
+                <button type="submit" class="uif-btn rad-btn-primary uif-w-full"><span class="rad-me-1" data-uif-icon="search" aria-hidden="true"></span>Load</button>
                 <?php if ($hasFilters) { ?>
-                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/errorlog/view" class="btn btn-outline-secondary w-100">Reset</a>
+                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/errorlog/view" class="uif-btn uif-btn-outline-neutral uif-w-full">Reset</a>
                 <?php } ?>
             </div>
-            <div class="col-md-3 ms-auto text-end d-flex justify-content-end gap-2">
-                <a class="btn btn-outline-secondary" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/errorlog/exportcsv?<?php echo htmlspecialchars($exportQuery); ?>">
-                    <i class="bi bi-download"></i> Export CSV
+            <div class="rad-col-md-3 rad-ms-auto uif-text-right uif-flex rad-justify-content-end uif-gap-2">
+                <a class="uif-btn uif-btn-outline-neutral" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/errorlog/exportcsv?<?php echo htmlspecialchars($exportQuery); ?>">
+                    <span data-uif-icon="download" aria-hidden="true"></span> Export CSV
                 </a>
-                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#purgeLogsModal">
-                    <i class="bi bi-trash"></i> Purge Logs
+                <button type="button" class="uif-btn uif-btn-outline-danger" data-rad-open data-rad-target="#purgeLogsModal">
+                    <span data-uif-icon="trash" aria-hidden="true"></span> Purge Logs
                 </button>
             </div>
             <?php if (!empty($availableDates)) { ?>
-            <div class="col-12">
-                <div class="form-text mb-1">Dates with error logs</div>
-                <div class="d-flex flex-wrap gap-2">
+            <div class="uif-col-12">
+                <div class="rad-field-help uif-mb-1">Dates with error logs</div>
+                <div class="uif-flex uif-flex-wrap uif-gap-2">
                     <?php foreach ($highlightDates as $dateOption) { 
                         $isSelected = $dateOption === $selectedDate;
                         $formatted = \DateTime::createFromFormat('Y-m-d', $dateOption);
                         $label = $formatted ? $formatted->format('M j') : $dateOption;
                     ?>
                     <button type="button"
-                            class="btn btn-sm <?php echo $isSelected ? 'btn-primary text-white' : 'btn-outline-secondary'; ?> error-date-pill"
+                            class="uif-btn uif-btn-sm <?php echo $isSelected ? 'rad-btn-primary uif-text-white' : 'uif-btn-outline-neutral'; ?> error-date-pill"
                             data-date="<?php echo htmlspecialchars($dateOption); ?>">
                         <?php echo htmlspecialchars($label); ?>
                     </button>
                     <?php } ?>
                     <?php if (count($availableDates) > count($highlightDates)) { ?>
-                        <span class="text-muted small align-self-center">
+                        <span class="uif-text-muted uif-text-sm rad-align-self-center">
                             +<?php echo count($availableDates) - count($highlightDates); ?> more
                         </span>
                     <?php } ?>
@@ -131,24 +131,24 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
 </div>
 
 <?php if ($entryLimit > 0) { ?>
-<div class="text-muted small px-2 pb-2">
+<div class="uif-text-muted uif-text-sm uif-px-2 rad-pb-2">
     Showing the latest <?php echo number_format($entryLimit); ?> log entries to keep analytics responsive.
 </div>
 <?php } ?>
 
-<div class="modal fade" id="purgeLogsModal" tabindex="-1" aria-labelledby="purgeLogsModalLabel" aria-hidden="true" data-bs-backdrop="false">
-    <div class="modal-dialog">
-        <div class="modal-content">
+<dialog class="rad-dialog" id="purgeLogsModal" aria-labelledby="purgeLogsModalLabel">
+    <div class="rad-dialog-panel">
+        <div class="rad-dialog-content">
             <form method="post" action="<?php echo $this->runData['route']['rad_admin_url']; ?>/errorlog/purge">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="purgeLogsModalLabel">Purge Old Error Logs</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="rad-dialog-header">
+                    <h5 class="rad-dialog-title" id="purgeLogsModalLabel">Purge Old Error Logs</h5>
+                    <button type="button" class="rad-close" data-rad-close aria-label="Close"><span data-uif-icon="close" aria-hidden="true"></span></button>
                 </div>
-                <div class="modal-body">
-                    <p class="text-muted mb-3">Select a window to permanently delete logs older than the chosen period.</p>
-                    <div class="mb-3">
-                        <label for="purge-window" class="form-label">Remove logs older than</label>
-                        <select class="form-select" id="purge-window" name="purge_window" required>
+                <div class="uif-modal-body">
+                    <p class="uif-text-muted uif-mb-3">Select a window to permanently delete logs older than the chosen period.</p>
+                    <div class="uif-mb-3">
+                        <label for="purge-window" class="uif-label">Remove logs older than</label>
+                        <select class="uif-input" id="purge-window" name="purge_window" required>
                             <option value="">Select an option</option>
                             <option value="30">More than last 30 days</option>
                             <option value="60">More than last 60 days</option>
@@ -161,71 +161,71 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                             <option value="1825">More than last 5 years</option>
                             <option value="2190">More than last 6 years</option>
                         </select>
-                        <div class="invalid-feedback">Please choose a purge window.</div>
+                        <div class="rad-invalid-feedback">Please choose a purge window.</div>
                     </div>
-                    <div class="alert alert-warning mb-0" id="purge-warning">
+                    <div class="uif-alert uif-alert-warning rad-mb-0" id="purge-warning">
                         Select a window to see what will be removed.
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-danger" id="purge-confirm" disabled>
-                        <i class="bi bi-exclamation-triangle"></i> Confirm Purge
+                <div class="rad-dialog-footer">
+                    <button type="button" class="uif-btn uif-btn-outline-neutral" data-rad-close>Cancel</button>
+                    <button type="submit" class="uif-btn uif-btn-danger" id="purge-confirm" disabled>
+                        <span data-uif-icon="warning" aria-hidden="true"></span> Confirm Purge
                     </button>
                 </div>
             </form>
         </div>
     </div>
-</div>
+</dialog>
 
 <?php if (!empty($entries)) { ?>
-<div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-2">Logged Errors</div>
-                <div class="display-6 fw-semibold"><?php echo number_format($metrics['total']); ?></div>
-                <div class="text-muted small">Total exceptions on <?php echo htmlspecialchars($selectedDate); ?></div>
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
+    <div class="rad-col-md-4">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2">Logged Errors</div>
+                <div class="rad-display-6 rad-fw-semibold"><?php echo number_format($metrics['total']); ?></div>
+                <div class="uif-text-muted uif-text-sm">Total exceptions on <?php echo htmlspecialchars($selectedDate); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-2">Affected Files</div>
-                <div class="display-6 fw-semibold"><?php echo number_format($metrics['unique_files']); ?></div>
-                <div class="text-muted small">Unique PHP files involved</div>
+    <div class="rad-col-md-4">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2">Affected Files</div>
+                <div class="rad-display-6 rad-fw-semibold"><?php echo number_format($metrics['unique_files']); ?></div>
+                <div class="uif-text-muted uif-text-sm">Unique PHP files involved</div>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-2">Distinct Messages</div>
-                <div class="display-6 fw-semibold"><?php echo number_format($metrics['unique_messages']); ?></div>
-                <div class="text-muted small">Different error statements</div>
+    <div class="rad-col-md-4">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2">Distinct Messages</div>
+                <div class="rad-display-6 rad-fw-semibold"><?php echo number_format($metrics['unique_messages']); ?></div>
+                <div class="uif-text-muted uif-text-sm">Different error statements</div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row g-4 mb-4">
-    <div class="col-lg-8">
-        <div class="card h-100 shadow-sm border-0">
-            <div class="card-body">
-                <div class="d-flex justify-content-between mb-3">
-                    <h5 class="card-title mb-0">Hourly Error Trend</h5>
-                    <span class="badge bg-light text-dark">per hour</span>
+<div class="uif-form-grid-12 rad-grid rad-g-4 uif-mb-4">
+    <div class="rad-col-lg-8">
+        <div class="uif-card rad-h-full uif-shadow-sm rad-border-0">
+            <div class="uif-card-body">
+                <div class="uif-flex uif-justify-between uif-mb-3">
+                    <h5 class="uif-card-title rad-mb-0">Hourly Error Trend</h5>
+                    <span class="uif-badge uif-bg-surface rad-text-dark">per hour</span>
                 </div>
                 <canvas id="errorHourlyChart" height="180"></canvas>
             </div>
         </div>
     </div>
-    <div class="col-lg-4">
-        <div class="card h-100 shadow-sm border-0">
-            <div class="card-body">
-                <div class="d-flex justify-content-between mb-3">
-                    <h5 class="card-title mb-0">Severity Breakdown</h5>
+    <div class="rad-col-lg-4">
+        <div class="uif-card rad-h-full uif-shadow-sm rad-border-0">
+            <div class="uif-card-body">
+                <div class="uif-flex uif-justify-between uif-mb-3">
+                    <h5 class="uif-card-title rad-mb-0">Severity Breakdown</h5>
                 </div>
                 <canvas id="severityChart" height="180"></canvas>
             </div>
@@ -233,78 +233,78 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
     </div>
 </div>
 
-<div class="row g-4 mb-4">
-    <div class="col-lg-6">
-        <div class="card h-100 shadow-sm border-0">
-            <div class="card-body">
-                <h5 class="card-title mb-3">Files Triggering Most Errors</h5>
+<div class="uif-form-grid-12 rad-grid rad-g-4 uif-mb-4">
+    <div class="rad-col-lg-6">
+        <div class="uif-card rad-h-full uif-shadow-sm rad-border-0">
+            <div class="uif-card-body">
+                <h5 class="uif-card-title uif-mb-3">Files Triggering Most Errors</h5>
                 <?php if (!empty($topFiles)) { ?>
-                    <ul class="list-group list-group-flush">
+                    <ul class="rad-list-group rad-list-group-flush">
                         <?php foreach ($topFiles as $file) { ?>
-                            <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <span class="text-truncate" style="max-width: 75%;" title="<?php echo htmlspecialchars($file['file']); ?>">
+                            <li class="rad-list-group-item uif-flex uif-justify-between uif-items-center">
+                                <span class="rad-text-truncate" style="max-width: 75%;" title="<?php echo htmlspecialchars($file['file']); ?>">
                                     <?php echo htmlspecialchars($file['file']); ?>
                                 </span>
-                                <span class="badge bg-secondary"><?php echo $file['count']; ?></span>
+                                <span class="uif-badge rad-bg-secondary"><?php echo $file['count']; ?></span>
                             </li>
                         <?php } ?>
                     </ul>
                 <?php } else { ?>
-                    <p class="text-muted mb-0">No file data.</p>
+                    <p class="uif-text-muted rad-mb-0">No file data.</p>
                 <?php } ?>
             </div>
         </div>
     </div>
-    <div class="col-lg-6">
-        <div class="card h-100 shadow-sm border-0">
-            <div class="card-body">
-                <h5 class="card-title mb-3">Recurring Messages</h5>
+    <div class="rad-col-lg-6">
+        <div class="uif-card rad-h-full uif-shadow-sm rad-border-0">
+            <div class="uif-card-body">
+                <h5 class="uif-card-title uif-mb-3">Recurring Messages</h5>
                 <?php if (!empty($topMessages)) { ?>
-                    <ul class="list-group list-group-flush">
+                    <ul class="rad-list-group rad-list-group-flush">
                         <?php foreach ($topMessages as $message) { ?>
-                            <li class="list-group-item">
-                                <div class="d-flex justify-content-between">
-                                    <span class="text-truncate me-3" style="max-width: 80%;" title="<?php echo htmlspecialchars($message['message']); ?>">
+                            <li class="rad-list-group-item">
+                                <div class="uif-flex uif-justify-between">
+                                    <span class="rad-text-truncate rad-me-3" style="max-width: 80%;" title="<?php echo htmlspecialchars($message['message']); ?>">
                                         <?php echo htmlspecialchars($message['message']); ?>
                                     </span>
-                                    <span class="badge bg-secondary"><?php echo $message['count']; ?></span>
+                                    <span class="uif-badge rad-bg-secondary"><?php echo $message['count']; ?></span>
                                 </div>
                             </li>
                         <?php } ?>
                     </ul>
                 <?php } else { ?>
-                    <p class="text-muted mb-0">No repeating messages.</p>
+                    <p class="uif-text-muted rad-mb-0">No repeating messages.</p>
                 <?php } ?>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card shadow-sm border-0">
-    <div class="card-body">
-        <div class="d-flex justify-content-between flex-wrap align-items-center mb-3">
-            <h5 class="card-title mb-2">Log Entries</h5>
-            <div class="d-flex gap-2 mb-2">
-                <input type="search" id="error-search" class="form-control" placeholder="Search errors…">
-                <select id="error-page-size" class="form-select" style="width: 120px;" data-pref="<?php echo $perPagePref; ?>">
+<div class="uif-card uif-shadow-sm rad-border-0">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-justify-between uif-flex-wrap uif-items-center uif-mb-3">
+            <h5 class="uif-card-title uif-mb-2">Log Entries</h5>
+            <div class="uif-flex uif-gap-2 uif-mb-2">
+                <input type="search" id="error-search" class="uif-input" placeholder="Search errors…">
+                <select id="error-page-size" class="uif-input" style="width: 120px;" data-pref="<?php echo $perPagePref; ?>">
                     <?php foreach ([25, 50, 100, 200] as $size) { ?>
                         <option value="<?php echo $size; ?>" <?php echo $perPagePref === $size ? 'selected' : ''; ?>><?php echo $size; ?> / page</option>
                     <?php } ?>
                 </select>
             </div>
         </div>
-        <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle" id="error-log-table">
-                <thead class="table-light">
+        <div class="uif-table-scroll">
+            <table class="uif-table rad-table-striped rad-table-hover rad-align-middle" id="error-log-table">
+                <thead class="rad-table-head">
                     <tr>
-                        <th class="small">Timestamp</th>
-                        <th class="small">Type</th>
-                        <th class="small text-center">Response</th>
-                        <th class="small">File</th>
-                        <th class="small text-end">Line</th>
-                        <th class="small">Message</th>
-                        <th class="small">Request</th>
-                        <th class="small text-end">Actions</th>
+                        <th class="uif-text-sm">Timestamp</th>
+                        <th class="uif-text-sm">Type</th>
+                        <th class="uif-text-sm uif-text-center">Response</th>
+                        <th class="uif-text-sm">File</th>
+                        <th class="uif-text-sm uif-text-right">Line</th>
+                        <th class="uif-text-sm">Message</th>
+                        <th class="uif-text-sm">Request</th>
+                        <th class="uif-text-sm uif-text-right">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -313,61 +313,61 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                         $entryJson = htmlspecialchars(json_encode($entry, JSON_UNESCAPED_SLASHES), ENT_QUOTES, 'UTF-8');
                     ?>
                         <tr class="log-row" data-detail="<?php echo $detailId; ?>" data-entry="<?php echo $entryJson; ?>">
-                            <td class="small"><?php echo htmlspecialchars($entry['timestamp']); ?></td>
-                            <td class="small"><span class="badge bg-dark-subtle text-uppercase"><?php echo htmlspecialchars($entry['error_type']); ?></span></td>
-                            <td class="small text-center">
+                            <td class="uif-text-sm"><?php echo htmlspecialchars($entry['timestamp']); ?></td>
+                            <td class="uif-text-sm"><span class="uif-badge rad-bg-dark-subtle rad-text-uppercase"><?php echo htmlspecialchars($entry['error_type']); ?></span></td>
+                            <td class="uif-text-sm uif-text-center">
                                 <?php
                                     $status = $entry['status_code'] ?? $entry['response_code'] ?? $entry['error_code'] ?? null;
                                     if ($status) {
-                                        $badgeClass = 'bg-secondary';
+                                        $badgeClass = 'rad-bg-secondary';
                                         if ($status >= 500) {
-                                            $badgeClass = 'bg-danger';
+                                            $badgeClass = 'rad-bg-danger';
                                         } elseif ($status >= 400) {
                                             $badgeClass = 'bg-warning text-dark';
                                         } elseif ($status >= 300) {
                                             $badgeClass = 'bg-info text-dark';
                                         } elseif ($status >= 200) {
-                                            $badgeClass = 'bg-success';
+                                            $badgeClass = 'rad-bg-success';
                                         }
-                                        echo '<span class="badge '.$badgeClass.'">'.htmlspecialchars($status).'</span>';
+                                        echo '<span class="uif-badge '.$badgeClass.'">'.htmlspecialchars($status).'</span>';
                                     } else {
-                                        echo '<span class="text-muted">—</span>';
+                                        echo '<span class="uif-text-muted">—</span>';
                                     }
                                 ?>
                             </td>
-                            <td class="small text-truncate" style="max-width: 220px;" title="<?php echo htmlspecialchars($entry['file_path']); ?>">
+                            <td class="uif-text-sm rad-text-truncate" style="max-width: 220px;" title="<?php echo htmlspecialchars($entry['file_path']); ?>">
                                 <?php echo htmlspecialchars($entry['file_path']); ?>
                             </td>
-                            <td class="small text-end"><?php echo htmlspecialchars($entry['line_number'] ?? '-'); ?></td>
-                            <td class="small text-truncate" style="max-width: 260px;" title="<?php echo htmlspecialchars($entry['message']); ?>">
+                            <td class="uif-text-sm uif-text-right"><?php echo htmlspecialchars($entry['line_number'] ?? '-'); ?></td>
+                            <td class="uif-text-sm rad-text-truncate" style="max-width: 260px;" title="<?php echo htmlspecialchars($entry['message']); ?>">
                                 <?php echo htmlspecialchars(mb_strimwidth($entry['message'], 0, 120, '…')); ?>
                             </td>
-                            <td class="small text-truncate" style="max-width: 220px;">
+                            <td class="uif-text-sm rad-text-truncate" style="max-width: 220px;">
                                 <?php if (!empty($entry['request_method'])) { ?>
-                                    <span class="badge bg-light text-dark border me-1 text-uppercase"><?php echo htmlspecialchars($entry['request_method']); ?></span>
+                                    <span class="uif-badge uif-bg-surface rad-text-dark uif-border rad-me-1 rad-text-uppercase"><?php echo htmlspecialchars($entry['request_method']); ?></span>
                                 <?php } ?>
                                 <?php echo htmlspecialchars($entry['request_uri'] ?? '-'); ?>
                             </td>
-                            <td class="small text-end">
-                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#<?php echo $detailId; ?>" aria-expanded="false" aria-controls="<?php echo $detailId; ?>">
+                            <td class="uif-text-sm uif-text-right">
+                                <button class="uif-btn uif-btn-sm uif-btn-outline-neutral" data-rad-toggle="disclosure" data-rad-target="#<?php echo $detailId; ?>" aria-expanded="false" aria-controls="<?php echo $detailId; ?>">
                                     Details
                                 </button>
                             </td>
                         </tr>
-                        <tr class="collapse bg-light detail-row" id="<?php echo $detailId; ?>">
+                        <tr class="rad-collapse uif-bg-surface detail-row" id="<?php echo $detailId; ?>" hidden>
                             <td colspan="7">
-                                <div class="d-flex flex-column gap-2">
+                                <div class="uif-flex uif-flex-col uif-gap-2">
                                     <div>
                                         <strong>Full Message:</strong>
-                                        <div class="text-break"><?php echo nl2br(htmlspecialchars($entry['message'])); ?></div>
+                                        <div class="rad-text-break"><?php echo nl2br(htmlspecialchars($entry['message'])); ?></div>
                                     </div>
-                                    <div class="small text-muted">
+                                    <div class="uif-text-sm uif-text-muted">
                                         <strong>File:</strong> <?php echo htmlspecialchars($entry['file_path'] ?? ''); ?>
                                         <?php if (!empty($entry['line_number'])) { ?>
                                             &middot; <strong>Line:</strong> <?php echo htmlspecialchars($entry['line_number']); ?>
                                         <?php } ?>
                                     </div>
-                                    <div class="d-flex flex-wrap gap-3 small text-muted">
+                                    <div class="uif-flex uif-flex-wrap uif-gap-3 uif-text-sm uif-text-muted">
                                         <?php if (!empty($entry['reference'])) { ?>
                                             <span><strong>Reference:</strong> <?php echo htmlspecialchars($entry['reference']); ?></span>
                                         <?php } ?>
@@ -390,17 +390,17 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                                             </span>
                                         <?php } ?>
                                     </div>
-                                    <div class="d-flex flex-wrap gap-2">
-                                        <button class="btn btn-outline-secondary btn-sm copy-error" data-entry="<?php echo $entryJson; ?>">
-                                            <i class="bi bi-clipboard"></i> Copy Details
+                                    <div class="uif-flex uif-flex-wrap uif-gap-2">
+                                        <button class="uif-btn uif-btn-outline-neutral uif-btn-sm copy-error" data-entry="<?php echo $entryJson; ?>">
+                                            <span data-uif-icon="clipboard" aria-hidden="true"></span> Copy Details
                                         </button>
 <?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
-                                        <button class="btn btn-outline-primary btn-sm ai-insight-btn" data-entry="<?php echo $entryJson; ?>">
-                                            <i class="bi bi-stars"></i> AI Fix Advice
+                                        <button class="uif-btn uif-btn-outline-primary uif-btn-sm ai-insight-btn" data-entry="<?php echo $entryJson; ?>">
+                                            <span data-uif-icon="spark" aria-hidden="true"></span> AI Fix Advice
                                         </button>
 <?php } ?>
                                     </div>
-                                    <div class="ai-response alert alert-secondary d-none mb-0"></div>
+                                    <div class="ai-response uif-alert rad-alert-secondary uif-hidden rad-mb-0"></div>
                                 </div>
                             </td>
                         </tr>
@@ -408,21 +408,21 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                 </tbody>
             </table>
         </div>
-        <div class="d-flex justify-content-between align-items-center mt-3" id="error-log-pagination">
-            <div class="small text-muted" id="error-log-count"></div>
-            <div class="btn-group" role="group" aria-label="Pagination controls">
-                <button class="btn btn-outline-secondary btn-sm" id="error-prev">Prev</button>
-                <button class="btn btn-outline-secondary btn-sm" id="error-next">Next</button>
+        <div class="uif-flex uif-justify-between uif-items-center uif-mt-3" id="error-log-pagination">
+            <div class="uif-text-sm uif-text-muted" id="error-log-count"></div>
+            <div class="rad-btn-group" role="group" aria-label="Pagination controls">
+                <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="error-prev">Prev</button>
+                <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="error-next">Next</button>
             </div>
         </div>
     </div>
 </div>
 
 <?php } else { ?>
-<div class="my-5 py-5 text-center">
+<div class="rad-my-5 rad-py-5 uif-text-center">
     <img src="<?php echo $this->runData['route']['rad_assets_url'];?>/img/no-error-log.svg" alt="No errors logged." height="200">
-    <h2 class="h4 mt-3 text-center">No error log for this date.</h2>
-    <p class="text-muted">Select another date that contains an error log.</p>
+    <h2 class="rad-h4 uif-mt-3 uif-text-center">No error log for this date.</h2>
+    <p class="uif-text-muted">Select another date that contains an error log.</p>
 </div>
 <?php } ?>
 </div>
@@ -545,7 +545,7 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
         const end = start + pageSize;
 
         summaryRows.forEach(row => {
-            row.classList.add('d-none');
+            row.classList.add('uif-hidden');
             const detail = detailMap.get(row);
             if (detail) {
                 detail.classList.add('pagination-hidden');
@@ -553,7 +553,7 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
             }
         });
         filteredRows.slice(start, end).forEach(row => {
-            row.classList.remove('d-none');
+            row.classList.remove('uif-hidden');
             const detail = detailMap.get(row);
             if (detail) {
                 detail.classList.remove('pagination-hidden');
@@ -617,7 +617,7 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
             ].filter(Boolean).join('\n');
             navigator.clipboard.writeText(text).then(() => {
                 btn.textContent = 'Copied!';
-                setTimeout(() => btn.innerHTML = '<i class="bi bi-clipboard"></i> Copy Details', 1200);
+                setTimeout(() => btn.innerHTML = '<span data-uif-icon="clipboard" aria-hidden="true"></span> Copy Details', 1200);
             }).catch(() => alert('Unable to copy to clipboard.'));
         });
     });
@@ -627,9 +627,9 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
             const data = JSON.parse(btn.dataset.entry || '{}');
             const container = btn.closest('.detail-row')?.querySelector('.ai-response');
             if (!container) { return; }
-            container.classList.remove('d-none', 'alert-success', 'alert-danger');
-            container.classList.add('alert-secondary');
-            container.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Generating advice…';
+            container.classList.remove('uif-hidden', 'uif-alert-success', 'uif-alert-danger');
+            container.classList.add('rad-alert-secondary');
+            container.innerHTML = '<span class="uif-spinner rad-spinner-sm rad-me-2"></span>Generating advice…';
 
             fetch(analyzeUrl, {
                 method: 'POST',
@@ -653,16 +653,16 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
             })
             .then(res => {
                 if (res && res.advice) {
-                    container.classList.remove('alert-secondary', 'alert-danger');
-                    container.classList.add('alert-success');
+                    container.classList.remove('rad-alert-secondary', 'uif-alert-danger');
+                    container.classList.add('uif-alert-success');
                     container.innerHTML = '<strong>AI Advice:</strong><br>' + renderMarkdown(res.advice);
                 } else {
                     throw new Error(res.error || 'Could not generate advice.');
                 }
             })
             .catch(err => {
-                container.classList.remove('alert-secondary');
-                container.classList.add('alert-danger');
+                container.classList.remove('rad-alert-secondary');
+                container.classList.add('uif-alert-danger');
                 container.textContent = err.message || 'Unable to reach AI service.';
             });
         });
@@ -684,21 +684,21 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
         });
 
         html = html
-            .replace(/^### (.+)$/gm, '<h6 class="mt-3">$1</h6>')
-            .replace(/^## (.+)$/gm, '<h5 class="mt-3">$1</h5>')
-            .replace(/^# (.+)$/gm, '<h4 class="mt-3">$1</h4>')
+            .replace(/^### (.+)$/gm, '<h6 class="uif-mt-3">$1</h6>')
+            .replace(/^## (.+)$/gm, '<h5 class="uif-mt-3">$1</h5>')
+            .replace(/^# (.+)$/gm, '<h4 class="uif-mt-3">$1</h4>')
             .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
             .replace(/`([^`]+)`/g, '<code>$1</code>')
             .replace(/^\s*-\s+(.+)$/gm, '<li>$1</li>');
 
-        html = html.replace(/(<li>[\s\S]*?<\/li>)/g, '<ul class="mb-2">$1</ul>');
+        html = html.replace(/(<li>[\s\S]*?<\/li>)/g, '<ul class="uif-mb-2">$1</ul>');
         html = html.replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>');
         html = '<p>' + html + '</p>';
 
         let idx = 0;
         html = html.replace(new RegExp(fenceToken, 'g'), () => {
             const code = fences[idx++] || '';
-            return '<pre class="bg-light border rounded p-2"><code>' + code + '</code></pre>';
+            return '<pre class="uif-bg-surface uif-border uif-rounded uif-p-2"><code>' + code + '</code></pre>';
         });
         return html;
     }

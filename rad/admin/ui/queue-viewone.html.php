@@ -7,50 +7,50 @@ $jobRoot = $this->runData['data']['job_root'] ?? '';
 $scriptName = $job['s_queue_script_name'] ?? '';
 ?>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-3">
         <div>
-            <h2 class="h5 mb-1">Queue Job — <?php echo htmlspecialchars($job['s_queue_title'] ?? $scriptName); ?></h2>
-            <p class="text-muted mb-0"><?php echo $isBuiltin ? 'Built-in system job (read-only).' : 'Custom queue job.'; ?></p>
+            <h2 class="rad-h5 uif-mb-1">Queue Job — <?php echo htmlspecialchars($job['s_queue_title'] ?? $scriptName); ?></h2>
+            <p class="uif-text-muted rad-mb-0"><?php echo $isBuiltin ? 'Built-in system job (read-only).' : 'Custom queue job.'; ?></p>
         </div>
-        <div class="d-flex flex-wrap gap-2">
-            <a href="<?php echo $radAdminUrl; ?>/queue/jobs" class="btn btn-outline-secondary btn-sm">Back to Jobs</a>
+        <div class="uif-flex uif-flex-wrap uif-gap-2">
+            <a href="<?php echo $radAdminUrl; ?>/queue/jobs" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Back to Jobs</a>
             <?php if (!empty($scriptName)) { ?>
-                <form method="post" action="<?php echo $radAdminUrl; ?>/queue/run" class="d-inline">
+                <form method="post" action="<?php echo $radAdminUrl; ?>/queue/run" class="rad-d-inline">
                     <input type="hidden" name="job" value="<?php echo htmlspecialchars($scriptName); ?>">
-                    <button type="submit" class="btn btn-outline-primary btn-sm">Run now</button>
+                    <button type="submit" class="uif-btn uif-btn-outline-primary uif-btn-sm">Run now</button>
                 </form>
             <?php } ?>
         </div>
     </div>
 </div>
 
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
-        <div class="row g-3">
-            <div class="col-md-4">
-                <div class="text-muted small">Script name</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($scriptName); ?></div>
+<div class="uif-card uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body">
+        <div class="uif-form-grid-12 rad-grid rad-g-3">
+            <div class="rad-col-md-4">
+                <div class="uif-text-muted uif-text-sm">Script name</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($scriptName); ?></div>
             </div>
-            <div class="col-md-4">
-                <div class="text-muted small">Frequency</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($job['s_execution_frequency'] ?? ''); ?></div>
+            <div class="rad-col-md-4">
+                <div class="uif-text-muted uif-text-sm">Frequency</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($job['s_execution_frequency'] ?? ''); ?></div>
             </div>
-            <div class="col-md-4">
-                <div class="text-muted small">Status</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($job['s_queue_status'] ?? '—'); ?></div>
+            <div class="rad-col-md-4">
+                <div class="uif-text-muted uif-text-sm">Status</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($job['s_queue_status'] ?? '—'); ?></div>
             </div>
-            <div class="col-md-4">
-                <div class="text-muted small">Last executed</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($job['s_last_executed'] ?? ''); ?></div>
+            <div class="rad-col-md-4">
+                <div class="uif-text-muted uif-text-sm">Last executed</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($job['s_last_executed'] ?? ''); ?></div>
             </div>
-            <div class="col-md-4">
-                <div class="text-muted small">Next execution</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($job['s_next_execution'] ?? ''); ?></div>
+            <div class="rad-col-md-4">
+                <div class="uif-text-muted uif-text-sm">Next execution</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($job['s_next_execution'] ?? ''); ?></div>
             </div>
-            <div class="col-md-4">
-                <div class="text-muted small">Script location</div>
-                <div class="fw-semibold">
+            <div class="rad-col-md-4">
+                <div class="uif-text-muted uif-text-sm">Script location</div>
+                <div class="rad-fw-semibold">
                     <?php if ($isBuiltin) { ?>
                         Managed in core
                     <?php } else { ?>
@@ -63,18 +63,18 @@ $scriptName = $job['s_queue_script_name'] ?? '';
             </div>
         </div>
         <?php if ($isBuiltin) { ?>
-            <div class="alert alert-info mt-3 mb-0">
+            <div class="uif-alert uif-alert-info uif-mt-3 rad-mb-0">
                 Built-in jobs are managed in core code and are not versioned here.
             </div>
         <?php } ?>
     </div>
 </div>
 
-<div class="card shadow-sm">
-    <div class="card-header bg-white">
-        <h3 class="h6 mb-0">Job code preview</h3>
+<div class="uif-card uif-shadow-sm">
+    <div class="rad-card-header uif-bg-elevated">
+        <h3 class="rad-h6 rad-mb-0">Job code preview</h3>
     </div>
-    <div class="card-body">
-        <pre class="bg-light border rounded p-3 mb-0"><code><?php echo htmlspecialchars($code); ?></code></pre>
+    <div class="uif-card-body">
+        <pre class="uif-bg-surface uif-border uif-rounded uif-p-3 rad-mb-0"><code><?php echo htmlspecialchars($code); ?></code></pre>
     </div>
 </div>

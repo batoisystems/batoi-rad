@@ -8,41 +8,41 @@ $totalEntries = (int)($summary['total_entries'] ?? 0);
 $totalSize = $summary['total_size_label'] ?? '0 B';
 ?>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body uif-flex uif-flex-wrap uif-items-center uif-justify-between uif-gap-3">
         <div>
-            <h2 class="h5 mb-1">Cache Overview</h2>
-            <p class="text-muted mb-0">File cache for route/content payloads.</p>
+            <h2 class="rad-h5 uif-mb-1">Cache Overview</h2>
+            <p class="uif-text-muted rad-mb-0">File cache for route/content payloads.</p>
         </div>
-        <div class="text-end">
-            <div class="text-muted small">Base directory</div>
-            <div class="fw-semibold"><?php echo htmlspecialchars($baseDir ?: 'Not configured'); ?></div>
+        <div class="uif-text-right">
+            <div class="uif-text-muted uif-text-sm">Base directory</div>
+            <div class="rad-fw-semibold"><?php echo htmlspecialchars($baseDir ?: 'Not configured'); ?></div>
         </div>
     </div>
 </div>
 
-<div class="row g-4 mb-4">
-    <div class="col-lg-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted small">Status</div>
-                <div class="h5 mb-3"><?php echo $enabled ? 'Enabled' : 'Disabled'; ?></div>
-                <div class="text-muted small">Entries</div>
-                <div class="h4 mb-3"><?php echo $totalEntries; ?></div>
-                <div class="text-muted small">Total size</div>
-                <div class="h4 mb-0"><?php echo htmlspecialchars($totalSize); ?></div>
+<div class="uif-form-grid-12 rad-grid rad-g-4 uif-mb-4">
+    <div class="rad-col-lg-4">
+        <div class="uif-card uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted uif-text-sm">Status</div>
+                <div class="rad-h5 uif-mb-3"><?php echo $enabled ? 'Enabled' : 'Disabled'; ?></div>
+                <div class="uif-text-muted uif-text-sm">Entries</div>
+                <div class="rad-h4 uif-mb-3"><?php echo $totalEntries; ?></div>
+                <div class="uif-text-muted uif-text-sm">Total size</div>
+                <div class="rad-h4 rad-mb-0"><?php echo htmlspecialchars($totalSize); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-lg-8">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h3 class="h6">Purge Cache</h3>
-                <p class="text-muted small">Clear cached route/content payloads when you want to force a rebuild.</p>
+    <div class="rad-col-lg-8">
+        <div class="uif-card uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <h3 class="rad-h6">Purge Cache</h3>
+                <p class="uif-text-muted uif-text-sm">Clear cached route/content payloads when you want to force a rebuild.</p>
                 <form method="post" action="<?php echo $radAdminUrl; ?>/governance/cache">
                     <input type="hidden" name="action" value="purge_all">
-                    <button type="submit" class="btn btn-outline-danger">
-                        <i class="bi bi-trash3 me-1"></i>Mass Purge
+                    <button type="submit" class="uif-btn uif-btn-outline-danger">
+                        <span class="rad-me-1" data-uif-icon="trash" aria-hidden="true"></span>Mass Purge
                     </button>
                 </form>
             </div>
@@ -50,15 +50,15 @@ $totalSize = $summary['total_size_label'] ?? '0 B';
     </div>
 </div>
 
-<div class="card shadow-sm">
-    <div class="card-header bg-white">
-        <h3 class="h6 mb-0">Cached Microservicelets</h3>
+<div class="uif-card uif-shadow-sm">
+    <div class="rad-card-header uif-bg-elevated">
+        <h3 class="rad-h6 rad-mb-0">Cached Microservicelets</h3>
     </div>
-    <div class="card-body">
+    <div class="uif-card-body">
         <?php if (empty($services)): ?>
-            <div class="text-muted">No cache entries found.</div>
+            <div class="uif-text-muted">No cache entries found.</div>
         <?php else: ?>
-            <div class="accordion" id="cacheServices">
+            <div class="rad-accordion" id="cacheServices">
                 <?php foreach ($services as $index => $service): ?>
                     <?php
                         $serviceId = 'cacheService' . $index;
@@ -67,27 +67,27 @@ $totalSize = $summary['total_size_label'] ?? '0 B';
                         $sizeLabel = $service['size_label'] ?? '0 B';
                         $types = $service['types'] ?? [];
                     ?>
-                    <div class="accordion-item">
-                        <h2 class="accordion-header" id="<?php echo $serviceId; ?>Heading">
-                            <button class="accordion-button <?php echo $index === 0 ? '' : 'collapsed'; ?>" type="button" data-bs-toggle="collapse" data-bs-target="#<?php echo $serviceId; ?>" aria-expanded="<?php echo $index === 0 ? 'true' : 'false'; ?>" aria-controls="<?php echo $serviceId; ?>">
-                                <span class="fw-semibold me-2"><?php echo htmlspecialchars($msName); ?></span>
-                                <span class="badge text-bg-light me-2"><?php echo $entries; ?> entries</span>
-                                <span class="badge text-bg-light"><?php echo htmlspecialchars($sizeLabel); ?></span>
+                    <div class="rad-accordion-item">
+                        <h2 class="rad-accordion-header" id="<?php echo $serviceId; ?>Heading">
+                            <button class="rad-accordion-trigger <?php echo $index === 0 ? '' : 'collapsed'; ?>" type="button" data-rad-toggle="disclosure" data-rad-target="#<?php echo $serviceId; ?>" aria-expanded="<?php echo $index === 0 ? 'true' : 'false'; ?>" aria-controls="<?php echo $serviceId; ?>">
+                                <span class="rad-fw-semibold rad-me-2"><?php echo htmlspecialchars($msName); ?></span>
+                                <span class="uif-badge rad-text-bg-light rad-me-2"><?php echo $entries; ?> entries</span>
+                                <span class="uif-badge rad-text-bg-light"><?php echo htmlspecialchars($sizeLabel); ?></span>
                             </button>
                         </h2>
-                        <div id="<?php echo $serviceId; ?>" class="accordion-collapse collapse <?php echo $index === 0 ? 'show' : ''; ?>" aria-labelledby="<?php echo $serviceId; ?>Heading" data-bs-parent="#cacheServices">
-                            <div class="accordion-body">
-                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                                    <div class="text-muted small">Microservicelet cache entries by type.</div>
+                        <div id="<?php echo $serviceId; ?>" class="rad-accordion-panel rad-collapse <?php echo $index === 0 ? 'show' : ''; ?>" aria-labelledby="<?php echo $serviceId; ?>Heading" data-rad-group="#cacheServices" <?php echo $index !== 0 ? 'hidden' : ''; ?>>
+                            <div class="rad-accordion-body">
+                                <div class="uif-flex uif-flex-wrap uif-items-center uif-justify-between uif-gap-2 uif-mb-3">
+                                    <div class="uif-text-muted uif-text-sm">Microservicelet cache entries by type.</div>
                                     <form method="post" action="<?php echo $radAdminUrl; ?>/governance/cache">
                                         <input type="hidden" name="action" value="purge_ms">
                                         <input type="hidden" name="ms_name" value="<?php echo htmlspecialchars($msName); ?>">
-                                        <button type="submit" class="btn btn-outline-danger btn-sm">Purge <?php echo htmlspecialchars($msName); ?></button>
+                                        <button type="submit" class="uif-btn uif-btn-outline-danger uif-btn-sm">Purge <?php echo htmlspecialchars($msName); ?></button>
                                     </form>
                                 </div>
 
                                 <?php if (empty($types)): ?>
-                                    <div class="text-muted">No cache types recorded.</div>
+                                    <div class="uif-text-muted">No cache types recorded.</div>
                                 <?php else: ?>
                                     <?php foreach ($types as $typeEntry): ?>
                                         <?php
@@ -96,24 +96,24 @@ $totalSize = $summary['total_size_label'] ?? '0 B';
                                             $typeSize = $typeEntry['size_label'] ?? '0 B';
                                             $items = $typeEntry['items'] ?? [];
                                         ?>
-                                        <div class="border rounded p-3 mb-3">
-                                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                        <div class="uif-border uif-rounded uif-p-3 uif-mb-3">
+                                            <div class="uif-flex uif-flex-wrap uif-items-center uif-justify-between uif-gap-2 uif-mb-2">
                                                 <div>
-                                                    <span class="fw-semibold"><?php echo htmlspecialchars($typeName); ?></span>
-                                                    <span class="text-muted small ms-2"><?php echo $typeCount; ?> variants</span>
-                                                    <span class="text-muted small ms-2"><?php echo htmlspecialchars($typeSize); ?></span>
+                                                    <span class="rad-fw-semibold"><?php echo htmlspecialchars($typeName); ?></span>
+                                                    <span class="uif-text-muted uif-text-sm rad-ms-2"><?php echo $typeCount; ?> variants</span>
+                                                    <span class="uif-text-muted uif-text-sm rad-ms-2"><?php echo htmlspecialchars($typeSize); ?></span>
                                                 </div>
                                                 <form method="post" action="<?php echo $radAdminUrl; ?>/governance/cache">
                                                     <input type="hidden" name="action" value="purge_type">
                                                     <input type="hidden" name="ms_name" value="<?php echo htmlspecialchars($msName); ?>">
                                                     <input type="hidden" name="cache_type" value="<?php echo htmlspecialchars($typeName); ?>">
-                                                    <button type="submit" class="btn btn-outline-danger btn-sm">Purge type</button>
+                                                    <button type="submit" class="uif-btn uif-btn-outline-danger uif-btn-sm">Purge type</button>
                                                 </form>
                                             </div>
 
                                             <?php if (!empty($items)): ?>
-                                                <div class="table-responsive">
-                                                    <table class="table table-sm align-middle mb-0">
+                                                <div class="uif-table-scroll">
+                                                    <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
                                                         <thead>
                                                             <tr>
                                                                 <th>Item ID</th>
@@ -129,12 +129,12 @@ $totalSize = $summary['total_size_label'] ?? '0 B';
                                                                     <td><?php echo (int)($item['variants'] ?? 0); ?></td>
                                                                     <td><?php echo htmlspecialchars($item['size_label'] ?? '0 B'); ?></td>
                                                                     <td>
-                                                                        <form method="post" action="<?php echo $radAdminUrl; ?>/governance/cache" class="d-inline">
+                                                                        <form method="post" action="<?php echo $radAdminUrl; ?>/governance/cache" class="rad-d-inline">
                                                                             <input type="hidden" name="action" value="purge_item">
                                                                             <input type="hidden" name="ms_name" value="<?php echo htmlspecialchars($msName); ?>">
                                                                             <input type="hidden" name="cache_type" value="<?php echo htmlspecialchars($typeName); ?>">
                                                                             <input type="hidden" name="cache_id" value="<?php echo htmlspecialchars($item['id'] ?? ''); ?>">
-                                                                            <button type="submit" class="btn btn-outline-danger btn-sm">Purge</button>
+                                                                            <button type="submit" class="uif-btn uif-btn-outline-danger uif-btn-sm">Purge</button>
                                                                         </form>
                                                                     </td>
                                                                 </tr>
@@ -143,7 +143,7 @@ $totalSize = $summary['total_size_label'] ?? '0 B';
                                                     </table>
                                                 </div>
                                             <?php else: ?>
-                                                <div class="text-muted small">No cached items for this type.</div>
+                                                <div class="uif-text-muted uif-text-sm">No cached items for this type.</div>
                                             <?php endif; ?>
                                         </div>
                                     <?php endforeach; ?>

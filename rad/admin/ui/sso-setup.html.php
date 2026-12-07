@@ -3,25 +3,25 @@ $presets = $this->runData['data']['presets'] ?? [];
 $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="uif-flex uif-justify-between uif-items-center uif-mb-3">
     <div>
-        <!-- <h2 class="h4 mb-0">SSO Setup Wizard</h2> -->
-        <div class="text-muted small">Choose a provider to launch a guided configuration flow.</div>
+        <!-- <h2 class="rad-h4 rad-mb-0">SSO Setup Wizard</h2> -->
+        <div class="uif-text-muted uif-text-sm">Choose a provider to launch a guided configuration flow.</div>
     </div>
-    <a href="<?php echo $radAdminUrl; ?>/sso/view" class="btn btn-outline-secondary">Back to Providers</a>
+    <a href="<?php echo $radAdminUrl; ?>/sso/view" class="uif-btn uif-btn-outline-neutral">Back to Providers</a>
 </div>
 
-<div class="row g-3 mb-3">
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-3">
     <?php foreach ($presets as $key => $preset) { ?>
-        <div class="col-md-6 col-lg-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body d-flex flex-column">
-                    <h3 class="h6 mb-1"><?php echo htmlspecialchars((string)($preset['label'] ?? ucfirst($key))); ?></h3>
-                    <p class="small text-muted mb-3"><?php echo htmlspecialchars((string)($preset['description'] ?? '')); ?></p>
-                    <div class="alert alert-light border small py-2">
+        <div class="rad-col-md-6 rad-col-lg-4">
+            <div class="uif-card uif-shadow-sm rad-h-full">
+                <div class="uif-card-body uif-flex uif-flex-col">
+                    <h3 class="rad-h6 uif-mb-1"><?php echo htmlspecialchars((string)($preset['label'] ?? ucfirst($key))); ?></h3>
+                    <p class="uif-text-sm uif-text-muted uif-mb-3"><?php echo htmlspecialchars((string)($preset['description'] ?? '')); ?></p>
+                    <div class="uif-alert rad-alert-light uif-border uif-text-sm uif-py-2">
                         This guided setup is designed for non-technical admins. Follow each step in order and copy values exactly.
                     </div>
-                    <ul class="small mb-3">
+                    <ul class="uif-text-sm uif-mb-3">
                         <?php foreach (($preset['instructions'] ?? []) as $instruction) { ?>
                             <li><?php echo htmlspecialchars((string)$instruction); ?></li>
                         <?php } ?>
@@ -32,17 +32,17 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
                     $videoUrl = (string)($resources['video_url'] ?? '');
                     ?>
                     <?php if ($docsUrl !== '' || $videoUrl !== '') { ?>
-                        <div class="d-flex flex-wrap gap-2 mb-3">
+                        <div class="uif-flex uif-flex-wrap uif-gap-2 uif-mb-3">
                             <?php if ($docsUrl !== '') { ?>
-                                <a href="<?php echo htmlspecialchars($docsUrl); ?>" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener">Docs</a>
+                                <a href="<?php echo htmlspecialchars($docsUrl); ?>" class="uif-btn uif-btn-sm uif-btn-outline-primary" target="_blank" rel="noopener">Docs</a>
                             <?php } ?>
                             <?php if ($videoUrl !== '') { ?>
-                                <a href="<?php echo htmlspecialchars($videoUrl); ?>" class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener">Video</a>
+                                <a href="<?php echo htmlspecialchars($videoUrl); ?>" class="uif-btn uif-btn-sm uif-btn-outline-neutral" target="_blank" rel="noopener">Video</a>
                             <?php } ?>
                         </div>
                     <?php } ?>
-                    <div class="mt-auto">
-                        <a href="<?php echo $radAdminUrl; ?>/sso/wizard?provider=<?php echo urlencode((string)$key); ?>" class="btn btn-primary btn-sm">Start Wizard</a>
+                    <div class="rad-mt-auto">
+                        <a href="<?php echo $radAdminUrl; ?>/sso/wizard?provider=<?php echo urlencode((string)$key); ?>" class="uif-btn rad-btn-primary uif-btn-sm">Start Wizard</a>
                     </div>
                 </div>
             </div>
@@ -50,10 +50,10 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
     <?php } ?>
 </div>
 
-<div class="card shadow-sm">
-    <div class="card-body">
-        <h3 class="h6 mb-2">Need full control?</h3>
-        <p class="small text-muted mb-3">Use the advanced form when your provider requires non-standard parameters.</p>
-        <a href="<?php echo $radAdminUrl; ?>/sso/add" class="btn btn-outline-primary btn-sm">Open Advanced Setup</a>
+<div class="uif-card uif-shadow-sm">
+    <div class="uif-card-body">
+        <h3 class="rad-h6 uif-mb-2">Need full control?</h3>
+        <p class="uif-text-sm uif-text-muted uif-mb-3">Use the advanced form when your provider requires non-standard parameters.</p>
+        <a href="<?php echo $radAdminUrl; ?>/sso/add" class="uif-btn uif-btn-outline-primary uif-btn-sm">Open Advanced Setup</a>
     </div>
 </div>

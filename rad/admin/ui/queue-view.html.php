@@ -18,72 +18,72 @@ foreach ($trend as $point) {
 $maxDuration = $maxDuration ?: 1;
 ?>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-3">
         <div>
-            <h2 class="h5 mb-1">Queue Overview</h2>
-            <p class="text-muted mb-0">Monitor scheduled jobs, recent runs, and cron configuration.</p>
+            <h2 class="rad-h5 uif-mb-1">Queue Overview</h2>
+            <p class="uif-text-muted rad-mb-0">Monitor scheduled jobs, recent runs, and cron configuration.</p>
         </div>
-        <div class="d-flex flex-wrap gap-2">
-            <a href="<?php echo $radAdminUrl; ?>/queue/jobs" class="btn btn-outline-primary btn-sm">Jobs</a>
-            <a href="<?php echo $radAdminUrl; ?>/queue/history" class="btn btn-outline-primary btn-sm">History</a>
-            <a href="<?php echo $radAdminUrl; ?>/queue/cron" class="btn btn-outline-primary btn-sm">Cron Setup</a>
-            <a href="<?php echo $radAdminUrl; ?>/governance/health" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-heart-pulse me-1"></i>System Health
+        <div class="uif-flex uif-flex-wrap uif-gap-2">
+            <a href="<?php echo $radAdminUrl; ?>/queue/jobs" class="uif-btn uif-btn-outline-primary uif-btn-sm">Jobs</a>
+            <a href="<?php echo $radAdminUrl; ?>/queue/history" class="uif-btn uif-btn-outline-primary uif-btn-sm">History</a>
+            <a href="<?php echo $radAdminUrl; ?>/queue/cron" class="uif-btn uif-btn-outline-primary uif-btn-sm">Cron Setup</a>
+            <a href="<?php echo $radAdminUrl; ?>/governance/health" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                <span class="rad-me-1" data-uif-icon="heart-pulse" aria-hidden="true"></span>System Health
             </a>
         </div>
     </div>
 </div>
 
-<div class="row g-3 mb-4">
-    <div class="col-md-3">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted small">Total Jobs</div>
-                <div class="fs-3 fw-semibold"><?php echo count($queues); ?></div>
-                <div class="small text-muted">Scheduled tasks</div>
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
+    <div class="rad-col-md-3">
+        <div class="uif-card uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted uif-text-sm">Total Jobs</div>
+                <div class="rad-fs-3 rad-fw-semibold"><?php echo count($queues); ?></div>
+                <div class="uif-text-sm uif-text-muted">Scheduled tasks</div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted small">Last Run</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($stats['last_run'] ?? '—'); ?></div>
-                <div class="small text-muted">Latest queue execution</div>
+    <div class="rad-col-md-3">
+        <div class="uif-card uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted uif-text-sm">Last Run</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($stats['last_run'] ?? '—'); ?></div>
+                <div class="uif-text-sm uif-text-muted">Latest queue execution</div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted small">Success Rate</div>
-                <div class="fs-3 fw-semibold"><?php echo (int)$successRate; ?>%</div>
-                <div class="small text-muted"><?php echo (int)($stats['success'] ?? 0); ?> success · <?php echo (int)($stats['failure'] ?? 0); ?> failure</div>
+    <div class="rad-col-md-3">
+        <div class="uif-card uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted uif-text-sm">Success Rate</div>
+                <div class="rad-fs-3 rad-fw-semibold"><?php echo (int)$successRate; ?>%</div>
+                <div class="uif-text-sm uif-text-muted"><?php echo (int)($stats['success'] ?? 0); ?> success · <?php echo (int)($stats['failure'] ?? 0); ?> failure</div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted small">Avg Duration</div>
-                <div class="fs-3 fw-semibold"><?php echo $stats['avg_duration'] !== null ? htmlspecialchars((string)$stats['avg_duration']) . 's' : '—'; ?></div>
-                <div class="small text-muted">Latest runs (<?php echo (int)($stats['total'] ?? 0); ?>)</div>
+    <div class="rad-col-md-3">
+        <div class="uif-card uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted uif-text-sm">Avg Duration</div>
+                <div class="rad-fs-3 rad-fw-semibold"><?php echo $stats['avg_duration'] !== null ? htmlspecialchars((string)$stats['avg_duration']) . 's' : '—'; ?></div>
+                <div class="uif-text-sm uif-text-muted">Latest runs (<?php echo (int)($stats['total'] ?? 0); ?>)</div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row g-4">
-    <div class="col-xl-7">
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                <h3 class="h6 mb-0">Scheduled Jobs</h3>
-                <a class="small text-decoration-none" href="<?php echo $radAdminUrl; ?>/queue/jobs">Manage jobs</a>
+<div class="uif-form-grid-12 rad-grid rad-g-4">
+    <div class="rad-col-xl-7">
+        <div class="uif-card uif-shadow-sm uif-mb-4">
+            <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
+                <h3 class="rad-h6 rad-mb-0">Scheduled Jobs</h3>
+                <a class="uif-text-sm rad-text-decoration-none" href="<?php echo $radAdminUrl; ?>/queue/jobs">Manage jobs</a>
             </div>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-hover rad-align-middle rad-mb-0">
+                    <thead class="rad-table-head">
                         <tr>
                             <th>Job</th>
                             <th>Frequency</th>
@@ -95,27 +95,27 @@ $maxDuration = $maxDuration ?: 1;
                     <tbody>
                         <?php if (empty($queues)) { ?>
                             <tr>
-                                <td colspan="5" class="text-muted">No queue jobs found.</td>
+                                <td colspan="5" class="uif-text-muted">No queue jobs found.</td>
                             </tr>
                         <?php } ?>
                         <?php foreach ($queues as $queue): ?>
                             <?php $status = strtolower($queue['s_queue_status'] ?? ''); ?>
                             <tr>
                                 <td>
-                                    <div class="fw-semibold"><?php echo htmlspecialchars($queue['s_queue_title'] ?? 'Job'); ?></div>
-                                    <div class="text-muted small text-monospace"><?php echo htmlspecialchars($queue['s_queue_script_name'] ?? ''); ?></div>
+                                    <div class="rad-fw-semibold"><?php echo htmlspecialchars($queue['s_queue_title'] ?? 'Job'); ?></div>
+                                    <div class="uif-text-muted uif-text-sm text-monospace"><?php echo htmlspecialchars($queue['s_queue_script_name'] ?? ''); ?></div>
                                 </td>
                                 <td><?php echo htmlspecialchars($queue['s_execution_frequency'] ?? ''); ?></td>
-                                <td class="text-muted small"><?php echo htmlspecialchars($queue['s_next_execution'] ?? ''); ?></td>
+                                <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($queue['s_next_execution'] ?? ''); ?></td>
                                 <td>
-                                    <span class="badge <?php echo $status === 'failure' ? 'text-bg-danger' : ($status === 'success' ? 'text-bg-success' : 'text-bg-secondary'); ?>">
+                                    <span class="uif-badge <?php echo $status === 'failure' ? 'rad-text-bg-danger' : ($status === 'success' ? 'rad-text-bg-success' : 'rad-text-bg-secondary'); ?>">
                                         <?php echo htmlspecialchars($queue['s_queue_status'] ?? '—'); ?>
                                     </span>
                                 </td>
-                                <td class="text-end">
-                                    <form method="post" action="<?php echo $radAdminUrl; ?>/queue/run" class="d-inline">
+                                <td class="uif-text-right">
+                                    <form method="post" action="<?php echo $radAdminUrl; ?>/queue/run" class="rad-d-inline">
                                         <input type="hidden" name="job" value="<?php echo htmlspecialchars($queue['s_queue_script_name'] ?? ''); ?>">
-                                        <button type="submit" class="btn btn-sm btn-outline-primary">Run now</button>
+                                        <button type="submit" class="uif-btn uif-btn-sm uif-btn-outline-primary">Run now</button>
                                     </form>
                                 </td>
                             </tr>
@@ -125,61 +125,61 @@ $maxDuration = $maxDuration ?: 1;
             </div>
         </div>
 
-        <div class="card shadow-sm">
-            <div class="card-header bg-white">
-                <h3 class="h6 mb-0">Cron Setup</h3>
+        <div class="uif-card uif-shadow-sm">
+            <div class="rad-card-header uif-bg-elevated">
+                <h3 class="rad-h6 rad-mb-0">Cron Setup</h3>
             </div>
-            <div class="card-body">
-                <p class="text-muted small">Run the queue from the server scheduler.</p>
-                <div class="mb-3">
-                    <div class="small text-muted mb-1">Run all due jobs</div>
-                    <div class="d-flex flex-wrap align-items-start gap-2">
-                        <pre class="bg-light border rounded p-2 small mb-0 flex-grow-1"><code id="cron-all"><?php echo htmlspecialchars($cron['run_all'] ?? ''); ?></code></pre>
-                        <button type="button" class="btn btn-outline-secondary btn-sm" data-copy="#cron-all">Copy</button>
+            <div class="uif-card-body">
+                <p class="uif-text-muted uif-text-sm">Run the queue from the server scheduler.</p>
+                <div class="uif-mb-3">
+                    <div class="uif-text-sm uif-text-muted uif-mb-1">Run all due jobs</div>
+                    <div class="uif-flex uif-flex-wrap uif-items-start uif-gap-2">
+                        <pre class="uif-bg-surface uif-border uif-rounded uif-p-2 uif-text-sm rad-mb-0 rad-flex-grow-1"><code id="cron-all"><?php echo htmlspecialchars($cron['run_all'] ?? ''); ?></code></pre>
+                        <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" data-copy="#cron-all">Copy</button>
                     </div>
                 </div>
-                <div class="mb-3">
-                    <div class="small text-muted mb-1">Run activity ingest only</div>
-                    <div class="d-flex flex-wrap align-items-start gap-2">
-                        <pre class="bg-light border rounded p-2 small mb-0 flex-grow-1"><code id="cron-activity"><?php echo htmlspecialchars($cron['run_activity'] ?? ''); ?></code></pre>
-                        <button type="button" class="btn btn-outline-secondary btn-sm" data-copy="#cron-activity">Copy</button>
+                <div class="uif-mb-3">
+                    <div class="uif-text-sm uif-text-muted uif-mb-1">Run activity ingest only</div>
+                    <div class="uif-flex uif-flex-wrap uif-items-start uif-gap-2">
+                        <pre class="uif-bg-surface uif-border uif-rounded uif-p-2 uif-text-sm rad-mb-0 rad-flex-grow-1"><code id="cron-activity"><?php echo htmlspecialchars($cron['run_activity'] ?? ''); ?></code></pre>
+                        <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" data-copy="#cron-activity">Copy</button>
                     </div>
                 </div>
-                <div class="mt-3 small text-muted">
+                <div class="uif-mt-3 uif-text-sm uif-text-muted">
                     Need step-by-step help? <a href="<?php echo $radAdminUrl; ?>/queue/cron">Open Cron Setup guide</a>.
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-xl-5">
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                <h3 class="h6 mb-0">Recent Runs</h3>
-                <form method="get" action="<?php echo $radAdminUrl; ?>/queue/view" class="d-flex align-items-center gap-2">
-                    <select class="form-select form-select-sm" name="date" onchange="this.form.submit()">
+    <div class="rad-col-xl-5">
+        <div class="uif-card uif-shadow-sm uif-mb-4">
+            <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
+                <h3 class="rad-h6 rad-mb-0">Recent Runs</h3>
+                <form method="get" action="<?php echo $radAdminUrl; ?>/queue/view" class="uif-flex uif-items-center uif-gap-2">
+                    <select class="uif-input rad-form-select-sm" name="date" onchange="this.form.submit()">
                         <?php foreach ($dateOptions as $opt): ?>
                             <option value="<?php echo htmlspecialchars($opt); ?>" <?php echo $opt === $date ? 'selected' : ''; ?>><?php echo htmlspecialchars($opt); ?></option>
                         <?php endforeach; ?>
                     </select>
                 </form>
             </div>
-            <div class="card-body">
+            <div class="uif-card-body">
                 <?php if (empty($history)) { ?>
-                    <div class="text-muted">No queue activity logged for this date.</div>
+                    <div class="uif-text-muted">No queue activity logged for this date.</div>
                 <?php } else { ?>
-                    <div class="vstack gap-3">
+                    <div class="rad-vstack uif-gap-3">
                         <?php foreach (array_slice($history, 0, 8) as $entry): ?>
                             <?php $ctx = $entry['context'] ?? []; ?>
-                            <div class="border rounded p-2">
-                                <div class="small text-muted"><?php echo htmlspecialchars($entry['timestamp'] ?? ''); ?></div>
-                                <div class="fw-semibold"><?php echo htmlspecialchars($ctx['job'] ?? $entry['message'] ?? 'Queue run'); ?></div>
-                                <div class="text-muted small">
+                            <div class="uif-border uif-rounded uif-p-2">
+                                <div class="uif-text-sm uif-text-muted"><?php echo htmlspecialchars($entry['timestamp'] ?? ''); ?></div>
+                                <div class="rad-fw-semibold"><?php echo htmlspecialchars($ctx['job'] ?? $entry['message'] ?? 'Queue run'); ?></div>
+                                <div class="uif-text-muted uif-text-sm">
                                     Status: <?php echo htmlspecialchars($ctx['status'] ?? ''); ?>
                                     <?php if (!empty($ctx['duration'])): ?> · <?php echo htmlspecialchars($ctx['duration']); ?>s<?php endif; ?>
                                 </div>
                                 <?php if (!empty($ctx['error'])): ?>
-                                    <div class="text-danger small mt-1"><?php echo htmlspecialchars($ctx['error']); ?></div>
+                                    <div class="uif-text-danger uif-text-sm uif-mt-1"><?php echo htmlspecialchars($ctx['error']); ?></div>
                                 <?php endif; ?>
                             </div>
                         <?php endforeach; ?>
@@ -188,26 +188,26 @@ $maxDuration = $maxDuration ?: 1;
             </div>
         </div>
 
-        <div class="card shadow-sm">
-            <div class="card-header bg-white">
-                <h3 class="h6 mb-0">Run Trend</h3>
+        <div class="uif-card uif-shadow-sm">
+            <div class="rad-card-header uif-bg-elevated">
+                <h3 class="rad-h6 rad-mb-0">Run Trend</h3>
             </div>
-            <div class="card-body">
+            <div class="uif-card-body">
                 <?php if (empty($trend)) { ?>
-                    <div class="text-muted">No run data yet.</div>
+                    <div class="uif-text-muted">No run data yet.</div>
                 <?php } else { ?>
-                    <div class="d-flex align-items-end gap-2" style="height:120px;">
+                    <div class="uif-flex uif-items-end uif-gap-2" style="height:120px;">
                         <?php foreach ($trend as $point): ?>
                             <?php
                             $height = max(12, (int)round(($point['duration'] / $maxDuration) * 100));
-                            $color = ($point['status'] === 'failure') ? 'bg-danger' : 'bg-success';
+                            $color = ($point['status'] === 'failure') ? 'rad-bg-danger' : 'rad-bg-success';
                             ?>
-                            <div class="flex-grow-1">
-                                <div class="<?php echo $color; ?> rounded" style="height: <?php echo $height; ?>px;"></div>
+                            <div class="rad-flex-grow-1">
+                                <div class="<?php echo $color; ?> uif-rounded" style="height: <?php echo $height; ?>px;"></div>
                             </div>
                         <?php endforeach; ?>
                     </div>
-                    <div class="d-flex justify-content-between text-muted small mt-2">
+                    <div class="uif-flex uif-justify-between uif-text-muted uif-text-sm uif-mt-2">
                         <span>Last <?php echo count($trend); ?> runs</span>
                         <span>Max <?php echo htmlspecialchars((string)$maxDuration); ?>s</span>
                     </div>

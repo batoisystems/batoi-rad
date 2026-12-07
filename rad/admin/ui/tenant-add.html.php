@@ -6,25 +6,25 @@ $formSubmissionUrl = $this->runData['route']['url'];
 ?>
 <form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation" novalidate>
     <!-- Tenant Name -->
-    <div class="form-group">
-        <label for="s_name">Tenant Name <span class="text-danger">*</span></label>
-        <input type="text" class="form-control" name="s_name" id="s_name" value="<?php echo isset($this->runData['data']['tenant']['s_name']) ? $this->runData['data']['tenant']['s_name'] : ''; ?>" aria-required="true" required autocomplete="nope">
-        <div class="invalid-feedback">
+    <div class="uif-field">
+        <label for="s_name">Tenant Name <span class="uif-text-danger">*</span></label>
+        <input type="text" class="uif-input" name="s_name" id="s_name" value="<?php echo isset($this->runData['data']['tenant']['s_name']) ? $this->runData['data']['tenant']['s_name'] : ''; ?>" aria-required="true" required autocomplete="nope">
+        <div class="rad-invalid-feedback">
             The Tenant Name can have any characters including blank spaces.
         </div>
-        <small id="nameHelp" class="form-text text-muted">The Tenant name can have any characters including blank spaces.</small>
+        <small id="nameHelp" class="rad-field-help uif-text-muted">The Tenant name can have any characters including blank spaces.</small>
     </div>
 
     <!-- Tenant Description -->
-    <div class="form-group">
+    <div class="uif-field">
         <label for="s_description">Description</label>
-        <textarea class="form-control" name="s_description" id="s_description" rows="3"><?php echo isset($this->runData['data']['tenant']['s_description']) ? $this->runData['data']['tenant']['s_description'] : ''; ?></textarea>
-        <small id="descriptionHelp" class="form-text text-muted">Provide a brief description of the tenant.</small>
+        <textarea class="uif-input" name="s_description" id="s_description" rows="3"><?php echo isset($this->runData['data']['tenant']['s_description']) ? $this->runData['data']['tenant']['s_description'] : ''; ?></textarea>
+        <small id="descriptionHelp" class="rad-field-help uif-text-muted">Provide a brief description of the tenant.</small>
     </div>
 
     <!-- Tenant Users in Roles -->
-    <div class="form-group">
-        <label for="s_users">Assign Users to Roles <span class="text-danger">*</span></label>
+    <div class="uif-field">
+        <label for="s_users">Assign Users to Roles <span class="uif-text-danger">*</span></label>
         <?php
         // Fetch the list of SaaS roles and users
         $roles = $this->runData['db']->query("SELECT * FROM s_role WHERE s_scope IN ('workspace')");
@@ -43,7 +43,7 @@ $formSubmissionUrl = $this->runData['route']['url'];
             }
         }
         ?>
-        <table class="table table-bordered">
+        <table class="uif-table rad-table-bordered">
             <thead>
                 <tr>
                     <th rowspan="2">User</th>
@@ -70,28 +70,28 @@ $formSubmissionUrl = $this->runData['route']['url'];
                 <?php endforeach; ?>
             </tbody>
         </table>
-        <div class="invalid-feedback">
+        <div class="rad-invalid-feedback">
             Please assign users to roles.
         </div>
-        <small id="usersHelp" class="form-text text-muted">Select the users for each role in the tenant.</small>
+        <small id="usersHelp" class="rad-field-help uif-text-muted">Select the users for each role in the tenant.</small>
     </div>
 
     <!-- Tenant Definition -->
-    <div class="form-group">
-        <label for="s_definition">Definition <span class="text-danger">*</span></label>
-        <textarea class="form-control" name="s_definition" id="s_definition" rows="3" required><?php echo isset($this->runData['data']['tenant']['s_definition']) ? $this->runData['data']['tenant']['s_definition'] : '{}'; ?></textarea>
-        <div class="invalid-feedback">
+    <div class="uif-field">
+        <label for="s_definition">Definition <span class="uif-text-danger">*</span></label>
+        <textarea class="uif-input" name="s_definition" id="s_definition" rows="3" required><?php echo isset($this->runData['data']['tenant']['s_definition']) ? $this->runData['data']['tenant']['s_definition'] : '{}'; ?></textarea>
+        <div class="rad-invalid-feedback">
             Please provide the definition in JSON format.
         </div>
-        <small id="definitionHelp" class="form-text text-muted">Provide the definition in JSON format.</small>
+        <small id="definitionHelp" class="rad-field-help uif-text-muted">Provide the definition in JSON format.</small>
     </div>
 
     <!-- Submit button with an icon -->
-    <button type="submit" class="btn btn-primary">
-        <i class="bi bi-check-circle"></i> Save
+    <button type="submit" class="uif-btn rad-btn-primary">
+        <span data-uif-icon="check-circle" aria-hidden="true"></span> Save
     </button>
-    <a href="<?php print $this->runData['route']['rad_admin_url'] . '/tenant/view';?>" class="btn btn-outline-secondary">
-        <i class="bi bi-arrow-left-circle"></i> Cancel and Go Back</a>
+    <a href="<?php print $this->runData['route']['rad_admin_url'] . '/tenant/view';?>" class="uif-btn uif-btn-outline-neutral">
+        <span data-uif-icon="arrow-left" aria-hidden="true"></span> Cancel and Go Back</a>
 </form>
 
 <script>

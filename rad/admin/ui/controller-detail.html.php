@@ -40,141 +40,141 @@ if ($isDataModel && !empty($dmMeta['columns'])) {
 }
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-    <a href="<?php echo htmlspecialchars($this->runData['route']['backlink']); ?>" class="btn btn-outline-secondary">
-        <i class="bi bi-arrow-left-circle"></i> Back to Microservicelet
+<div class="uif-flex uif-justify-between uif-items-center uif-mb-3 uif-flex-wrap uif-gap-2">
+    <a href="<?php echo htmlspecialchars($this->runData['route']['backlink']); ?>" class="uif-btn uif-btn-outline-neutral">
+        <span data-uif-icon="arrow-left" aria-hidden="true"></span> Back to Microservicelet
     </a>
-    <div class="btn-group" role="group" aria-label="Business Class / Data Model actions">
+    <div class="rad-btn-group" role="group" aria-label="Business Class / Data Model actions">
         <?php if ($isBusinessLogic): ?>
-        <a href="<?php echo htmlspecialchars($codeUrl); ?>" class="btn btn-outline-secondary"><i class="bi bi-code-slash"></i> Code</a>
+        <a href="<?php echo htmlspecialchars($codeUrl); ?>" class="uif-btn uif-btn-outline-neutral"><span data-uif-icon="code" aria-hidden="true"></span> Code</a>
         <?php endif; ?>
-        <a href="<?php echo htmlspecialchars($editUrl); ?>" class="btn btn-outline-primary"><i class="bi bi-pencil-square"></i> Edit</a>
+        <a href="<?php echo htmlspecialchars($editUrl); ?>" class="uif-btn uif-btn-outline-primary"><span data-uif-icon="edit" aria-hidden="true"></span> Edit</a>
         <?php if (!$isBusinessLogic): ?>
-        <a href="<?php echo htmlspecialchars($schemaUrl); ?>" class="btn btn-outline-info"><i class="bi bi-diagram-3"></i> Schema</a>
-        <a href="<?php echo htmlspecialchars($recordsUrl); ?>" class="btn btn-outline-success"><i class="bi bi-table"></i> Records</a>
+        <a href="<?php echo htmlspecialchars($schemaUrl); ?>" class="uif-btn uif-btn-outline-info"><span data-uif-icon="org-chart" aria-hidden="true"></span> Schema</a>
+        <a href="<?php echo htmlspecialchars($recordsUrl); ?>" class="uif-btn uif-btn-outline-success"><span data-uif-icon="table" aria-hidden="true"></span> Records</a>
         <?php endif; ?>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <div class="d-flex justify-content-between flex-wrap gap-3">
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-justify-between uif-flex-wrap uif-gap-3">
             <div>
-                <h2 class="h4 mb-1"><?php echo htmlspecialchars($controller['s_name']); ?></h2>
-                <p class="text-muted mb-2"><?php echo $controller['s_description'] ? htmlspecialchars($controller['s_description']) : 'No description provided.'; ?></p>
-                <div class="d-flex flex-wrap gap-2">
-                    <span class="badge bg-<?php echo $status['badge']; ?>"><?php echo $status['label']; ?></span>
-                    <span class="badge bg-light text-dark"><i class="bi bi-boxes me-1"></i><?php echo htmlspecialchars($microservice['s_name']); ?> (ID: <?php echo (int)$microservice['id']; ?>, UID: <?php echo htmlspecialchars($microservice['uid']); ?>)</span>
-                    <span class="badge bg-light text-dark">Type: <?php echo $isBusinessLogic ? 'Business Class' : 'Data Model'; ?></span>
+                <h2 class="rad-h4 uif-mb-1"><?php echo htmlspecialchars($controller['s_name']); ?></h2>
+                <p class="uif-text-muted uif-mb-2"><?php echo $controller['s_description'] ? htmlspecialchars($controller['s_description']) : 'No description provided.'; ?></p>
+                <div class="uif-flex uif-flex-wrap uif-gap-2">
+                    <span class="uif-badge rad-bg-<?php echo $status['badge']; ?>"><?php echo $status['label']; ?></span>
+                    <span class="uif-badge uif-bg-surface rad-text-dark"><span class="rad-me-1" data-uif-icon="box" aria-hidden="true"></span><?php echo htmlspecialchars($microservice['s_name']); ?> (ID: <?php echo (int)$microservice['id']; ?>, UID: <?php echo htmlspecialchars($microservice['uid']); ?>)</span>
+                    <span class="uif-badge uif-bg-surface rad-text-dark">Type: <?php echo $isBusinessLogic ? 'Business Class' : 'Data Model'; ?></span>
                     <?php if ($workflow) { ?>
-                        <span class="badge bg-primary text-white">Workflow Bound</span>
+                        <span class="uif-badge rad-bg-primary uif-text-white">Workflow Bound</span>
                     <?php } ?>
                 </div>
             </div>
-            <div class="text-end">
-                <div class="small text-muted"><?php echo $isBusinessLogic ? 'Business Class' : 'Data Model'; ?> UID</div>
+            <div class="uif-text-right">
+                <div class="uif-text-sm uif-text-muted"><?php echo $isBusinessLogic ? 'Business Class' : 'Data Model'; ?> UID</div>
                 <code><?php echo htmlspecialchars($controller['uid']); ?></code>
-                <div class="mt-2 small text-muted"><?php echo $isBusinessLogic ? 'Business Class' : 'Data Model'; ?> ID</div>
-                <span class="fw-semibold"><?php echo $controller['id']; ?></span>
+                <div class="uif-mt-2 uif-text-sm uif-text-muted"><?php echo $isBusinessLogic ? 'Business Class' : 'Data Model'; ?> ID</div>
+                <span class="rad-fw-semibold"><?php echo $controller['id']; ?></span>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row g-3 mb-4">
-    <div class="col-md-3">
-        <div class="card h-100">
-            <div class="card-body">
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
+    <div class="rad-col-md-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
                 <?php if ($isBusinessLogic): ?>
-                    <div class="text-muted text-uppercase small mb-1">Source File</div>
-                    <div class="fw-semibold text-break"><?php echo htmlspecialchars($runtime['source_file'] ?? 'n/a'); ?></div>
-                    <div class="small text-muted">
+                    <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-1">Source File</div>
+                    <div class="rad-fw-semibold rad-text-break"><?php echo htmlspecialchars($runtime['source_file'] ?? 'n/a'); ?></div>
+                    <div class="uif-text-sm uif-text-muted">
                         <?php echo !empty($runtime['file_exists']) ? 'Present on disk' : 'Missing on disk'; ?>
                     </div>
                 <?php else: ?>
-                    <div class="text-muted text-uppercase small mb-1">Fields</div>
-                    <div class="display-6"><?php echo $fieldCount; ?></div>
-                    <div class="small text-muted">Defined in this controller</div>
+                    <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-1">Fields</div>
+                    <div class="rad-display-6"><?php echo $fieldCount; ?></div>
+                    <div class="uif-text-sm uif-text-muted">Defined in this controller</div>
                 <?php endif; ?>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-1">Created</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($createdBy); ?></div>
-                <div class="small text-muted"><?php echo htmlspecialchars($controller['createstamp']); ?></div>
+    <div class="rad-col-md-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-1">Created</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($createdBy); ?></div>
+                <div class="uif-text-sm uif-text-muted"><?php echo htmlspecialchars($controller['createstamp']); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-1">Last updated</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($updatedBy); ?></div>
-                <div class="small text-muted"><?php echo htmlspecialchars($controller['updatestamp']); ?></div>
+    <div class="rad-col-md-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-1">Last updated</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($updatedBy); ?></div>
+                <div class="uif-text-sm uif-text-muted"><?php echo htmlspecialchars($controller['updatestamp']); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-1">Microservicelet</div>
-                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/microservice/detail/<?php echo $microservice['uid']; ?>" class="fw-semibold">
+    <div class="rad-col-md-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-1">Microservicelet</div>
+                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/microservice/detail/<?php echo $microservice['uid']; ?>" class="rad-fw-semibold">
                     <?php echo htmlspecialchars($microservice['s_name']); ?>
                 </a>
-                <div class="small text-muted">ID: <?php echo (int)$microservice['id']; ?> · UID: <?php echo htmlspecialchars($microservice['uid']); ?></div>
-                <div class="small text-muted">Template: <?php echo htmlspecialchars($microservice['s_tpl_name']); ?></div>
+                <div class="uif-text-sm uif-text-muted">ID: <?php echo (int)$microservice['id']; ?> · UID: <?php echo htmlspecialchars($microservice['uid']); ?></div>
+                <div class="uif-text-sm uif-text-muted">Template: <?php echo htmlspecialchars($microservice['s_tpl_name']); ?></div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-header">
+<div class="uif-card uif-mb-4">
+    <div class="rad-card-header">
         <strong>Controller Metadata</strong>
     </div>
-    <div class="card-body">
-        <div class="row">
-            <div class="col-md-6">
-                <dl class="row mb-0">
-                    <dt class="col-sm-4 text-muted">Internal Key</dt>
-                    <dd class="col-sm-8"><code><?php echo htmlspecialchars($controller['s_name']); ?></code></dd>
-                    <dt class="col-sm-4 text-muted">Access Scope</dt>
+    <div class="uif-card-body">
+        <div class="uif-form-grid-12 rad-grid">
+            <div class="rad-col-md-6">
+                <dl class="uif-form-grid-12 rad-grid rad-mb-0">
+                    <dt class="rad-col-sm-4 uif-text-muted">Internal Key</dt>
+                    <dd class="rad-col-sm-8"><code><?php echo htmlspecialchars($controller['s_name']); ?></code></dd>
+                    <dt class="rad-col-sm-4 uif-text-muted">Access Scope</dt>
                     <?php $accessScope = (strtolower($microservice['s_scope'] ?? '') === 'global') ? 'public' : 'private'; ?>
-                    <dd class="col-sm-8"><?php echo htmlspecialchars($accessScope); ?></dd>
-                    <dt class="col-sm-4 text-muted">SaaS</dt>
+                    <dd class="rad-col-sm-8"><?php echo htmlspecialchars($accessScope); ?></dd>
+                    <dt class="rad-col-sm-4 uif-text-muted">SaaS</dt>
                     <?php $msScope = $microservice['s_scope'] ?? 'platform'; $isSaas = ($msScope === 'workspace'); ?>
-                    <dd class="col-sm-8"><?php echo $isSaas ? 'SaaS (' . htmlspecialchars($msScope) . ')' : 'Non-SaaS (' . htmlspecialchars($msScope) . ')'; ?></dd>
+                    <dd class="rad-col-sm-8"><?php echo $isSaas ? 'SaaS (' . htmlspecialchars($msScope) . ')' : 'Non-SaaS (' . htmlspecialchars($msScope) . ')'; ?></dd>
                     <?php if ($isBusinessLogic): ?>
-                    <dt class="col-sm-4 text-muted">Source File</dt>
-                    <dd class="col-sm-8"><code><?php echo htmlspecialchars($runtime['source_file'] ?? ''); ?></code></dd>
-                    <dt class="col-sm-4 text-muted">Class Name</dt>
-                    <dd class="col-sm-8"><code><?php echo htmlspecialchars($runtime['class_name'] ?? ''); ?></code></dd>
+                    <dt class="rad-col-sm-4 uif-text-muted">Source File</dt>
+                    <dd class="rad-col-sm-8"><code><?php echo htmlspecialchars($runtime['source_file'] ?? ''); ?></code></dd>
+                    <dt class="rad-col-sm-4 uif-text-muted">Class Name</dt>
+                    <dd class="rad-col-sm-8"><code><?php echo htmlspecialchars($runtime['class_name'] ?? ''); ?></code></dd>
                     <?php else: ?>
-                    <dt class="col-sm-4 text-muted">Table</dt>
-                    <dd class="col-sm-8"><code><?php echo htmlspecialchars($runtime['table_name'] ?? ('a_' . ($controller['s_name'] ?? ''))); ?></code></dd>
+                    <dt class="rad-col-sm-4 uif-text-muted">Table</dt>
+                    <dd class="rad-col-sm-8"><code><?php echo htmlspecialchars($runtime['table_name'] ?? ('a_' . ($controller['s_name'] ?? ''))); ?></code></dd>
                     <?php endif; ?>
                 </dl>
             </div>
-            <div class="col-md-6">
-                <dl class="row mb-0">
-                    <dt class="col-sm-4 text-muted">Livestatus</dt>
-                    <dd class="col-sm-8"><?php echo $status['label']; ?></dd>
-                    <dt class="col-sm-4 text-muted">Version</dt>
-                    <dd class="col-sm-8"><?php echo (int)$controller['versioncode']; ?></dd>
+            <div class="rad-col-md-6">
+                <dl class="uif-form-grid-12 rad-grid rad-mb-0">
+                    <dt class="rad-col-sm-4 uif-text-muted">Livestatus</dt>
+                    <dd class="rad-col-sm-8"><?php echo $status['label']; ?></dd>
+                    <dt class="rad-col-sm-4 uif-text-muted">Version</dt>
+                    <dd class="rad-col-sm-8"><?php echo (int)$controller['versioncode']; ?></dd>
                     <?php if ($isBusinessLogic): ?>
-                    <dt class="col-sm-4 text-muted">Source Status</dt>
-                    <dd class="col-sm-8">
+                    <dt class="rad-col-sm-4 uif-text-muted">Source Status</dt>
+                    <dd class="rad-col-sm-8">
                         <?php if (!empty($runtime['file_exists'])): ?>
-                            <span class="badge bg-success-subtle text-success">Available</span>
+                            <span class="uif-badge rad-bg-success-subtle uif-text-success">Available</span>
                         <?php else: ?>
-                            <span class="badge bg-danger-subtle text-danger">Missing</span>
+                            <span class="uif-badge rad-bg-danger-subtle uif-text-danger">Missing</span>
                         <?php endif; ?>
                     </dd>
-                    <dt class="col-sm-4 text-muted">Resolved Path</dt>
-                    <dd class="col-sm-8"><code class="text-break"><?php echo htmlspecialchars($runtime['file_path'] ?? ''); ?></code></dd>
+                    <dt class="rad-col-sm-4 uif-text-muted">Resolved Path</dt>
+                    <dd class="rad-col-sm-8"><code class="rad-text-break"><?php echo htmlspecialchars($runtime['file_path'] ?? ''); ?></code></dd>
                     <?php endif; ?>
                 </dl>
             </div>
@@ -183,22 +183,22 @@ if ($isDataModel && !empty($dmMeta['columns'])) {
 </div>
 
 <?php if ($isBusinessLogic && empty($runtime['file_exists'])) { ?>
-<div class="alert alert-warning mb-4">
+<div class="uif-alert uif-alert-warning uif-mb-4">
     The registered Business Class source file is missing from disk. Open <strong>Code</strong> to recreate it, or fix the source file metadata.
 </div>
 <?php } ?>
 
-<div class="card mb-4">
-    <div class="card-header d-flex justify-content-between align-items-center">
+<div class="uif-card uif-mb-4">
+    <div class="rad-card-header uif-flex uif-justify-between uif-items-center">
         <strong>Update History</strong>
-        <span class="text-muted small"><?php echo count($history); ?> entries</span>
+        <span class="uif-text-muted uif-text-sm"><?php echo count($history); ?> entries</span>
     </div>
-    <div class="card-body">
+    <div class="uif-card-body">
         <?php if (empty($history)) { ?>
-            <p class="mb-0 text-muted">No version history recorded for this controller yet.</p>
+            <p class="rad-mb-0 uif-text-muted">No version history recorded for this controller yet.</p>
         <?php } else { ?>
-            <div class="table-responsive">
-                <table class="table table-sm align-middle">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-sm rad-align-middle">
                     <thead>
                         <tr>
                             <th>Version</th>
@@ -213,21 +213,21 @@ if ($isDataModel && !empty($dmMeta['columns'])) {
                             <tr>
                                 <td>#<?php echo $entry['s_version_number'] ?? $entry['id']; ?></td>
                                 <td><?php echo htmlspecialchars($entry['modifier_label']); ?></td>
-                                <td><span class="text-muted small"><?php echo htmlspecialchars($entry['s_modified_timestamp'] ?? ''); ?></span></td>
-                                <td class="text-end">
+                                <td><span class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($entry['s_modified_timestamp'] ?? ''); ?></span></td>
+                                <td class="uif-text-right">
                                     <?php if (!empty($entry['snapshot'])): ?>
-                                        <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#<?php echo $collapseId; ?>">
+                                        <button class="uif-btn uif-btn-sm uif-btn-outline-neutral" type="button" data-rad-toggle="disclosure" data-rad-target="#<?php echo $collapseId; ?>">
                                             View snapshot
                                         </button>
                                     <?php else: ?>
-                                        <span class="text-muted small">No snapshot</span>
+                                        <span class="uif-text-muted uif-text-sm">No snapshot</span>
                                     <?php endif; ?>
                                 </td>
                             </tr>
                             <?php if (!empty($entry['snapshot'])): ?>
-                                <tr class="collapse" id="<?php echo $collapseId; ?>">
+                                <tr class="rad-collapse" id="<?php echo $collapseId; ?>" hidden>
                                     <td colspan="4">
-                                        <pre class="bg-dark text-light rounded p-3 mb-0"><?php echo htmlspecialchars($entry['snapshot']); ?></pre>
+                                        <pre class="rad-bg-dark rad-text-light uif-rounded uif-p-3 rad-mb-0"><?php echo htmlspecialchars($entry['snapshot']); ?></pre>
                                     </td>
                                 </tr>
                             <?php endif; ?>
@@ -240,42 +240,42 @@ if ($isDataModel && !empty($dmMeta['columns'])) {
 </div>
 
 <?php if ($isDataModel) { ?>
-<div class="card mb-4">
-    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+<div class="uif-card uif-mb-4">
+    <div class="rad-card-header uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2">
         <div>
-            <h5 class="mb-1">Data Model Overview</h5>
-            <div class="text-muted small">
+            <h5 class="uif-mb-1">Data Model Overview</h5>
+            <div class="uif-text-muted uif-text-sm">
                 <?php echo htmlspecialchars($dmMeta['table'] ?? ''); ?> &middot;
                 <?php echo (int)$fieldCount; ?> field(s)
             </div>
         </div>
-        <div class="btn-group btn-group-sm" role="group">
-            <a href="<?php echo htmlspecialchars($schemaUrl); ?>" class="btn btn-outline-primary">
-                <i class="bi bi-diagram-3"></i> Manage Schema
+        <div class="rad-btn-group rad-btn-group-sm" role="group">
+            <a href="<?php echo htmlspecialchars($schemaUrl); ?>" class="uif-btn uif-btn-outline-primary">
+                <span data-uif-icon="org-chart" aria-hidden="true"></span> Manage Schema
             </a>
-            <a href="<?php echo htmlspecialchars($recordsUrl); ?>" class="btn btn-outline-success">
-                <i class="bi bi-table"></i> Manage Records
+            <a href="<?php echo htmlspecialchars($recordsUrl); ?>" class="uif-btn uif-btn-outline-success">
+                <span data-uif-icon="table" aria-hidden="true"></span> Manage Records
             </a>
-            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/appdata/sync" class="btn btn-outline-secondary">
-                <i class="bi bi-arrow-repeat"></i> Sync Utility
+            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/appdata/sync" class="uif-btn uif-btn-outline-neutral">
+                <span data-uif-icon="repeat" aria-hidden="true"></span> Sync Utility
             </a>
         </div>
     </div>
-    <div class="card-body">
+    <div class="uif-card-body">
         <?php if (empty($dmMeta['table_exists'])) { ?>
-            <div class="alert alert-warning mb-4">
+            <div class="uif-alert uif-alert-warning uif-mb-4">
                 The physical table for this data model is missing. Use the Application Data Sync utility before making schema or data changes.
             </div>
         <?php } ?>
-        <div class="row g-4">
-            <div class="col-lg-6">
-                <h6 class="text-uppercase text-muted small mb-2">Schema Preview</h6>
+        <div class="uif-form-grid-12 rad-grid rad-g-4">
+            <div class="rad-col-lg-6">
+                <h6 class="rad-text-uppercase uif-text-muted uif-text-sm uif-mb-2">Schema Preview</h6>
                 <?php if (empty($dmMeta['fields'])) { ?>
-                    <p class="text-muted mb-0">No custom fields defined yet. Use <strong>Manage Schema</strong> to start modelling data.</p>
+                    <p class="uif-text-muted rad-mb-0">No custom fields defined yet. Use <strong>Manage Schema</strong> to start modelling data.</p>
                 <?php } else { ?>
-                <div class="table-responsive">
-                    <table class="table table-sm align-middle mb-0">
-                        <thead class="table-light">
+                <div class="uif-table-scroll">
+                    <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
+                        <thead class="rad-table-head">
                             <tr>
                                 <th>Field</th>
                                 <th>Label</th>
@@ -293,9 +293,9 @@ if ($isDataModel && !empty($dmMeta['columns'])) {
                                     <td><?php echo ((int)$field['s_is_nullable'] === 1) ? 'Yes' : 'No'; ?></td>
                                     <td>
                                         <?php if (!empty($field['is_indexed'])) { ?>
-                                            <span class="badge bg-info-subtle text-info">Indexed</span>
+                                            <span class="uif-badge rad-bg-info-subtle uif-text-info">Indexed</span>
                                         <?php } else { ?>
-                                            <span class="text-muted">&mdash;</span>
+                                            <span class="uif-text-muted">&mdash;</span>
                                         <?php } ?>
                                     </td>
                                 </tr>
@@ -305,13 +305,13 @@ if ($isDataModel && !empty($dmMeta['columns'])) {
                 </div>
                 <?php } ?>
             </div>
-            <div class="col-lg-6">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="text-uppercase text-muted small mb-0">Recent Records</h6>
-                    <span class="badge bg-light text-dark"><?php echo (int)($dmMeta['records_total'] ?? count($dmMeta['rows'] ?? [])); ?> total</span>
+            <div class="rad-col-lg-6">
+                <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                    <h6 class="rad-text-uppercase uif-text-muted uif-text-sm rad-mb-0">Recent Records</h6>
+                    <span class="uif-badge uif-bg-surface rad-text-dark"><?php echo (int)($dmMeta['records_total'] ?? count($dmMeta['rows'] ?? [])); ?> total</span>
                 </div>
                 <?php if (empty($dmMeta['rows'])) { ?>
-                    <p class="text-muted mb-0">No data captured yet. Use <strong>Manage Records</strong> to add entries.</p>
+                    <p class="uif-text-muted rad-mb-0">No data captured yet. Use <strong>Manage Records</strong> to add entries.</p>
                 <?php } else { ?>
                     <?php
                     $previewColumns = array_slice($dmRecordColumns, 0, 4);
@@ -319,9 +319,9 @@ if ($isDataModel && !empty($dmMeta['columns'])) {
                         $previewColumns = array_slice(array_keys($dmMeta['rows'][0]), 0, 4);
                     }
                     ?>
-                    <div class="table-responsive">
-                        <table class="table table-sm table-striped align-middle mb-0">
-                            <thead class="table-light">
+                    <div class="uif-table-scroll">
+                        <table class="uif-table rad-table-sm rad-table-striped rad-align-middle rad-mb-0">
+                            <thead class="rad-table-head">
                                 <tr>
                                     <?php foreach ($previewColumns as $col) { ?>
                                         <th><?php echo htmlspecialchars($col); ?></th>
@@ -339,9 +339,9 @@ if ($isDataModel && !empty($dmMeta['columns'])) {
                             </tbody>
                         </table>
                     </div>
-                    <div class="text-end mt-2">
-                        <a class="btn btn-link btn-sm px-0" href="<?php echo htmlspecialchars($recordsUrl); ?>">
-                            Open record manager <i class="bi bi-arrow-up-right"></i>
+                    <div class="uif-text-right uif-mt-2">
+                        <a class="uif-btn rad-btn-link uif-btn-sm rad-px-0" href="<?php echo htmlspecialchars($recordsUrl); ?>">
+                            Open record manager <span data-uif-icon="arrow-up-right" aria-hidden="true"></span>
                         </a>
                     </div>
                 <?php } ?>

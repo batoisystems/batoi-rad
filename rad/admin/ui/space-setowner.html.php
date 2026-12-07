@@ -5,21 +5,21 @@ $csrf = htmlspecialchars($this->runData['request']->csrf_token ?? '', ENT_QUOTES
 $searchEndpoint = $this->runData['data']['search_endpoint'] ?? ($radAdminUrl . '/membership/searchEntities');
 ?>
 
-<div class="card border-0 shadow-sm mb-4 bg-body-tertiary">
-    <div class="card-body p-4">
-        <div class="row g-3 align-items-start">
-            <div class="col-lg-8">
-                <div class="text-uppercase text-muted small fw-semibold mb-2">Ownership</div>
-                <h2 class="h3 mb-2">Assign a primary owner for <?php echo htmlspecialchars((string)($space['s_name'] ?? 'this workspace')); ?></h2>
-                <p class="text-muted mb-0">Pick an active user to serve as the accountable owner for governance, maintenance, and operational follow-up.</p>
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4 uif-bg-muted">
+    <div class="uif-card-body uif-p-4">
+        <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-start">
+            <div class="rad-col-lg-8">
+                <div class="rad-text-uppercase uif-text-muted uif-text-sm rad-fw-semibold uif-mb-2">Ownership</div>
+                <h2 class="rad-h3 uif-mb-2">Assign a primary owner for <?php echo htmlspecialchars((string)($space['s_name'] ?? 'this workspace')); ?></h2>
+                <p class="uif-text-muted rad-mb-0">Pick an active user to serve as the accountable owner for governance, maintenance, and operational follow-up.</p>
             </div>
-            <div class="col-lg-4">
-                <div class="card border-0 shadow-sm-sm h-100">
-                    <div class="card-body">
-                        <div class="small text-muted">Workspace UID</div>
-                        <div class="fw-semibold"><?php echo htmlspecialchars((string)($space['uid'] ?? '')); ?></div>
-                        <div class="small text-muted mt-2">Current slug</div>
-                        <div class="fw-semibold"><?php echo htmlspecialchars((string)($space['s_slug'] ?? '—')); ?></div>
+            <div class="rad-col-lg-4">
+                <div class="uif-card rad-border-0 shadow-sm-sm rad-h-full">
+                    <div class="uif-card-body">
+                        <div class="uif-text-sm uif-text-muted">Workspace UID</div>
+                        <div class="rad-fw-semibold"><?php echo htmlspecialchars((string)($space['uid'] ?? '')); ?></div>
+                        <div class="uif-text-sm uif-text-muted uif-mt-2">Current slug</div>
+                        <div class="rad-fw-semibold"><?php echo htmlspecialchars((string)($space['s_slug'] ?? '—')); ?></div>
                     </div>
                 </div>
             </div>
@@ -27,24 +27,24 @@ $searchEndpoint = $this->runData['data']['search_endpoint'] ?? ($radAdminUrl . '
     </div>
 </div>
 
-<div class="row g-4">
-    <div class="col-lg-8">
-        <div class="card border-0 shadow-sm">
-            <div class="card-body">
+<div class="uif-form-grid-12 rad-grid rad-g-4">
+    <div class="rad-col-lg-8">
+        <div class="uif-card rad-border-0 uif-shadow-sm">
+            <div class="uif-card-body">
                 <form method="post">
                     <input type="hidden" name="csrf_token" value="<?php echo $csrf; ?>">
-                    <div class="row g-3">
-                        <div class="col-12 position-relative" id="owner-picker" data-search-endpoint="<?php echo htmlspecialchars($searchEndpoint); ?>">
-                            <label class="form-label">Owner (active user)</label>
+                    <div class="uif-form-grid-12 rad-grid rad-g-3">
+                        <div class="uif-col-12 rad-position-relative" id="owner-picker" data-search-endpoint="<?php echo htmlspecialchars($searchEndpoint); ?>">
+                            <label class="uif-label">Owner (active user)</label>
                             <input type="hidden" name="s_owner_entity_id" value="">
-                            <input type="text" class="form-control" placeholder="Search by name, email, username, or UID" autocomplete="off" data-owner-input required>
-                            <div class="list-group position-absolute w-100 shadow-sm d-none mt-1" data-owner-results style="max-height:220px; overflow:auto; z-index:1020;"></div>
-                            <div class="form-text">Search and choose a single active user. The selected result will populate the hidden owner ID.</div>
+                            <input type="text" class="uif-input" placeholder="Search by name, email, username, or UID" autocomplete="off" data-owner-input required>
+                            <div class="rad-list-group rad-position-absolute uif-w-full uif-shadow-sm uif-hidden uif-mt-1" data-owner-results style="max-height:220px; overflow:auto; z-index:1020;"></div>
+                            <div class="rad-field-help">Search and choose a single active user. The selected result will populate the hidden owner ID.</div>
                         </div>
-                        <div class="col-12 d-flex flex-wrap gap-2">
-                            <button class="btn btn-primary" type="submit"><i class="bi bi-save me-1"></i>Save Owner</button>
-                            <a class="btn btn-outline-secondary" href="<?php echo htmlspecialchars($radAdminUrl . '/space/viewone/' . ($space['uid'] ?? '')); ?>">
-                                <i class="bi bi-arrow-left-circle me-1"></i>Back to Workspace
+                        <div class="uif-col-12 uif-flex uif-flex-wrap uif-gap-2">
+                            <button class="uif-btn rad-btn-primary" type="submit"><span class="rad-me-1" data-uif-icon="save" aria-hidden="true"></span>Save Owner</button>
+                            <a class="uif-btn uif-btn-outline-neutral" href="<?php echo htmlspecialchars($radAdminUrl . '/space/viewone/' . ($space['uid'] ?? '')); ?>">
+                                <span class="rad-me-1" data-uif-icon="arrow-left" aria-hidden="true"></span>Back to Workspace
                             </a>
                         </div>
                     </div>
@@ -53,11 +53,11 @@ $searchEndpoint = $this->runData['data']['search_endpoint'] ?? ($radAdminUrl . '
         </div>
     </div>
 
-    <div class="col-lg-4">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <h3 class="h5 mb-3">What this affects</h3>
-                <ul class="small text-muted mb-0 ps-3">
+    <div class="rad-col-lg-4">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <h3 class="rad-h5 uif-mb-3">What this affects</h3>
+                <ul class="uif-text-sm uif-text-muted rad-mb-0 rad-ps-3">
                     <li>The owner becomes the default accountable user shown on workspace detail pages.</li>
                     <li>Missing-owner diagnostics on the workspace list disappear once assigned.</li>
                     <li>You can reassign ownership later without changing memberships.</li>
@@ -80,7 +80,7 @@ $searchEndpoint = $this->runData['data']['search_endpoint'] ?? ($radAdminUrl . '
 
     const clearResults = () => {
         resultsEl.innerHTML = '';
-        resultsEl.classList.add('d-none');
+        resultsEl.classList.add('uif-hidden');
     };
 
     const setSelection = (id, label) => {
@@ -98,13 +98,13 @@ $searchEndpoint = $this->runData['data']['search_endpoint'] ?? ($radAdminUrl . '
         items.forEach((item) => {
             const button = document.createElement('button');
             button.type = 'button';
-            button.className = 'list-group-item list-group-item-action';
+            button.className = 'rad-list-group-item rad-list-group-item-action';
             const label = `${item.s_name || 'User'} (@${item.s_identity || ''}) — #${item.id}`;
             button.textContent = label;
             button.addEventListener('click', () => setSelection(item.id, label));
             resultsEl.appendChild(button);
         });
-        resultsEl.classList.remove('d-none');
+        resultsEl.classList.remove('uif-hidden');
     };
 
     const search = async (term) => {

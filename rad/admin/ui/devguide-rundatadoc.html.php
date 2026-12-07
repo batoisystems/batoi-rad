@@ -4,43 +4,43 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
 ?>
 
 <div id="top"></div>
-<div class="row g-3">
-    <div class="col-lg-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <div class="fw-semibold mb-2">On this page</div>
-                <div class="list-group list-group-flush small">
+<div class="uif-form-grid-12 rad-grid rad-g-3">
+    <div class="rad-col-lg-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <div class="rad-fw-semibold uif-mb-2">On this page</div>
+                <div class="rad-list-group rad-list-group-flush uif-text-sm">
                     <?php foreach ($sections as $section): ?>
-                        <a class="list-group-item list-group-item-action px-0" href="#<?php echo htmlspecialchars($section['id']); ?>">
+                        <a class="rad-list-group-item rad-list-group-item-action rad-px-0" href="#<?php echo htmlspecialchars($section['id']); ?>">
                             <?php echo htmlspecialchars($section['title']); ?>
                         </a>
                     <?php endforeach; ?>
                 </div>
-                <div class="text-muted small mt-3">
+                <div class="uif-text-muted uif-text-sm uif-mt-3">
                     All examples use <code>$this->runData</code> access syntax.
                 </div>
-                <div class="mt-3 small text-muted">
+                <div class="uif-mt-3 uif-text-sm uif-text-muted">
                     Link from Dev Guide: <a href="<?php echo htmlspecialchars($radAdminUrl); ?>/devguide/view">RAD Dev Guide</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-9">
+    <div class="rad-col-lg-9">
         <?php foreach ($sections as $section): ?>
-            <div class="card mb-3" id="<?php echo htmlspecialchars($section['id']); ?>">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start">
+            <div class="uif-card uif-mb-3" id="<?php echo htmlspecialchars($section['id']); ?>">
+                <div class="uif-card-body">
+                    <div class="uif-flex uif-justify-between uif-items-start">
                         <div>
-                            <h2 class="h6 mb-1"><?php echo htmlspecialchars($section['title']); ?></h2>
+                            <h2 class="rad-h6 uif-mb-1"><?php echo htmlspecialchars($section['title']); ?></h2>
                             <?php if (!empty($section['note'])): ?>
-                                <div class="text-muted small"><?php echo htmlspecialchars($section['note']); ?></div>
+                                <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($section['note']); ?></div>
                             <?php endif; ?>
                         </div>
-                        <a class="btn btn-outline-secondary btn-sm" href="#top">Top</a>
+                        <a class="uif-btn uif-btn-outline-neutral uif-btn-sm" href="#top">Top</a>
                     </div>
-                    <div class="table-responsive mt-3">
-                        <table class="table table-sm align-middle mb-0">
+                    <div class="uif-table-scroll uif-mt-3">
+                        <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
                             <thead>
                                 <tr>
                                     <th style="width: 28%;">Key</th>
@@ -53,10 +53,10 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
                                 <?php foreach ($section['items'] as $item): ?>
                                     <tr>
                                         <td><code><?php echo htmlspecialchars($item['key']); ?></code></td>
-                                        <td class="small"><code><?php echo htmlspecialchars($item['code'] ?? ''); ?></code></td>
-                                        <td class="text-muted small"><?php echo htmlspecialchars($item['desc']); ?></td>
+                                        <td class="uif-text-sm"><code><?php echo htmlspecialchars($item['code'] ?? ''); ?></code></td>
+                                        <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($item['desc']); ?></td>
                                         <td>
-                                            <button type="button" class="btn btn-outline-primary btn-sm rundata-copy" data-key="<?php echo htmlspecialchars($item['code'] ?? $item['key']); ?>">Copy</button>
+                                            <button type="button" class="uif-btn uif-btn-outline-primary uif-btn-sm rundata-copy" data-key="<?php echo htmlspecialchars($item['code'] ?? $item['key']); ?>">Copy</button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

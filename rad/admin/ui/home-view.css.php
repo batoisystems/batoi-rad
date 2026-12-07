@@ -6,14 +6,14 @@
         text-align: center;
         color: #00B696;
     }
-    .card-body {
+    .uif-card-body {
         text-align: center;
     }
-    .card-body a {
+    .uif-card-body a {
         font-size: 1.5rem;
         color: #0E68B0;
     }
-    .card {
+    .uif-card {
         margin: 0.5rem;
     } */
 </style>

@@ -3,10 +3,10 @@
     border: 1px solid #eef2f7;
     border-radius: 0.75rem;
 }
-.user-metric-card .display-6 {
+.user-metric-card .rad-display-6 {
     font-size: 2rem;
 }
-.user-table tbody tr.d-none {
+.user-table tbody tr.uif-hidden {
     display: none !important;
 }
 .copy-uid {
@@ -15,7 +15,7 @@
 .copy-uid:hover {
     color: #0a58ca;
 }
-.user-actions .btn {
+.user-actions .uif-btn {
     min-width: 36px;
 }
 </style>

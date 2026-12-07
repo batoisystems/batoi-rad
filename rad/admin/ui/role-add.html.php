@@ -14,13 +14,13 @@ $formSubmissionUrl = $this->runData['route']['url'];
     }
     ?>
     <?php $routeOptions = $this->runData['data']['route_options'] ?? []; ?>
-    <div class="form-group">
-        <label for="s_role_name">Role Name <span class="text-danger">*</span></label>
-        <input type="text" class="form-control" name="s_role_name" id="s_role_name" value="<?php print $roleName;?>" aria-required="true" required autocomplete="nope">
-        <div class="invalid-feedback">
+    <div class="uif-field">
+        <label for="s_role_name">Role Name <span class="uif-text-danger">*</span></label>
+        <input type="text" class="uif-input" name="s_role_name" id="s_role_name" value="<?php print $roleName;?>" aria-required="true" required autocomplete="nope">
+        <div class="rad-invalid-feedback">
             The Role Name can have any characters including blank spaces.
         </div>
-        <small id="nameHelp" class="form-text text-muted">The Role name can have any characters including blank spaces.</small>
+        <small id="nameHelp" class="rad-field-help uif-text-muted">The Role name can have any characters including blank spaces.</small>
     </div>
     
    <!-- Is SaaS -->
@@ -28,22 +28,22 @@ $formSubmissionUrl = $this->runData['route']['url'];
     $scope = $this->runData['data']['role']['s_scope'] ?? 'platform';
     ?>
     <?php $supportsMsScope = (bool)($this->runData['data']['supports_ms_scope'] ?? false); ?>
-    <div class="form-group">
-        <label for="s_scope">Scope <span class="text-danger">*</span></label>
-        <select class="form-control" name="s_scope" id="s_scope">
+    <div class="uif-field">
+        <label for="s_scope">Scope <span class="uif-text-danger">*</span></label>
+        <select class="uif-input" name="s_scope" id="s_scope">
             <option value="platform" <?php echo ($scope ?? 'platform') === 'platform' ? 'selected': '';?>>Platform (Non-SaaS)</option>
             <option value="workspace" <?php echo ($scope ?? '') === 'workspace' ? 'selected': '';?>>Workspace (SaaS)</option>
         </select>
-        <div class="invalid-feedback">
+        <div class="rad-invalid-feedback">
             Please select a scope.
         </div>
-        <small id="saasHelp" class="form-text text-muted">Platform = non-SaaS. Workspace = SaaS.</small>
+        <small id="saasHelp" class="rad-field-help uif-text-muted">Platform = non-SaaS. Workspace = SaaS.</small>
     </div>
 
     <?php $showDefaultRoute = ($scope ?? 'platform') === 'platform'; ?>
-    <div class="form-group" id="route_form_group" style="<?php echo $showDefaultRoute ? '' : 'display:none;'; ?>">
+    <div class="uif-field" id="route_form_group" style="<?php echo $showDefaultRoute ? '' : 'display:none;'; ?>">
         <label for="s_default_route_id">Default Route</label>
-        <select class="form-control" name="s_default_route_id" id="s_default_route_id">
+        <select class="uif-input" name="s_default_route_id" id="s_default_route_id">
             <option value="">(None)</option>
             <?php foreach ($routeOptions as $opt): ?>
                 <option value="<?php echo (int)$opt['id']; ?>">
@@ -51,16 +51,16 @@ $formSubmissionUrl = $this->runData['route']['url'];
                 </option>
             <?php endforeach; ?>
         </select>
-        <div class="invalid-feedback">
+        <div class="rad-invalid-feedback">
             Please choose a default route.
         </div>
-        <small id="defaultRouteHelp" class="form-text text-muted">Optional: map this role to a default route (for portal redirects or dashboards).</small>
+        <small id="defaultRouteHelp" class="rad-field-help uif-text-muted">Optional: map this role to a default route (for portal redirects or dashboards).</small>
     </div>
 
     <!-- Submit button with an icon -->
-    <button type="submit" class="btn btn-primary">
-        <i class="bi bi-check-circle"></i> Save
+    <button type="submit" class="uif-btn rad-btn-primary">
+        <span data-uif-icon="check-circle" aria-hidden="true"></span> Save
     </button>
-    <a href="<?php print $this->runData['route']['rad_admin_url'] . '/role/view';?>" class="btn btn-outline-secondary">
-        <i class="bi bi-arrow-left-circle"></i> Cancel and Go Back</a>
+    <a href="<?php print $this->runData['route']['rad_admin_url'] . '/role/view';?>" class="uif-btn uif-btn-outline-neutral">
+        <span data-uif-icon="arrow-left" aria-hidden="true"></span> Cancel and Go Back</a>
 </form>

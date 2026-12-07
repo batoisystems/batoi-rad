@@ -11,14 +11,14 @@ $summary = [
 $findings = $report['findings'] ?? [];
 $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
 ?>
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body d-flex flex-column flex-lg-row align-items-lg-center gap-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body uif-flex uif-flex-col rad-flex-lg-row rad-align-items-lg-center uif-gap-3">
         <div>
-            <p class="text-muted mb-0">Read-only scan of application code.</p>
+            <p class="uif-text-muted rad-mb-0">Read-only scan of application code.</p>
         </div>
-        <div class="ms-lg-auto d-flex gap-2 flex-wrap">
-            <a href="<?php echo $radAdminUrl; ?>/sca/export/html" class="btn btn-outline-success btn-sm"><i class="bi bi-filetype-html me-1"></i>Export HTML</a>
-            <a href="<?php echo $radAdminUrl; ?>/sca/export/pdf" class="btn btn-outline-dark btn-sm"><i class="bi bi-file-pdf me-1"></i>Export PDF</a>
+        <div class="rad-ms-lg-auto uif-flex uif-gap-2 uif-flex-wrap">
+            <a href="<?php echo $radAdminUrl; ?>/sca/export/html" class="uif-btn uif-btn-outline-success uif-btn-sm"><span class="rad-me-1" data-uif-icon="web-page" aria-hidden="true"></span>Export HTML</a>
+            <a href="<?php echo $radAdminUrl; ?>/sca/export/pdf" class="uif-btn uif-btn-outline-neutral uif-btn-sm"><span class="rad-me-1" data-uif-icon="file-pdf" aria-hidden="true"></span>Export PDF</a>
         </div>
     </div>
 </div>
@@ -136,13 +136,13 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-white">
-        <h3 class="h6 mb-0">Visualizations</h3>
-        <p class="text-muted small mb-0">Severity distribution, top rules, affected modules, and scan volume.</p>
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="rad-card-header uif-bg-elevated">
+        <h3 class="rad-h6 rad-mb-0">Visualizations</h3>
+        <p class="uif-text-muted uif-text-sm rad-mb-0">Severity distribution, top rules, affected modules, and scan volume.</p>
     </div>
-    <div class="card-body">
-        <div class="row g-3">
+    <div class="uif-card-body">
+        <div class="uif-form-grid-12 rad-grid rad-g-3">
             <?php
             $charts = [
                 ['id' => 'severity', 'title' => 'Findings by Severity'],
@@ -151,12 +151,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 ['id' => 'files', 'title' => 'Files vs Findings'],
             ];
             foreach ($charts as $chart) { ?>
-            <div class="col-12 col-md-6 col-xl-3">
-                <div class="border rounded p-3 h-100">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="fw-semibold small"><?php echo htmlspecialchars($chart['title']); ?></span>
-                        <button type="button" class="btn btn-outline-secondary btn-sm" data-sca-chart-download="<?php echo htmlspecialchars($chart['id']); ?>">
-                            <i class="bi bi-download"></i>
+            <div class="uif-col-12 rad-col-md-6 rad-col-xl-3">
+                <div class="uif-border uif-rounded uif-p-3 rad-h-full">
+                    <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                        <span class="rad-fw-semibold uif-text-sm"><?php echo htmlspecialchars($chart['title']); ?></span>
+                        <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" data-sca-chart-download="<?php echo htmlspecialchars($chart['id']); ?>">
+                            <span data-uif-icon="download" aria-hidden="true"></span>
                         </button>
                     </div>
                     <canvas id="sca-chart-<?php echo htmlspecialchars($chart['id']); ?>" height="180"></canvas>
@@ -167,24 +167,24 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 </div>
 
-<div class="row g-3 mb-4">
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
     <?php
     $statCards = [
-        ['label' => 'Files Scanned', 'value' => $summary['files'], 'icon' => 'bi bi-file-code', 'tone' => 'primary'],
-        ['label' => 'Findings', 'value' => $summary['findings'], 'icon' => 'bi bi-flag', 'tone' => 'danger'],
-        ['label' => 'High', 'value' => $summary['high'], 'icon' => 'bi bi-exclamation-octagon', 'tone' => 'danger'],
-        ['label' => 'Medium', 'value' => $summary['medium'], 'icon' => 'bi bi-exclamation-triangle', 'tone' => 'warning'],
-        ['label' => 'Low', 'value' => $summary['low'], 'icon' => 'bi bi-exclamation-circle', 'tone' => 'secondary'],
-        ['label' => 'Generated', 'value' => $summary['generated'], 'icon' => 'bi bi-clock-history', 'tone' => 'info'],
+        ['label' => 'Files Scanned', 'value' => $summary['files'], 'icon' => 'file-code', 'tone' => 'primary'],
+        ['label' => 'Findings', 'value' => $summary['findings'], 'icon' => 'flag', 'tone' => 'danger'],
+        ['label' => 'High', 'value' => $summary['high'], 'icon' => 'error', 'tone' => 'danger'],
+        ['label' => 'Medium', 'value' => $summary['medium'], 'icon' => 'warning', 'tone' => 'warning'],
+        ['label' => 'Low', 'value' => $summary['low'], 'icon' => 'circle-alert', 'tone' => 'secondary'],
+        ['label' => 'Generated', 'value' => $summary['generated'], 'icon' => 'history', 'tone' => 'info'],
     ];
     foreach ($statCards as $card) { ?>
-    <div class="col-6 col-lg-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body d-flex align-items-center gap-3">
-                <span class="badge bg-<?php echo $card['tone']; ?> rounded-circle p-3"><i class="<?php echo $card['icon']; ?>"></i></span>
+    <div class="uif-col-6 rad-col-lg-3">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body uif-flex uif-items-center uif-gap-3">
+                <span class="uif-badge rad-bg-<?php echo $card['tone']; ?> rad-rounded-circle uif-p-3"><span data-uif-icon="<?php echo htmlspecialchars($card['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></span></span>
                 <div>
-                    <div class="text-muted text-uppercase small"><?php echo htmlspecialchars($card['label']); ?></div>
-                    <div class="h5 mb-0"><?php echo htmlspecialchars((string)$card['value']); ?></div>
+                    <div class="uif-text-muted rad-text-uppercase uif-text-sm"><?php echo htmlspecialchars($card['label']); ?></div>
+                    <div class="rad-h5 rad-mb-0"><?php echo htmlspecialchars((string)$card['value']); ?></div>
                 </div>
             </div>
         </div>
@@ -192,17 +192,17 @@ document.addEventListener('DOMContentLoaded', function() {
     <?php } ?>
 </div>
 
-<div class="card border-0 shadow-sm">
-    <div class="card-header bg-white">
-        <h3 class="h6 mb-0">Findings</h3>
+<div class="uif-card rad-border-0 uif-shadow-sm">
+    <div class="rad-card-header uif-bg-elevated">
+        <h3 class="rad-h6 rad-mb-0">Findings</h3>
     </div>
-    <div class="card-body">
+    <div class="uif-card-body">
         <?php if (empty($findings)) { ?>
-            <p class="text-muted mb-0">No findings detected in the scanned files.</p>
+            <p class="uif-text-muted rad-mb-0">No findings detected in the scanned files.</p>
         <?php } else { ?>
-            <div class="table-responsive">
-                <table class="table table-sm align-middle">
-                    <thead class="small text-muted">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-sm rad-align-middle">
+                    <thead class="uif-text-sm uif-text-muted">
                         <tr>
                             <th>Severity</th>
                             <th>Rule</th>
@@ -217,15 +217,15 @@ document.addEventListener('DOMContentLoaded', function() {
                         <tr>
                             <td>
                                 <?php $sev = strtolower($finding['severity'] ?? ''); ?>
-                                <span class="badge bg-<?php echo $sev === 'high' ? 'danger' : ($sev === 'medium' ? 'warning' : 'secondary'); ?>">
+                                <span class="uif-badge rad-bg-<?php echo $sev === 'high' ? 'danger' : ($sev === 'medium' ? 'warning' : 'secondary'); ?>">
                                     <?php echo htmlspecialchars(ucfirst($finding['severity'] ?? '')); ?>
                                 </span>
                             </td>
-                            <td class="small"><?php echo htmlspecialchars($finding['rule'] ?? ''); ?></td>
-                            <td class="text-monospace small"><?php echo htmlspecialchars($finding['file'] ?? ''); ?></td>
-                            <td class="text-muted small"><?php echo (int)($finding['line'] ?? 0); ?></td>
-                            <td class="text-monospace small"><?php echo htmlspecialchars($finding['snippet'] ?? ''); ?></td>
-                            <td class="small text-muted"><?php echo htmlspecialchars($finding['remediation'] ?? ''); ?></td>
+                            <td class="uif-text-sm"><?php echo htmlspecialchars($finding['rule'] ?? ''); ?></td>
+                            <td class="text-monospace uif-text-sm"><?php echo htmlspecialchars($finding['file'] ?? ''); ?></td>
+                            <td class="uif-text-muted uif-text-sm"><?php echo (int)($finding['line'] ?? 0); ?></td>
+                            <td class="text-monospace uif-text-sm"><?php echo htmlspecialchars($finding['snippet'] ?? ''); ?></td>
+                            <td class="uif-text-sm uif-text-muted"><?php echo htmlspecialchars($finding['remediation'] ?? ''); ?></td>
                         </tr>
                         <?php } ?>
                     </tbody>

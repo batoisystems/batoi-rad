@@ -81,52 +81,21 @@ class Xmlreader{
         return $this->parseXml($xml);
     }
     
-    private function parseXml($xml, $level = 0, $parentID = null) {
-        $output = '';
-        $accordionID = 'accordion' . rand(1000, 9999);
-    
-        if ($level === 0) {
-            $output .= "<div class='accordion' id='{$accordionID}'>";
+    private function parseXml(SimpleXMLElement $element): string {
+        $name = htmlspecialchars($element->getName(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        if ($element->count() === 0) {
+            $value = htmlspecialchars((string)$element, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            return '<div class="uif-py-2"><span data-uif-icon="file-text" aria-hidden="true"></span> '
+                . $name . ': ' . $value . '</div>';
         }
-    
-        foreach ($xml->children() as $child) {
-            $randomId = 'node' . rand(1000, 9999);
-            $nodeName = $child->getName();
-            
-            if ($child->count() > 0) {
-                $output .= $this->createAccordionHtml($nodeName, $randomId, $accordionID, $level);
-                $output .= $this->parseXml($child, $level + 1, $randomId);
-            } else {
-                $output .= $this->createLeafNodeHtml($nodeName, $child->__toString(), $level);
-            }
+
+        $children = '';
+        foreach ($element->children() as $child) {
+            $children .= $this->parseXml($child);
         }
-    
-        if ($level === 0) {
-            $output .= "</div>"; // Close the accordion div
-        }
-    
-        return $output;
+
+        return '<details class="rad-accordion-item uif-mb-2" open>'
+            . '<summary class="rad-accordion-trigger">' . $name . '</summary>'
+            . '<div class="rad-accordion-body">' . $children . '</div></details>';
     }
-    
-    private function createAccordionHtml($nodeName, $randomId, $accordionID, $level) {
-        return <<<HTML
-        <div class="accordion-item">
-            <h2 class="accordion-header" id="heading{$randomId}">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#{$randomId}" aria-expanded="true" aria-controls="{$randomId}">
-                    {$nodeName}
-                </button>
-            </h2>
-            <div id="{$randomId}" class="accordion-collapse collapse" aria-labelledby="heading{$randomId}" data-bs-parent="#{$accordionID}">
-                <div class="accordion-body">
-    HTML;
-    }
-    
-    private function createLeafNodeHtml($nodeName, $nodeValue, $level) {
-        return <<<HTML
-        <div class="ms-{$level}">
-            <i class="bi bi-file-earmark-text"></i> {$nodeName}: {$nodeValue}
-        </div>
-    HTML;
-    }
-        
 }

@@ -7,96 +7,96 @@ $pagination = $this->runData['data']['pagination'] ?? ['page' => 1, 'per_page' =
 $radAdminUrl = $this->runData['route']['rad_admin_url'];
 ?>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body uif-flex uif-flex-wrap uif-items-center uif-justify-between uif-gap-3">
         <div>
-            <h2 class="h5 mb-1">Workspace SQL Audit</h2>
-            <p class="text-muted mb-0">Scans workspace-scoped microservicelets for SQL calls that appear to miss space_id scoping.</p>
+            <h2 class="rad-h5 uif-mb-1">Workspace SQL Audit</h2>
+            <p class="uif-text-muted rad-mb-0">Scans workspace-scoped microservicelets for SQL calls that appear to miss space_id scoping.</p>
         </div>
         <form method="post" action="<?php echo $radAdminUrl; ?>/governance/workspace-audit">
             <input type="hidden" name="action" value="workspace_audit_scan">
-            <button type="submit" class="btn btn-primary">
-                <i class="bi bi-lightning-charge me-1"></i>Run Scan
+            <button type="submit" class="uif-btn rad-btn-primary">
+                <span class="rad-me-1" data-uif-icon="plug-zap" aria-hidden="true"></span>Run Scan
             </button>
         </form>
     </div>
 </div>
 
-<div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted small">Workspace microservicelets</div>
-                <div class="h4 mb-0"><?php echo (int)($summary['ms_total'] ?? 0); ?></div>
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
+    <div class="rad-col-md-4">
+        <div class="uif-card uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted uif-text-sm">Workspace microservicelets</div>
+                <div class="rad-h4 rad-mb-0"><?php echo (int)($summary['ms_total'] ?? 0); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted small">Files scanned</div>
-                <div class="h4 mb-0"><?php echo (int)($summary['file_total'] ?? 0); ?></div>
+    <div class="rad-col-md-4">
+        <div class="uif-card uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted uif-text-sm">Files scanned</div>
+                <div class="rad-h4 rad-mb-0"><?php echo (int)($summary['file_total'] ?? 0); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted small">Potential issues</div>
-                <div class="h4 mb-0"><?php echo (int)($summary['issue_total'] ?? 0); ?></div>
+    <div class="rad-col-md-4">
+        <div class="uif-card uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted uif-text-sm">Potential issues</div>
+                <div class="rad-h4 rad-mb-0"><?php echo (int)($summary['issue_total'] ?? 0); ?></div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card shadow-sm mb-4">
-    <div class="card-header bg-white d-flex align-items-center justify-content-between">
-        <h3 class="h6 mb-0">Findings</h3>
-        <span class="text-muted small"><?php echo htmlspecialchars($report['generated_at'] ?? 'No report yet'); ?></span>
+<div class="uif-card uif-shadow-sm uif-mb-4">
+    <div class="rad-card-header uif-bg-elevated uif-flex uif-items-center uif-justify-between">
+        <h3 class="rad-h6 rad-mb-0">Findings</h3>
+        <span class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($report['generated_at'] ?? 'No report yet'); ?></span>
     </div>
-    <div class="card-body">
-        <form method="get" action="<?php echo $radAdminUrl; ?>/governance/workspace-audit" class="row g-2 align-items-end mb-3">
-            <div class="col-12 col-lg-3">
-                <label class="form-label">Search</label>
-                <input type="text" class="form-control" name="q" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>" placeholder="File, snippet, route">
+    <div class="uif-card-body">
+        <form method="get" action="<?php echo $radAdminUrl; ?>/governance/workspace-audit" class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end uif-mb-3">
+            <div class="uif-col-12 rad-col-lg-3">
+                <label class="uif-label">Search</label>
+                <input type="text" class="uif-input" name="q" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>" placeholder="File, snippet, route">
             </div>
-            <div class="col-12 col-lg-3">
-                <label class="form-label">Microservicelet</label>
-                <input type="text" class="form-control" name="ms" value="<?php echo htmlspecialchars($filters['ms'] ?? ''); ?>" placeholder="ms name">
+            <div class="uif-col-12 rad-col-lg-3">
+                <label class="uif-label">Microservicelet</label>
+                <input type="text" class="uif-input" name="ms" value="<?php echo htmlspecialchars($filters['ms'] ?? ''); ?>" placeholder="ms name">
             </div>
-            <div class="col-6 col-lg-2">
-                <label class="form-label">Route ID</label>
-                <input type="text" class="form-control" name="route_id" value="<?php echo htmlspecialchars($filters['route_id'] ?? ''); ?>">
+            <div class="uif-col-6 rad-col-lg-2">
+                <label class="uif-label">Route ID</label>
+                <input type="text" class="uif-input" name="route_id" value="<?php echo htmlspecialchars($filters['route_id'] ?? ''); ?>">
             </div>
-            <div class="col-6 col-lg-2">
-                <label class="form-label">Route UID</label>
-                <input type="text" class="form-control" name="route_uid" value="<?php echo htmlspecialchars($filters['route_uid'] ?? ''); ?>">
+            <div class="uif-col-6 rad-col-lg-2">
+                <label class="uif-label">Route UID</label>
+                <input type="text" class="uif-input" name="route_uid" value="<?php echo htmlspecialchars($filters['route_uid'] ?? ''); ?>">
             </div>
-            <div class="col-6 col-lg-2">
-                <label class="form-label">Source</label>
-                <select name="source" class="form-select">
+            <div class="uif-col-6 rad-col-lg-2">
+                <label class="uif-label">Source</label>
+                <select name="source" class="uif-input">
                     <option value="">All</option>
                     <option value="route" <?php echo ($filters['source'] === 'route') ? 'selected' : ''; ?>>Route</option>
                     <option value="template" <?php echo ($filters['source'] === 'template') ? 'selected' : ''; ?>>Template</option>
                 </select>
             </div>
-            <div class="col-6 col-lg-1">
-                <label class="form-label">Per page</label>
-                <select name="per_page" class="form-select">
+            <div class="uif-col-6 rad-col-lg-1">
+                <label class="uif-label">Per page</label>
+                <select name="per_page" class="uif-input">
                     <?php foreach ([10,25,50,100,200] as $opt): ?>
                         <option value="<?php echo $opt; ?>" <?php echo ($pagination['per_page'] == $opt) ? 'selected' : ''; ?>><?php echo $opt; ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
-            <div class="col-6 col-lg-1 d-grid">
-                <button type="submit" class="btn btn-outline-secondary">Apply</button>
+            <div class="uif-col-6 rad-col-lg-1 rad-display-grid">
+                <button type="submit" class="uif-btn uif-btn-outline-neutral">Apply</button>
             </div>
         </form>
         <?php if (empty($issues)): ?>
-            <div class="alert alert-success mb-0">No issues found in the latest scan.</div>
+            <div class="uif-alert uif-alert-success rad-mb-0">No issues found in the latest scan.</div>
         <?php else: ?>
-            <div class="table-responsive">
-                <table class="table align-middle">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-align-middle">
                     <thead>
                         <tr>
                             <th>Microservicelet</th>
@@ -104,7 +104,7 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
                             <th>Call</th>
                             <th>Tables</th>
                             <th>Snippet</th>
-                            <th class="text-end">Action</th>
+                            <th class="uif-text-right">Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -113,29 +113,29 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
                                 <td><?php echo htmlspecialchars($issue['ms_name'] ?? ''); ?></td>
                                 <td>
                                     <?php if (($issue['source'] ?? '') === 'template'): ?>
-                                        <div class="small text-muted">Template</div>
-                                        <div class="fw-semibold"><?php echo htmlspecialchars($issue['template'] ?? ''); ?></div>
-                                        <div class="text-muted small"><?php echo htmlspecialchars($issue['file'] ?? ''); ?></div>
+                                        <div class="uif-text-sm uif-text-muted">Template</div>
+                                        <div class="rad-fw-semibold"><?php echo htmlspecialchars($issue['template'] ?? ''); ?></div>
+                                        <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($issue['file'] ?? ''); ?></div>
                                     <?php else: ?>
-                                        <div class="small text-muted">Route</div>
-                                        <div class="fw-semibold">ID: <?php echo htmlspecialchars($issue['route_id'] ?? ''); ?></div>
-                                        <div class="text-muted small">UID: <?php echo htmlspecialchars($issue['route_uid'] ?? ''); ?></div>
+                                        <div class="uif-text-sm uif-text-muted">Route</div>
+                                        <div class="rad-fw-semibold">ID: <?php echo htmlspecialchars($issue['route_id'] ?? ''); ?></div>
+                                        <div class="uif-text-muted uif-text-sm">UID: <?php echo htmlspecialchars($issue['route_uid'] ?? ''); ?></div>
                                         <?php if (!empty($issue['route_name'])): ?>
-                                            <div class="text-muted small"><?php echo htmlspecialchars($issue['route_name']); ?></div>
+                                            <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($issue['route_name']); ?></div>
                                         <?php endif; ?>
-                                        <div class="text-muted small"><?php echo htmlspecialchars($issue['file'] ?? ''); ?></div>
+                                        <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($issue['file'] ?? ''); ?></div>
                                     <?php endif; ?>
                                 </td>
-                                <td><span class="badge text-bg-warning"><?php echo htmlspecialchars($issue['call_type'] ?? ''); ?></span></td>
-                                <td class="text-muted small">
+                                <td><span class="uif-badge rad-text-bg-warning"><?php echo htmlspecialchars($issue['call_type'] ?? ''); ?></span></td>
+                                <td class="uif-text-muted uif-text-sm">
                                     <?php echo htmlspecialchars(implode(', ', $issue['tables'] ?? [])); ?>
                                 </td>
-                                <td class="text-muted small"><?php echo htmlspecialchars($issue['snippet'] ?? ''); ?></td>
-                                <td class="text-end">
-                                    <form method="post" action="<?php echo $radAdminUrl; ?>/governance/workspace-audit" class="d-inline">
+                                <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($issue['snippet'] ?? ''); ?></td>
+                                <td class="uif-text-right">
+                                    <form method="post" action="<?php echo $radAdminUrl; ?>/governance/workspace-audit" class="rad-d-inline">
                                         <input type="hidden" name="action" value="workspace_audit_ignore">
                                         <input type="hidden" name="ignore_key" value="<?php echo htmlspecialchars($issue['key'] ?? ''); ?>">
-                                        <button type="submit" class="btn btn-outline-secondary btn-sm">Ignore</button>
+                                        <button type="submit" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Ignore</button>
                                     </form>
                                 </td>
                             </tr>
@@ -148,12 +148,12 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
 </div>
 
 <?php if (($pagination['total_pages'] ?? 1) > 1): ?>
-<nav class="d-flex justify-content-between align-items-center">
-    <div class="text-muted small">
+<nav class="uif-flex uif-justify-between uif-items-center">
+    <div class="uif-text-muted uif-text-sm">
         Showing page <?php echo (int)$pagination['page']; ?> of <?php echo (int)$pagination['total_pages']; ?>
         (<?php echo (int)$pagination['total']; ?> issues)
     </div>
-    <ul class="pagination mb-0">
+    <ul class="uif-pagination rad-mb-0">
         <?php
         $baseParams = $filters;
         $baseParams['per_page'] = $pagination['per_page'];
@@ -162,11 +162,11 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
         $prevPage = max(1, (int)$pagination['page'] - 1);
         $nextPage = min((int)$pagination['total_pages'], (int)$pagination['page'] + 1);
         ?>
-        <li class="page-item <?php echo ($pagination['page'] <= 1) ? 'disabled' : ''; ?>">
-            <a class="page-link" href="<?php echo $baseUrl . 'page=' . $prevPage; ?>">Prev</a>
+        <li class="rad-page-item <?php echo ($pagination['page'] <= 1) ? 'disabled' : ''; ?>">
+            <a class="rad-page-link" href="<?php echo $baseUrl . 'page=' . $prevPage; ?>">Prev</a>
         </li>
-        <li class="page-item <?php echo ($pagination['page'] >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
-            <a class="page-link" href="<?php echo $baseUrl . 'page=' . $nextPage; ?>">Next</a>
+        <li class="rad-page-item <?php echo ($pagination['page'] >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
+            <a class="rad-page-link" href="<?php echo $baseUrl . 'page=' . $nextPage; ?>">Next</a>
         </li>
     </ul>
 </nav>

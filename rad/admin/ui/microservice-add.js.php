@@ -5,6 +5,6 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
-    legacyRolesGroup.innerHTML = '<div class="alert alert-info mb-0">Role access is now configured from the Permission Bindings screen.</div>';
+    legacyRolesGroup.innerHTML = '<div class="uif-alert uif-alert-info rad-mb-0">Role access is now configured from the Permission Bindings screen.</div>';
 });
 </script>

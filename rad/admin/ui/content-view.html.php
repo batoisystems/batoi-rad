@@ -7,107 +7,107 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 25);
 ?>
 
 <?php if ($stats['total'] === 0): ?>
-<div class="text-center py-5">
-    <i class="bi bi-file-earmark-text text-muted" style="font-size: 6rem;"></i>
-    <p class="lead mt-3">No content blocks yet. Create your first one to reuse across microservicelets.</p>
-    <a href="<?php echo $radAdminUrl; ?>/content/add" class="btn btn-primary">
-        <i class="bi bi-plus-circle me-1"></i>Add Content Block
+<div class="uif-text-center rad-py-5">
+    <span class="uif-text-muted" data-uif-icon="file-text" style="font-size: 6rem;" aria-hidden="true"></span>
+    <p class="rad-lead uif-mt-3">No content blocks yet. Create your first one to reuse across microservicelets.</p>
+    <a href="<?php echo $radAdminUrl; ?>/content/add" class="uif-btn rad-btn-primary">
+        <span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span>Add Content Block
     </a>
 </div>
 <?php else: ?>
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-        <div class="text-muted small">
+    <div class="uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2 uif-mb-3">
+        <div class="uif-text-muted uif-text-sm">
             Showing <span id="content-visible-count"><?php echo $stats['total']; ?></span> of <?php echo $stats['total']; ?> blocks
         </div>
-        <a href="<?php echo $radAdminUrl; ?>/content/add" class="btn btn-primary">
-            <i class="bi bi-plus-circle me-1"></i>Add Content Block
+        <a href="<?php echo $radAdminUrl; ?>/content/add" class="uif-btn rad-btn-primary">
+            <span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span>Add Content Block
         </a>
     </div>
 
-    <div class="row g-3 mb-3">
-        <div class="col-md-3">
-            <div class="card h-100 shadow-sm content-metric-card">
-                <div class="card-body">
-                    <div class="text-muted text-uppercase small">Total</div>
-                    <div class="display-6 fw-semibold"><?php echo $stats['total']; ?></div>
-                    <div class="text-muted small">Content blocks</div>
+    <div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-3">
+        <div class="rad-col-md-3">
+            <div class="uif-card rad-h-full uif-shadow-sm content-metric-card">
+                <div class="uif-card-body">
+                    <div class="uif-text-muted rad-text-uppercase uif-text-sm">Total</div>
+                    <div class="rad-display-6 rad-fw-semibold"><?php echo $stats['total']; ?></div>
+                    <div class="uif-text-muted uif-text-sm">Content blocks</div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card h-100 shadow-sm content-metric-card">
-                <div class="card-body">
-                    <div class="text-muted text-uppercase small">Active</div>
-                    <div class="display-6 fw-semibold text-success"><?php echo $stats['active']; ?></div>
-                    <div class="text-muted small">Currently available</div>
+        <div class="rad-col-md-3">
+            <div class="uif-card rad-h-full uif-shadow-sm content-metric-card">
+                <div class="uif-card-body">
+                    <div class="uif-text-muted rad-text-uppercase uif-text-sm">Active</div>
+                    <div class="rad-display-6 rad-fw-semibold uif-text-success"><?php echo $stats['active']; ?></div>
+                    <div class="uif-text-muted uif-text-sm">Currently available</div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card h-100 shadow-sm content-metric-card">
-                <div class="card-body">
-                    <div class="text-muted text-uppercase small">Static Blocks</div>
-                    <div class="display-6 fw-semibold text-primary"><?php echo $stats['static']; ?></div>
-                    <div class="text-muted small">UI fragments</div>
+        <div class="rad-col-md-3">
+            <div class="uif-card rad-h-full uif-shadow-sm content-metric-card">
+                <div class="uif-card-body">
+                    <div class="uif-text-muted rad-text-uppercase uif-text-sm">Static Blocks</div>
+                    <div class="rad-display-6 rad-fw-semibold uif-text-primary"><?php echo $stats['static']; ?></div>
+                    <div class="uif-text-muted uif-text-sm">UI fragments</div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card h-100 shadow-sm content-metric-card">
-                <div class="card-body">
-                    <div class="text-muted text-uppercase small">Common/Journal</div>
-                    <div class="display-6 fw-semibold text-info"><?php echo $stats['common'] + $stats['journal']; ?></div>
-                    <div class="text-muted small">Reusable entries</div>
+        <div class="rad-col-md-3">
+            <div class="uif-card rad-h-full uif-shadow-sm content-metric-card">
+                <div class="uif-card-body">
+                    <div class="uif-text-muted rad-text-uppercase uif-text-sm">Common/Journal</div>
+                    <div class="rad-display-6 rad-fw-semibold uif-text-info"><?php echo $stats['common'] + $stats['journal']; ?></div>
+                    <div class="uif-text-muted uif-text-sm">Reusable entries</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="card mb-3">
-        <div class="card-body">
-            <div class="row g-3 align-items-end">
-                <div class="col-lg-4">
-                    <label class="form-label">Search</label>
-                    <input type="text" class="form-control" id="content-filter-search" name="q" placeholder="Title, slug, content..." value="<?php echo htmlspecialchars($filters['q']); ?>">
+    <div class="uif-card uif-mb-3">
+        <div class="uif-card-body">
+            <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
+                <div class="rad-col-lg-4">
+                    <label class="uif-label">Search</label>
+                    <input type="text" class="uif-input" id="content-filter-search" name="q" placeholder="Title, slug, content..." value="<?php echo htmlspecialchars($filters['q']); ?>">
                 </div>
-                <div class="col-md-2 col-lg-2">
-                    <label class="form-label">Status</label>
-                    <select class="form-select" id="content-filter-status" name="status">
+                <div class="rad-col-md-2 rad-col-lg-2">
+                    <label class="uif-label">Status</label>
+                    <select class="uif-input" id="content-filter-status" name="status">
                         <option value="">All</option>
                         <option value="active" <?php echo $filters['status'] === 'active' ? 'selected' : ''; ?>>Active</option>
                         <option value="archived" <?php echo $filters['status'] === 'archived' ? 'selected' : ''; ?>>Archived</option>
                     </select>
                 </div>
-                <div class="col-md-2 col-lg-2">
-                    <label class="form-label">Type</label>
-                    <select class="form-select" id="content-filter-type" name="type">
+                <div class="rad-col-md-2 rad-col-lg-2">
+                    <label class="uif-label">Type</label>
+                    <select class="uif-input" id="content-filter-type" name="type">
                         <option value="">All</option>
                         <option value="i" <?php echo $filters['type'] === 'i' ? 'selected' : ''; ?>>Static</option>
                         <option value="j" <?php echo $filters['type'] === 'j' ? 'selected' : ''; ?>>Journal</option>
                         <option value="c" <?php echo $filters['type'] === 'c' ? 'selected' : ''; ?>>Common</option>
                     </select>
                 </div>
-                <div class="col-md-2 col-lg-2">
-                    <label class="form-label">Rows per page</label>
-                    <select class="form-select" id="content-page-size" data-pref="<?php echo $perPagePref; ?>">
+                <div class="rad-col-md-2 rad-col-lg-2">
+                    <label class="uif-label">Rows per page</label>
+                    <select class="uif-input" id="content-page-size" data-pref="<?php echo $perPagePref; ?>">
                         <?php foreach ([10, 25, 50, 100, 200] as $size) { ?>
                             <option value="<?php echo $size; ?>" <?php echo $perPagePref === $size ? 'selected' : ''; ?>><?php echo $size; ?></option>
                         <?php } ?>
                     </select>
                 </div>
-                <div class="col-md-2 col-lg-2 text-lg-end">
-                    <button class="btn btn-outline-secondary w-100" id="content-filter-reset" type="reset">
-                        <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                <div class="rad-col-md-2 rad-col-lg-2 rad-text-lg-end">
+                    <button class="uif-btn uif-btn-outline-neutral uif-w-full" id="content-filter-reset" type="reset">
+                        <span class="rad-me-1" data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span>Reset
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="card">
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table align-middle" id="content-table">
+    <div class="uif-card">
+        <div class="uif-card-body">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-align-middle" id="content-table">
                     <thead>
                         <tr>
                             <th>Title</th>
@@ -115,7 +115,7 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 25);
                             <th>Type</th>
                             <th>Microservicelet</th>
                             <th>Updated</th>
-                            <th class="text-end">Actions</th>
+                            <th class="uif-text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -126,42 +126,42 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 25);
                             data-type="<?php echo htmlspecialchars($row['type_slug']); ?>"
                         >
                             <td>
-                                <div class="fw-semibold"><?php echo htmlspecialchars($row['s_title'] ?? 'Untitled'); ?></div>
-                                <div class="text-muted small">ID: <?php echo (int)($row['id'] ?? 0); ?> · UID: <?php echo htmlspecialchars($row['uid'] ?? '-'); ?></div>
-                                <div class="text-muted small">Created by <?php echo htmlspecialchars($row['created_name']); ?></div>
+                                <div class="rad-fw-semibold"><?php echo htmlspecialchars($row['s_title'] ?? 'Untitled'); ?></div>
+                                <div class="uif-text-muted uif-text-sm">ID: <?php echo (int)($row['id'] ?? 0); ?> · UID: <?php echo htmlspecialchars($row['uid'] ?? '-'); ?></div>
+                                <div class="uif-text-muted uif-text-sm">Created by <?php echo htmlspecialchars($row['created_name']); ?></div>
                             </td>
                             <td>
                                 <code><?php echo htmlspecialchars($row['s_slug']); ?></code>
                             </td>
                             <td>
-                                <span class="badge bg-light text-dark"><?php echo htmlspecialchars($row['type_label']); ?></span>
+                                <span class="uif-badge uif-bg-surface rad-text-dark"><?php echo htmlspecialchars($row['type_label']); ?></span>
                             </td>
                             <td>
                                 <?php if (!empty($row['ms_meta']['uid'])): ?>
-                                    <a href="<?php echo $radAdminUrl; ?>/microservice/detail/<?php echo htmlspecialchars($row['ms_meta']['uid']); ?>" class="text-decoration-none">
+                                    <a href="<?php echo $radAdminUrl; ?>/microservice/detail/<?php echo htmlspecialchars($row['ms_meta']['uid']); ?>" class="rad-text-decoration-none">
                                         <?php echo htmlspecialchars($row['ms_meta']['name']); ?>
                                     </a>
-                                    <div class="text-muted small">ID: <?php echo (int)($row['s_ms_id'] ?? 0); ?> · UID: <?php echo htmlspecialchars($row['ms_meta']['uid']); ?></div>
+                                    <div class="uif-text-muted uif-text-sm">ID: <?php echo (int)($row['s_ms_id'] ?? 0); ?> · UID: <?php echo htmlspecialchars($row['ms_meta']['uid']); ?></div>
                                 <?php else: ?>
-                                    <span class="text-muted">Not linked</span>
+                                    <span class="uif-text-muted">Not linked</span>
                                 <?php endif; ?>
                             </td>
                             <td>
-                                <div class="fw-semibold"><?php echo htmlspecialchars($row['formatted_updated']); ?></div>
-                                <div class="text-muted small">By <?php echo htmlspecialchars($row['updated_name']); ?></div>
+                                <div class="rad-fw-semibold"><?php echo htmlspecialchars($row['formatted_updated']); ?></div>
+                                <div class="uif-text-muted uif-text-sm">By <?php echo htmlspecialchars($row['updated_name']); ?></div>
                             </td>
-                            <td class="text-end">
-                                <div class="btn-group content-actions">
-                                    <a href="<?php echo $radAdminUrl; ?>/content/edit/<?php echo htmlspecialchars($row['uid']); ?>" class="btn btn-outline-primary btn-sm">
-                                        <i class="bi bi-pencil"></i>
+                            <td class="uif-text-right">
+                                <div class="rad-btn-group content-actions">
+                                    <a href="<?php echo $radAdminUrl; ?>/content/edit/<?php echo htmlspecialchars($row['uid']); ?>" class="uif-btn uif-btn-outline-primary uif-btn-sm">
+                                        <span data-uif-icon="pencil" aria-hidden="true"></span>
                                     </a>
                                     <?php if ($row['livestatus_slug'] === 'active'): ?>
-                                        <a href="<?php echo $radAdminUrl; ?>/content/archive/<?php echo htmlspecialchars($row['uid']); ?>" class="btn btn-outline-danger btn-sm">
-                                            <i class="bi bi-archive"></i>
+                                        <a href="<?php echo $radAdminUrl; ?>/content/archive/<?php echo htmlspecialchars($row['uid']); ?>" class="uif-btn uif-btn-outline-danger uif-btn-sm">
+                                            <span data-uif-icon="archive" aria-hidden="true"></span>
                                         </a>
                                     <?php else: ?>
-                                        <a href="<?php echo $radAdminUrl; ?>/content/restore/<?php echo htmlspecialchars($row['uid']); ?>" class="btn btn-outline-success btn-sm">
-                                            <i class="bi bi-arrow-counterclockwise"></i>
+                                        <a href="<?php echo $radAdminUrl; ?>/content/restore/<?php echo htmlspecialchars($row['uid']); ?>" class="uif-btn uif-btn-outline-success uif-btn-sm">
+                                            <span data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span>
                                         </a>
                                     <?php endif; ?>
                                 </div>
@@ -172,14 +172,14 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 25);
                 </table>
             </div>
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
-                <div class="text-muted small" id="content-page-summary"></div>
-                <div class="btn-group" role="group">
-                    <button class="btn btn-outline-secondary btn-sm" id="content-page-prev">
-                        <i class="bi bi-arrow-left"></i>
+            <div class="uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2 uif-mt-3">
+                <div class="uif-text-muted uif-text-sm" id="content-page-summary"></div>
+                <div class="rad-btn-group" role="group">
+                    <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="content-page-prev">
+                        <span data-uif-icon="arrow-left" aria-hidden="true"></span>
                     </button>
-                    <button class="btn btn-outline-secondary btn-sm" id="content-page-next">
-                        <i class="bi bi-arrow-right"></i>
+                    <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="content-page-next">
+                        <span data-uif-icon="arrow-right" aria-hidden="true"></span>
                     </button>
                 </div>
             </div>

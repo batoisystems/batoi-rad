@@ -11,31 +11,31 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
 $active = 'sessions';
 include $this->runData['config']['dir']['admin'] . '/ui/profile-nav.partial.php';
 ?>
-<div class="card shadow-sm">
-    <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+<div class="uif-card uif-shadow-sm">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-mb-3">
             <div>
-                <h2 class="h5 mb-1">Recent Sessions</h2>
-                <div class="text-muted small">Showing <?php echo $limit; ?> per page, <?php echo $total; ?> total.</div>
+                <h2 class="rad-h5 uif-mb-1">Recent Sessions</h2>
+                <div class="uif-text-muted uif-text-sm">Showing <?php echo $limit; ?> per page, <?php echo $total; ?> total.</div>
             </div>
-            <a class="btn btn-outline-primary btn-sm" href="<?php echo $radAdminUrl; ?>/profile/overview">Back to overview</a>
+            <a class="uif-btn uif-btn-outline-primary uif-btn-sm" href="<?php echo $radAdminUrl; ?>/profile/overview">Back to overview</a>
         </div>
-        <form method="get" action="<?php echo $radAdminUrl; ?>/profile/sessions" class="row g-2 align-items-end mb-3">
-            <div class="col-md-6">
-                <label class="form-label">Search</label>
-                <input type="text" name="q" class="form-control" value="<?php echo htmlspecialchars($search); ?>" placeholder="Browser, OS, device, IP">
+        <form method="get" action="<?php echo $radAdminUrl; ?>/profile/sessions" class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end uif-mb-3">
+            <div class="rad-col-md-6">
+                <label class="uif-label">Search</label>
+                <input type="text" name="q" class="uif-input" value="<?php echo htmlspecialchars($search); ?>" placeholder="Browser, OS, device, IP">
             </div>
-            <div class="col-md-3">
-                <label class="form-label">From</label>
-                <input type="date" name="start" class="form-control" value="<?php echo htmlspecialchars($start); ?>">
+            <div class="rad-col-md-3">
+                <label class="uif-label">From</label>
+                <input type="date" name="start" class="uif-input" value="<?php echo htmlspecialchars($start); ?>">
             </div>
-            <div class="col-md-3">
-                <label class="form-label">To</label>
-                <input type="date" name="end" class="form-control" value="<?php echo htmlspecialchars($end); ?>">
+            <div class="rad-col-md-3">
+                <label class="uif-label">To</label>
+                <input type="date" name="end" class="uif-input" value="<?php echo htmlspecialchars($end); ?>">
             </div>
-            <div class="col-md-3">
-                <label class="form-label">Per page</label>
-                <select name="per_page" class="form-select">
+            <div class="rad-col-md-3">
+                <label class="uif-label">Per page</label>
+                <select name="per_page" class="uif-input">
                     <?php foreach ([10, 25, 50, 100, 200] as $value) { ?>
                         <option value="<?php echo $value; ?>" <?php echo $limit === $value ? 'selected' : ''; ?>>
                             <?php echo $value; ?>
@@ -43,14 +43,14 @@ include $this->runData['config']['dir']['admin'] . '/ui/profile-nav.partial.php'
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-3">
-                <button type="submit" class="btn btn-primary">Apply</button>
-                <a class="btn btn-outline-secondary" href="<?php echo $radAdminUrl; ?>/profile/sessions">Reset</a>
+            <div class="rad-col-md-3">
+                <button type="submit" class="uif-btn rad-btn-primary">Apply</button>
+                <a class="uif-btn uif-btn-outline-neutral" href="<?php echo $radAdminUrl; ?>/profile/sessions">Reset</a>
             </div>
         </form>
         <?php if (!empty($sessions)) { ?>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-hover rad-align-middle">
                     <thead>
                         <tr>
                             <th>When</th>
@@ -75,7 +75,7 @@ include $this->runData['config']['dir']['admin'] . '/ui/profile-nav.partial.php'
             </div>
             <?php if ($pages > 1) { ?>
                 <nav aria-label="Sessions pagination">
-                    <ul class="pagination">
+                    <ul class="uif-pagination">
                         <?php
                         $queryBase = '';
                         if ($search !== '') {
@@ -91,20 +91,20 @@ include $this->runData['config']['dir']['admin'] . '/ui/profile-nav.partial.php'
                         $prev = max(1, $page - 1);
                         $next = min($pages, $page + 1);
                         ?>
-                        <li class="page-item <?php echo $page <= 1 ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="<?php echo $radAdminUrl; ?>/profile/sessions?page=<?php echo $prev . $queryBase; ?>">Previous</a>
+                        <li class="rad-page-item <?php echo $page <= 1 ? 'disabled' : ''; ?>">
+                            <a class="rad-page-link" href="<?php echo $radAdminUrl; ?>/profile/sessions?page=<?php echo $prev . $queryBase; ?>">Previous</a>
                         </li>
-                        <li class="page-item disabled">
-                            <span class="page-link">Page <?php echo $page; ?> of <?php echo $pages; ?></span>
+                        <li class="rad-page-item disabled">
+                            <span class="rad-page-link">Page <?php echo $page; ?> of <?php echo $pages; ?></span>
                         </li>
-                        <li class="page-item <?php echo $page >= $pages ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="<?php echo $radAdminUrl; ?>/profile/sessions?page=<?php echo $next . $queryBase; ?>">Next</a>
+                        <li class="rad-page-item <?php echo $page >= $pages ? 'disabled' : ''; ?>">
+                            <a class="rad-page-link" href="<?php echo $radAdminUrl; ?>/profile/sessions?page=<?php echo $next . $queryBase; ?>">Next</a>
                         </li>
                     </ul>
                 </nav>
             <?php } ?>
         <?php } else { ?>
-            <div class="text-muted small">No session history found.</div>
+            <div class="uif-text-muted uif-text-sm">No session history found.</div>
         <?php } ?>
     </div>
 </div>

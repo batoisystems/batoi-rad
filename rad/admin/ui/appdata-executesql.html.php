@@ -3,7 +3,7 @@
 $formSubmissionUrl = $this->runData['route']['url'];
 ?>
 
-<div class="container mt-5">
+<div class="rad-container rad-mt-5">
     
     <?php
 $summary = $this->runData['route']['sql_summary'] ?? [];
@@ -13,116 +13,116 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 50);
     $hasTable = !empty($this->runData['route']['sql_table_html']);
     ?>
     <?php if ($hasResult) { ?>
-        <div class="card shadow-sm mb-4">
-            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="uif-card uif-shadow-sm uif-mb-4">
+            <div class="rad-card-header uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2">
                 <div>
-                    <h4 class="mb-1">Execution Result</h4>
-                    <span class="badge bg-<?php echo $status === 'success' ? 'success' : 'danger'; ?>">
+                    <h4 class="uif-mb-1">Execution Result</h4>
+                    <span class="uif-badge rad-bg-<?php echo $status === 'success' ? 'success' : 'danger'; ?>">
                         <?php echo ucfirst($status); ?>
                     </span>
                 </div>
-                <div class="btn-group btn-group-sm" role="group">
-                    <button type="button" class="btn btn-outline-secondary" id="sql-copy-query"
+                <div class="rad-btn-group rad-btn-group-sm" role="group">
+                    <button type="button" class="uif-btn uif-btn-outline-neutral" id="sql-copy-query"
                             data-query="<?php echo htmlspecialchars($summary['query'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
-                        <i class="bi bi-clipboard"></i> Copy Query
+                        <span data-uif-icon="clipboard" aria-hidden="true"></span> Copy Query
                     </button>
                     <?php if ($hasTable) { ?>
-                        <button type="button" class="btn btn-outline-secondary" id="sql-download-csv">
-                            <i class="bi bi-download"></i> Download CSV
+                        <button type="button" class="uif-btn uif-btn-outline-neutral" id="sql-download-csv">
+                            <span data-uif-icon="download" aria-hidden="true"></span> Download CSV
                         </button>
                     <?php } ?>
-                    <a href="<?php echo $formSubmissionUrl; ?>" class="btn btn-outline-primary">
-                        <i class="bi bi-arrow-repeat"></i> Run Another
+                    <a href="<?php echo $formSubmissionUrl; ?>" class="uif-btn uif-btn-outline-primary">
+                        <span data-uif-icon="repeat" aria-hidden="true"></span> Run Another
                     </a>
                 </div>
             </div>
-            <div class="card-body">
-                <div class="row g-3 text-muted small mb-3">
-                    <div class="col-6 col-md-3">
-                        <div class="fw-semibold text-dark">Type</div>
+            <div class="uif-card-body">
+                <div class="uif-form-grid-12 rad-grid rad-g-3 uif-text-muted uif-text-sm uif-mb-3">
+                    <div class="uif-col-6 rad-col-md-3">
+                        <div class="rad-fw-semibold rad-text-dark">Type</div>
                         <div><?php echo htmlspecialchars($summary['type'] ?? '—'); ?></div>
                     </div>
-                    <div class="col-6 col-md-3">
-                        <div class="fw-semibold text-dark">Rows returned</div>
+                    <div class="uif-col-6 rad-col-md-3">
+                        <div class="rad-fw-semibold rad-text-dark">Rows returned</div>
                         <div><?php echo isset($summary['rows']) ? number_format((int)$summary['rows']) : '—'; ?></div>
                     </div>
-                    <div class="col-6 col-md-3">
-                        <div class="fw-semibold text-dark">Duration</div>
+                    <div class="uif-col-6 rad-col-md-3">
+                        <div class="rad-fw-semibold rad-text-dark">Duration</div>
                         <div><?php echo isset($summary['duration_ms']) ? $summary['duration_ms'] . ' ms' : '—'; ?></div>
                     </div>
-                    <div class="col-6 col-md-3">
-                        <div class="fw-semibold text-dark">Executed</div>
+                    <div class="uif-col-6 rad-col-md-3">
+                        <div class="rad-fw-semibold rad-text-dark">Executed</div>
                         <div><?php echo htmlspecialchars($summary['executed_at'] ?? '—'); ?></div>
                     </div>
                 </div>
-                <div class="mb-3">
-                    <label class="text-muted text-uppercase small fw-semibold">Query</label>
-                    <pre class="bg-light rounded p-3" id="sql-query-preview"><?php echo htmlspecialchars($summary['query'] ?? '', ENT_NOQUOTES, 'UTF-8'); ?></pre>
+                <div class="uif-mb-3">
+                    <label class="uif-text-muted rad-text-uppercase uif-text-sm rad-fw-semibold">Query</label>
+                    <pre class="uif-bg-surface uif-rounded uif-p-3" id="sql-query-preview"><?php echo htmlspecialchars($summary['query'] ?? '', ENT_NOQUOTES, 'UTF-8'); ?></pre>
                 </div>
                 <?php if (!empty($this->runData['route']['sql_message'])) { ?>
-                    <div class="alert <?php echo $status === 'success' ? 'alert-success' : 'alert-danger'; ?>">
+                    <div class="uif-alert <?php echo $status === 'success' ? 'uif-alert-success' : 'uif-alert-danger'; ?>">
                         <?php echo htmlspecialchars($this->runData['route']['sql_message']); ?>
                         <?php if ($status === 'error' && !empty($summary['error'])) { ?>
-                            <div class="small mt-2 text-muted"><?php echo htmlspecialchars($summary['error']); ?></div>
+                            <div class="uif-text-sm uif-mt-2 uif-text-muted"><?php echo htmlspecialchars($summary['error']); ?></div>
                         <?php } ?>
                     </div>
                 <?php } ?>
                 <?php if ($hasTable) { ?>
-                    <div class="table-responsive sql-result-table" id="sql-result-table">
+                    <div class="uif-table-scroll sql-result-table" id="sql-result-table">
                         <?php echo $this->runData['route']['sql_table_html']; ?>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center mt-2" id="sql-result-pager" data-page-size="<?php echo $perPagePref; ?>">
-                        <small class="text-muted" id="sql-result-count">
+                    <div class="uif-flex uif-justify-between uif-items-center uif-mt-2" id="sql-result-pager" data-page-size="<?php echo $perPagePref; ?>">
+                        <small class="uif-text-muted" id="sql-result-count">
                             <?php echo number_format((int)($summary['rows'] ?? 0)); ?> total row(s)
                         </small>
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button type="button" class="btn btn-outline-secondary" id="sql-page-prev">
-                                <i class="bi bi-chevron-left"></i>
+                        <div class="rad-btn-group rad-btn-group-sm" role="group">
+                            <button type="button" class="uif-btn uif-btn-outline-neutral" id="sql-page-prev">
+                                <span data-uif-icon="chevron-left" aria-hidden="true"></span>
                             </button>
-                            <button type="button" class="btn btn-outline-secondary disabled" id="sql-page-info">Page 1</button>
-                            <button type="button" class="btn btn-outline-secondary" id="sql-page-next">
-                                <i class="bi bi-chevron-right"></i>
+                            <button type="button" class="uif-btn uif-btn-outline-neutral disabled" id="sql-page-info">Page 1</button>
+                            <button type="button" class="uif-btn uif-btn-outline-neutral" id="sql-page-next">
+                                <span data-uif-icon="chevron-right" aria-hidden="true"></span>
                             </button>
                         </div>
                     </div>
                 <?php } elseif ($status === 'success') { ?>
-                    <p class="text-muted mb-0">No tabular results to display.</p>
+                    <p class="uif-text-muted rad-mb-0">No tabular results to display.</p>
                 <?php } ?>
             </div>
         </div>
         <?php if (!empty($this->runData['route']['sql_debug'])) { ?>
-            <div class="card border-warning mb-4">
-                <div class="card-header bg-warning-subtle">
+            <div class="uif-card rad-border-warning uif-mb-4">
+                <div class="rad-card-header rad-bg-warning-subtle">
                     <strong>SQL Console Debug (dev_debug_flag=Y)</strong>
                 </div>
-                <div class="card-body">
-                    <pre class="small mb-0"><?php echo htmlspecialchars(json_encode($this->runData['route']['sql_debug'], JSON_PRETTY_PRINT)); ?></pre>
+                <div class="uif-card-body">
+                    <pre class="uif-text-sm rad-mb-0"><?php echo htmlspecialchars(json_encode($this->runData['route']['sql_debug'], JSON_PRETTY_PRINT)); ?></pre>
                 </div>
             </div>
         <?php } ?>
     <?php } else { ?>
         <form action="<?php print $formSubmissionUrl; ?>" method="post" class="needs-validation" novalidate>
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token ?? '', ENT_QUOTES, 'UTF-8'); ?>">
-            <div class="form-group">
+            <div class="uif-field">
                 <label for="sql_query" class="font-weight-bold">SQL Query</label>
-                <textarea class="form-control" id="sql_query" name="sql_query" rows="10" required><?php echo isset($this->runData['request']->post['sql_query']) ? $this->runData['request']->post['sql_query'] : ''; ?></textarea>
-                <div class="invalid-feedback">
+                <textarea class="uif-input" id="sql_query" name="sql_query" rows="10" required><?php echo isset($this->runData['request']->post['sql_query']) ? $this->runData['request']->post['sql_query'] : ''; ?></textarea>
+                <div class="rad-invalid-feedback">
                     Please enter a valid SQL query.
                 </div>
             </div>
             <input type="hidden" name="sql_query_b64" id="sql_query_b64" value="">
 
-            <button type="submit" class="btn btn-primary">
-                <i class="bi bi-play-circle"></i> Execute SQL
+            <button type="submit" class="uif-btn rad-btn-primary">
+                <span data-uif-icon="play-circle" aria-hidden="true"></span> Execute SQL
             </button>
-            <button type="button" class="btn btn-outline-secondary ms-2" id="sql-use-base64">
-                <i class="bi bi-shield-lock"></i> Use Base64 Submit
+            <button type="button" class="uif-btn uif-btn-outline-neutral rad-ms-2" id="sql-use-base64">
+                <span data-uif-icon="shield-lock" aria-hidden="true"></span> Use Base64 Submit
             </button>
         </form>
-        <div class="card shadow-sm my-4">
-            <div class="card-body">
-                <h5 class="card-title h6">Allowed operations &amp; safeguards</h5>
-                <ul class="small mb-0 ps-3">
+        <div class="uif-card uif-shadow-sm rad-my-4">
+            <div class="uif-card-body">
+                <h5 class="uif-card-title rad-h6">Allowed operations &amp; safeguards</h5>
+                <ul class="uif-text-sm rad-mb-0 rad-ps-3">
                     <li>Table names must start with 'a_'. Fields to be added/removed must start with 'a_'.</li>
                     <li>You can modify records in tables starting with 'a_', but schema changes are only allowed for tables and fields starting with 'a_'.</li>    
                     <li>Use SELECT or WITH queries against tables allowed by the read-only database account.</li>
@@ -134,12 +134,12 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 50);
             </div>
         </div>
         <?php if (!empty($this->runData['route']['sql_debug'])) { ?>
-            <div class="card border-warning mb-4">
-                <div class="card-header bg-warning-subtle">
+            <div class="uif-card rad-border-warning uif-mb-4">
+                <div class="rad-card-header rad-bg-warning-subtle">
                     <strong>SQL Console Debug (dev_debug_flag=Y)</strong>
                 </div>
-                <div class="card-body">
-                    <pre class="small mb-0"><?php echo htmlspecialchars(json_encode($this->runData['route']['sql_debug'], JSON_PRETTY_PRINT)); ?></pre>
+                <div class="uif-card-body">
+                    <pre class="uif-text-sm rad-mb-0"><?php echo htmlspecialchars(json_encode($this->runData['route']['sql_debug'], JSON_PRETTY_PRINT)); ?></pre>
                 </div>
             </div>
         <?php } ?>
@@ -158,7 +158,7 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 50);
                         event.preventDefault();
                         event.stopPropagation();
                     }
-                    form.classList.add('was-validated');
+                    form.classList.add('rad-was-validated');
                 }, false);
             });
         }, false);
@@ -187,13 +187,13 @@ document.addEventListener('DOMContentLoaded', function() {
             const sql = this.getAttribute('data-query') || '';
             if (!sql) return;
             navigator.clipboard.writeText(sql).then(() => {
-                this.classList.remove('btn-outline-secondary');
-                this.classList.add('btn-success');
-                this.innerHTML = '<i class="bi bi-check2"></i> Copied';
+                this.classList.remove('uif-btn-outline-neutral');
+                this.classList.add('uif-btn-success');
+                this.innerHTML = '<span data-uif-icon="check-check" aria-hidden="true"></span> Copied';
                 setTimeout(() => {
-                    this.classList.remove('btn-success');
-                    this.classList.add('btn-outline-secondary');
-                    this.innerHTML = '<i class="bi bi-clipboard"></i> Copy Query';
+                    this.classList.remove('uif-btn-success');
+                    this.classList.add('uif-btn-outline-neutral');
+                    this.innerHTML = '<span data-uif-icon="clipboard" aria-hidden="true"></span> Copy Query';
                 }, 1200);
             }).catch(() => alert('Unable to copy query.'));
         });
@@ -258,9 +258,9 @@ document.addEventListener('DOMContentLoaded', function() {
             if (prevBtn) prevBtn.disabled = currentPage === 1;
             if (nextBtn) nextBtn.disabled = currentPage === totalPages;
             if (totalPages === 1 && pager) {
-                pager.classList.add('d-none');
+                pager.classList.add('uif-hidden');
             } else {
-                pager.classList.remove('d-none');
+                pager.classList.remove('uif-hidden');
             }
         }
 

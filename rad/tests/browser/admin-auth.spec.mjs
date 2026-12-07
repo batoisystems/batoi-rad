@@ -6,8 +6,11 @@ test('administrator session and mutation boundaries', async ({ page }) => {
   if (!password) throw new Error('RAD_TEST_ADMIN_PASSWORD is required');
 
   const monacoRequests = [];
+  const retiredAssets = [];
   page.on('request', (request) => {
-    if (/\/monaco\//i.test(new URL(request.url()).pathname)) monacoRequests.push(request.url());
+    const path = new URL(request.url()).pathname;
+    if (/\/monaco\//i.test(path)) monacoRequests.push(request.url());
+    if (/\/(?:bootstrap[^/]*|jquery[^/]*)\//i.test(path)) retiredAssets.push(path);
   });
 
   await page.goto('/rad-admin');
@@ -17,7 +20,8 @@ test('administrator session and mutation boundaries', async ({ page }) => {
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page).toHaveURL(/\/rad-admin\/home\/view/);
   await expect(page.locator('meta[name="rad-csrf"]')).toHaveCount(1);
-  await expect(page.locator('script[src*="/jquery/"]')).toHaveCount(0);
+  await expect(page.locator('[data-uif-icon="home"] > svg').first()).toBeVisible();
+  expect(await page.evaluate(() => typeof window.BatoiUIF?.mountIcons)).toBe('function');
 
   await expect(page.locator('main#rad-main-content')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveCount(1);
@@ -68,16 +72,27 @@ test('administrator session and mutation boundaries', async ({ page }) => {
   await expect(page).toHaveURL(/\/rad-admin\/home\/view/);
   await expect(page.locator('a[href*="/rad-admin/aiassist"]')).toHaveCount(0);
 
+  await page.goto('/rad-admin/errorlog/view');
+  const openPurgeDialog = page.locator('[data-rad-target="#purgeLogsModal"]');
+  await openPurgeDialog.press('Enter');
+  const purgeDialog = page.getByRole('dialog', { name: 'Purge Old Error Logs' });
+  await expect(purgeDialog).toBeVisible();
+  await expect(purgeDialog.locator('#purge-confirm')).toBeDisabled();
+  await page.keyboard.press('Escape');
+  await expect(purgeDialog).toBeHidden();
+  await expect(openPurgeDialog).toBeFocused();
+
   const response = await page.goto('/rad-admin/config/archive/not-a-real-id');
   expect(response?.status()).toBe(405);
   await expect(page).toHaveTitle(/Error 405/);
 
   await page.goto('/rad-admin/home/view');
-  await page.locator('[data-bs-toggle="dropdown"]:visible').last().click();
+  await page.getByRole('button', { name: /Open account menu/ }).press('ArrowDown');
   const logout = page.locator('a[href$="/login/logout"]').last();
   await expect(logout).toBeVisible();
   await logout.click();
   await expect(page).toHaveURL(/\/login/);
   await expect(page.getByText(/Sign in/i).first()).toBeVisible();
   expect(monacoRequests).toEqual([]);
+  expect(retiredAssets).toEqual([]);
 });

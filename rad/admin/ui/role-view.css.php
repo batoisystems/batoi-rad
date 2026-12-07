@@ -3,10 +3,10 @@
     border: 1px solid #eef2f7;
     border-radius: 0.75rem;
 }
-.role-metric-card .display-6 {
+.role-metric-card .rad-display-6 {
     font-size: 2rem;
 }
-.role-table tbody tr.d-none {
+.role-table tbody tr.uif-hidden {
     display: none !important;
 }
 .copy-uid {
@@ -15,7 +15,7 @@
 .copy-uid:hover {
     color: #0a58ca;
 }
-.role-actions .btn {
+.role-actions .uif-btn {
     min-width: 36px;
 }
 </style>

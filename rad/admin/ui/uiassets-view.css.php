@@ -1,5 +1,5 @@
 <style>
-    .container {
+    .rad-container {
         display: flex;
         justify-content: space-between;
     }
@@ -34,7 +34,7 @@
         justify-content: center;
     }
 
-    .h-100 {
+    .rad-h-full {
         height: 100%;
     }
 
@@ -46,7 +46,7 @@
         text-align: center;
     }
 
-    .fs-4 {
+    .rad-fs-4 {
         font-size: 2rem;
     }
     .upload-label {
@@ -62,36 +62,36 @@
     .upload-label:hover {
         background-color: #0056b3; /* Change color on hover */
     }
-    .btn {
+    .uif-btn {
         cursor: pointer;
     }
     .file-browser.list-view,
-    .table-responsive {
+    .uif-table-scroll {
         width: 100%;
         }
-        .table {
+        .uif-table {
         width: 100%;
         margin-bottom: 1rem;
         color: #212529;
     }
 
-    .table th,
-    .table td {
+    .uif-table th,
+    .uif-table td {
         padding: 0.75rem;
         vertical-align: top;
         border-top: 1px solid #dee2e6;
     }
 
-    .table thead th {
+    .uif-table thead th {
         vertical-align: bottom;
         border-bottom: 2px solid #dee2e6;
     }
 
-    .table-striped tbody tr:nth-of-type(odd) {
+    .rad-table-striped tbody tr:nth-of-type(odd) {
         background-color: rgba(0, 0, 0, 0.05);
     }
 
-    .table-hover tbody tr:hover {
+    .rad-table-hover tbody tr:hover {
         background-color: rgba(0, 0, 0, 0.075);
     }
     .file-icon {
@@ -101,34 +101,34 @@
         font-size: 16px;
         font-weight: bold;
     }
-    .rad-stacked-toolbar .btn {
+    .rad-stacked-toolbar .uif-btn {
         border-radius: 0;
         padding: 0.55rem 1.25rem;
         font-weight: 600;
     }
-    .rad-stacked-toolbar .btn:first-child {
+    .rad-stacked-toolbar .uif-btn:first-child {
         border-top-left-radius: 999px;
         border-bottom-left-radius: 999px;
     }
-    .rad-stacked-toolbar .btn:last-child {
+    .rad-stacked-toolbar .uif-btn:last-child {
         border-top-right-radius: 999px;
         border-bottom-right-radius: 999px;
         border-left: 0;
     }
-    .rad-stacked-toolbar .btn-outline-primary {
+    .rad-stacked-toolbar .uif-btn-outline-primary {
         color: #11a98e;
         border-color: #11a98e;
     }
-    .rad-stacked-toolbar .btn-outline-primary:hover,
-    .rad-stacked-toolbar .btn-outline-secondary:hover {
+    .rad-stacked-toolbar .uif-btn-outline-primary:hover,
+    .rad-stacked-toolbar .uif-btn-outline-neutral:hover {
         background-color: #11a98e;
         color: #fff;
     }
-    .rad-stacked-toolbar .btn-primary {
+    .rad-stacked-toolbar .rad-btn-primary {
         background-color: #0d6efd;
         border-color: #0d6efd;
     }
-    .rad-stacked-toolbar .btn-primary:hover {
+    .rad-stacked-toolbar .rad-btn-primary:hover {
         opacity: 0.9;
     }
 </style>

@@ -204,12 +204,12 @@ require(['vs/editor/editor.main'], function() {
             return;
         }
         const toneMap = {
-            success: 'text-success',
-            danger: 'text-danger',
-            info: 'text-primary',
-            warning: 'text-warning'
+            success: 'uif-text-success',
+            danger: 'uif-text-danger',
+            info: 'uif-text-primary',
+            warning: 'uif-text-warning'
         };
-        themeAiStatusEl.className = 'small ' + (toneMap[tone] || 'text-muted');
+        themeAiStatusEl.className = 'uif-text-sm ' + (toneMap[tone] || 'uif-text-muted');
         themeAiStatusEl.textContent = message;
     }
 
@@ -218,12 +218,12 @@ require(['vs/editor/editor.main'], function() {
             return;
         }
         const toneMap = {
-            success: 'text-success',
-            danger: 'text-danger',
-            info: 'text-primary',
-            warning: 'text-warning'
+            success: 'uif-text-success',
+            danger: 'uif-text-danger',
+            info: 'uif-text-primary',
+            warning: 'uif-text-warning'
         };
-        themeSaveStatusEl.className = 'small ' + (toneMap[tone] || 'text-muted');
+        themeSaveStatusEl.className = 'uif-text-sm ' + (toneMap[tone] || 'uif-text-muted');
         themeSaveStatusEl.textContent = message;
     }
 

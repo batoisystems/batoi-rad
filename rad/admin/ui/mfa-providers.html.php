@@ -7,35 +7,35 @@ $active = 'providers';
 include __DIR__ . '/mfa-nav.partial.php';
 ?>
 
-<div class="card shadow-sm">
-    <div class="card-body">
-        <h2 class="h5 mb-3">Providers</h2>
-        <p class="text-muted small">Configure SMS/WhatsApp delivery. Auth tokens are stored as-is in system config.</p>
-        <div class="alert alert-<?php echo $twilioReady ? 'success' : 'warning'; ?> small">
+<div class="uif-card uif-shadow-sm">
+    <div class="uif-card-body">
+        <h2 class="rad-h5 uif-mb-3">Providers</h2>
+        <p class="uif-text-muted uif-text-sm">Configure SMS/WhatsApp delivery. Auth tokens are stored as-is in system config.</p>
+        <div class="uif-alert rad-alert-<?php echo $twilioReady ? 'success' : 'warning'; ?> uif-text-sm">
             Twilio status: <?php echo $twilioReady ? 'Configured' : 'Not configured'; ?>
         </div>
         <form method="post" action="<?php echo $radAdminUrl; ?>/mfa/providers">
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
-            <div class="row g-3">
-                <div class="col-md-4">
-                    <label class="form-label">Account SID</label>
-                    <input type="text" class="form-control" name="twilio[account_sid]" value="<?php echo htmlspecialchars($twilio['account_sid'] ?? ''); ?>">
+            <div class="uif-form-grid-12 rad-grid rad-g-3">
+                <div class="rad-col-md-4">
+                    <label class="uif-label">Account SID</label>
+                    <input type="text" class="uif-input" name="twilio[account_sid]" value="<?php echo htmlspecialchars($twilio['account_sid'] ?? ''); ?>">
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label">Auth Token</label>
-                    <div class="input-group">
-                        <input type="password" class="form-control" name="twilio[auth_token]" id="twilio_auth_token" placeholder="<?php echo !empty($twilio['auth_token']) ? '••••••••' : ''; ?>">
-                        <button class="btn btn-outline-secondary" type="button" data-toggle="token" data-target="twilio_auth_token">Show</button>
+                <div class="rad-col-md-4">
+                    <label class="uif-label">Auth Token</label>
+                    <div class="uif-input-group">
+                        <input type="password" class="uif-input" name="twilio[auth_token]" id="twilio_auth_token" placeholder="<?php echo !empty($twilio['auth_token']) ? '••••••••' : ''; ?>">
+                        <button class="uif-btn uif-btn-outline-neutral" type="button" data-toggle="token" data-target="twilio_auth_token">Show</button>
                     </div>
-                    <div class="form-text">Leave blank to keep the current token.</div>
+                    <div class="rad-field-help">Leave blank to keep the current token.</div>
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label">From</label>
-                    <input type="text" class="form-control" name="twilio[from]" value="<?php echo htmlspecialchars($twilio['from'] ?? ''); ?>" placeholder="+1234567890">
+                <div class="rad-col-md-4">
+                    <label class="uif-label">From</label>
+                    <input type="text" class="uif-input" name="twilio[from]" value="<?php echo htmlspecialchars($twilio['from'] ?? ''); ?>" placeholder="+1234567890">
                 </div>
             </div>
-            <div class="mt-4">
-                <button type="submit" class="btn btn-primary">Save Providers</button>
+            <div class="uif-mt-4">
+                <button type="submit" class="uif-btn rad-btn-primary">Save Providers</button>
             </div>
         </form>
     </div>

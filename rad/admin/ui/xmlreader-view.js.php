@@ -1,54 +1,40 @@
 <?php
-$maxUploadSize = ini_get('upload_max_filesize');
-$maxUploadSizeBytes = intval($maxUploadSize) * 1024 * 1024; // Convert from M to Bytes
-$processXmlrUrl = $this->runData['route']['rad_admin_url'] . '/xmlreader/process';
+$maxUploadSize = ini_parse_quantity((string)ini_get('upload_max_filesize'));
 ?>
-<script src="<?php echo htmlspecialchars($this->runData['route']['rad_assets_url'], ENT_QUOTES, 'UTF-8'); ?>/jquery/jquery-3.6.0.min.js"></script>
 <script>
-const maxUploadSize = <?php echo $maxUploadSizeBytes; ?>; // Max upload size in bytes
+(() => {
+    const form = document.getElementById('xmlForm');
+    const loading = document.getElementById('loading');
+    const result = document.getElementById('formattedXml');
+    const maxUploadSize = <?php echo $maxUploadSize; ?>;
+    const submit = form.querySelector('[type="submit"]');
 
-$('#xmlForm').on('submit', function(e) {
-  const fileInput = document.getElementById('xmlFile');
-  const xmlText = document.getElementById('xmlText').value;
-  const xmlUrl = document.getElementById('xmlUrl').value;
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const file = form.elements.xmlFile.files[0];
+        const sources = [file, form.elements.xmlText.value.trim(), form.elements.xmlUrl.value.trim()];
+        if (sources.filter(Boolean).length !== 1) {
+            result.textContent = 'Provide one XML source: a file, pasted XML, or a URL.';
+            return;
+        }
+        if (file && maxUploadSize > 0 && file.size > maxUploadSize) {
+            result.textContent = 'The file exceeds the configured upload limit.';
+            return;
+        }
 
-  // Check if any of the methods is used to provide XML data
-  if ((fileInput.files.length === 0 && !xmlText && !xmlUrl) || (fileInput.files.length > 0 && xmlText && xmlUrl)) {
-    alert('Please provide XML data through only one method: File upload, Text area, or URL.');
-    return false;
-  }
-
-  // Validate file size for file upload method
-  if (fileInput.files.length > 0) {
-    const fileSize = fileInput.files[0].size;
-    if (fileSize > maxUploadSize) {
-      alert('File size exceeds the maximum limit of ' + (maxUploadSize / 1024 / 1024).toFixed(2) + ' MB');
-      return false;
-    }
-  }
-  
-  // Optionally, you can add other client-side checks for textarea and URL here
-
-  e.preventDefault();
-  $('#loading').removeClass('d-none');
-  const formData = new FormData(this);
-
-  $.ajax({
-    type: 'POST',
-    url: '<?php print $processXmlrUrl; ?>',
-    data: formData,
-    cache: false,
-    contentType: false,
-    processData: false,
-    success: function(response) {
-      console.log(response);
-      $('#loading').addClass('d-none');
-      $('#formattedXml').html(response);
-    },
-    error: function() {
-      $('#loading').addClass('d-none');
-      $('#formattedXml').text('An error occurred.');
-    }
-  });
-});
+        submit.disabled = true;
+        loading.hidden = false;
+        result.textContent = '';
+        try {
+            const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+            if (!response.ok) throw new Error('The XML could not be formatted.');
+            result.innerHTML = await response.text();
+        } catch (_) {
+            result.textContent = 'The XML could not be formatted.';
+        } finally {
+            loading.hidden = true;
+            submit.disabled = false;
+        }
+    });
+})();
 </script>

@@ -18,15 +18,15 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
     }
 </style>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-wrap uif-items-center uif-justify-between uif-gap-3">
             <div>
-                <p class="text-muted mb-0">Browse every RAD Admin Module in one place.</p>
+                <p class="uif-text-muted rad-mb-0">Browse every RAD Admin Module in one place.</p>
             </div>
-            <div class="input-group input-group-sm" style="max-width:320px;">
-                <span class="input-group-text"><i class="bi bi-search"></i></span>
-                <input type="text" class="form-control" placeholder="Search Modules" id="all-admin-search" autocomplete="off">
+            <div class="uif-input-group rad-input-group-sm" style="max-width:320px;">
+                <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
+                <input type="text" class="uif-input" placeholder="Search Modules" id="all-admin-search" autocomplete="off">
             </div>
         </div>
     </div>
@@ -35,27 +35,27 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
 <div id="all-admin-sections">
     <?php foreach ($sections as $sectionLabel => $cardsList) { ?>
         <?php $sectionCount = count($cardsList); ?>
-        <div class="mb-4" data-section>
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 all-admin-category">
-                <div class="fw-semibold text-uppercase small text-muted"><?php echo htmlspecialchars($sectionLabel); ?></div>
-                <!-- <span class="badge rounded-pill text-bg-light"><?php echo (int)$sectionCount; ?> Modules</span> -->
+        <div class="uif-mb-4" data-section>
+            <div class="uif-flex uif-items-center uif-justify-between uif-flex-wrap uif-gap-2 uif-mb-3 all-admin-category">
+                <div class="rad-fw-semibold rad-text-uppercase uif-text-sm uif-text-muted"><?php echo htmlspecialchars($sectionLabel); ?></div>
+                <!-- <span class="uif-badge rad-rounded-pill rad-text-bg-light"><?php echo (int)$sectionCount; ?> Modules</span> -->
             </div>
-            <div class="row g-3">
+            <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <?php foreach ($cardsList as [$label, $icon, $path]) { ?>
                     <?php
                     $plainLabel = strip_tags($label);
                     $searchKey = strtolower($plainLabel . ' ' . $path . ' ' . $sectionLabel);
                     $pathLabel = ltrim($path, '/');
                     ?>
-                    <div class="col-12 col-sm-6 col-xl-4" data-search="<?php echo htmlspecialchars($searchKey); ?>">
-                        <a href="<?php echo $radAdminUrl . $path; ?>" class="card border-0 shadow-sm h-100 text-decoration-none all-admin-card">
-                            <div class="card-body d-flex gap-3 align-items-start">
-                                <div class="rounded-circle bg-light text-primary d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;">
-                                    <i class="<?php echo $icon; ?> fs-4"></i>
+                    <div class="uif-col-12 rad-col-sm-6 rad-col-xl-4" data-search="<?php echo htmlspecialchars($searchKey); ?>">
+                        <a href="<?php echo $radAdminUrl . $path; ?>" class="uif-card rad-border-0 uif-shadow-sm rad-h-full rad-text-decoration-none all-admin-card">
+                            <div class="uif-card-body uif-flex uif-gap-3 uif-items-start">
+                                <div class="rad-rounded-circle uif-bg-surface uif-text-primary rad-d-inline-flex uif-items-center uif-justify-center" style="width:44px;height:44px;">
+                                    <span data-uif-icon="<?php echo htmlspecialchars($icon, ENT_QUOTES, 'UTF-8'); ?>" class="rad-fs-4" aria-hidden="true"></span>
                                 </div>
-                                <div class="flex-grow-1">
-                                    <div class="fw-semibold text-dark"><?php echo htmlspecialchars($plainLabel); ?></div>
-                                    <div class="small text-muted">RAD Admin → <?php echo htmlspecialchars($pathLabel); ?></div>
+                                <div class="rad-flex-grow-1">
+                                    <div class="rad-fw-semibold rad-text-dark"><?php echo htmlspecialchars($plainLabel); ?></div>
+                                    <div class="uif-text-sm uif-text-muted">RAD Admin → <?php echo htmlspecialchars($pathLabel); ?></div>
                                 </div>
                             </div>
                         </a>
@@ -77,11 +77,11 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
         const term = input.value.trim().toLowerCase();
         items.forEach(item => {
             const match = term === '' || (item.dataset.search || '').includes(term);
-            item.classList.toggle('d-none', !match);
+            item.classList.toggle('uif-hidden', !match);
         });
         sections.forEach(section => {
-            const visible = section.querySelectorAll('[data-search]:not(.d-none)').length > 0;
-            section.classList.toggle('d-none', !visible);
+            const visible = section.querySelectorAll('[data-search]:not(.uif-hidden)').length > 0;
+            section.classList.toggle('uif-hidden', !visible);
         });
     };
 

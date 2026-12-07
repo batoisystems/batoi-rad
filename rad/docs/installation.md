@@ -109,8 +109,10 @@ still being served.
 
 Admin and applications share the UIF distribution under `/assets/uif/`. Admin
 adds the file checksum to its UIF URLs so browsers fetch updated files after an
-upgrade. Admin loads Monaco on editor screens and jQuery on Error Log, UI Assets,
-and XML Reader screens.
+upgrade. Both Admin profiles use UIF components and SVG icons. The previous
+`RAD_ADMIN_UIF_ENABLED` environment variable and `rad_admin_uif_enabled`
+database setting no longer affect the Admin interface. Application themes
+still control their own UIF setting. Admin loads Monaco on editor screens.
 
 Source checkouts and legacy `/rad-admin/assets/` URLs use a PHP handler that
 serves assets before database and session initialization. Legacy UIF URLs serve

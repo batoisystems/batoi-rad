@@ -59,39 +59,39 @@ if (!function_exists('rad_activity_space_label')) {
     box-shadow: 0 0 0 3px rgba(13,110,253,.25);
 }
 </style>
-<div class="card mb-3 shadow-sm border-0">
-    <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+<div class="uif-card uif-mb-3 uif-shadow-sm rad-border-0">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-start uif-gap-3">
             <div>
-                <div class="text-muted small text-uppercase">Activity Feed</div>
-                <div class="h5 mb-1">Track system actions, workspace events, and account changes.</div>
-                <div class="text-muted small">Filters refine the timeline and charts below.</div>
+                <div class="uif-text-muted uif-text-sm rad-text-uppercase">Activity Feed</div>
+                <div class="rad-h5 uif-mb-1">Track system actions, workspace events, and account changes.</div>
+                <div class="uif-text-muted uif-text-sm">Filters refine the timeline and charts below.</div>
             </div>
             <?php if ($isSuperAdmin) { ?>
-                <div class="text-end">
-                    <div class="fw-semibold">Activity Ingest</div>
-                    <div class="small text-muted">Sync access logs into the activity timeline.</div>
+                <div class="uif-text-right">
+                    <div class="rad-fw-semibold">Activity Ingest</div>
+                    <div class="uif-text-sm uif-text-muted">Sync access logs into the activity timeline.</div>
                     <?php if (!empty($lastIngestRun)) { ?>
-                        <div class="small text-muted">
+                        <div class="uif-text-sm uif-text-muted">
                             Last run: <?php echo htmlspecialchars($lastIngestRun); ?>
                             <?php if (!empty($lastIngestRange['start']) || !empty($lastIngestRange['end'])) { ?>
-                                <span class="ms-2">
+                                <span class="rad-ms-2">
                                     (<?php echo htmlspecialchars(($lastIngestRange['start'] ?? '') . ' → ' . ($lastIngestRange['end'] ?? '')); ?>)
                                 </span>
                             <?php } ?>
                         </div>
                     <?php } ?>
-                    <form method="post" class="mt-2">
+                    <form method="post" class="uif-mt-2">
                         <input type="hidden" name="action" value="ingest_activity_auto">
-                        <button type="submit" class="btn btn-outline-primary btn-sm">Run Activity Ingest Now</button>
+                        <button type="submit" class="uif-btn uif-btn-outline-primary uif-btn-sm">Run Activity Ingest Now</button>
                     </form>
                 </div>
             <?php } ?>
         </div>
-        <form class="row g-3 mt-3" method="get">
-            <div class="col-md-3">
-                <label class="form-label small text-muted">Scope</label>
-                <select name="scope" class="form-select form-select-sm">
+        <form class="uif-form-grid-12 rad-grid rad-g-3 uif-mt-3" method="get">
+            <div class="rad-col-md-3">
+                <label class="uif-label uif-text-sm uif-text-muted">Scope</label>
+                <select name="scope" class="uif-input rad-form-select-sm">
                     <?php foreach ($scopeOptions as $value => $label) { ?>
                         <option value="<?php echo htmlspecialchars($value); ?>" <?php echo $filters['scope'] === $value ? 'selected' : ''; ?>>
                             <?php echo htmlspecialchars($label); ?>
@@ -99,9 +99,9 @@ if (!function_exists('rad_activity_space_label')) {
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-3">
-                <label class="form-label small text-muted">Workspace</label>
-                <select name="space_id" class="form-select form-select-sm">
+            <div class="rad-col-md-3">
+                <label class="uif-label uif-text-sm uif-text-muted">Workspace</label>
+                <select name="space_id" class="uif-input rad-form-select-sm">
                     <option value="0">All</option>
                     <?php foreach ($spaceOptions as $spaceId => $name) { ?>
                         <option value="<?php echo $spaceId; ?>" <?php echo ($filters['space_id'] == $spaceId) ? 'selected' : ''; ?>>
@@ -110,93 +110,93 @@ if (!function_exists('rad_activity_space_label')) {
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-3">
-                <label class="form-label small text-muted">Event Type</label>
-                <input type="text" name="event_type" class="form-control form-control-sm" placeholder="e.g. membership_role_assign" value="<?php echo htmlspecialchars($filters['event_type']); ?>">
+            <div class="rad-col-md-3">
+                <label class="uif-label uif-text-sm uif-text-muted">Event Type</label>
+                <input type="text" name="event_type" class="uif-input rad-form-control-sm" placeholder="e.g. membership_role_assign" value="<?php echo htmlspecialchars($filters['event_type']); ?>">
             </div>
             <?php if ($isSuperAdmin) { ?>
-                <div class="col-md-3">
-                    <label class="form-label small text-muted">Actor (User ID)</label>
-                    <input type="number" name="actor_id" class="form-control form-control-sm" value="<?php echo (int)$filters['actor_id']; ?>" min="0">
+                <div class="rad-col-md-3">
+                    <label class="uif-label uif-text-sm uif-text-muted">Actor (User ID)</label>
+                    <input type="number" name="actor_id" class="uif-input rad-form-control-sm" value="<?php echo (int)$filters['actor_id']; ?>" min="0">
                 </div>
             <?php } ?>
-            <div class="col-md-3">
-                <label class="form-label small text-muted">From</label>
-                <input type="date" name="from" class="form-control form-control-sm" value="<?php echo htmlspecialchars($filters['from'] ?? ''); ?>">
+            <div class="rad-col-md-3">
+                <label class="uif-label uif-text-sm uif-text-muted">From</label>
+                <input type="date" name="from" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['from'] ?? ''); ?>">
             </div>
-            <div class="col-md-3">
-                <label class="form-label small text-muted">To</label>
-                <input type="date" name="to" class="form-control form-control-sm" value="<?php echo htmlspecialchars($filters['to'] ?? ''); ?>">
+            <div class="rad-col-md-3">
+                <label class="uif-label uif-text-sm uif-text-muted">To</label>
+                <input type="date" name="to" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['to'] ?? ''); ?>">
             </div>
-            <div class="col-md-3">
-                <label class="form-label small text-muted">Search</label>
-                <input type="text" name="q" class="form-control form-control-sm" placeholder="Message, event, object..." value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>">
+            <div class="rad-col-md-3">
+                <label class="uif-label uif-text-sm uif-text-muted">Search</label>
+                <input type="text" name="q" class="uif-input rad-form-control-sm" placeholder="Message, event, object..." value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>">
             </div>
-            <div class="col-md-3 d-flex align-items-end gap-2">
-                <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Apply</button>
+            <div class="rad-col-md-3 uif-flex uif-items-end uif-gap-2">
+                <button type="submit" class="uif-btn rad-btn-primary uif-btn-sm rad-flex-grow-1">Apply</button>
                 <?php if ($hasFilters) { ?>
-                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/activity/view" class="btn btn-outline-secondary btn-sm flex-grow-1">Reset</a>
+                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/activity/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm rad-flex-grow-1">Reset</a>
                 <?php } ?>
             </div>
         </form>
     </div>
 </div>
 
-<div class="row g-3 mb-3">
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted small text-uppercase">Total Activities</div>
-                <div class="h4 mb-0"><?php echo number_format($metrics['total']); ?></div>
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-3">
+    <div class="rad-col-md-3">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted uif-text-sm rad-text-uppercase">Total Activities</div>
+                <div class="rad-h4 rad-mb-0"><?php echo number_format($metrics['total']); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted small text-uppercase">Unique Actors</div>
-                <div class="h4 mb-0"><?php echo number_format($metrics['unique_actors']); ?></div>
+    <div class="rad-col-md-3">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted uif-text-sm rad-text-uppercase">Unique Actors</div>
+                <div class="rad-h4 rad-mb-0"><?php echo number_format($metrics['unique_actors']); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted small text-uppercase">Workspaces Touched</div>
-                <div class="h4 mb-0"><?php echo number_format($metrics['unique_workspaces']); ?></div>
+    <div class="rad-col-md-3">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted uif-text-sm rad-text-uppercase">Workspaces Touched</div>
+                <div class="rad-h4 rad-mb-0"><?php echo number_format($metrics['unique_workspaces']); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted small text-uppercase">Current Page</div>
-                <div class="h4 mb-0"><?php echo $currentPage; ?> / <?php echo $totalPages; ?></div>
+    <div class="rad-col-md-3">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted uif-text-sm rad-text-uppercase">Current Page</div>
+                <div class="rad-h4 rad-mb-0"><?php echo $currentPage; ?> / <?php echo $totalPages; ?></div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row g-3 mb-4">
-    <div class="col-lg-7">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <div class="fw-semibold">Activity volume (last 14 days)</div>
-                    <div class="text-muted small">Filtered view</div>
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
+    <div class="rad-col-lg-7">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                    <div class="rad-fw-semibold">Activity volume (last 14 days)</div>
+                    <div class="uif-text-muted uif-text-sm">Filtered view</div>
                 </div>
                 <div class="rad-activity-chart" data-chart="daily" data-series='<?php echo htmlspecialchars(json_encode($chart['daily'])); ?>'>
-                    <div class="text-muted small">No chart data.</div>
+                    <div class="uif-text-muted uif-text-sm">No chart data.</div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="col-lg-5">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="fw-semibold mb-2">Top event types</div>
+    <div class="rad-col-lg-5">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="rad-fw-semibold uif-mb-2">Top event types</div>
                 <div class="rad-activity-chart" data-chart="events" data-series='<?php echo htmlspecialchars(json_encode($chart['events'])); ?>'>
-                    <div class="text-muted small">No chart data.</div>
+                    <div class="uif-text-muted uif-text-sm">No chart data.</div>
                 </div>
             </div>
         </div>
@@ -204,26 +204,26 @@ if (!function_exists('rad_activity_space_label')) {
 </div>
 
 <?php if (empty($activities)) { ?>
-    <div class="alert alert-secondary">
+    <div class="uif-alert rad-alert-secondary">
         No activity records found for the selected filters.
         <?php if (($filters['scope'] ?? '') !== 'all') { ?>
-            <div class="mt-1">Try widening the scope to “All” or clearing the search.</div>
+            <div class="uif-mt-1">Try widening the scope to “All” or clearing the search.</div>
         <?php } ?>
     </div>
 <?php } ?>
 
 <?php if (!empty($activities)) { ?>
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
-            <div class="fw-semibold">Activity Timeline</div>
-            <div class="d-flex align-items-center gap-2">
-                <span class="text-muted small">Rows per page</span>
-                <form method="get" class="d-flex align-items-center gap-2">
+<div class="uif-card rad-border-0 uif-shadow-sm">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-3 uif-mb-3">
+            <div class="rad-fw-semibold">Activity Timeline</div>
+            <div class="uif-flex uif-items-center uif-gap-2">
+                <span class="uif-text-muted uif-text-sm">Rows per page</span>
+                <form method="get" class="uif-flex uif-items-center uif-gap-2">
                     <?php foreach ($queryBase as $key => $value) { ?>
                         <input type="hidden" name="<?php echo htmlspecialchars($key); ?>" value="<?php echo htmlspecialchars((string)$value); ?>">
                     <?php } ?>
-                    <select name="per_page" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                    <select name="per_page" class="uif-input rad-form-select-sm rad-w-auto" onchange="this.form.submit()">
                         <?php foreach ([25, 50, 100, 200] as $size) { ?>
                             <option value="<?php echo $size; ?>" <?php echo $perPage === $size ? 'selected' : ''; ?>><?php echo $size; ?></option>
                         <?php } ?>
@@ -231,9 +231,9 @@ if (!function_exists('rad_activity_space_label')) {
                 </form>
             </div>
         </div>
-        <div class="table-responsive">
-            <table class="table table-hover align-middle">
-                <thead class="table-light">
+        <div class="uif-table-scroll">
+            <table class="uif-table rad-table-hover rad-align-middle">
+                <thead class="rad-table-head">
                     <tr>
                         <th>When</th>
                         <th>Event</th>
@@ -247,37 +247,37 @@ if (!function_exists('rad_activity_space_label')) {
                 <tbody>
                     <?php foreach ($activities as $activity) { ?>
                         <tr>
-                            <td class="text-muted small">
-                                <div class="fw-semibold"><?php echo htmlspecialchars($activity['relative_time']); ?></div>
+                            <td class="uif-text-muted uif-text-sm">
+                                <div class="rad-fw-semibold"><?php echo htmlspecialchars($activity['relative_time']); ?></div>
                                 <div><?php echo htmlspecialchars($activity['createstamp'] ?? ''); ?></div>
                             </td>
                             <td>
                                 <?php if (!empty($activity['event_label'])) { ?>
-                                    <span class="badge bg-secondary-subtle text-dark border"><?php echo htmlspecialchars($activity['event_label']); ?></span>
+                                    <span class="uif-badge rad-bg-secondary-subtle rad-text-dark uif-border"><?php echo htmlspecialchars($activity['event_label']); ?></span>
                                 <?php } ?>
                             </td>
                             <td>
-                                <div class="fw-semibold"><?php echo htmlspecialchars($activity['s_message'] ?? ''); ?></div>
+                                <div class="rad-fw-semibold"><?php echo htmlspecialchars($activity['s_message'] ?? ''); ?></div>
                                 <?php if (!empty($activity['metadata_pairs'])) { ?>
-                                    <div class="text-muted small">
+                                    <div class="uif-text-muted uif-text-sm">
                                         <?php foreach ($activity['metadata_pairs'] as $pair) { ?>
-                                            <span class="me-2"><?php echo htmlspecialchars($pair['label'] . ': ' . $pair['value']); ?></span>
+                                            <span class="rad-me-2"><?php echo htmlspecialchars($pair['label'] . ': ' . $pair['value']); ?></span>
                                         <?php } ?>
                                     </div>
                                 <?php } ?>
                             </td>
-                            <td class="text-muted small"><?php echo htmlspecialchars(rad_activity_space_label($spaceOptions, $activity)); ?></td>
-                            <td class="text-muted small">
+                            <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars(rad_activity_space_label($spaceOptions, $activity)); ?></td>
+                            <td class="uif-text-muted uif-text-sm">
                                 <?php echo $activity['actor_name'] ? htmlspecialchars($activity['actor_name']) : 'ID ' . (int)($activity['s_actor_id'] ?? 0); ?>
                             </td>
                             <td>
-                                <span class="badge <?php echo $activity['scope'] === 'user' ? 'bg-info' : ($activity['scope'] === 'workspace' ? 'bg-primary' : 'bg-secondary'); ?>">
+                                <span class="uif-badge <?php echo $activity['scope'] === 'user' ? 'rad-bg-info' : ($activity['scope'] === 'workspace' ? 'rad-bg-primary' : 'rad-bg-secondary'); ?>">
                                     <?php echo htmlspecialchars($activity['scope_label']); ?>
                                 </span>
                             </td>
-                            <td class="text-end">
+                            <td class="uif-text-right">
                                 <?php if (!empty($activity['link'])) { ?>
-                                    <a href="<?php echo htmlspecialchars($activity['link']); ?>" target="_blank" class="btn btn-outline-primary btn-sm">Open</a>
+                                    <a href="<?php echo htmlspecialchars($activity['link']); ?>" target="_blank" class="uif-btn uif-btn-outline-primary uif-btn-sm">Open</a>
                                 <?php } ?>
                             </td>
                         </tr>
@@ -285,14 +285,14 @@ if (!function_exists('rad_activity_space_label')) {
                 </tbody>
             </table>
         </div>
-        <div class="d-flex justify-content-between align-items-center mt-3">
-            <div class="text-muted small">
+        <div class="uif-flex uif-justify-between uif-items-center uif-mt-3">
+            <div class="uif-text-muted uif-text-sm">
                 Showing <?php echo count($activities); ?> of <?php echo number_format($totalRecords); ?> records
             </div>
-            <div class="btn-group">
-                <a class="btn btn-outline-secondary btn-sm <?php echo $currentPage <= 1 ? 'disabled' : ''; ?>" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/activity/view?<?php echo $prevQuery; ?>">Previous</a>
-                <span class="btn btn-outline-secondary btn-sm disabled"><?php echo $currentPage; ?> / <?php echo $totalPages; ?></span>
-                <a class="btn btn-outline-secondary btn-sm <?php echo $currentPage >= $totalPages ? 'disabled' : ''; ?>" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/activity/view?<?php echo $nextQuery; ?>">Next</a>
+            <div class="rad-btn-group">
+                <a class="uif-btn uif-btn-outline-neutral uif-btn-sm <?php echo $currentPage <= 1 ? 'disabled' : ''; ?>" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/activity/view?<?php echo $prevQuery; ?>">Previous</a>
+                <span class="uif-btn uif-btn-outline-neutral uif-btn-sm disabled"><?php echo $currentPage; ?> / <?php echo $totalPages; ?></span>
+                <a class="uif-btn uif-btn-outline-neutral uif-btn-sm <?php echo $currentPage >= $totalPages ? 'disabled' : ''; ?>" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/activity/view?<?php echo $nextQuery; ?>">Next</a>
             </div>
         </div>
     </div>
@@ -318,10 +318,10 @@ if (!function_exists('rad_activity_space_label')) {
             var total = parseInt(row.total || row.count || 0, 10);
             var percent = max > 0 ? Math.round((total / max) * 100) : 0;
             var line = document.createElement('div');
-            line.className = 'd-flex align-items-center gap-2 mb-2';
-            line.innerHTML = '<div class="small text-muted" style="width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
-                label + '</div><div class="flex-grow-1"><div class="progress" style="height:8px;"><div class="progress-bar bg-primary" style="width:' +
-                percent + '%"></div></div></div><div class="small fw-semibold" style="width:40px;text-align:right;">' + total + '</div>';
+            line.className = 'uif-flex uif-items-center uif-gap-2 uif-mb-2';
+            line.innerHTML = '<div class="uif-text-sm uif-text-muted" style="width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
+                label + '</div><div class="rad-flex-grow-1"><div class="uif-progress" style="height:8px;"><div class="uif-progress-bar rad-bg-primary" style="width:' +
+                percent + '%"></div></div></div><div class="uif-text-sm rad-fw-semibold" style="width:40px;text-align:right;">' + total + '</div>';
             container.appendChild(line);
         });
     }

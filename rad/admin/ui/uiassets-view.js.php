@@ -1,4 +1,3 @@
-<script src="<?php echo htmlspecialchars($this->runData['route']['rad_assets_url'], ENT_QUOTES, 'UTF-8'); ?>/jquery/jquery-3.6.0.min.js"></script>
 <script>
 const searchInput = document.getElementById('asset-search');
 const feedbackContainer = document.getElementById('asset-feedback');
@@ -50,19 +49,19 @@ function renderAssets(files) {
     }
 
     if (!files.length) {
-        folderContainer.innerHTML = '<div class="alert alert-warning mb-0">No files found.</div>';
+        folderContainer.innerHTML = '<div class="uif-alert uif-alert-warning rad-mb-0">No files found.</div>';
         tableBody.innerHTML = '';
         return;
     }
 
     const folderViewHtml = files.map(file => `
-        <div class="card mb-3 h-100">
-            <div class="card-body text-center d-flex flex-column">
-                <div class="file-icon mb-2 text-secondary">${file.icon}</div>
-                <p class="file-name mb-1"><a href="${file.link}">${escapeHtml(file.name)}</a></p>
-                <div class="small text-muted mb-1">${file.isDir ? 'Folder' : (file.extension || 'File')} · ${file.sizeReadable || ''}</div>
-                <div class="small text-muted mb-2">${file.lastUpdated || ''}</div>
-                <div class="d-flex flex-wrap gap-1 justify-content-center mt-auto">
+        <div class="uif-card uif-mb-3 rad-h-full">
+            <div class="uif-card-body uif-text-center uif-flex uif-flex-col">
+                <div class="file-icon uif-mb-2 uif-text-muted">${file.icon}</div>
+                <p class="file-name uif-mb-1"><a href="${file.link}">${escapeHtml(file.name)}</a></p>
+                <div class="uif-text-sm uif-text-muted uif-mb-1">${file.isDir ? 'Folder' : (file.extension || 'File')} · ${file.sizeReadable || ''}</div>
+                <div class="uif-text-sm uif-text-muted uif-mb-2">${file.lastUpdated || ''}</div>
+                <div class="uif-flex uif-flex-wrap uif-gap-1 uif-justify-center rad-mt-auto">
                     ${renderActionButtons(file, 'card')}
                 </div>
             </div>
@@ -71,7 +70,7 @@ function renderAssets(files) {
 
     const listViewHtml = files.map(file => `
         <tr>
-            <td class="text-secondary">${file.icon}</td>
+            <td class="uif-text-muted">${file.icon}</td>
             <td><a href="${file.link}">${escapeHtml(file.name)}</a></td>
             <td>${file.isDir ? 'Folder' : (file.extension || 'File')}</td>
             <td data-bytes="${file.size || 0}">${file.sizeReadable || '—'}</td>
@@ -82,25 +81,25 @@ function renderAssets(files) {
 
     folderContainer.innerHTML = folderViewHtml;
     tableBody.innerHTML = listViewHtml;
-    defaultSort();
+    sortAssets();
 }
 
 function renderActionButtons(file, variant) {
     const actions = [];
     if (file.isDir) {
-        actions.push({ action: 'open', icon: 'bi-folder2-open', label: 'Open' });
-        actions.push({ action: 'rename', icon: 'bi-input-cursor-text', label: 'Rename' });
-        actions.push({ action: 'move', icon: 'bi-arrows-move', label: 'Move' });
-        actions.push({ action: 'archive', icon: 'bi-archive', label: 'Archive' });
+        actions.push({ action: 'open', icon: 'folder-open', label: 'Open' });
+        actions.push({ action: 'rename', icon: 'input', label: 'Rename' });
+        actions.push({ action: 'move', icon: 'move', label: 'Move' });
+        actions.push({ action: 'archive', icon: 'archive', label: 'Archive' });
     } else {
         if (file.isTextEditable) {
-            actions.push({ action: 'edit', icon: 'bi-pencil-square', label: 'Edit' });
+            actions.push({ action: 'edit', icon: 'edit', label: 'Edit' });
         }
-        actions.push({ action: 'preview', icon: 'bi-eye', label: 'Preview' });
-        actions.push({ action: 'download', icon: 'bi-download', label: 'Download' });
-        actions.push({ action: 'rename', icon: 'bi-input-cursor-text', label: 'Rename' });
-        actions.push({ action: 'move', icon: 'bi-arrows-move', label: 'Move' });
-        actions.push({ action: 'archive', icon: 'bi-archive', label: 'Archive' });
+        actions.push({ action: 'preview', icon: 'eye', label: 'Preview' });
+        actions.push({ action: 'download', icon: 'download', label: 'Download' });
+        actions.push({ action: 'rename', icon: 'input', label: 'Rename' });
+        actions.push({ action: 'move', icon: 'move', label: 'Move' });
+        actions.push({ action: 'archive', icon: 'archive', label: 'Archive' });
     }
 
     const btnClass = variant === 'list' ? 'btn btn-sm btn-light border asset-action' : 'btn btn-sm btn-outline-secondary asset-action';
@@ -110,7 +109,7 @@ function renderActionButtons(file, variant) {
             data-action="${action.action}"
             data-path="${escapeHtml(file.relative)}"
             title="${action.label}">
-            <i class="bi ${action.icon}"></i>
+            <span data-uif-icon="${action.icon}" aria-hidden="true"></span>
         </button>
     `).join('');
 }
@@ -137,62 +136,43 @@ function encodePathForUrl(path) {
     return path.split('/').map(encodeURIComponent).join('/');
 }
 
-function defaultSort() {
-    var defaultSort = $('.sortable[data-sort="name"]');
-    if (defaultSort.length) {
-        sortTable(defaultSort, true);
-    }
-}
+const assetHeaders = [...document.querySelectorAll('#list-view th[data-sort]')];
+const assetSortText = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+let sortHeader = assetHeaders.find(header => header.dataset.sort === 'name');
+let sortAscending = true;
 
-function sortTable(columnElement, isDefault) {
-    if (!columnElement.length) {
-        return;
-    }
-    var table = columnElement.parents('table').eq(0);
-    var rows = table.find('tr:gt(0)').toArray().sort(comparer(columnElement.index()));
-    $('.sort-icon').text('');
-
-    if (isDefault) {
-        columnElement[0].asc = true;
-    } else {
-        columnElement[0].asc = !columnElement[0].asc;
-    }
-
-    columnElement.find('.sort-icon').text(columnElement[0].asc ? '↑' : '↓');
-
-    if (!columnElement[0].asc) {
-        rows = rows.reverse();
-    }
-    table.children('tbody').empty().html(rows);
-}
-
-function comparer(index) {
-    return function(a, b) {
-        var valA = getCellValue(a, index),
-            valB = getCellValue(b, index);
-        if (index === 3) {
-            var bytesA = parseFloat($(a).children('td').eq(index).attr('data-bytes')) || 0;
-            var bytesB = parseFloat($(b).children('td').eq(index).attr('data-bytes')) || 0;
-            return bytesA - bytesB;
+function sortAssets() {
+    const body = document.querySelector('#list-view tbody');
+    if (!body || !sortHeader) return;
+    const index = sortHeader.cellIndex;
+    const field = sortHeader.dataset.sort;
+    const rows = [...body.rows].sort((left, right) => {
+        const a = left.cells[index];
+        const b = right.cells[index];
+        let comparison;
+        if (field === 'size' || field === 'updated') {
+            comparison = Number(a.dataset.sort || a.dataset.bytes || 0) - Number(b.dataset.sort || b.dataset.bytes || 0);
+        } else if (field === 'icon') {
+            comparison = assetSortText.compare(a.querySelector('[data-uif-icon]')?.dataset.uifIcon || '', b.querySelector('[data-uif-icon]')?.dataset.uifIcon || '');
+        } else {
+            comparison = assetSortText.compare(a.textContent.trim(), b.textContent.trim());
         }
-        return $.isNumeric(valA) && $.isNumeric(valB) ? valA - valB : valA.toString().localeCompare(valB);
-    };
-}
-
-function getCellValue(row, index) {
-    return $(row).children('td').eq(index).text();
+        return sortAscending ? comparison : -comparison;
+    });
+    body.append(...rows);
+    assetHeaders.forEach(header => {
+        const active = header === sortHeader;
+        header.setAttribute('aria-sort', active ? (sortAscending ? 'ascending' : 'descending') : 'none');
+        header.querySelector('.sort-icon').textContent = active ? (sortAscending ? '↑' : '↓') : '';
+    });
 }
 
 function showFeedback(message, tone = 'info') {
-    if (!feedbackContainer) {
-        return;
-    }
-    feedbackContainer.innerHTML = `
-        <div class="alert alert-${tone} alert-dismissible fade show" role="alert">
-            ${message}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    `;
+    if (!feedbackContainer) return;
+    feedbackContainer.innerHTML = '<div class="uif-alert rad-alert-dismissible" role="status"><span></span><button type="button" class="rad-close" data-rad-close aria-label="Close"><span data-uif-icon="close" aria-hidden="true"></span></button></div>';
+    const alert = feedbackContainer.firstElementChild;
+    alert.classList.add('uif-alert-' + tone);
+    alert.firstElementChild.textContent = message;
 }
 
 async function performMutation(url, payload, successMessage) {
@@ -269,14 +249,16 @@ document.addEventListener('click', function (event) {
     }
 });
 
-$(document).ready(function() {
+document.addEventListener('DOMContentLoaded', () => {
     if (searchInput) {
         searchInput.value = presetSearch || '';
         searchInput.addEventListener('input', applyAssetFilter);
     }
-    $('.sortable').on('click', function() {
-        sortTable($(this), false);
-    });
+    assetHeaders.forEach(header => header.querySelector('button').addEventListener('click', () => {
+        sortAscending = sortHeader === header ? !sortAscending : true;
+        sortHeader = header;
+        sortAssets();
+    }));
     refreshViews();
 });
 
@@ -309,6 +291,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         let xhr = new XMLHttpRequest();
         xhr.open('POST', '<?php print $uploadUrl;?>', true);
+        const csrf = document.querySelector('meta[name="rad-csrf"]')?.content;
+        if (csrf) xhr.setRequestHeader('X-CSRF-Token', csrf);
         if (uploadProgress) {
             uploadProgress.value = 0;
         }

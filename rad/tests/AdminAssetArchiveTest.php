@@ -23,6 +23,9 @@ $manifest = json_decode((string)$zip->getFromName('RELEASE-MANIFEST.json'), true
 $shipped = [];
 for ($index = 0; $index < $zip->numFiles; $index++) {
     $path = $zip->getNameIndex($index);
+    if (is_string($path) && preg_match('#\A(?:rad/admin/assets/|public_html/assets/rad-admin/[a-f0-9]{64}/)(?:bootstrap|jquery)/#i', $path)) {
+        throw new RuntimeException('The standard archive contains a retired Admin dependency: ' . $path);
+    }
     if ($path === false || !str_starts_with($path, $root) || $path === $root . '.htaccess') {
         continue;
     }
@@ -48,7 +51,7 @@ foreach ($shipped as $name => $sha) {
 if (hash_final($digest) !== $revision || $zip->locateName($root . '.htaccess') === false) {
     throw new RuntimeException('The published Admin asset tree or web server rules are incomplete.');
 }
-foreach (['rad-admin.css', 'monaco/min/vs/loader.js', 'jquery/jquery-3.6.0.min.js'] as $asset) {
+foreach (['rad-admin.css', 'rad-admin.js', 'monaco/min/vs/loader.js'] as $asset) {
     if (!isset($shipped[$asset])) {
         throw new RuntimeException('Missing required versioned Admin asset: ' . $asset);
     }

@@ -61,12 +61,12 @@
             return;
         }
         const toneClass = {
-            muted: 'text-muted',
-            success: 'text-success',
-            danger: 'text-danger',
-            warning: 'text-warning'
-        }[tone] || 'text-muted';
-        saveStatusEl.className = 'small ' + toneClass;
+            muted: 'uif-text-muted',
+            success: 'uif-text-success',
+            danger: 'uif-text-danger',
+            warning: 'uif-text-warning'
+        }[tone] || 'uif-text-muted';
+        saveStatusEl.className = 'uif-text-sm ' + toneClass;
         saveStatusEl.textContent = message;
     }
 
@@ -75,13 +75,13 @@
             return;
         }
         const toneClass = {
-            muted: 'text-muted',
-            success: 'text-success',
-            danger: 'text-danger',
-            warning: 'text-warning',
-            info: 'text-primary'
-        }[tone] || 'text-muted';
-        aiStatusEl.className = 'small ' + toneClass;
+            muted: 'uif-text-muted',
+            success: 'uif-text-success',
+            danger: 'uif-text-danger',
+            warning: 'uif-text-warning',
+            info: 'uif-text-primary'
+        }[tone] || 'uif-text-muted';
+        aiStatusEl.className = 'uif-text-sm ' + toneClass;
         aiStatusEl.textContent = message;
     }
 
@@ -272,17 +272,17 @@
             }
             navigator.clipboard.writeText(url)
                 .then(() => {
-                    copyUrlBtn.classList.remove('btn-outline-secondary');
-                    copyUrlBtn.classList.add('btn-success');
+                    copyUrlBtn.classList.remove('uif-btn-outline-neutral');
+                    copyUrlBtn.classList.add('uif-btn-success');
                     copyUrlBtn.textContent = 'Copied!';
                     setTimeout(() => {
-                        copyUrlBtn.classList.remove('btn-success');
-                        copyUrlBtn.classList.add('btn-outline-secondary');
-                        copyUrlBtn.innerHTML = '<i class="bi bi-link-45deg me-1"></i>Copy URL';
+                        copyUrlBtn.classList.remove('uif-btn-success');
+                        copyUrlBtn.classList.add('uif-btn-outline-neutral');
+                        copyUrlBtn.innerHTML = '<span class="rad-me-1" data-uif-icon="link" aria-hidden="true"></span>Copy URL';
                     }, 1500);
                 })
                 .catch(() => {
-                    copyUrlBtn.innerHTML = '<i class="bi bi-exclamation-triangle me-1"></i>Failed';
+                    copyUrlBtn.innerHTML = '<span class="rad-me-1" data-uif-icon="warning" aria-hidden="true"></span>Failed';
                 });
         });
     }

@@ -10,10 +10,10 @@ $links = [
     'notifications' => ['label' => 'Notifications', 'path' => '/profile/notifications'],
 ];
 ?>
-<div class="card shadow-sm mb-3">
-    <div class="card-body d-flex flex-wrap gap-2">
+<div class="uif-card uif-shadow-sm uif-mb-3">
+    <div class="uif-card-body uif-flex uif-flex-wrap uif-gap-2">
         <?php foreach ($links as $key => $link) { ?>
-            <a class="btn btn-sm <?php echo $active === $key ? 'btn-primary' : 'btn-outline-primary'; ?>"
+            <a class="uif-btn uif-btn-sm <?php echo $active === $key ? 'rad-btn-primary' : 'uif-btn-outline-primary'; ?>"
                href="<?php echo $radAdminUrl . $link['path']; ?>">
                 <?php echo htmlspecialchars($link['label']); ?>
             </a>

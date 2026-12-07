@@ -5,6 +5,6 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
-    legacyRolesGroup.innerHTML = '<div class="alert alert-info mb-0">Use Permission Bindings to assign roles to this microservice or its routes.</div>';
+    legacyRolesGroup.innerHTML = '<div class="uif-alert uif-alert-info rad-mb-0">Use Permission Bindings to assign roles to this microservice or its routes.</div>';
 });
 </script>

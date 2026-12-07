@@ -2,80 +2,80 @@
 $seed = $this->runData['data']['dbview_seed'] ?? ['nodes' => [], 'edges' => []];
 ?>
 
-<div class="alert alert-info d-flex align-items-start">
-    <div class="me-2"><i class="bi bi-diagram-3" aria-hidden="true"></i></div>
-    <div class="small">
+<div class="uif-alert uif-alert-info uif-flex uif-items-start">
+    <div class="rad-me-2"><span data-uif-icon="org-chart" aria-hidden="true"></span></div>
+    <div class="uif-text-sm">
         Visualizes database tables and their foreign key relationships. Use the filters to focus or trim the view; click a table to see columns and keys.
     </div>
 </div>
 
-<div class="row g-3">
-    <div class="col-lg-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 mb-3">Filters</h2>
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="filterTableSelect">Filter tables</label>
-                    <select id="filterTableSelect" class="form-select form-select-sm">
+<div class="uif-form-grid-12 rad-grid rad-g-3">
+    <div class="rad-col-lg-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <h2 class="rad-h6 uif-mb-3">Filters</h2>
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="filterTableSelect">Filter tables</label>
+                    <select id="filterTableSelect" class="uif-input rad-form-select-sm">
                         <option value="">All tables</option>
                     </select>
-                    <small class="text-muted">Lists a_ tables (shown without the prefix).</small>
+                    <small class="uif-text-muted">Lists a_ tables (shown without the prefix).</small>
                 </div>
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="maxNodes">Max tables</label>
-                    <input type="number" id="maxNodes" class="form-control form-control-sm" value="<?php echo max(30, min(200, count($seed['nodes'] ?? []))); ?>" min="10" max="400">
-                    <small class="text-muted">Limit nodes for readability.</small>
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="maxNodes">Max tables</label>
+                    <input type="number" id="maxNodes" class="uif-input rad-form-control-sm" value="<?php echo max(30, min(200, count($seed['nodes'] ?? []))); ?>" min="10" max="400">
+                    <small class="uif-text-muted">Limit nodes for readability.</small>
                 </div>
-                <div class="d-flex gap-2">
-                    <button class="btn btn-outline-secondary btn-sm w-100" id="redrawDbview"><i class="bi bi-arrow-clockwise"></i> Redraw</button>
+                <div class="uif-flex uif-gap-2">
+                    <button class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" id="redrawDbview"><span data-uif-icon="refresh" aria-hidden="true"></span> Redraw</button>
                 </div>
             </div>
         </div>
     </div>
-    <div class="col-lg-6">
-        <div class="card h-100">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2 gap-3 flex-wrap">
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <div class="text-muted small">Nodes: <span id="nodeCount"><?php echo count($seed['nodes'] ?? []); ?></span> • Edges: <span id="edgeCount"><?php echo count($seed['edges'] ?? []); ?></span></div>
-                        <div class="text-muted small" id="selectionStatus" style="min-width: 150px;">No table selected</div>
+    <div class="rad-col-lg-6">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-flex uif-justify-between uif-items-center uif-mb-2 uif-gap-3 uif-flex-wrap">
+                    <div class="uif-flex uif-items-center uif-gap-2 uif-flex-wrap">
+                        <div class="uif-text-muted uif-text-sm">Nodes: <span id="nodeCount"><?php echo count($seed['nodes'] ?? []); ?></span> • Edges: <span id="edgeCount"><?php echo count($seed['edges'] ?? []); ?></span></div>
+                        <div class="uif-text-muted uif-text-sm" id="selectionStatus" style="min-width: 150px;">No table selected</div>
                     </div>
-                    <div class="d-flex gap-2 align-items-center flex-wrap">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="btn btn-outline-secondary" id="zoomIn" title="Zoom in"><i class="bi bi-zoom-in"></i></button>
-                            <button class="btn btn-outline-secondary" id="zoomOut" title="Zoom out"><i class="bi bi-zoom-out"></i></button>
-                            <button class="btn btn-outline-secondary" id="zoomReset" title="Reset view"><i class="bi bi-aspect-ratio"></i></button>
+                    <div class="uif-flex uif-gap-2 uif-items-center uif-flex-wrap">
+                        <div class="rad-btn-group rad-btn-group-sm" role="group">
+                            <button class="uif-btn uif-btn-outline-neutral" id="zoomIn" title="Zoom in"><span data-uif-icon="zoom-in" aria-hidden="true"></span></button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="zoomOut" title="Zoom out"><span data-uif-icon="zoom-out" aria-hidden="true"></span></button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="zoomReset" title="Reset view"><span data-uif-icon="columns" aria-hidden="true"></span></button>
                         </div>
-                        <button class="btn btn-outline-secondary btn-sm" id="exportPng"><i class="bi bi-download"></i> PNG</button>
+                        <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="exportPng"><span data-uif-icon="download" aria-hidden="true"></span> PNG</button>
                     </div>
                 </div>
-                <canvas id="dbviewCanvas" class="border rounded w-100 mb-3" style="min-height:520px;"></canvas>
+                <canvas id="dbviewCanvas" class="uif-border uif-rounded uif-w-full uif-mb-3" style="min-height:520px;"></canvas>
                 <details>
-                    <summary class="small text-muted">Raw data</summary>
-                    <pre class="small mb-0" id="dbviewSeed" style="max-height: 200px; overflow:auto;"><?php echo htmlspecialchars(json_encode($seed, JSON_PRETTY_PRINT)); ?></pre>
+                    <summary class="uif-text-sm uif-text-muted">Raw data</summary>
+                    <pre class="uif-text-sm rad-mb-0" id="dbviewSeed" style="max-height: 200px; overflow:auto;"><?php echo htmlspecialchars(json_encode($seed, JSON_PRETTY_PRINT)); ?></pre>
                 </details>
             </div>
         </div>
     </div>
-    <div class="col-lg-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 mb-3">Details</h2>
-                <div id="metaDefault" class="text-muted small">
+    <div class="rad-col-lg-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <h2 class="rad-h6 uif-mb-3">Details</h2>
+                <div id="metaDefault" class="uif-text-muted uif-text-sm">
                     Select a table to see its columns and keys.
-                    <div class="mt-2">
-                        <span class="badge bg-primary me-1">PK</span><span class="text-muted">Primary Key</span><br>
-                        <span class="badge bg-success me-1">FK</span><span class="text-muted">Foreign Key</span>
+                    <div class="uif-mt-2">
+                        <span class="uif-badge rad-bg-primary rad-me-1">PK</span><span class="uif-text-muted">Primary Key</span><br>
+                        <span class="uif-badge rad-bg-success rad-me-1">FK</span><span class="uif-text-muted">Foreign Key</span>
                     </div>
                 </div>
-                <div id="metaDetails" class="d-none">
-                    <div class="fw-semibold" id="metaTitle"></div>
-                    <div class="text-muted small mb-2" id="metaSchema"></div>
-                    <div class="small mb-1"><span class="text-muted">Columns:</span> <span id="metaColCount"></span></div>
-                    <div class="small mb-1"><span class="text-muted">FKs:</span> <span id="metaFkCount"></span></div>
-                    <div class="small mb-1"><span class="text-muted">Rows (est):</span> <span id="metaRowCount"></span></div>
-                    <div class="small fw-semibold mt-2 mb-1">Columns</div>
-                    <div class="small" id="metaColumns"></div>
+                <div id="metaDetails" class="uif-hidden">
+                    <div class="rad-fw-semibold" id="metaTitle"></div>
+                    <div class="uif-text-muted uif-text-sm uif-mb-2" id="metaSchema"></div>
+                    <div class="uif-text-sm uif-mb-1"><span class="uif-text-muted">Columns:</span> <span id="metaColCount"></span></div>
+                    <div class="uif-text-sm uif-mb-1"><span class="uif-text-muted">FKs:</span> <span id="metaFkCount"></span></div>
+                    <div class="uif-text-sm uif-mb-1"><span class="uif-text-muted">Rows (est):</span> <span id="metaRowCount"></span></div>
+                    <div class="uif-text-sm rad-fw-semibold uif-mt-2 uif-mb-1">Columns</div>
+                    <div class="uif-text-sm" id="metaColumns"></div>
                 </div>
             </div>
         </div>
@@ -126,8 +126,8 @@ document.addEventListener('DOMContentLoaded', function() {
         positions = {};
         selectedId = null;
         selectionStatus.textContent = 'No table selected';
-        metaDetails.classList.add('d-none');
-        metaDefault.classList.remove('d-none');
+        metaDetails.classList.add('uif-hidden');
+        metaDefault.classList.remove('uif-hidden');
         filteredNodes = list.slice(0, maxNodes);
         const allowed = new Set(filteredNodes.map(n => n.id));
         filteredEdges = edges.filter(e => allowed.has(e.from) && allowed.has(e.to));
@@ -203,14 +203,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const node = filteredNodes.find(n => n.id === id);
         if (!node) {
             selectionStatus.textContent = 'No table selected';
-            metaDetails.classList.add('d-none');
-            metaDefault.classList.remove('d-none');
+            metaDetails.classList.add('uif-hidden');
+            metaDefault.classList.remove('uif-hidden');
             draw();
             return;
         }
         selectionStatus.textContent = node.label;
-        metaDetails.classList.remove('d-none');
-        metaDefault.classList.add('d-none');
+        metaDetails.classList.remove('uif-hidden');
+        metaDefault.classList.add('uif-hidden');
         const meta = node.meta || {};
         metaTitle.textContent = node.label;
         metaSchema.textContent = meta.schema || '';
@@ -220,13 +220,13 @@ document.addEventListener('DOMContentLoaded', function() {
         const cols = meta.columns || [];
         if (cols.length) {
             const html = cols.map(c => {
-                const pk = c.key === 'PRI' ? '<span class="badge bg-primary ms-1">PK</span>' : '';
-                const fk = c.key === 'MUL' ? '<span class="badge bg-success ms-1">FK</span>' : '';
-                return `<div class="mb-1"><code>${c.name}</code> <span class="text-muted">${c.type}</span>${pk}${fk}${c.nullable ? '' : '<span class="text-muted ms-1">NOT NULL</span>'}</div>`;
+                const pk = c.key === 'PRI' ? '<span class="uif-badge rad-bg-primary rad-ms-1">PK</span>' : '';
+                const fk = c.key === 'MUL' ? '<span class="uif-badge rad-bg-success rad-ms-1">FK</span>' : '';
+                return `<div class="uif-mb-1"><code>${c.name}</code> <span class="uif-text-muted">${c.type}</span>${pk}${fk}${c.nullable ? '' : '<span class="uif-text-muted rad-ms-1">NOT NULL</span>'}</div>`;
             }).join('');
             metaColumns.innerHTML = html;
         } else {
-            metaColumns.innerHTML = '<span class="text-muted">No columns found.</span>';
+            metaColumns.innerHTML = '<span class="uif-text-muted">No columns found.</span>';
         }
         draw();
     }

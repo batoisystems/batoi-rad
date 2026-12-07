@@ -18,95 +18,95 @@ if (!defined('CODEX_MONACO_LOADER')) {
 ?>
 <div class="codex-shell" data-admin-url="<?php echo htmlspecialchars($this->runData['route']['rad_admin_url'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
     <div class="codex-panel codex-tree">
-        <div class="codex-panel-header d-flex justify-content-between align-items-center">
+        <div class="codex-panel-header uif-flex uif-justify-between uif-items-center">
             <div>
-                <h6 class="mb-0">File Explorer</h6>
+                <h6 class="rad-mb-0">File Explorer</h6>
             </div>
-            <div class="btn-group btn-group-sm">
-                <button class="btn btn-outline-secondary" id="codex-refresh-tree" type="button">
-                    <i class="bi bi-arrow-repeat"></i>
+            <div class="rad-btn-group rad-btn-group-sm">
+                <button class="uif-btn uif-btn-outline-neutral" id="codex-refresh-tree" type="button">
+                    <span data-uif-icon="repeat" aria-hidden="true"></span>
                 </button>
-                <button class="btn btn-outline-secondary" id="codex-toggle-tree" type="button" aria-label="Toggle explorer panel"
+                <button class="uif-btn uif-btn-outline-neutral" id="codex-toggle-tree" type="button" aria-label="Toggle explorer panel"
                         onclick="return window.codexTogglePanel ? window.codexTogglePanel('tree', event) : false;">
-                    <i class="bi bi-chevron-double-left"></i>
+                    <span data-uif-icon="chevrons-left" aria-hidden="true"></span>
                 </button>
             </div>
         </div>
         <?php if (!empty($roots)) { ?>
-            <div class="codex-root-switcher btn-group btn-group-sm w-100" id="codex-root-switcher" role="group" aria-label="Root selector">
+            <div class="codex-root-switcher rad-btn-group rad-btn-group-sm uif-w-full" id="codex-root-switcher" role="group" aria-label="Root selector">
                 <?php foreach ($roots as $key => $info) { ?>
                     <button type="button"
-                            class="btn btn-outline-primary <?php echo $key === $activeRoot ? 'active' : ''; ?>"
+                            class="uif-btn uif-btn-outline-primary <?php echo $key === $activeRoot ? 'active' : ''; ?>"
                             data-rootkey="<?php echo htmlspecialchars($key); ?>">
                         <?php echo htmlspecialchars($info['label']); ?>
                     </button>
                 <?php } ?>
             </div>
         <?php } ?>
-        <div class="codex-tree-search mt-2">
-            <label class="visually-hidden" for="codex-tree-filter">Search files</label>
-            <div class="input-group input-group-sm">
-                <span class="input-group-text"><i class="bi bi-search"></i></span>
-                <input type="text" id="codex-tree-filter" class="form-control" placeholder="Filter files or folders">
-                <button class="btn btn-outline-secondary" type="button" id="codex-tree-filter-clear"><i class="bi bi-x-lg"></i></button>
+        <div class="codex-tree-search uif-mt-2">
+            <label class="uif-sr-only" for="codex-tree-filter">Search files</label>
+            <div class="uif-input-group rad-input-group-sm">
+                <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
+                <input type="text" id="codex-tree-filter" class="uif-input" placeholder="Filter files or folders">
+                <button class="uif-btn uif-btn-outline-neutral" type="button" id="codex-tree-filter-clear"><span data-uif-icon="close" aria-hidden="true"></span></button>
             </div>
-            <div class="codex-tree-meta text-muted small mt-1">
+            <div class="codex-tree-meta uif-text-muted uif-text-sm uif-mt-1">
                 <span id="codex-tree-count">0 files</span>
-                <span class="mx-1 text-muted">•</span>
+                <span class="rad-mx-1 uif-text-muted">•</span>
                 <span id="codex-tree-folder-count">0 folders</span>
             </div>
         </div>
         <div class="codex-tree-root" data-root="<?php echo htmlspecialchars($defaultRoot); ?>" data-rootkey="<?php echo htmlspecialchars($activeRoot); ?>">
-            <ul class="list-unstyled mb-0" id="codex-tree">
+            <ul class="rad-list-unstyled rad-mb-0" id="codex-tree">
                 <?php if (!empty($microservices)) { ?>
                     <?php foreach ($microservices as $ms) { ?>
                         <li class="codex-tree-item codex-tree-folder" data-type="ms" data-path="<?php echo htmlspecialchars($ms); ?>">
-                            <i class="bi bi-folder2-open me-1"></i><span><?php echo htmlspecialchars($ms); ?></span>
-                            <ul class="list-unstyled ms-3 mt-2 collapse"></ul>
+                            <span class="rad-me-1" data-uif-icon="folder-open" aria-hidden="true"></span><span><?php echo htmlspecialchars($ms); ?></span>
+                            <ul class="rad-list-unstyled rad-ms-3 uif-mt-2 rad-collapse"></ul>
                         </li>
                     <?php } ?>
                 <?php } else { ?>
-                    <li class="text-muted small">Select a root to load files.</li>
+                    <li class="uif-text-muted uif-text-sm">Select a root to load files.</li>
                 <?php } ?>
             </ul>
         </div>
     </div>
 
-    <div class="codex-panel codex-editor position-relative">
+    <div class="codex-panel codex-editor rad-position-relative">
         <div class="codex-panel-header codex-editor-header">
-            <div class="codex-header-top d-flex justify-content-between align-items-center">
-                <div class="me-3">
-                    <h6 class="mb-0" id="codex-active-file">No file selected</h6>
-                    <small class="text-muted" id="codex-active-path"></small>
+            <div class="codex-header-top uif-flex uif-justify-between uif-items-center">
+                <div class="rad-me-3">
+                    <h6 class="rad-mb-0" id="codex-active-file">No file selected</h6>
+                    <small class="uif-text-muted" id="codex-active-path"></small>
                 </div>
-                <div class="d-flex align-items-center gap-2 flex-wrap codex-header-actions">
-                    <button class="btn btn-sm btn-warning" id="codex-save-version">
-                        <i class="bi bi-save2"></i> Save & Version
+                <div class="uif-flex uif-items-center uif-gap-2 uif-flex-wrap codex-header-actions">
+                    <button class="uif-btn uif-btn-sm uif-btn-warning" id="codex-save-version">
+                        <span data-uif-icon="save" aria-hidden="true"></span> Save & Version
                     </button>
-                    <div class="btn-group btn-group-sm flex-nowrap" role="group">
-                        <button class="btn btn-outline-secondary" id="codex-undo"><i class="bi bi-arrow-counterclockwise"></i></button>
-                        <button class="btn btn-outline-secondary" id="codex-redo"><i class="bi bi-arrow-clockwise"></i></button>
-                        <button class="btn btn-outline-secondary" id="codex-format"><i class="bi bi-code-square"></i></button>
-                        <button class="btn btn-outline-secondary" id="codex-wrap"><i class="bi bi-text-wrap"></i></button>
-                        <button class="btn btn-outline-danger" id="codex-fix"><i class="bi bi-magic"></i> Fix Selection</button>
+                    <div class="rad-btn-group rad-btn-group-sm rad-flex-nowrap" role="group">
+                        <button class="uif-btn uif-btn-outline-neutral" id="codex-undo"><span data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span></button>
+                        <button class="uif-btn uif-btn-outline-neutral" id="codex-redo"><span data-uif-icon="refresh" aria-hidden="true"></span></button>
+                        <button class="uif-btn uif-btn-outline-neutral" id="codex-format"><span data-uif-icon="code-block" aria-hidden="true"></span></button>
+                        <button class="uif-btn uif-btn-outline-neutral" id="codex-wrap"><span data-uif-icon="textarea" aria-hidden="true"></span></button>
+                        <button class="uif-btn uif-btn-outline-danger" id="codex-fix"><span data-uif-icon="wand" aria-hidden="true"></span> Fix Selection</button>
                     </div>
                 </div>
             </div>
-            <div class="codex-header-status text-muted small" id="codex-save-status">Idle</div>
+            <div class="codex-header-status uif-text-muted uif-text-sm" id="codex-save-status">Idle</div>
         </div>
         <div id="codex-editor" class="codex-editor-canvas"></div>
-        <div id="codex-diff-panel" class="codex-diff-panel d-none">
-            <div class="codex-diff-header d-flex justify-content-between align-items-center">
+        <div id="codex-diff-panel" class="codex-diff-panel uif-hidden">
+            <div class="codex-diff-header uif-flex uif-justify-between uif-items-center">
                 <div>
-                    <h6 class="mb-0" id="codex-diff-title">Patch Preview</h6>
-                    <small class="text-muted" id="codex-diff-subtitle">Review changes before applying</small>
+                    <h6 class="rad-mb-0" id="codex-diff-title">Patch Preview</h6>
+                    <small class="uif-text-muted" id="codex-diff-subtitle">Review changes before applying</small>
                 </div>
-                <div class="btn-group btn-group-sm">
-                    <button type="button" class="btn btn-outline-secondary" id="codex-diff-cancel">
-                        <i class="bi bi-x-lg"></i> Discard
+                <div class="rad-btn-group rad-btn-group-sm">
+                    <button type="button" class="uif-btn uif-btn-outline-neutral" id="codex-diff-cancel">
+                        <span data-uif-icon="close" aria-hidden="true"></span> Discard
                     </button>
-                    <button type="button" class="btn btn-primary" id="codex-diff-apply">
-                        <i class="bi bi-check-lg"></i> Apply Patch
+                    <button type="button" class="uif-btn rad-btn-primary" id="codex-diff-apply">
+                        <span data-uif-icon="check" aria-hidden="true"></span> Apply Patch
                     </button>
                 </div>
             </div>
@@ -115,62 +115,62 @@ if (!defined('CODEX_MONACO_LOADER')) {
     </div>
 
         <div class="codex-panel codex-ai" id="codex-ai-panel">
-            <div class="codex-panel-header d-flex justify-content-between align-items-center">
+            <div class="codex-panel-header uif-flex uif-justify-between uif-items-center">
                 <div>
-                    <h6 class="mb-0">Chat &amp; Tools</h6>
+                    <h6 class="rad-mb-0">Chat &amp; Tools</h6>
             </div>
-            <button class="btn btn-sm btn-outline-secondary" id="codex-toggle-ai" type="button" aria-label="Toggle AI assistant panel"
+            <button class="uif-btn uif-btn-sm uif-btn-outline-neutral" id="codex-toggle-ai" type="button" aria-label="Toggle AI assistant panel"
                     onclick="return window.codexTogglePanel ? window.codexTogglePanel('ai', event) : false;">
-                <i class="bi bi-chevron-double-right"></i>
+                <span data-uif-icon="chevrons-right" aria-hidden="true"></span>
             </button>
         </div>
         <div class="codex-ai-body">
             <div class="codex-ai-card codex-ai-messages-card">
-                <h6 class="fw-semibold small text-muted text-uppercase mb-2">Conversation</h6>
+                <h6 class="rad-fw-semibold uif-text-sm uif-text-muted rad-text-uppercase uif-mb-2">Conversation</h6>
                 <div class="codex-ai-messages" id="codex-ai-messages">
                 </div>
             </div>
             <form id="codex-ai-form" class="codex-ai-input" onsubmit="return false;">
                 <div class="codex-ai-composer">
-                    <textarea class="form-control w-100" rows="3" placeholder="Ask the AI assistant to refactor or review..." id="codex-ai-text"></textarea>
+                    <textarea class="uif-input uif-w-full" rows="3" placeholder="Ask the AI assistant to refactor or review..." id="codex-ai-text"></textarea>
                 </div>
-                <div class="codex-composer-bar d-flex align-items-center mt-2">
-                    <div class="btn-group codex-quick-inline" role="group" aria-label="Quick actions">
-                        <button type="button" class="btn btn-light codex-icon-btn codex-quick-btn" title="Suggest improvements" data-codex-prompt="Suggest improvements for readability, performance, and security.">
-                            <i class="bi bi-stars"></i>
+                <div class="codex-composer-bar uif-flex uif-items-center uif-mt-2">
+                    <div class="rad-btn-group codex-quick-inline" role="group" aria-label="Quick actions">
+                        <button type="button" class="uif-btn uif-btn-secondary codex-icon-btn codex-quick-btn" title="Suggest improvements" data-codex-prompt="Suggest improvements for readability, performance, and security.">
+                            <span data-uif-icon="spark" aria-hidden="true"></span>
                         </button>
-                        <button type="button" class="btn btn-light codex-icon-btn codex-quick-btn" title="Review file" data-codex-prompt="Review this file for bugs and best practices." id="codex-quick-review">
-                            <i class="bi bi-search"></i>
+                        <button type="button" class="uif-btn uif-btn-secondary codex-icon-btn codex-quick-btn" title="Review file" data-codex-prompt="Review this file for bugs and best practices." id="codex-quick-review">
+                            <span data-uif-icon="search" aria-hidden="true"></span>
                         </button>
-                        <button type="button" class="btn btn-light codex-icon-btn codex-quick-btn" title="Summarize file" data-codex-prompt="Summarize what this file does.">
-                            <i class="bi bi-list"></i>
+                        <button type="button" class="uif-btn uif-btn-secondary codex-icon-btn codex-quick-btn" title="Summarize file" data-codex-prompt="Summarize what this file does.">
+                            <span data-uif-icon="list" aria-hidden="true"></span>
                         </button>
                     </div>
-                    <div class="dropup ms-2 position-relative">
-                        <button type="button" class="btn btn-light codex-icon-btn" id="codex-tool-trigger"
+                    <div class="rad-dropup rad-ms-2 rad-position-relative">
+                        <button type="button" class="uif-btn uif-btn-secondary codex-icon-btn" id="codex-tool-trigger"
                                 onclick="return window.codexToggleTools ? window.codexToggleTools(event) : false;" title="Tools">
-                            <i class="bi bi-sliders"></i>
+                            <span data-uif-icon="sliders" aria-hidden="true"></span>
                         </button>
-                        <div class="codex-tool-menu dropup-menu shadow-sm d-none" id="codex-tool-menu">
-                            <div class="list-group list-group-flush codex-tool-options">
-                                <button type="button" class="list-group-item list-group-item-action codex-tool-option" data-tool-text="read_file">read_file</button>
-                                <button type="button" class="list-group-item list-group-item-action codex-tool-option" data-tool-text="write_file">write_file</button>
-                                <button type="button" class="list-group-item list-group-item-action codex-tool-option" data-tool-text="apply_patch">apply_patch</button>
-                                <button type="button" class="list-group-item list-group-item-action codex-tool-option" data-tool-text="search_files">search_files</button>
-                                <button type="button" class="list-group-item list-group-item-action codex-tool-option" data-tool-text="run_sql">run_sql</button>
+                        <div class="codex-tool-menu dropup-menu uif-shadow-sm uif-hidden" id="codex-tool-menu">
+                            <div class="rad-list-group rad-list-group-flush codex-tool-options">
+                                <button type="button" class="rad-list-group-item rad-list-group-item-action codex-tool-option" data-tool-text="read_file">read_file</button>
+                                <button type="button" class="rad-list-group-item rad-list-group-item-action codex-tool-option" data-tool-text="write_file">write_file</button>
+                                <button type="button" class="rad-list-group-item rad-list-group-item-action codex-tool-option" data-tool-text="apply_patch">apply_patch</button>
+                                <button type="button" class="rad-list-group-item rad-list-group-item-action codex-tool-option" data-tool-text="search_files">search_files</button>
+                                <button type="button" class="rad-list-group-item rad-list-group-item-action codex-tool-option" data-tool-text="run_sql">run_sql</button>
                             </div>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-primary codex-send-btn ms-auto" aria-label="Send message"
+                    <button type="button" class="uif-btn rad-btn-primary codex-send-btn rad-ms-auto" aria-label="Send message"
                             onclick="return window.codexSendMessage ? window.codexSendMessage(event) : false;">
-                        <i class="bi bi-send"></i>
+                        <span data-uif-icon="send" aria-hidden="true"></span>
                     </button>
                 </div>
-                <small class="text-muted d-block mt-2 helper-text">The AI assistant remembers the last few replies.</small>
+                <small class="uif-text-muted rad-d-block uif-mt-2 helper-text">The AI assistant remembers the last few replies.</small>
             </form>
             <div class="codex-ai-card codex-ai-tools">
-                <h6 class="fw-semibold small text-muted text-uppercase mb-2">Tool Activity</h6>
-                <div class="codex-tool-log small text-muted" id="codex-tool-log">
+                <h6 class="rad-fw-semibold uif-text-sm uif-text-muted rad-text-uppercase uif-mb-2">Tool Activity</h6>
+                <div class="codex-tool-log uif-text-sm uif-text-muted" id="codex-tool-log">
                     <em>No tool activity yet.</em>
                 </div>
             </div>
@@ -219,7 +219,7 @@ if (!defined('CODEX_MONACO_LOADER')) {
     flex-wrap: nowrap;
     gap: 0.4rem;
 }
-.codex-header-actions .btn-group {
+.codex-header-actions .rad-btn-group {
     flex-wrap: nowrap;
 }
 .codex-header-status {
@@ -235,14 +235,14 @@ if (!defined('CODEX_MONACO_LOADER')) {
     gap: 0.35rem;
     flex-wrap: wrap;
 }
-.codex-root-switcher .btn {
+.codex-root-switcher .uif-btn {
     flex: 1 1 auto;
 }
 .codex-tree-root {
     padding: 0.75rem 1rem;
 }
-.codex-tree-search .input-group-text,
-.codex-tree-search .btn {
+.codex-tree-search .uif-input-group-addon,
+.codex-tree-search .uif-btn {
     border-radius: 0.5rem;
 }
 .codex-tree-search input {
@@ -265,10 +265,10 @@ if (!defined('CODEX_MONACO_LOADER')) {
 .codex-tree-item:hover {
     color: #0d6efd;
 }
-.collapse {
+.rad-collapse {
     display: none;
 }
-.collapse.show {
+.rad-collapse.show {
     display: block;
 }
 .codex-editor {
@@ -346,7 +346,7 @@ if (!defined('CODEX_MONACO_LOADER')) {
 .codex-ai-context {
     background: #f5f7ff;
 }
-.codex-ai-quick .btn {
+.codex-ai-quick .uif-btn {
     min-width: 110px;
 }
 
@@ -357,7 +357,7 @@ if (!defined('CODEX_MONACO_LOADER')) {
     text-overflow: ellipsis;
 }
 
-.codex-ai-toolchips .badge {
+.codex-ai-toolchips .uif-badge {
     font-weight: 500;
     margin: 0.15rem;
     padding: 0.35rem 0.6rem;
@@ -382,7 +382,7 @@ if (!defined('CODEX_MONACO_LOADER')) {
     background: #eef2ff;
     border-color: #d0d7ff;
 }
-.codex-quick-inline .btn {
+.codex-quick-inline .uif-btn {
     padding-left: 0.5rem;
     padding-right: 0.5rem;
 }
@@ -402,16 +402,16 @@ if (!defined('CODEX_MONACO_LOADER')) {
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
     z-index: 20;
 }
-.codex-tool-options .list-group-item {
+.codex-tool-options .rad-list-group-item {
     font-size: 0.9rem;
     padding: 0.45rem 0.65rem;
     border: 0;
 }
-.codex-tool-options .list-group-item + .list-group-item {
+.codex-tool-options .rad-list-group-item + .rad-list-group-item {
     border-top: 1px solid #eff1f4;
 }
-.codex-tool-options .list-group-item:hover,
-.codex-tool-options .list-group-item:focus {
+.codex-tool-options .rad-list-group-item:hover,
+.codex-tool-options .rad-list-group-item:focus {
     background: #f3f6ff;
 }
 }
@@ -487,7 +487,7 @@ if (!defined('CODEX_MONACO_LOADER')) {
     z-index: 10;
 }
 
-.codex-diff-panel.d-none {
+.codex-diff-panel.uif-hidden {
     display: none;
 }
 
@@ -503,35 +503,35 @@ if (!defined('CODEX_MONACO_LOADER')) {
     min-height: 320px;
 }
 
-.codex-panel.codex-ai.collapsed {
+.codex-panel.codex-ai.rad-collapsed {
     max-width: 48px;
     min-width: 48px;
 }
 
-.codex-panel.codex-ai.collapsed .codex-ai-body,
-.codex-panel.codex-ai.collapsed .codex-panel-header h6,
-.codex-panel.codex-ai.collapsed .codex-panel-header small {
+.codex-panel.codex-ai.rad-collapsed .codex-ai-body,
+.codex-panel.codex-ai.rad-collapsed .codex-panel-header h6,
+.codex-panel.codex-ai.rad-collapsed .codex-panel-header small {
     display: none;
 }
 .codex-shell.ai-panel-collapsed .codex-panel.codex-ai {
     min-width: 64px;
     width: 64px;
 }
-.codex-panel.codex-tree.collapsed .codex-tree-root,
-.codex-panel.codex-tree.collapsed .codex-root-switcher,
-.codex-panel.codex-tree.collapsed .codex-tree-search,
-.codex-panel.codex-tree.collapsed .codex-tree-meta {
+.codex-panel.codex-tree.rad-collapsed .codex-tree-root,
+.codex-panel.codex-tree.rad-collapsed .codex-root-switcher,
+.codex-panel.codex-tree.rad-collapsed .codex-tree-search,
+.codex-panel.codex-tree.rad-collapsed .codex-tree-meta {
     display: none !important;
 }
-.codex-panel.codex-tree.collapsed .codex-panel-header h6,
-.codex-panel.codex-tree.collapsed .codex-panel-header small {
+.codex-panel.codex-tree.rad-collapsed .codex-panel-header h6,
+.codex-panel.codex-tree.rad-collapsed .codex-panel-header small {
     display: none;
 }
-.codex-panel.codex-tree.collapsed {
+.codex-panel.codex-tree.rad-collapsed {
     width: 64px;
     min-width: 64px;
 }
-.codex-panel.codex-tree.collapsed .codex-panel-header {
+.codex-panel.codex-tree.rad-collapsed .codex-panel-header {
     justify-content: center;
 }
 

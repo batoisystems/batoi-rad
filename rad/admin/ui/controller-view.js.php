@@ -24,7 +24,7 @@
                 (!status || row.dataset.status === status) &&
                 (!type || row.dataset.type === type);
 
-            row.classList.toggle('d-none', !matches);
+            row.classList.toggle('uif-hidden', !matches);
             if (matches) {
                 visible++;
             }

@@ -33,8 +33,8 @@
     const sendBtn = document.querySelector('.codex-send-btn');
     const toolMenu = document.getElementById('codex-tool-menu');
     const toolMenuTrigger = document.getElementById('codex-tool-trigger');
-    const treePlaceholder = '<li class="text-muted small">Select a root to load files.</li>';
-    const treeLoading = '<li class="text-muted small">Loading…</li>';
+    const treePlaceholder = '<li class="uif-text-muted uif-text-sm">Select a root to load files.</li>';
+    const treeLoading = '<li class="uif-text-muted uif-text-sm">Loading…</li>';
     const csrfMeta = document.querySelector('meta[name="rad-csrf"]');
     const csrfToken = ((csrfMeta && csrfMeta.getAttribute('content')) || window.__RAD_CSRF || '').trim();
     const shell = document.querySelector('.codex-shell');
@@ -218,7 +218,7 @@
 
     function buildTreeHtml(items) {
         if (!items.length) {
-            return '<li class="text-muted small">Empty directory.</li>';
+            return '<li class="uif-text-muted uif-text-sm">Empty directory.</li>';
         }
         const rootPrefix = ROOT_PREFIX[activeRootKey] || ROOT_PREFIX.ms;
         return items.map(item => {
@@ -230,12 +230,12 @@
                 : escapeHtml(item.name || '');
             if (item.type === 'directory') {
                 return `<li class="codex-tree-item codex-tree-folder" data-type="dir" data-path="${childPath}">
-                            <i class="bi bi-folder me-1"></i><span>${label}</span>
-                            <ul class="list-unstyled ms-3 mt-2 collapse"></ul>
+                            <span class="rad-me-1" data-uif-icon="folder" aria-hidden="true"></span><span>${label}</span>
+                            <ul class="rad-list-unstyled rad-ms-3 uif-mt-2 rad-collapse"></ul>
                         </li>`;
             }
             return `<li class="codex-tree-item codex-tree-file" data-type="file" data-path="${childPath}">
-                        <i class="bi bi-file-earmark me-1"></i><span>${label}</span>
+                        <span class="rad-me-1" data-uif-icon="file" aria-hidden="true"></span><span>${label}</span>
                     </li>`;
         }).join('');
     }
@@ -302,7 +302,7 @@
             .then(data => {
                 if (data.error) {
                     if (targetRoot === activeRootKey) {
-                        treeList.innerHTML = `<li class="text-danger small">${escapeHtml(data.error)}</li>`;
+                        treeList.innerHTML = `<li class="uif-text-danger uif-text-sm">${escapeHtml(data.error)}</li>`;
                     }
                     setStatus(data.error, 'danger');
                     return;
@@ -321,7 +321,7 @@
             })
             .catch(() => {
                 if (targetRoot === activeRootKey) {
-                    treeList.innerHTML = '<li class="text-danger small">Unable to load tree.</li>';
+                    treeList.innerHTML = '<li class="uif-text-danger uif-text-sm">Unable to load tree.</li>';
                 }
                 setStatus('Unable to load tree', 'danger');
             });
@@ -530,12 +530,12 @@
     function setStatus(message, tone) {
         if (!saveStatus) return;
         const toneMap = {
-            success: 'text-success',
-            danger: 'text-danger',
-            info: 'text-primary',
-            warning: 'text-warning',
+            success: 'uif-text-success',
+            danger: 'uif-text-danger',
+            info: 'uif-text-primary',
+            warning: 'uif-text-warning',
         };
-        saveStatus.className = 'small ' + (toneMap[tone] || 'text-muted');
+        saveStatus.className = 'uif-text-sm ' + (toneMap[tone] || 'uif-text-muted');
         saveStatus.textContent = message;
     }
 
@@ -575,10 +575,10 @@
         const label = formatRoleLabel(role);
         const bodyHtml = renderMessageContent(text);
         message.innerHTML = `
-            <div class="codex-chat-meta d-flex justify-content-between align-items-start">
-                <div class="d-flex align-items-center gap-2">
+            <div class="codex-chat-meta uif-flex uif-justify-between uif-items-start">
+                <div class="uif-flex uif-items-center uif-gap-2">
                     <span class="codex-chat-badge role-${message.dataset.role || 'system'}">${label}</span>
-                    <span class="text-muted small">${formatTime(ts)}</span>
+                    <span class="uif-text-muted uif-text-sm">${formatTime(ts)}</span>
                 </div>
             </div>
             <div class="codex-chat-body">${bodyHtml}</div>
@@ -590,7 +590,7 @@
             body.style.overflow = 'hidden';
             const toggle = document.createElement('button');
             toggle.type = 'button';
-            toggle.className = 'btn btn-link btn-sm codex-chat-toggle px-0';
+            toggle.className = 'uif-btn rad-btn-link uif-btn-sm codex-chat-toggle rad-px-0';
             toggle.textContent = 'Expand';
             toggle.addEventListener('click', () => {
                 const expanded = message.classList.toggle('is-expanded');
@@ -630,7 +630,7 @@
     }
 
     function renderMessageContent(text) {
-        if (!text) return '<em class="text-muted">Empty reply.</em>';
+        if (!text) return '<em class="uif-text-muted">Empty reply.</em>';
         const blocks = [];
         const fence = /```([\w.+-]*)?\n([\s\S]*?)```/g;
         let lastIndex = 0;
@@ -650,14 +650,14 @@
                 const code = escapeHtml(block.content);
                 const lang = block.lang ? `<span class="codex-chat-code-lang">${escapeHtml(block.lang)}</span>` : '';
                 return `
-                    <div class="codex-chat-code card card-body py-2 px-3 mb-2">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="text-muted small">Code${lang ? ` • ${lang}` : ''}</span>
-                            <button type="button" class="btn btn-link btn-sm p-0 codex-copy-code" data-copy="${encodeURIComponent(block.content)}">
+                    <div class="codex-chat-code uif-card uif-card-body uif-py-2 uif-px-3 uif-mb-2">
+                        <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                            <span class="uif-text-muted uif-text-sm">Code${lang ? ` • ${lang}` : ''}</span>
+                            <button type="button" class="uif-btn rad-btn-link uif-btn-sm uif-p-0 codex-copy-code" data-copy="${encodeURIComponent(block.content)}">
                                 Copy
                             </button>
                         </div>
-                        <pre class="mb-0"><code>${code}</code></pre>
+                        <pre class="rad-mb-0"><code>${code}</code></pre>
                     </div>
                 `;
             }
@@ -689,11 +689,11 @@
                 html += `<li>${trimmed.replace(/^\d+[.)]\s+/, '')}</li>`;
             } else if (trimmed) {
                 closeLists();
-                html += `<p class="mb-1">${trimmed}</p>`;
+                html += `<p class="uif-mb-1">${trimmed}</p>`;
             }
         });
         closeLists();
-        return html || '<p class="mb-1 text-muted">…</p>';
+        return html || '<p class="uif-mb-1 uif-text-muted">…</p>';
     }
 
     if (treeList) {
@@ -724,27 +724,27 @@
     }
     const updateTreeToggleIcon = () => {
         if (!treeToggleBtn || !treePanel || !shell) return;
-        const collapsed = treePanel.classList.contains('collapsed');
+        const collapsed = treePanel.classList.contains('rad-collapsed');
         treeToggleBtn.innerHTML = collapsed
-            ? '<i class="bi bi-chevron-double-right"></i>'
-            : '<i class="bi bi-chevron-double-left"></i>';
+            ? '<span data-uif-icon="chevrons-right" aria-hidden="true"></span>'
+            : '<span data-uif-icon="chevrons-left" aria-hidden="true"></span>';
         shell.classList.toggle('tree-panel-collapsed', collapsed);
     };
     const updateAiToggleIcon = () => {
         if (!toggleAiBtn || !aiPanel || !shell) return;
-        const collapsed = aiPanel.classList.contains('collapsed');
+        const collapsed = aiPanel.classList.contains('rad-collapsed');
         toggleAiBtn.innerHTML = collapsed
-            ? '<i class="bi bi-chevron-double-left"></i>'
-            : '<i class="bi bi-chevron-double-right"></i>';
+            ? '<span data-uif-icon="chevrons-left" aria-hidden="true"></span>'
+            : '<span data-uif-icon="chevrons-right" aria-hidden="true"></span>';
         shell.classList.toggle('ai-panel-collapsed', collapsed);
     };
     window.codexTogglePanel = function(side, evt) {
         if (evt) evt.preventDefault();
         if (side === 'tree' && treePanel) {
-            treePanel.classList.toggle('collapsed');
+            treePanel.classList.toggle('rad-collapsed');
             updateTreeToggleIcon();
         } else if (side === 'ai' && aiPanel) {
-            aiPanel.classList.toggle('collapsed');
+            aiPanel.classList.toggle('rad-collapsed');
             updateAiToggleIcon();
         }
         return false;
@@ -837,14 +837,14 @@
             evt.preventDefault();
             evt.stopPropagation();
         }
-        toolMenu.classList.toggle('d-none');
+        toolMenu.classList.toggle('uif-hidden');
         return false;
     };
     if (toolMenu) {
         document.addEventListener('click', (e) => {
-            if (toolMenu.classList.contains('d-none')) return;
+            if (toolMenu.classList.contains('uif-hidden')) return;
             if (!toolMenu.contains(e.target) && e.target !== toolMenuTrigger) {
-                toolMenu.classList.add('d-none');
+                toolMenu.classList.add('uif-hidden');
             }
         });
     }
@@ -860,7 +860,7 @@
             }
             const text = opt.getAttribute('data-tool-text') || '';
             sendPrompt(text);
-            toolMenu.classList.add('d-none');
+            toolMenu.classList.add('uif-hidden');
         });
     }
 
@@ -1105,7 +1105,7 @@
                 diffSubtitle.textContent = meta.subtitle || `Source: ${meta.source || 'AI'}`;
             }
             if (diffPanel) {
-                diffPanel.classList.remove('d-none');
+                diffPanel.classList.remove('uif-hidden');
             }
             pendingPatchAction = { patch, resolve, reject };
         });
@@ -1144,7 +1144,7 @@
 
     function hideDiffPanel() {
         if (diffPanel) {
-            diffPanel.classList.add('d-none');
+            diffPanel.classList.add('uif-hidden');
         }
         if (diffModels.original) {
             diffModels.original.dispose();
@@ -1201,8 +1201,8 @@
         wrapper.innerHTML = `
             <span class="codex-tool-pill"></span>
             <div>
-                <div class="fw-semibold">${cmd.tool}</div>
-                <div class="small text-muted codex-tool-note">Executing…</div>
+                <div class="rad-fw-semibold">${cmd.tool}</div>
+                <div class="uif-text-sm uif-text-muted codex-tool-note">Executing…</div>
             </div>
         `;
         toolLog.appendChild(wrapper);

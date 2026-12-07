@@ -27,30 +27,30 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
     || $searchQuery !== '';
 ?>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <form class="row g-3 align-items-end">
-            <div class="col-md-4">
-                <label for="log-date" class="form-label">Select Date</label>
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <form class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
+            <div class="rad-col-md-4">
+                <label for="log-date" class="uif-label">Select Date</label>
                 <input type="date"
                        name="date"
                        id="log-date"
-                       class="form-control"
+                       class="uif-input"
                        value="<?php echo htmlspecialchars($selectedDate); ?>"
                        min="<?php echo htmlspecialchars($minDate); ?>"
                        max="<?php echo htmlspecialchars($maxDate); ?>">
             </div>
-            <div class="col-md-2">
-                <label class="form-label">Last N days</label>
-                <select class="form-select" name="range_days">
+            <div class="rad-col-md-2">
+                <label class="uif-label">Last N days</label>
+                <select class="uif-input" name="range_days">
                     <?php foreach ([1, 3, 7, 14, 30] as $opt) { ?>
                         <option value="<?php echo $opt; ?>" <?php echo $rangeDays === $opt ? 'selected' : ''; ?>><?php echo $opt; ?></option>
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-2">
-                <label class="form-label">Hour</label>
-                <select class="form-select" name="hour">
+            <div class="rad-col-md-2">
+                <label class="uif-label">Hour</label>
+                <select class="uif-input" name="hour">
                     <option value="">All</option>
                     <?php for ($h = 0; $h < 24; $h++) { ?>
                         <?php $label = sprintf('%02d:00', $h); ?>
@@ -58,41 +58,41 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-4">
-                <label class="form-label">Search</label>
-                <input type="text" name="q" class="form-control" placeholder="URI, user, IP, session" value="<?php echo htmlspecialchars($searchQuery); ?>">
+            <div class="rad-col-md-4">
+                <label class="uif-label">Search</label>
+                <input type="text" name="q" class="uif-input" placeholder="URI, user, IP, session" value="<?php echo htmlspecialchars($searchQuery); ?>">
             </div>
-            <div class="col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-arrow-repeat me-1"></i>Load</button>
+            <div class="rad-col-md-2 uif-flex uif-gap-2">
+                <button type="submit" class="uif-btn rad-btn-primary uif-w-full"><span class="rad-me-1" data-uif-icon="repeat" aria-hidden="true"></span>Load</button>
                 <?php if ($hasFilters) { ?>
-                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/accesslog/view" class="btn btn-outline-secondary w-100">Reset</a>
+                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/accesslog/view" class="uif-btn uif-btn-outline-neutral uif-w-full">Reset</a>
                 <?php } ?>
             </div>
-            <div class="col-md-3 ms-auto text-end d-flex justify-content-end gap-2">
-                <a class="btn btn-outline-secondary" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/accesslog/exportcsv?<?php echo htmlspecialchars($exportQuery); ?>">
-                    <i class="bi bi-download"></i> Export CSV
+            <div class="rad-col-md-3 rad-ms-auto uif-text-right uif-flex rad-justify-content-end uif-gap-2">
+                <a class="uif-btn uif-btn-outline-neutral" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/accesslog/exportcsv?<?php echo htmlspecialchars($exportQuery); ?>">
+                    <span data-uif-icon="download" aria-hidden="true"></span> Export CSV
                 </a>
-                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#accessPurgeModal">
-                    <i class="bi bi-trash"></i> Purge Logs
+                <button type="button" class="uif-btn uif-btn-outline-danger" data-rad-open data-rad-target="#accessPurgeModal">
+                    <span data-uif-icon="trash" aria-hidden="true"></span> Purge Logs
                 </button>
             </div>
             <?php if (!empty($availableDates)) { ?>
-            <div class="col-12">
-                <div class="form-text mb-1">Dates with access logs</div>
-                <div class="d-flex flex-wrap gap-2">
+            <div class="uif-col-12">
+                <div class="rad-field-help uif-mb-1">Dates with access logs</div>
+                <div class="uif-flex uif-flex-wrap uif-gap-2">
                     <?php foreach ($highlightDates as $dateOption) { 
                         $isSelected = $dateOption === $selectedDate;
                         $formatted = \DateTime::createFromFormat('Y-m-d', $dateOption);
                         $label = $formatted ? $formatted->format('M j') : $dateOption;
                     ?>
                     <button type="button"
-                            class="btn btn-sm <?php echo $isSelected ? 'btn-primary text-white' : 'btn-outline-secondary'; ?> access-date-pill"
+                            class="uif-btn uif-btn-sm <?php echo $isSelected ? 'rad-btn-primary uif-text-white' : 'uif-btn-outline-neutral'; ?> access-date-pill"
                             data-date="<?php echo htmlspecialchars($dateOption); ?>">
                         <?php echo htmlspecialchars($label); ?>
                     </button>
                     <?php } ?>
                     <?php if (count($availableDates) > count($highlightDates)) { ?>
-                        <span class="text-muted small align-self-center">
+                        <span class="uif-text-muted uif-text-sm rad-align-self-center">
                             +<?php echo count($availableDates) - count($highlightDates); ?> more
                         </span>
                     <?php } ?>
@@ -104,24 +104,24 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
 </div>
 
 <?php if ($entryLimit > 0) { ?>
-<div class="text-muted small px-2 pb-2">
+<div class="uif-text-muted uif-text-sm uif-px-2 rad-pb-2">
     Showing the latest <?php echo number_format($entryLimit); ?> log entries to keep analytics responsive.
 </div>
 <?php } ?>
 
-<div class="modal fade" id="accessPurgeModal" tabindex="-1" aria-labelledby="accessPurgeModalLabel" aria-hidden="true" data-bs-backdrop="false">
-    <div class="modal-dialog">
-        <div class="modal-content">
+<dialog class="rad-dialog" id="accessPurgeModal" aria-labelledby="accessPurgeModalLabel">
+    <div class="rad-dialog-panel">
+        <div class="rad-dialog-content">
             <form method="post" action="<?php echo $this->runData['route']['rad_admin_url']; ?>/accesslog/purge">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="accessPurgeModalLabel">Purge Old Access Logs</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="rad-dialog-header">
+                    <h5 class="rad-dialog-title" id="accessPurgeModalLabel">Purge Old Access Logs</h5>
+                    <button type="button" class="rad-close" data-rad-close aria-label="Close"><span data-uif-icon="close" aria-hidden="true"></span></button>
                 </div>
-                <div class="modal-body">
-                    <p class="text-muted mb-3">Select a window to permanently delete access logs older than the chosen period.</p>
-                    <div class="mb-3">
-                        <label for="access-purge-window" class="form-label">Remove logs older than</label>
-                        <select class="form-select" id="access-purge-window" name="purge_window" required>
+                <div class="uif-modal-body">
+                    <p class="uif-text-muted uif-mb-3">Select a window to permanently delete access logs older than the chosen period.</p>
+                    <div class="uif-mb-3">
+                        <label for="access-purge-window" class="uif-label">Remove logs older than</label>
+                        <select class="uif-input" id="access-purge-window" name="purge_window" required>
                             <option value="">Select an option</option>
                             <option value="30">More than last 30 days</option>
                             <option value="60">More than last 60 days</option>
@@ -134,78 +134,78 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                             <option value="1825">More than last 5 years</option>
                             <option value="2190">More than last 6 years</option>
                         </select>
-                        <div class="invalid-feedback">Please choose a purge window.</div>
+                        <div class="rad-invalid-feedback">Please choose a purge window.</div>
                     </div>
-                    <div class="alert alert-warning mb-0" id="access-purge-warning">
+                    <div class="uif-alert uif-alert-warning rad-mb-0" id="access-purge-warning">
                         Select a window to see what will be removed.
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-danger" id="access-purge-confirm" disabled>
-                        <i class="bi bi-exclamation-triangle"></i> Confirm Purge
+                <div class="rad-dialog-footer">
+                    <button type="button" class="uif-btn uif-btn-outline-neutral" data-rad-close>Cancel</button>
+                    <button type="submit" class="uif-btn uif-btn-danger" id="access-purge-confirm" disabled>
+                        <span data-uif-icon="warning" aria-hidden="true"></span> Confirm Purge
                     </button>
                 </div>
             </form>
         </div>
     </div>
-</div>
+</dialog>
 
 <?php if (!empty($requestGroups)) { ?>
-<div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-2">Requests</div>
-                <div class="display-6 fw-semibold"><?php echo number_format($metrics['requests']); ?></div>
-                <div class="text-muted small">Total hits for <?php echo htmlspecialchars($selectedDate); ?></div>
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
+    <div class="rad-col-md-4">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2">Requests</div>
+                <div class="rad-display-6 rad-fw-semibold"><?php echo number_format($metrics['requests']); ?></div>
+                <div class="uif-text-muted uif-text-sm">Total hits for <?php echo htmlspecialchars($selectedDate); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-2">Avg. Execution Time</div>
-                <div class="display-6 fw-semibold"><?php echo number_format($metrics['avg_time'], 4); ?>s</div>
-                <div class="text-muted small">Across all tracked requests</div>
+    <div class="rad-col-md-4">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2">Avg. Execution Time</div>
+                <div class="rad-display-6 rad-fw-semibold"><?php echo number_format($metrics['avg_time'], 4); ?>s</div>
+                <div class="uif-text-muted uif-text-sm">Across all tracked requests</div>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-2">Unique IPs</div>
-                <div class="display-6 fw-semibold"><?php echo number_format($metrics['unique_ips']); ?></div>
-                <div class="text-muted small">Distinct sources generating traffic</div>
+    <div class="rad-col-md-4">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2">Unique IPs</div>
+                <div class="rad-display-6 rad-fw-semibold"><?php echo number_format($metrics['unique_ips']); ?></div>
+                <div class="uif-text-muted uif-text-sm">Distinct sources generating traffic</div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row g-4 mb-4">
-    <div class="col-lg-8">
-        <div class="card h-100 shadow-sm border-0">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="card-title mb-0">Requests & Response Time</h5>
-                    <span class="badge bg-light text-dark">hourly</span>
+<div class="uif-form-grid-12 rad-grid rad-g-4 uif-mb-4">
+    <div class="rad-col-lg-8">
+        <div class="uif-card rad-h-full uif-shadow-sm rad-border-0">
+            <div class="uif-card-body">
+                <div class="uif-flex uif-justify-between uif-items-center uif-mb-3">
+                    <h5 class="uif-card-title rad-mb-0">Requests & Response Time</h5>
+                    <span class="uif-badge uif-bg-surface rad-text-dark">hourly</span>
                 </div>
                 <canvas id="trafficChart" height="180"></canvas>
             </div>
         </div>
     </div>
-    <div class="col-lg-4">
-        <div class="card h-100 shadow-sm border-0">
-            <div class="card-body">
-                <h5 class="card-title mb-3">Top Endpoints</h5>
+    <div class="rad-col-lg-4">
+        <div class="uif-card rad-h-full uif-shadow-sm rad-border-0">
+            <div class="uif-card-body">
+                <h5 class="uif-card-title uif-mb-3">Top Endpoints</h5>
                 <?php if (!empty($topEndpoints)) { ?>
-                    <ul class="list-group list-group-flush">
+                    <ul class="rad-list-group rad-list-group-flush">
                         <?php foreach ($topEndpoints as $endpoint) { ?>
-                            <li class="list-group-item d-flex flex-column">
-                                <div class="fw-semibold text-truncate" title="<?php echo htmlspecialchars($endpoint['uri']); ?>">
+                            <li class="rad-list-group-item uif-flex uif-flex-col">
+                                <div class="rad-fw-semibold rad-text-truncate" title="<?php echo htmlspecialchars($endpoint['uri']); ?>">
                                     <?php echo htmlspecialchars($endpoint['uri']); ?>
                                 </div>
-                                <div class="d-flex justify-content-between text-muted small">
+                                <div class="uif-flex uif-justify-between uif-text-muted uif-text-sm">
                                     <span><?php echo number_format($endpoint['count']); ?> hits</span>
                                     <span><?php echo number_format($endpoint['avg_time'], 4); ?>s avg</span>
                                 </div>
@@ -213,35 +213,35 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                         <?php } ?>
                     </ul>
                 <?php } else { ?>
-                    <p class="text-muted mb-0">No endpoint data available.</p>
+                    <p class="uif-text-muted rad-mb-0">No endpoint data available.</p>
                 <?php } ?>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card shadow-sm border-0">
-    <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-            <h5 class="card-title mb-2">Request Details</h5>
-            <div class="d-flex gap-2 mb-2">
-                <input type="search" id="log-search" class="form-control" placeholder="Search logs…">
-                <select id="page-size" class="form-select" style="width: 120px;" data-pref="<?php echo $perPagePref; ?>">
+<div class="uif-card uif-shadow-sm rad-border-0">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-mb-3">
+            <h5 class="uif-card-title uif-mb-2">Request Details</h5>
+            <div class="uif-flex uif-gap-2 uif-mb-2">
+                <input type="search" id="log-search" class="uif-input" placeholder="Search logs…">
+                <select id="page-size" class="uif-input" style="width: 120px;" data-pref="<?php echo $perPagePref; ?>">
                     <?php foreach ([25, 50, 100, 200] as $size) { ?>
                         <option value="<?php echo $size; ?>" <?php echo $perPagePref === $size ? 'selected' : ''; ?>><?php echo $size; ?> / page</option>
                     <?php } ?>
                 </select>
             </div>
         </div>
-        <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle" id="access-log-table">
-                <thead class="table-light">
+        <div class="uif-table-scroll">
+            <table class="uif-table rad-table-striped rad-table-hover rad-align-middle" id="access-log-table">
+                <thead class="rad-table-head">
                     <tr>
-                        <th class="small">Timestamp</th>
-                        <th class="small">Request</th>
-                        <th class="small">User</th>
-                        <th class="small">Assets</th>
-                        <th class="small text-end">Execution Time (s)</th>
+                        <th class="uif-text-sm">Timestamp</th>
+                        <th class="uif-text-sm">Request</th>
+                        <th class="uif-text-sm">User</th>
+                        <th class="uif-text-sm">Assets</th>
+                        <th class="uif-text-sm uif-text-right">Execution Time (s)</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -292,138 +292,138 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                         $isAssetOnly = !$parent;
                     ?>
                     <tr class="log-row-summary" data-detail-id="<?php echo $detailId; ?>" data-search="<?php echo htmlspecialchars($searchAttr, ENT_QUOTES); ?>">
-                        <td class="small text-nowrap">
-                            <button class="btn btn-link btn-sm p-0 me-2 log-toggle collapsed" type="button"
-                                    data-bs-toggle="collapse" data-bs-target="#<?php echo $detailId; ?>"
+                        <td class="uif-text-sm rad-text-nowrap">
+                            <button class="uif-btn rad-btn-link uif-btn-sm uif-p-0 rad-me-2 log-toggle rad-collapsed" type="button"
+                                    data-rad-toggle="disclosure" data-rad-target="#<?php echo $detailId; ?>"
                                     aria-expanded="false" aria-controls="<?php echo $detailId; ?>">
-                                <i class="bi bi-chevron-down"></i>
+                                <span data-uif-icon="chevron-down" aria-hidden="true"></span>
                             </button>
-                            <div class="fw-semibold"><?php echo htmlspecialchars($primary['timestamp'] ?? ''); ?></div>
-                            <div class="text-muted small"><?php echo htmlspecialchars($primary['ip'] ?? ''); ?></div>
+                            <div class="rad-fw-semibold"><?php echo htmlspecialchars($primary['timestamp'] ?? ''); ?></div>
+                            <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($primary['ip'] ?? ''); ?></div>
                         </td>
-                        <td class="small">
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="badge text-uppercase bg-primary-subtle text-primary fw-semibold"><?php echo htmlspecialchars($methodLabel); ?></span>
-                                <div class="text-truncate" style="max-width: 260px;">
-                                    <span class="fw-semibold"><?php echo htmlspecialchars($primary['path'] ?? $primary['uri'] ?? '/'); ?></span>
+                        <td class="uif-text-sm">
+                            <div class="uif-flex uif-items-center uif-gap-2">
+                                <span class="uif-badge rad-text-uppercase rad-bg-primary-subtle uif-text-primary rad-fw-semibold"><?php echo htmlspecialchars($methodLabel); ?></span>
+                                <div class="rad-text-truncate" style="max-width: 260px;">
+                                    <span class="rad-fw-semibold"><?php echo htmlspecialchars($primary['path'] ?? $primary['uri'] ?? '/'); ?></span>
                                     <?php if ($queryString !== '') { ?>
-                                        <span class="text-muted">?<?php echo htmlspecialchars($queryString); ?></span>
+                                        <span class="uif-text-muted">?<?php echo htmlspecialchars($queryString); ?></span>
                                     <?php } ?>
                                     <?php if ($isAssetOnly) { ?>
-                                        <span class="badge bg-warning-subtle text-warning ms-1">asset</span>
+                                        <span class="uif-badge rad-bg-warning-subtle uif-text-warning rad-ms-1">asset</span>
                                     <?php } ?>
                                 </div>
-                                <a href="<?php echo htmlspecialchars($primary['full_url'] ?? $primary['uri'] ?? '#'); ?>" class="text-decoration-none" target="_blank" rel="noopener" title="Open request">
-                                    <i class="bi bi-box-arrow-up-right"></i>
+                                <a href="<?php echo htmlspecialchars($primary['full_url'] ?? $primary['uri'] ?? '#'); ?>" class="rad-text-decoration-none" target="_blank" rel="noopener" title="Open request">
+                                    <span data-uif-icon="external-link" aria-hidden="true"></span>
                                 </a>
                             </div>
                         </td>
-                        <td class="small">
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="fw-semibold mb-0"><?php echo htmlspecialchars($userLabel); ?></div>
+                        <td class="uif-text-sm">
+                            <div class="uif-flex uif-items-center uif-gap-2">
+                                <div class="rad-fw-semibold rad-mb-0"><?php echo htmlspecialchars($userLabel); ?></div>
                                 <?php if (!empty($primary['user_id'])) { ?>
-                                    <span class="badge bg-light text-dark border">#<?php echo (int)$primary['user_id']; ?></span>
+                                    <span class="uif-badge uif-bg-surface rad-text-dark uif-border">#<?php echo (int)$primary['user_id']; ?></span>
                                 <?php } ?>
                             </div>
-                            <div class="text-muted small">
+                            <div class="uif-text-muted uif-text-sm">
                                 <?php if ($username) { ?>
-                                    <span class="me-2 text-body-secondary">@<?php echo htmlspecialchars($username); ?></span>
+                                    <span class="rad-me-2 uif-text-muted">@<?php echo htmlspecialchars($username); ?></span>
                                 <?php } ?>
-                                <span class="text-truncate d-inline-block" style="max-width: 200px;"><?php echo htmlspecialchars($uaLabel); ?></span>
+                                <span class="rad-text-truncate rad-d-inline-block" style="max-width: 200px;"><?php echo htmlspecialchars($uaLabel); ?></span>
                             </div>
                         </td>
-                        <td class="small">
+                        <td class="uif-text-sm">
                             <?php if ($childCount) { ?>
-                                <div class="fw-semibold"><?php echo (int)$childCount; ?> dependent</div>
+                                <div class="rad-fw-semibold"><?php echo (int)$childCount; ?> dependent</div>
                                 <?php if ($assetSummaryParts) { ?>
-                                    <div class="text-muted small"><?php echo htmlspecialchars(implode(', ', $assetSummaryParts)); ?></div>
+                                    <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars(implode(', ', $assetSummaryParts)); ?></div>
                                 <?php } ?>
                             <?php } else { ?>
-                                <span class="text-muted">-</span>
+                                <span class="uif-text-muted">-</span>
                             <?php } ?>
                         </td>
-                        <td class="small text-end"><?php echo number_format($primary['execution_time'] ?? 0, 4); ?></td>
+                        <td class="uif-text-sm uif-text-right"><?php echo number_format($primary['execution_time'] ?? 0, 4); ?></td>
                     </tr>
-                    <tr class="log-row-detail collapse bg-body-tertiary" id="<?php echo $detailId; ?>">
-                        <td colspan="5" class="border-top">
-                            <div class="row g-4 small py-3">
+                    <tr class="log-row-detail rad-collapse uif-bg-muted" id="<?php echo $detailId; ?>" hidden>
+                        <td colspan="5" class="rad-border-top">
+                            <div class="uif-form-grid-12 rad-grid rad-g-4 uif-text-sm uif-py-3">
                                 <?php if ($isAssetOnly) { ?>
-                                    <div class="col-12">
-                                        <div class="alert alert-warning py-2 mb-0">
+                                    <div class="uif-col-12">
+                                        <div class="uif-alert uif-alert-warning uif-py-2 rad-mb-0">
                                             Asset request captured without a preceding page view (possibly due to caching or CDN prefetch).
                                         </div>
                                     </div>
                                 <?php } ?>
-                                <div class="col-md-4">
-                                    <div class="text-uppercase text-muted small mb-1">Full URL</div>
-                                    <div class="text-break">
+                                <div class="rad-col-md-4">
+                                    <div class="rad-text-uppercase uif-text-muted uif-text-sm uif-mb-1">Full URL</div>
+                                    <div class="rad-text-break">
                                         <a href="<?php echo htmlspecialchars($primary['full_url'] ?? '#'); ?>" target="_blank" rel="noopener">
                                             <?php echo htmlspecialchars($primary['full_url'] ?? $primary['uri'] ?? ''); ?>
                                         </a>
                                     </div>
                                     <?php if (!empty($primary['fragment'])) { ?>
-                                        <div class="text-muted mt-2">Fragment: <span class="fw-semibold">#<?php echo htmlspecialchars($primary['fragment']); ?></span></div>
+                                        <div class="uif-text-muted uif-mt-2">Fragment: <span class="rad-fw-semibold">#<?php echo htmlspecialchars($primary['fragment']); ?></span></div>
                                     <?php } ?>
-                                    <div class="mt-3">
-                                        <div class="text-uppercase text-muted small">Execution</div>
-                                        <div class="fw-semibold"><?php echo number_format($primary['execution_time'] ?? 0, 4); ?> seconds</div>
+                                    <div class="uif-mt-3">
+                                        <div class="rad-text-uppercase uif-text-muted uif-text-sm">Execution</div>
+                                        <div class="rad-fw-semibold"><?php echo number_format($primary['execution_time'] ?? 0, 4); ?> seconds</div>
                                         <?php if ($childCount) { ?>
-                                            <div class="text-muted small">Dependencies: <?php echo (int)$childCount; ?></div>
+                                            <div class="uif-text-muted uif-text-sm">Dependencies: <?php echo (int)$childCount; ?></div>
                                         <?php } ?>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="text-uppercase text-muted small mb-2">Query Parameters</div>
+                                <div class="rad-col-md-4">
+                                    <div class="rad-text-uppercase uif-text-muted uif-text-sm uif-mb-2">Query Parameters</div>
                                     <?php if (!empty($primary['query_params'])) { ?>
-                                        <ul class="list-unstyled mb-0">
+                                        <ul class="rad-list-unstyled rad-mb-0">
                                             <?php foreach ($primary['query_params'] as $paramKey => $paramValue) { 
                                                 $displayValue = is_array($paramValue) ? json_encode($paramValue) : (string)$paramValue;
                                             ?>
-                                                <li class="mb-1">
-                                                    <span class="fw-semibold"><?php echo htmlspecialchars($paramKey); ?></span>
-                                                    <span class="text-muted">= <?php echo htmlspecialchars($displayValue); ?></span>
+                                                <li class="uif-mb-1">
+                                                    <span class="rad-fw-semibold"><?php echo htmlspecialchars($paramKey); ?></span>
+                                                    <span class="uif-text-muted">= <?php echo htmlspecialchars($displayValue); ?></span>
                                                 </li>
                                             <?php } ?>
                                         </ul>
                                     <?php } else { ?>
-                                        <p class="text-muted mb-0">No query parameters supplied.</p>
+                                        <p class="uif-text-muted rad-mb-0">No query parameters supplied.</p>
                                     <?php } ?>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="text-uppercase text-muted small mb-1">Client Context</div>
-                                    <div class="mb-2"><span class="text-muted">IP:</span> <span class="fw-semibold"><?php echo htmlspecialchars($primary['ip'] ?? ''); ?></span></div>
-                                    <div class="mb-2">
-                                        <span class="text-muted">User:</span>
+                                <div class="rad-col-md-4">
+                                    <div class="rad-text-uppercase uif-text-muted uif-text-sm uif-mb-1">Client Context</div>
+                                    <div class="uif-mb-2"><span class="uif-text-muted">IP:</span> <span class="rad-fw-semibold"><?php echo htmlspecialchars($primary['ip'] ?? ''); ?></span></div>
+                                    <div class="uif-mb-2">
+                                        <span class="uif-text-muted">User:</span>
                                         <?php if (!empty($primary['user_id'])) { ?>
-                                            <span class="fw-semibold"><?php echo htmlspecialchars($userLabel); ?></span>
-                                            <span class="badge bg-secondary-subtle text-secondary ms-2">#<?php echo (int)$primary['user_id']; ?></span>
+                                            <span class="rad-fw-semibold"><?php echo htmlspecialchars($userLabel); ?></span>
+                                            <span class="uif-badge rad-bg-secondary-subtle uif-text-muted rad-ms-2">#<?php echo (int)$primary['user_id']; ?></span>
                                         <?php } else { ?>
-                                            <span class="fw-semibold">Guest (not signed in)</span>
+                                            <span class="rad-fw-semibold">Guest (not signed in)</span>
                                         <?php } ?>
                                     </div>
                                     <?php if ($username) { ?>
-                                        <div class="mb-2"><span class="text-muted">Username:</span> <span class="fw-semibold"><?php echo htmlspecialchars($username); ?></span></div>
+                                        <div class="uif-mb-2"><span class="uif-text-muted">Username:</span> <span class="rad-fw-semibold"><?php echo htmlspecialchars($username); ?></span></div>
                                     <?php } ?>
                                     <?php if (!empty($primary['referrer'])) { ?>
-                                        <div class="mb-2"><span class="text-muted">Referrer:</span> <span class="text-break"><?php echo htmlspecialchars($primary['referrer']); ?></span></div>
+                                        <div class="uif-mb-2"><span class="uif-text-muted">Referrer:</span> <span class="rad-text-break"><?php echo htmlspecialchars($primary['referrer']); ?></span></div>
                                     <?php } ?>
-                                    <div class="text-muted small mb-1">User Agent</div>
-                                    <div class="border rounded bg-white p-2 text-break"><?php echo htmlspecialchars($primary['user_agent'] ?? ''); ?></div>
+                                    <div class="uif-text-muted uif-text-sm uif-mb-1">User Agent</div>
+                                    <div class="uif-border uif-rounded uif-bg-elevated uif-p-2 rad-text-break"><?php echo htmlspecialchars($primary['user_agent'] ?? ''); ?></div>
                                 </div>
-                                <div class="col-12">
-                                    <div class="d-flex justify-content-between align-items-center mb-2">
-                                        <div class="text-uppercase text-muted small">Dependent Requests</div>
-                                        <span class="badge bg-light text-dark"><?php echo (int)$childCount; ?> assets</span>
+                                <div class="uif-col-12">
+                                    <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                                        <div class="rad-text-uppercase uif-text-muted uif-text-sm">Dependent Requests</div>
+                                        <span class="uif-badge uif-bg-surface rad-text-dark"><?php echo (int)$childCount; ?> assets</span>
                                     </div>
                                     <?php if (!empty($children)) { ?>
-                                        <div class="table-responsive">
-                                            <table class="table table-sm table-striped align-middle">
+                                        <div class="uif-table-scroll">
+                                            <table class="uif-table rad-table-sm rad-table-striped rad-align-middle">
                                                 <thead>
                                                     <tr>
                                                         <th>Type</th>
                                                         <th>URI</th>
                                                         <th>Method</th>
-                                                        <th class="text-end">Exec (s)</th>
+                                                        <th class="uif-text-right">Exec (s)</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -434,22 +434,22 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                                                     <tr>
                                                         <td><?php echo htmlspecialchars($childType); ?></td>
                                                         <td>
-                                                            <div class="text-truncate" style="max-width: 320px;">
-                                                                <span class="fw-semibold"><?php echo htmlspecialchars($child['path'] ?? $child['uri'] ?? ''); ?></span>
+                                                            <div class="rad-text-truncate" style="max-width: 320px;">
+                                                                <span class="rad-fw-semibold"><?php echo htmlspecialchars($child['path'] ?? $child['uri'] ?? ''); ?></span>
                                                                 <?php if ($childQuery !== '') { ?>
-                                                                    <span class="text-muted">?<?php echo htmlspecialchars($childQuery); ?></span>
+                                                                    <span class="uif-text-muted">?<?php echo htmlspecialchars($childQuery); ?></span>
                                                                 <?php } ?>
                                                             </div>
                                                         </td>
                                                         <td><?php echo htmlspecialchars(strtoupper($child['method'] ?? 'GET')); ?></td>
-                                                        <td class="text-end"><?php echo number_format($child['execution_time'] ?? 0, 4); ?></td>
+                                                        <td class="uif-text-right"><?php echo number_format($child['execution_time'] ?? 0, 4); ?></td>
                                                     </tr>
                                                     <?php } ?>
                                                 </tbody>
                                             </table>
                                         </div>
                                     <?php } else { ?>
-                                        <p class="text-muted mb-0">No dependent assets captured for this request.</p>
+                                        <p class="uif-text-muted rad-mb-0">No dependent assets captured for this request.</p>
                                     <?php } ?>
                                 </div>
                             </div>
@@ -459,29 +459,29 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                 </tbody>
             </table>
         </div>
-        <div class="d-flex justify-content-between align-items-center mt-3" id="log-pagination">
-            <div class="small text-muted" id="log-count"></div>
-            <div class="btn-group" role="group" aria-label="Pagination controls">
-                <button class="btn btn-outline-secondary btn-sm" id="prev-page">Prev</button>
-                <button class="btn btn-outline-secondary btn-sm" id="next-page">Next</button>
+        <div class="uif-flex uif-justify-between uif-items-center uif-mt-3" id="log-pagination">
+            <div class="uif-text-sm uif-text-muted" id="log-count"></div>
+            <div class="rad-btn-group" role="group" aria-label="Pagination controls">
+                <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="prev-page">Prev</button>
+                <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="next-page">Next</button>
             </div>
         </div>
     </div>
 </div>
 
 <?php } else { ?>
-<div class="my-5 py-5 text-center">
+<div class="rad-my-5 rad-py-5 uif-text-center">
     <img src="<?php echo $this->runData['route']['rad_assets_url'];?>/img/no-access-log.svg" alt="No access log for this date." height="200">
-    <h2 class="h4 mt-3 text-center">No access log for the selected date.</h2>
-    <p class="text-muted">Choose a different day from the filter above.</p>
+    <h2 class="rad-h4 uif-mt-3 uif-text-center">No access log for the selected date.</h2>
+    <p class="uif-text-muted">Choose a different day from the filter above.</p>
 </div>
 <?php } ?>
 
 <style>
-.log-toggle .bi {
+.log-toggle .rad-bi {
     transition: transform 0.2s ease;
 }
-.log-toggle:not(.collapsed) .bi {
+.log-toggle:not(.rad-collapsed) .rad-bi {
     transform: rotate(180deg);
 }
 </style>
@@ -610,14 +610,14 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
         const start = (currentPage - 1) * pageSize;
         const end = start + pageSize;
 
-        summaryRows.forEach(row => row.classList.add('d-none'));
-        detailMap.forEach(detail => detail.classList.add('d-none'));
+        summaryRows.forEach(row => row.classList.add('uif-hidden'));
+        detailMap.forEach(detail => detail.classList.add('uif-hidden'));
 
         filteredRows.slice(start, end).forEach(row => {
-            row.classList.remove('d-none');
+            row.classList.remove('uif-hidden');
             const detail = detailMap.get(row);
             if (detail) {
-                detail.classList.remove('d-none');
+                detail.classList.remove('uif-hidden');
             }
         });
 

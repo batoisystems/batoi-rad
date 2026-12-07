@@ -3,24 +3,24 @@ $active = 'changepwd';
 include $this->runData['config']['dir']['admin'] . '/ui/profile-nav.partial.php';
 ?>
 <form action="<?php print $this->runData['config']['sys']['base_url'].'/rad-admin/profile/changepwd';?>" method="post" id="passwordChangeForm">
-    <div class="mb-3">
-        <label for="currentPassword" class="form-label">Current Password</label>
-        <input type="password" class="form-control" id="currentPassword" name="currentPassword" autocomplete="new-password" placeholder="Enter Current Password" required>
+    <div class="uif-mb-3">
+        <label for="currentPassword" class="uif-label">Current Password</label>
+        <input type="password" class="uif-input" id="currentPassword" name="currentPassword" autocomplete="new-password" placeholder="Enter Current Password" required>
     </div>
-    <div class="mb-3">
-        <label for="newPassword" class="form-label">New Password</label>
-        <input type="password" class="form-control" id="newPassword" name="newPassword" autocomplete="new-password" placeholder="Enter New Password" required>
-        <div id="passwordStrength" class="mt-2">
-            <div class="progress">
-                <div id="strengthBar" class="progress-bar" role="progressbar"></div>
+    <div class="uif-mb-3">
+        <label for="newPassword" class="uif-label">New Password</label>
+        <input type="password" class="uif-input" id="newPassword" name="newPassword" autocomplete="new-password" placeholder="Enter New Password" required>
+        <div id="passwordStrength" class="uif-mt-2">
+            <div class="uif-progress">
+                <div id="strengthBar" class="uif-progress-bar" role="progressbar"></div>
             </div>
         </div>
     </div>
-    <div class="mb-3">
-        <label for="retypePassword" class="form-label">Retype New Password</label>
-        <input type="password" class="form-control" id="retypePassword" name="retypePassword" autocomplete="new-password" placeholder="Retype New Password" required>
+    <div class="uif-mb-3">
+        <label for="retypePassword" class="uif-label">Retype New Password</label>
+        <input type="password" class="uif-input" id="retypePassword" name="retypePassword" autocomplete="new-password" placeholder="Retype New Password" required>
     </div>
-    <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> Submit</button>
+    <button type="submit" class="uif-btn rad-btn-primary"><span data-uif-icon="check-circle" aria-hidden="true"></span> Submit</button>
 </form>
 
 <script>
@@ -40,19 +40,19 @@ document.getElementById("newPassword").addEventListener("input", function(e) {
         break
     case 1:
         strengthBar.style.width = "25%";
-        strengthBar.className = "progress-bar bg-danger";
+        strengthBar.className = "uif-progress-bar rad-bg-danger";
         break
     case 2:
         strengthBar.style.width = "50%";
-        strengthBar.className = "progress-bar bg-warning";
+        strengthBar.className = "uif-progress-bar rad-bg-warning";
         break
     case 3:
         strengthBar.style.width = "75%";
-        strengthBar.className = "progress-bar bg-info";
+        strengthBar.className = "uif-progress-bar rad-bg-info";
         break
     case 4:
         strengthBar.style.width = "100%";
-        strengthBar.className = "progress-bar bg-success";
+        strengthBar.className = "uif-progress-bar rad-bg-success";
         break
     }
 });

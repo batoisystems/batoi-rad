@@ -114,7 +114,8 @@ class RadAdminController {
             }
         }
         $legacyBase = $root . '/rad/admin/assets';
-        if ($path === null && !$static && is_dir($legacyBase)) {
+        if ($path === null && !$static && self::isPublicAsset($relative) && is_dir($legacyBase)
+            && !preg_match('#\A(?:bootstrap|jquery)/#i', $relative)) {
             $path = (new SafePath($legacyBase))->existing($relative);
         }
         $type = $path === null ? null : (self::ASSET_TYPES[strtolower(pathinfo($path, PATHINFO_EXTENSION))] ?? null);

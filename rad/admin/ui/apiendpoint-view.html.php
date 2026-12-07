@@ -7,40 +7,40 @@ $systemCatalog = $this->runData['data']['system_catalog'] ?? ['tables' => [], 's
 $namedEndpoints = $this->runData['data']['named_endpoints'] ?? [];
 $filters = $this->runData['data']['filters'] ?? ['q' => '', 'status' => ''];
 $stats = [
-    ['label' => 'Microservicelets', 'value' => count($msList ?? []), 'icon' => 'bi-diagram-3'],
-    ['label' => 'Routes', 'value' => count($this->runData['data']['routes'] ?? []), 'icon' => 'bi-signpost-split'],
-    ['label' => 'API Accounts', 'value' => count($apiAccounts ?? []), 'icon' => 'bi-key'],
-    ['label' => 'Named Endpoints', 'value' => count($namedEndpoints ?? []), 'icon' => 'bi-hdd-network'],
+    ['label' => 'Microservicelets', 'value' => count($msList ?? []), 'icon' => 'org-chart'],
+    ['label' => 'Routes', 'value' => count($this->runData['data']['routes'] ?? []), 'icon' => 'workflow-branch'],
+    ['label' => 'API Accounts', 'value' => count($apiAccounts ?? []), 'icon' => 'key'],
+    ['label' => 'Named Endpoints', 'value' => count($namedEndpoints ?? []), 'icon' => 'server'],
 ];
 $apiNavActive = 'overview';
 include __DIR__ . '/apiendpoint-nav.partial.php';
 ?>
 
-<div class="card mb-4 border-0 shadow-sm bg-gradient">
-    <div class="card-body">
-        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+<div class="uif-card uif-mb-4 rad-border-0 uif-shadow-sm rad-bg-gradient">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-col rad-flex-lg-row rad-align-items-lg-center uif-justify-between uif-gap-3">
             <div>
-                <h4 class="mb-1">RAD API Gateway</h4>
-                <p class="mb-0 text-muted">Inspect the single /api surface, review allowed targets, and deploy named endpoints for repeatable integrations.</p>
+                <h4 class="uif-mb-1">RAD API Gateway</h4>
+                <p class="rad-mb-0 uif-text-muted">Inspect the single /api surface, review allowed targets, and deploy named endpoints for repeatable integrations.</p>
             </div>
-            <div class="d-flex flex-wrap gap-2">
-                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/api/add" class="btn btn-primary btn-sm">
-                    <i class="bi bi-plus-circle me-1"></i>New API Key
+            <div class="uif-flex uif-flex-wrap uif-gap-2">
+                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/api/add" class="uif-btn rad-btn-primary uif-btn-sm">
+                    <span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span>New API Key
                 </a>
-                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/verify" class="btn btn-outline-light btn-sm text-dark">
-                    <i class="bi bi-activity me-1"></i>Send Test
+                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/verify" class="uif-btn uif-btn-outline-neutral uif-btn-sm rad-text-dark">
+                    <span class="rad-me-1" data-uif-icon="activity" aria-hidden="true"></span>Send Test
                 </a>
             </div>
         </div>
-        <div class="row g-3 mt-2">
+        <div class="uif-form-grid-12 rad-grid rad-g-3 uif-mt-2">
             <?php foreach ($stats as $stat) { ?>
-                <div class="col-6 col-lg-3">
-                    <div class="border rounded-3 px-3 py-2 bg-white h-100">
-                        <div class="text-muted small d-flex align-items-center gap-1">
-                            <i class="bi <?php echo $stat['icon']; ?>"></i>
+                <div class="uif-col-6 rad-col-lg-3">
+                    <div class="uif-border uif-rounded-lg uif-px-3 uif-py-2 uif-bg-elevated rad-h-full">
+                        <div class="uif-text-muted uif-text-sm uif-flex uif-items-center uif-gap-1">
+                            <span data-uif-icon="<?php echo htmlspecialchars($stat['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></span>
                             <?php echo htmlspecialchars($stat['label']); ?>
                         </div>
-                        <div class="fs-4 fw-semibold"><?php echo number_format($stat['value']); ?></div>
+                        <div class="rad-fs-4 rad-fw-semibold"><?php echo number_format($stat['value']); ?></div>
                     </div>
                 </div>
             <?php } ?>
@@ -48,39 +48,39 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <form class="row g-3" method="get">
-            <div class="col-md-6">
-                <label class="form-label small text-muted">Search</label>
-                <input type="text" name="q" class="form-control form-control-sm" placeholder="Endpoint slug or description" value="<?php echo htmlspecialchars($filters['q']); ?>">
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <form class="uif-form-grid-12 rad-grid rad-g-3" method="get">
+            <div class="rad-col-md-6">
+                <label class="uif-label uif-text-sm uif-text-muted">Search</label>
+                <input type="text" name="q" class="uif-input rad-form-control-sm" placeholder="Endpoint slug or description" value="<?php echo htmlspecialchars($filters['q']); ?>">
             </div>
-            <div class="col-md-3">
-                <label class="form-label small text-muted">Status</label>
-                <select name="status" class="form-select form-select-sm">
+            <div class="rad-col-md-3">
+                <label class="uif-label uif-text-sm uif-text-muted">Status</label>
+                <select name="status" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <option value="1" <?php echo $filters['status'] === '1' ? 'selected' : ''; ?>>Active</option>
                     <option value="2" <?php echo $filters['status'] === '2' ? 'selected' : ''; ?>>Archived</option>
                     <option value="3" <?php echo $filters['status'] === '3' ? 'selected' : ''; ?>>Suspended</option>
                 </select>
             </div>
-            <div class="col-md-3 d-flex align-items-end gap-2">
-                <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-funnel me-1"></i>Apply</button>
+            <div class="rad-col-md-3 uif-flex uif-items-end uif-gap-2">
+                <button type="submit" class="uif-btn rad-btn-primary uif-btn-sm"><span class="rad-me-1" data-uif-icon="filter" aria-hidden="true"></span>Apply</button>
                 <?php if ($filters['q'] !== '' || $filters['status'] !== '') { ?>
-                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/view" class="btn btn-outline-secondary btn-sm">Reset</a>
+                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Reset</a>
                 <?php } ?>
             </div>
         </form>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title mb-3">Gateway URL</h5>
-        <p class="card-text">
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <h5 class="uif-card-title uif-mb-3">Gateway URL</h5>
+        <p class="rad-card-text">
             All API requests must be POSTed to <code><?php echo htmlspecialchars($gatewayUrl); ?></code> with the payload shown below.
         </p>
-        <ul class="mb-0">
+        <ul class="rad-mb-0">
             <li>Content-Type must be <code>application/json</code></li>
             <li>Include the API Key (<code>s_identity</code>) and the Security Key (API secret) inside the payload</li>
             <li>Use the <code>ms</code> and <code>route</code> keys to define which service should respond</li>
@@ -88,60 +88,60 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title mb-2">Named Endpoints (s_api_endpoint)</h5>
-        <p class="mb-1 text-muted">
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <h5 class="uif-card-title uif-mb-2">Named Endpoints (s_api_endpoint)</h5>
+        <p class="uif-mb-1 uif-text-muted">
             Wrap frequently used system/service routines into reusable slugs. Add the slug as <code>endpoint</code> in any payload and the gateway will hydrate its definition automatically.
         </p>
-        <p class="mb-0">
-            <span class="badge text-bg-primary me-2"><?php echo count($namedEndpoints); ?></span>
+        <p class="rad-mb-0">
+            <span class="uif-badge rad-tone-primary rad-me-2"><?php echo count($namedEndpoints); ?></span>
             active definition<?php echo count($namedEndpoints) === 1 ? '' : 's'; ?> ready to call.
         </p>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title mb-3">Sample Payloads</h5>
-        <p class="text-muted">Set <code>api_type</code> to switch between application (microservice) and system (core tables & services) flows.</p>
-        <div class="row g-3">
-            <div class="col-lg-6">
-                <h6 class="text-uppercase small text-muted">Application API</h6>
-                <pre class="mb-2"><code><?php echo htmlspecialchars($samplePayloads['application'] ?? '{}'); ?></code></pre>
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <h5 class="uif-card-title uif-mb-3">Sample Payloads</h5>
+        <p class="uif-text-muted">Set <code>api_type</code> to switch between application (microservice) and system (core tables & services) flows.</p>
+        <div class="uif-form-grid-12 rad-grid rad-g-3">
+            <div class="rad-col-lg-6">
+                <h6 class="rad-text-uppercase uif-text-sm uif-text-muted">Application API</h6>
+                <pre class="uif-mb-2"><code><?php echo htmlspecialchars($samplePayloads['application'] ?? '{}'); ?></code></pre>
             </div>
-            <div class="col-lg-6">
-                <h6 class="text-uppercase small text-muted">System API</h6>
-                <pre class="mb-2"><code><?php echo htmlspecialchars($samplePayloads['system'] ?? '{}'); ?></code></pre>
+            <div class="rad-col-lg-6">
+                <h6 class="rad-text-uppercase uif-text-sm uif-text-muted">System API</h6>
+                <pre class="uif-mb-2"><code><?php echo htmlspecialchars($samplePayloads['system'] ?? '{}'); ?></code></pre>
             </div>
         </div>
-        <small class="text-muted">Security Key is the secret defined while creating the API account. It cannot be retrieved once saved.</small>
+        <small class="uif-text-muted">Security Key is the secret defined while creating the API account. It cannot be retrieved once saved.</small>
     </div>
 </div>
 
 
 <?php if (!empty($apiAccounts)) { ?>
-    <div class="card mb-4">
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-                <h5 class="card-title mb-0">API Accounts</h5>
-                <div class="btn-group">
-                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/api/add" class="btn btn-primary btn-sm">
-                        <i class="bi bi-plus-circle me-1"></i>Add API Key
+    <div class="uif-card uif-mb-4">
+        <div class="uif-card-body">
+            <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                <h5 class="uif-card-title rad-mb-0">API Accounts</h5>
+                <div class="rad-btn-group">
+                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/api/add" class="uif-btn rad-btn-primary uif-btn-sm">
+                        <span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span>Add API Key
                     </a>
-                    <a href="<?php print $this->runData['route']['rad_admin_url'];?>/api/view" class="btn btn-outline-secondary btn-sm">
-                        <i class="bi bi-key me-1"></i>Manage Keys
+                    <a href="<?php print $this->runData['route']['rad_admin_url'];?>/api/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                        <span class="rad-me-1" data-uif-icon="key" aria-hidden="true"></span>Manage Keys
                     </a>
-                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/docs" class="btn btn-outline-secondary btn-sm">
-                        <i class="bi bi-journal-text me-1"></i>API Docs
+                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/docs" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                        <span class="rad-me-1" data-uif-icon="book-open" aria-hidden="true"></span>API Docs
                     </a>
-                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/verify" class="btn btn-outline-secondary btn-sm">
-                        <i class="bi bi-activity me-1"></i>Verify Payload
+                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/verify" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                        <span class="rad-me-1" data-uif-icon="activity" aria-hidden="true"></span>Verify Payload
                     </a>
                 </div>
             </div>
-            <div class="table-responsive">
-                <table class="table table-striped table-hover table-sm mb-0">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-striped rad-table-hover rad-table-sm rad-mb-0">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -167,18 +167,18 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
         </div>
     </div>
 <?php } else { ?>
-    <div class="alert alert-warning">No API accounts exist yet. Create one to get API and security keys.</div>
+    <div class="uif-alert uif-alert-warning">No API accounts exist yet. Create one to get API and security keys.</div>
 <?php } ?>
 
 <?php if (!empty($msList)) { ?>
-    <div class="card">
-        <div class="card-body">
-            <h5 class="card-title mb-3">Available Microservicelet Targets</h5>
-            <p class="text-muted">
+    <div class="uif-card">
+        <div class="uif-card-body">
+            <h5 class="uif-card-title uif-mb-3">Available Microservicelet Targets</h5>
+            <p class="uif-text-muted">
                 Microservicelet names map to the <code>ms</code> property inside the payload and determine which services/routes are invoked.
             </p>
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover table-sm mb-0">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-bordered rad-table-hover rad-table-sm rad-mb-0">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -201,8 +201,8 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                                             ? '/{space_slug}/' . ($ms['s_name'] ?? '{ms_name}') . '/{route_name}/...'
                                             : '/' . ($ms['s_name'] ?? '{ms_name}') . '/{route_name}/...';
                                     ?>
-                                        <span class="ms-1 text-muted d-inline-flex align-items-center" title="DYN URL pattern: <?php echo htmlspecialchars($pattern, ENT_QUOTES); ?>">
-                                            <i class="bi bi-info-circle align-middle"></i>
+                                        <span class="rad-ms-1 uif-text-muted rad-d-inline-flex uif-items-center" title="DYN URL pattern: <?php echo htmlspecialchars($pattern, ENT_QUOTES); ?>">
+                                            <span class="rad-align-middle" data-uif-icon="info" aria-hidden="true"></span>
                                         </span>
                                     <?php } ?>
                                 </td>
@@ -217,5 +217,5 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
         </div>
     </div>
 <?php } else { ?>
-    <div class="alert alert-info mt-3">No Microservicelets currently expose API-compatible routes.</div>
+    <div class="uif-alert uif-alert-info uif-mt-3">No Microservicelets currently expose API-compatible routes.</div>
 <?php } ?>

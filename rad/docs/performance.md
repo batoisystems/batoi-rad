@@ -13,6 +13,25 @@ stylesheets.
 | Release ZIP | 12 MiB |
 | Release-boundary PHP peak memory | 32 MiB |
 
+## UIF-only Admin against v3.0.6
+
+The standard ZIP omits Bootstrap, jQuery, and Bootstrap Icons. The measured
+archive was 4.76 MiB, compared with 7.22 MiB for signed v3.0.6. Chromium ran
+15 interleaved uncached visits per build and page on the same local Apache
+HTTPS testsite. The request count excludes HTML. Transfer includes HTML
+and same-origin resources.
+
+| Admin page | Resource requests, v3.0.6 → UIF | Median transfer, v3.0.6 → UIF |
+| --- | ---: | ---: |
+| Dashboard | 8 → 5 | 1,144.6 → 635.7 KiB |
+| Settings | 9 → 6 | 1,176.4 → 668.2 KiB |
+| Users | 8 → 5 | 1,146.0 → 637.2 KiB |
+| Database list | 8 → 5 | 1,147.5 → 638.6 KiB |
+
+The local checks exercised navigation, dialogs, asset sorting and upload,
+XML formatting, and the Developer Monaco editor. The routine pages
+continued to make zero Monaco requests.
+
 ## Admin asset cleanup against v3.0.6
 
 Compared the signed v3.0.6 release and the cleanup build on the same local
@@ -37,7 +56,7 @@ both builds. The Bootstrap JavaScript fallback loaded with UIF disabled.
 
 The standard ZIP omits six duplicate UIF files and is about 480 KiB smaller. Admin
 uses the shared UIF assets, and the legacy Admin UIF URLs still serve those
-files. Bootstrap CSS still supplies the layout and form styles used by Admin.
+files. Those measurements describe the earlier asset-deduplication build.
 
 ## Admin asset delivery against v3.0.5
 

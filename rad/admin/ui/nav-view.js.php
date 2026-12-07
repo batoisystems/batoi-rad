@@ -327,27 +327,5 @@ document.addEventListener('DOMContentLoaded', () => {
                 .catch(() => console.warn('Unable to persist nav order.'));
         };
     }
-
-    const handleModalBackdrop = (modalEl) => {
-        if (!modalEl) return;
-        modalEl.addEventListener('shown.bs.modal', () => {
-            document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-                backdrop.classList.add('nav-modal-backdrop');
-            });
-            modalEl.classList.add('nav-modal');
-            document.body.classList.add('nav-modal-active');
-        });
-        modalEl.addEventListener('hidden.bs.modal', () => {
-            document.querySelectorAll('.modal-backdrop.nav-modal-backdrop').forEach(backdrop => {
-                backdrop.classList.remove('nav-modal-backdrop');
-            });
-            modalEl.classList.remove('nav-modal');
-            if (!document.querySelector('.modal.show')) {
-                document.body.classList.remove('nav-modal-active');
-            }
-        });
-    };
-    handleModalBackdrop(navsetModalEl);
-    handleModalBackdrop(navitemModalEl);
 });
 </script>

@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.copy-uid').forEach(function(link) {
         link.addEventListener('click', function(event) {
             var uid = link.getAttribute('data-uid');
-            var toastEl = document.querySelector('.toast');
             event.preventDefault();
             if (!uid) {
                 return;

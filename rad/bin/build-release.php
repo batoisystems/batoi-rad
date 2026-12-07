@@ -56,7 +56,7 @@ foreach ($iterator as $file) {
     $files[$relative] = $source;
 }
 
-if (!isset($assets['rad-admin.css'], $files['public_html/assets/uif/uif.iife.js'], $files['public_html/assets/uif/uif.css'])) {
+if (!isset($assets['rad-admin.css'], $assets['rad-admin.js'], $files['public_html/assets/uif/uif.iife.js'], $files['public_html/assets/uif/uif.css'])) {
     throw new RuntimeException('Missing required RAD Admin static assets.');
 }
 ksort($assets, SORT_STRING);
@@ -149,8 +149,8 @@ function adminAssetName(string $path): ?string
         return null;
     }
     $relative = substr($path, strlen($admin));
-    if ($relative !== 'rad-admin.css' && !preg_match(
-        '#\A(?:img/|jquery/|monaco/min/vs/|bootstrap/bootstrap-[^/]+/dist/|bootstrap/bootstrap-icons-[^/]+/font/)#',
+    if (!in_array($relative, ['rad-admin.css', 'rad-admin.js'], true) && !preg_match(
+        '#\A(?:img/|monaco/min/vs/)#',
         $relative
     )) {
         return null;
@@ -194,7 +194,7 @@ function releaseExcluded(string $path, string $outputName): bool
     ) {
         return true;
     }
-    if (str_starts_with($path, 'rad/admin/assets/uif/')) {
+    if (preg_match('#\Arad/admin/assets/(?:uif|bootstrap|jquery)/#', $path)) {
         return true;
     }
     if (str_starts_with($path, 'rad/vendor/') && !str_starts_with($path, 'rad/vendor/batoi/')) {

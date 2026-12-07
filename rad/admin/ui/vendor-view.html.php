@@ -4,77 +4,77 @@ $stats = $this->runData['data']['vendor_stats'] ?? ['total' => 0, 'installed' =>
 $radAdminUrl = $this->runData['route']['rad_admin_url'];
 $filters = $this->runData['data']['filters'] ?? ['q' => ''];
 ?>
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body d-flex flex-column flex-lg-row align-items-lg-center gap-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body uif-flex uif-flex-col rad-flex-lg-row rad-align-items-lg-center uif-gap-3">
         <div>
-            <p class="text-muted mb-0">Browse, document, and install PHP SDKs and utilities placed under <code>rad/vendor</code>.</p>
+            <p class="uif-text-muted rad-mb-0">Browse, document, and install PHP SDKs and utilities placed under <code>rad/vendor</code>.</p>
         </div>
-        <div class="ms-lg-auto d-flex gap-2 flex-wrap">
-            <a href="<?php echo $radAdminUrl; ?>/vendor/add" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i>Add Library</a>
-            <a href="<?php echo $radAdminUrl; ?>/vendor/filesystem" class="btn btn-outline-secondary"><i class="bi bi-hdd-stack me-1"></i>Filesystem view</a>
-        </div>
-    </div>
-</div>
-<div class="row g-3 mb-4">
-    <div class="col-6 col-lg-4">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small">Catalogued</div>
-                <div class="display-6 fw-semibold"><?php echo (int)$stats['total']; ?></div>
-                <p class="text-muted small mb-0">Entries stored in <code>s_vendor</code></p>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-lg-4">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small">Installed</div>
-                <div class="display-6 fw-semibold text-success"><?php echo (int)$stats['installed']; ?></div>
-                <p class="text-muted small mb-0">Filesystem folders detected</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-lg-4">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small">Not cataloged</div>
-                <div class="display-6 fw-semibold text-warning"><?php echo (int)$stats['uncataloged']; ?></div>
-                <p class="text-muted small mb-0">Filesystem folders not cataloged</p>
-            </div>
+        <div class="rad-ms-lg-auto uif-flex uif-gap-2 uif-flex-wrap">
+            <a href="<?php echo $radAdminUrl; ?>/vendor/add" class="uif-btn rad-btn-primary"><span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span>Add Library</a>
+            <a href="<?php echo $radAdminUrl; ?>/vendor/filesystem" class="uif-btn uif-btn-outline-neutral"><span class="rad-me-1" data-uif-icon="storage" aria-hidden="true"></span>Filesystem view</a>
         </div>
     </div>
 </div>
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 mb-3">
-            <div class="btn-group btn-group-sm" role="group" data-vendor-filter>
-                <button type="button" class="btn btn-outline-secondary active" data-status="all">All</button>
-                <button type="button" class="btn btn-outline-secondary" data-status="installed">Installed</button>
-                <button type="button" class="btn btn-outline-secondary" data-status="missing">Missing</button>
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
+    <div class="uif-col-6 rad-col-lg-4">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm">Catalogued</div>
+                <div class="rad-display-6 rad-fw-semibold"><?php echo (int)$stats['total']; ?></div>
+                <p class="uif-text-muted uif-text-sm rad-mb-0">Entries stored in <code>s_vendor</code></p>
             </div>
-            <div class="ms-lg-auto w-100 w-lg-auto">
-                <div class="input-group input-group-sm">
-                    <span class="input-group-text"><i class="bi bi-search"></i></span>
-                    <input type="search" class="form-control" placeholder="Search libraries" data-vendor-search value="<?php echo htmlspecialchars($filters['q']); ?>">
+        </div>
+    </div>
+    <div class="uif-col-6 rad-col-lg-4">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm">Installed</div>
+                <div class="rad-display-6 rad-fw-semibold uif-text-success"><?php echo (int)$stats['installed']; ?></div>
+                <p class="uif-text-muted uif-text-sm rad-mb-0">Filesystem folders detected</p>
+            </div>
+        </div>
+    </div>
+    <div class="uif-col-6 rad-col-lg-4">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm">Not cataloged</div>
+                <div class="rad-display-6 rad-fw-semibold uif-text-warning"><?php echo (int)$stats['uncataloged']; ?></div>
+                <p class="uif-text-muted uif-text-sm rad-mb-0">Filesystem folders not cataloged</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="uif-card rad-border-0 uif-shadow-sm">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-col rad-flex-lg-row rad-align-items-lg-center uif-gap-3 uif-mb-3">
+            <div class="rad-btn-group rad-btn-group-sm" role="group" data-vendor-filter>
+                <button type="button" class="uif-btn uif-btn-outline-neutral active" data-status="all">All</button>
+                <button type="button" class="uif-btn uif-btn-outline-neutral" data-status="installed">Installed</button>
+                <button type="button" class="uif-btn uif-btn-outline-neutral" data-status="missing">Missing</button>
+            </div>
+            <div class="rad-ms-lg-auto uif-w-full w-lg-auto">
+                <div class="uif-input-group rad-input-group-sm">
+                    <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
+                    <input type="search" class="uif-input" placeholder="Search libraries" data-vendor-search value="<?php echo htmlspecialchars($filters['q']); ?>">
                 </div>
             </div>
         </div>
         <?php if (empty($vendors)) { ?>
-            <div class="text-center py-5">
+            <div class="uif-text-center rad-py-5">
                 <img src="<?php echo $this->runData['route']['rad_assets_url']; ?>/img/no-ms.svg" height="140" alt="No libraries">
-                <h3 class="h5 mt-3">No libraries recorded yet</h3>
-                <p class="text-muted">Add a library to get started.</p>
+                <h3 class="rad-h5 uif-mt-3">No libraries recorded yet</h3>
+                <p class="uif-text-muted">Add a library to get started.</p>
             </div>
         <?php } else { ?>
-            <div class="table-responsive">
-                <table class="table align-middle" data-vendor-table>
-                    <thead class="small text-muted text-uppercase">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-align-middle" data-vendor-table>
+                    <thead class="uif-text-sm uif-text-muted rad-text-uppercase">
                         <tr>
                             <th scope="col">Library</th>
                             <th scope="col">Category</th>
                             <th scope="col">Version</th>
                             <th scope="col">Status</th>
-                            <th scope="col" class="text-end">Actions</th>
+                            <th scope="col" class="uif-text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -89,34 +89,34 @@ $filters = $this->runData['data']['filters'] ?? ['q' => ''];
                         ?>
                         <tr data-status="<?php echo $status; ?>" data-search="<?php echo htmlspecialchars(strtolower(($vendor['s_title'] ?? '') . ' ' . ($vendor['s_summary'] ?? '') . ' ' . ($vendor['s_category'] ?? '')), ENT_QUOTES); ?>">
                             <td>
-                                <div class="fw-semibold">
-                                    <a href="<?php echo $detailUrl; ?>" class="text-decoration-none"><?php echo htmlspecialchars($vendor['s_title'] ?? $vendor['s_handle']); ?></a>
+                                <div class="rad-fw-semibold">
+                                    <a href="<?php echo $detailUrl; ?>" class="rad-text-decoration-none"><?php echo htmlspecialchars($vendor['s_title'] ?? $vendor['s_handle']); ?></a>
                                 </div>
-                                <div class="text-muted small text-truncate" style="max-width:320px;">
+                                <div class="uif-text-muted uif-text-sm rad-text-truncate" style="max-width:320px;">
                                     <?php echo htmlspecialchars($vendor['s_summary'] ?? ''); ?>
                                 </div>
                             </td>
-                            <td class="text-muted small"><?php echo htmlspecialchars($vendor['s_category'] ?: '—'); ?></td>
-                            <td class="text-muted small text-monospace"><?php echo htmlspecialchars($version); ?></td>
+                            <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($vendor['s_category'] ?: '—'); ?></td>
+                            <td class="uif-text-muted uif-text-sm text-monospace"><?php echo htmlspecialchars($version); ?></td>
                             <td>
-                                <span class="badge bg-<?php echo $statusClass; ?>"><?php echo ucfirst($status); ?></span>
+                                <span class="uif-badge rad-bg-<?php echo $statusClass; ?>"><?php echo ucfirst($status); ?></span>
                                 <?php if ($installed && !empty($fs['size_human'])) { ?>
-                                    <div class="text-muted small"><?php echo $fs['size_human']; ?></div>
+                                    <div class="uif-text-muted uif-text-sm"><?php echo $fs['size_human']; ?></div>
                                 <?php } ?>
                             </td>
-                            <td class="text-end">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <a class="btn btn-outline-primary" href="<?php echo $detailUrl; ?>" title="View details">
-                                        <i class="bi bi-eye"></i>
+                            <td class="uif-text-right">
+                                <div class="rad-btn-group rad-btn-group-sm" role="group">
+                                    <a class="uif-btn uif-btn-outline-primary" href="<?php echo $detailUrl; ?>" title="View details">
+                                        <span data-uif-icon="eye" aria-hidden="true"></span>
                                     </a>
                                     <?php if ($docUrl) { ?>
-                                        <a class="btn btn-outline-secondary" href="<?php echo htmlspecialchars($docUrl); ?>" title="Docs" target="_blank">
-                                            <i class="bi bi-journal-text"></i>
+                                        <a class="uif-btn uif-btn-outline-neutral" href="<?php echo htmlspecialchars($docUrl); ?>" title="Docs" target="_blank">
+                                            <span data-uif-icon="book-open" aria-hidden="true"></span>
                                         </a>
                                     <?php } ?>
                                     <?php if (!$installed) { ?>
-                                        <a class="btn btn-outline-success" href="<?php echo $detailUrl; ?>#install-library" title="Install">
-                                            <i class="bi bi-cloud-arrow-down"></i>
+                                        <a class="uif-btn uif-btn-outline-success" href="<?php echo $detailUrl; ?>#install-library" title="Install">
+                                            <span data-uif-icon="cloud-download" aria-hidden="true"></span>
                                         </a>
                                     <?php } ?>
                                 </div>
@@ -146,7 +146,7 @@ $filters = $this->runData['data']['filters'] ?? ['q' => ''];
             const rowStatus = row.getAttribute('data-status');
             const matchesQuery = !query || haystack.includes(query);
             const matchesStatus = status === 'all' || rowStatus === status;
-            row.classList.toggle('d-none', !(matchesQuery && matchesStatus));
+            row.classList.toggle('uif-hidden', !(matchesQuery && matchesStatus));
         });
     };
 
