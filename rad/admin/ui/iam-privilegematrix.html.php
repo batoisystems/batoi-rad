@@ -20,23 +20,23 @@ if (!function_exists('iam_role_label')) {
     .pm-table td { vertical-align: middle; }
     .pm-table th { font-weight: 600; }
     .pm-table .pm-role-header { min-width: 140px; }
-    .pm-table .pm-role-header .bi { font-size: 0.9rem; }
-    .pm-table .pm-role-header .text-muted { line-height: 1.2; }
+    .pm-table .pm-role-header .rad-bi { font-size: 0.9rem; }
+    .pm-table .pm-role-header .uif-text-muted { line-height: 1.2; }
     .pm-table .pm-route-row td:first-child { width: 180px; }
     .pm-table .pm-route-row td:nth-child(2) { min-width: 240px; }
-    .pm-table .pm-route-row .btn { padding: .25rem .4rem; }
+    .pm-table .pm-route-row .uif-btn { padding: .25rem .4rem; }
     .pm-table .pm-role-cell span { display: inline-block; width: 20px; text-align: center; }
 </style>
 
-<div class="card mb-4">
-    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-3">
         <div>
-            <h2 class="h5 mb-1">Privilege Matrix</h2>
-            <p class="text-muted mb-0">Routes grouped by microservicelet with role bindings by scope.</p>
+            <h2 class="rad-h5 uif-mb-1">Privilege Matrix</h2>
+            <p class="uif-text-muted rad-mb-0">Routes grouped by microservicelet with role bindings by scope.</p>
         </div>
-        <div class="d-flex flex-wrap gap-2 align-items-center">
-            <input type="search" class="form-control form-control-sm" id="pm-search" placeholder="Search by role, route, or microservicelet ID/name">
-            <select class="form-select form-select-sm w-auto" id="pm-limit">
+        <div class="uif-flex uif-flex-wrap uif-gap-2 uif-items-center">
+            <input type="search" class="uif-input rad-form-control-sm" id="pm-search" placeholder="Search by role, route, or microservicelet ID/name">
+            <select class="uif-input rad-form-select-sm rad-w-auto" id="pm-limit">
                 <option value="25" <?php echo $perMsLimit === 25 ? 'selected' : ''; ?>>25 routes per MS</option>
                 <option value="50" <?php echo $perMsLimit === 50 ? 'selected' : ''; ?>>50 routes per MS</option>
                 <option value="100" <?php echo $perMsLimit === 100 ? 'selected' : ''; ?>>100 routes per MS</option>
@@ -47,24 +47,24 @@ if (!function_exists('iam_role_label')) {
     </div>
 </div>
 
-<ul class="nav nav-tabs mb-3" id="pm-tabs" role="tablist">
-    <li class="nav-item" role="presentation">
-        <button class="nav-link <?php echo $activeScope === 'platform' ? 'active' : ''; ?>" data-bs-toggle="tab" data-bs-target="#pm-platform" type="button" role="tab" data-scope="platform">Platform</button>
+<ul class="rad-navigation rad-tab-list uif-mb-3" id="pm-tabs" role="tablist" data-rad-tabs>
+    <li class="rad-nav-item" role="presentation">
+        <button class="rad-nav-link <?php echo $activeScope === 'platform' ? 'active' : ''; ?>" role="tab" data-rad-target="#pm-platform" type="button" data-scope="platform">Platform</button>
     </li>
-    <li class="nav-item" role="presentation">
-        <button class="nav-link <?php echo $activeScope === 'workspace' ? 'active' : ''; ?>" data-bs-toggle="tab" data-bs-target="#pm-workspace" type="button" role="tab" data-scope="workspace">Workspace</button>
+    <li class="rad-nav-item" role="presentation">
+        <button class="rad-nav-link <?php echo $activeScope === 'workspace' ? 'active' : ''; ?>" role="tab" data-rad-target="#pm-workspace" type="button" data-scope="workspace">Workspace</button>
     </li>
-    <li class="nav-item" role="presentation">
-        <button class="nav-link <?php echo $activeScope === 'ms' ? 'active' : ''; ?>" data-bs-toggle="tab" data-bs-target="#pm-ms" type="button" role="tab" data-scope="ms">MS</button>
+    <li class="rad-nav-item" role="presentation">
+        <button class="rad-nav-link <?php echo $activeScope === 'ms' ? 'active' : ''; ?>" role="tab" data-rad-target="#pm-ms" type="button" data-scope="ms">MS</button>
     </li>
 </ul>
 
-<div class="tab-content">
+<div class="rad-tab-panels">
     <?php foreach (['platform' => 'Platform', 'workspace' => 'Workspace', 'ms' => 'MS'] as $scopeKey => $scopeLabel) { ?>
         <?php $roles = $rolesByScope[$scopeKey] ?? []; ?>
-        <div class="tab-pane fade <?php echo $activeScope === $scopeKey ? 'show active' : ''; ?>" id="pm-<?php echo $scopeKey; ?>" role="tabpanel">
+        <div class="rad-tab-panel fade <?php echo $activeScope === $scopeKey ? 'show active' : ''; ?>" id="pm-<?php echo $scopeKey; ?>" role="tabpanel">
             <?php if (empty($roles)) { ?>
-                <div class="alert alert-info">No <?php echo htmlspecialchars($scopeLabel); ?> roles found.</div>
+                <div class="uif-alert uif-alert-info">No <?php echo htmlspecialchars($scopeLabel); ?> roles found.</div>
                 <?php continue; ?>
             <?php } ?>
 
@@ -77,34 +77,34 @@ if (!function_exists('iam_role_label')) {
                     continue;
                 }
                 ?>
-                <div class="card mb-4 pm-group" data-ms="<?php echo htmlspecialchars(strtolower($msName)); ?>" data-ms-id="<?php echo $msId; ?>">
-                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <div class="uif-card uif-mb-4 pm-group" data-ms="<?php echo htmlspecialchars(strtolower($msName)); ?>" data-ms-id="<?php echo $msId; ?>">
+                    <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
                         <div>
                             <strong><?php echo htmlspecialchars($msName); ?></strong>
-                            <span class="text-muted small">ID: <?php echo $msId; ?></span>
+                            <span class="uif-text-muted uif-text-sm">ID: <?php echo $msId; ?></span>
                         </div>
-                        <span class="badge text-bg-light">
+                        <span class="uif-badge rad-text-bg-light">
                             <?php echo count($routes); ?> of <?php echo (int)($group['routes_total'] ?? count($routes)); ?> routes
                         </span>
                     </div>
-                    <div class="table-responsive">
-                        <table class="table table-sm align-middle mb-0 pm-table">
-                            <thead class="table-light">
+                    <div class="uif-table-scroll">
+                        <table class="uif-table rad-table-sm rad-align-middle rad-mb-0 pm-table">
+                            <thead class="rad-table-head">
                                 <tr>
-                                    <th class="text-nowrap">Microservicelet</th>
-                                    <th class="text-nowrap">Route</th>
+                                    <th class="rad-text-nowrap">Microservicelet</th>
+                                    <th class="rad-text-nowrap">Route</th>
                                     <?php foreach ($roles as $role) { ?>
-                                        <th class="text-center pm-role-header" data-role="<?php echo htmlspecialchars(strtolower($role['s_role_name'] ?? '')); ?>" data-role-id="<?php echo (int)$role['id']; ?>">
-                                            <div class="d-flex flex-column align-items-center">
-                                                <div class="d-flex align-items-center gap-1">
+                                        <th class="uif-text-center pm-role-header" data-role="<?php echo htmlspecialchars(strtolower($role['s_role_name'] ?? '')); ?>" data-role-id="<?php echo (int)$role['id']; ?>">
+                                            <div class="uif-flex uif-flex-col uif-items-center">
+                                                <div class="uif-flex uif-items-center uif-gap-1">
                                                     <span><?php echo htmlspecialchars($role['s_role_name'] ?? 'Role'); ?></span>
                                                     <?php if (!empty($role['uid'])) { ?>
-                                                        <a href="<?php echo $radAdminUrl; ?>/role/edit/<?php echo $role['uid']; ?>" class="text-decoration-none text-muted" title="Edit role">
-                                                            <i class="bi bi-pencil-square"></i>
+                                                        <a href="<?php echo $radAdminUrl; ?>/role/edit/<?php echo $role['uid']; ?>" class="rad-text-decoration-none uif-text-muted" title="Edit role">
+                                                            <span data-uif-icon="edit" aria-hidden="true"></span>
                                                         </a>
                                                     <?php } ?>
                                                 </div>
-                                                <span class="text-muted small">ID: <?php echo (int)$role['id']; ?></span>
+                                                <span class="uif-text-muted uif-text-sm">ID: <?php echo (int)$role['id']; ?></span>
                                             </div>
                                         </th>
                                     <?php } ?>
@@ -118,32 +118,32 @@ if (!function_exists('iam_role_label')) {
                                     $routeUid = $route['uid'] ?? '';
                                     ?>
                                     <tr class="pm-route-row" data-route="<?php echo htmlspecialchars(strtolower($routeName)); ?>" data-route-id="<?php echo $routeId; ?>">
-                                        <td class="text-nowrap">
+                                        <td class="rad-text-nowrap">
                                             <?php if ($index === 0) { ?>
                                                 <strong><?php echo htmlspecialchars($msName); ?></strong>
-                                                <div class="text-muted small">ID: <?php echo $msId; ?></div>
+                                                <div class="uif-text-muted uif-text-sm">ID: <?php echo $msId; ?></div>
                                             <?php } ?>
                                         </td>
                                         <td>
-                                            <div class="d-flex align-items-center gap-2">
+                                            <div class="uif-flex uif-items-center uif-gap-2">
                                                 <div>
-                                                    <div class="fw-semibold"><?php echo htmlspecialchars($routeName); ?></div>
-                                                    <div class="text-muted small">ID: <?php echo $routeId; ?></div>
+                                                    <div class="rad-fw-semibold"><?php echo htmlspecialchars($routeName); ?></div>
+                                                    <div class="uif-text-muted uif-text-sm">ID: <?php echo $routeId; ?></div>
                                                 </div>
                                                 <?php if ($routeId > 0) { ?>
-                                                    <a class="btn btn-sm btn-outline-secondary" href="<?php echo $radAdminUrl; ?>/permissionbindings/view?object_type=route&object_id=<?php echo $routeId; ?>" title="Edit bindings">
-                                                        <i class="bi bi-key"></i>
+                                                    <a class="uif-btn uif-btn-sm uif-btn-outline-neutral" href="<?php echo $radAdminUrl; ?>/permissionbindings/view?object_type=route&object_id=<?php echo $routeId; ?>" title="Edit bindings">
+                                                        <span data-uif-icon="key" aria-hidden="true"></span>
                                                     </a>
                                                 <?php } ?>
                                             </div>
                                         </td>
                                         <?php foreach ($roles as $role) { ?>
                                             <?php $hasBinding = !empty($bindingMap[$routeId][(int)$role['id']]); ?>
-                                            <td class="text-center pm-role-cell" data-role-id="<?php echo (int)$role['id']; ?>">
+                                            <td class="uif-text-center pm-role-cell" data-role-id="<?php echo (int)$role['id']; ?>">
                                                 <?php if ($hasBinding) { ?>
-                                                    <span class="text-success fw-semibold">✓</span>
+                                                    <span class="uif-text-success rad-fw-semibold">✓</span>
                                                 <?php } else { ?>
-                                                    <span class="text-muted">✕</span>
+                                                    <span class="uif-text-muted">✕</span>
                                                 <?php } ?>
                                             </td>
                                         <?php } ?>
@@ -204,8 +204,8 @@ document.addEventListener('DOMContentLoaded', function () {
         searchInput.addEventListener('input', applySearch);
     }
 
-    document.querySelectorAll('#pm-tabs [data-bs-toggle="tab"]').forEach(function (tab) {
-        tab.addEventListener('shown.bs.tab', function (event) {
+    document.querySelectorAll('#pm-tabs [role="tab"]').forEach(function (tab) {
+        tab.addEventListener('rad:tab-activated', function (event) {
             var scope = event.target.getAttribute('data-scope') || 'platform';
             activeScope = scope;
             var url = new URL(window.location.href);

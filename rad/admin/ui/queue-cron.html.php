@@ -4,55 +4,55 @@ $cronJobs = $this->runData['data']['cron_jobs'] ?? [];
 $radAdminUrl = $this->runData['route']['rad_admin_url'];
 ?>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-3">
         <div>
-            <h2 class="h5 mb-1">Cron Setup</h2>
-            <p class="text-muted mb-0">Run the queue from the server scheduler.</p>
+            <h2 class="rad-h5 uif-mb-1">Cron Setup</h2>
+            <p class="uif-text-muted rad-mb-0">Run the queue from the server scheduler.</p>
         </div>
-        <div class="d-flex flex-wrap gap-2">
-            <a href="<?php echo $radAdminUrl; ?>/queue/overview" class="btn btn-outline-secondary btn-sm">Overview</a>
-            <a href="<?php echo $radAdminUrl; ?>/queue/history" class="btn btn-outline-secondary btn-sm">History</a>
-        </div>
-    </div>
-</div>
-
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
-        <h3 class="h6">Recommended cron commands</h3>
-        <p class="text-muted small">Set the frequency in the server scheduler.</p>
-        <div class="mb-3">
-            <div class="small text-muted mb-1">Run all due jobs</div>
-            <div class="d-flex flex-wrap align-items-start gap-2">
-                <pre class="bg-light border rounded p-2 small mb-0 flex-grow-1"><code id="cron-all"><?php echo htmlspecialchars($cron['run_all'] ?? ''); ?></code></pre>
-                <button type="button" class="btn btn-outline-secondary btn-sm" data-copy="#cron-all">Copy</button>
-            </div>
-        </div>
-        <div class="mb-3">
-            <div class="small text-muted mb-1">Run activity ingest only</div>
-            <div class="d-flex flex-wrap align-items-start gap-2">
-                <pre class="bg-light border rounded p-2 small mb-0 flex-grow-1"><code id="cron-activity"><?php echo htmlspecialchars($cron['run_activity'] ?? ''); ?></code></pre>
-                <button type="button" class="btn btn-outline-secondary btn-sm" data-copy="#cron-activity">Copy</button>
-            </div>
+        <div class="uif-flex uif-flex-wrap uif-gap-2">
+            <a href="<?php echo $radAdminUrl; ?>/queue/overview" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Overview</a>
+            <a href="<?php echo $radAdminUrl; ?>/queue/history" class="uif-btn uif-btn-outline-neutral uif-btn-sm">History</a>
         </div>
     </div>
 </div>
 
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<div class="uif-card uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body">
+        <h3 class="rad-h6">Recommended cron commands</h3>
+        <p class="uif-text-muted uif-text-sm">Set the frequency in the server scheduler.</p>
+        <div class="uif-mb-3">
+            <div class="uif-text-sm uif-text-muted uif-mb-1">Run all due jobs</div>
+            <div class="uif-flex uif-flex-wrap uif-items-start uif-gap-2">
+                <pre class="uif-bg-surface uif-border uif-rounded uif-p-2 uif-text-sm rad-mb-0 rad-flex-grow-1"><code id="cron-all"><?php echo htmlspecialchars($cron['run_all'] ?? ''); ?></code></pre>
+                <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" data-copy="#cron-all">Copy</button>
+            </div>
+        </div>
+        <div class="uif-mb-3">
+            <div class="uif-text-sm uif-text-muted uif-mb-1">Run activity ingest only</div>
+            <div class="uif-flex uif-flex-wrap uif-items-start uif-gap-2">
+                <pre class="uif-bg-surface uif-border uif-rounded uif-p-2 uif-text-sm rad-mb-0 rad-flex-grow-1"><code id="cron-activity"><?php echo htmlspecialchars($cron['run_activity'] ?? ''); ?></code></pre>
+                <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" data-copy="#cron-activity">Copy</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="uif-card uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-2 uif-mb-3">
             <div>
-                <h3 class="h6 mb-1">Per-job cron commands</h3>
-                <p class="text-muted small mb-0">Use these when you want different schedules per job.</p>
+                <h3 class="rad-h6 uif-mb-1">Per-job cron commands</h3>
+                <p class="uif-text-muted uif-text-sm rad-mb-0">Use these when you want different schedules per job.</p>
             </div>
         </div>
         <?php if (empty($cronJobs)) { ?>
-            <div class="text-muted small">No queue jobs found.</div>
+            <div class="uif-text-muted uif-text-sm">No queue jobs found.</div>
         <?php } else { ?>
-            <div class="table-responsive">
-                <table class="table table-sm align-middle">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-sm rad-align-middle">
                     <thead>
-                        <tr class="text-muted small">
+                        <tr class="uif-text-muted uif-text-sm">
                             <th>Job</th>
                             <th>Frequency</th>
                             <th>Recommended cron</th>
@@ -63,19 +63,19 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
                         <?php foreach ($cronJobs as $index => $job): ?>
                             <tr>
                                 <td>
-                                    <div class="fw-semibold"><?php echo htmlspecialchars($job['title'] ?? $job['script']); ?></div>
-                                    <div class="text-muted small text-monospace"><?php echo htmlspecialchars($job['script']); ?></div>
+                                    <div class="rad-fw-semibold"><?php echo htmlspecialchars($job['title'] ?? $job['script']); ?></div>
+                                    <div class="uif-text-muted uif-text-sm text-monospace"><?php echo htmlspecialchars($job['script']); ?></div>
                                     <?php if (!empty($job['is_builtin'])): ?>
-                                        <span class="badge text-bg-secondary">System</span>
+                                        <span class="uif-badge rad-text-bg-secondary">System</span>
                                     <?php endif; ?>
                                 </td>
-                                <td class="text-muted small"><?php echo htmlspecialchars($job['frequency'] ?? ''); ?></td>
-                                <td class="text-muted small text-monospace"><?php echo htmlspecialchars($job['cron'] ?? ''); ?></td>
+                                <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($job['frequency'] ?? ''); ?></td>
+                                <td class="uif-text-muted uif-text-sm text-monospace"><?php echo htmlspecialchars($job['cron'] ?? ''); ?></td>
                                 <td>
                                     <?php $codeId = 'cron-job-' . $index; ?>
-                                    <div class="d-flex flex-wrap align-items-start gap-2">
-                                        <pre class="bg-light border rounded p-2 small mb-0 flex-grow-1"><code id="<?php echo $codeId; ?>"><?php echo htmlspecialchars($job['run'] ?? ''); ?></code></pre>
-                                        <button type="button" class="btn btn-outline-secondary btn-sm" data-copy="#<?php echo $codeId; ?>">Copy</button>
+                                    <div class="uif-flex uif-flex-wrap uif-items-start uif-gap-2">
+                                        <pre class="uif-bg-surface uif-border uif-rounded uif-p-2 uif-text-sm rad-mb-0 rad-flex-grow-1"><code id="<?php echo $codeId; ?>"><?php echo htmlspecialchars($job['run'] ?? ''); ?></code></pre>
+                                        <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" data-copy="#<?php echo $codeId; ?>">Copy</button>
                                     </div>
                                 </td>
                             </tr>
@@ -87,10 +87,10 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
     </div>
 </div>
 
-<div class="card shadow-sm">
-    <div class="card-body">
-        <h3 class="h6">cPanel hints</h3>
-        <ul class="small text-muted mb-0">
+<div class="uif-card uif-shadow-sm">
+    <div class="uif-card-body">
+        <h3 class="rad-h6">cPanel hints</h3>
+        <ul class="uif-text-sm uif-text-muted rad-mb-0">
             <li>Use the PHP-less curl command shown above in “Add New Cron Job”.</li>
             <li>Set the schedule to match your queue frequency (e.g., */5 * * * *).</li>
             <li>Confirm the command hits the correct domain (same as base_url).</li>

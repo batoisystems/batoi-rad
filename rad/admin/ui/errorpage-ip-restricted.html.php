@@ -2,43 +2,42 @@
 $clientIp = $this->runData['route']['client_ip'] ?? '';
 $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '/rad-admin';
 ?>
-<link href="<?php echo htmlspecialchars(($this->runData['route']['rad_assets_url'] ?? '') . '/bootstrap/bootstrap-5.3.0/dist/css/bootstrap.min.css', ENT_QUOTES, 'UTF-8'); ?>" rel="stylesheet">
 <style>
     body { background: #f8fafc; }
     .ip-card { max-width: 720px; }
 </style>
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-7 ip-card">
-            <div class="card shadow-sm border-0">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center mb-3">
-                        <div class="me-3 text-danger" style="font-size:1.5rem;"><i class="bi bi-shield-lock-fill"></i></div>
+<div class="rad-container rad-py-5">
+    <div class="uif-form-grid-12 rad-grid uif-justify-center">
+        <div class="rad-col-lg-7 ip-card">
+            <div class="uif-card uif-shadow-sm rad-border-0">
+                <div class="uif-card-body uif-p-4">
+                    <div class="uif-flex uif-items-center uif-mb-3">
+                        <div class="rad-me-3 uif-text-danger" style="font-size:1.5rem;"><span data-uif-icon="shield-lock" aria-hidden="true"></span></div>
                         <div>
-                            <h1 class="h4 mb-0">Access Restricted</h1>
-                            <div class="text-muted">You are accessing from outside the trusted network.</div>
+                            <h1 class="rad-h4 rad-mb-0">Access Restricted</h1>
+                            <div class="uif-text-muted">You are accessing from outside the trusted network.</div>
                         </div>
                     </div>
-                    <div class="alert alert-warning">
-                        <div class="fw-semibold mb-1">Why am I seeing this?</div>
-                        <div class="small text-muted">This RAD Admin instance only allows traffic from approved networks or VPN. Your request has been blocked for security.</div>
+                    <div class="uif-alert uif-alert-warning">
+                        <div class="rad-fw-semibold uif-mb-1">Why am I seeing this?</div>
+                        <div class="uif-text-sm uif-text-muted">This RAD Admin instance only allows traffic from approved networks or VPN. Your request has been blocked for security.</div>
                     </div>
-                    <dl class="row small mb-4">
-                        <dt class="col-sm-4 text-muted">Your IP</dt>
-                        <dd class="col-sm-8"><?php echo $clientIp ? htmlspecialchars($clientIp) : 'Unavailable'; ?></dd>
-                        <dt class="col-sm-4 text-muted">Status</dt>
-                        <dd class="col-sm-8">403 Forbidden</dd>
+                    <dl class="uif-form-grid-12 rad-grid uif-text-sm uif-mb-4">
+                        <dt class="rad-col-sm-4 uif-text-muted">Your IP</dt>
+                        <dd class="rad-col-sm-8"><?php echo $clientIp ? htmlspecialchars($clientIp) : 'Unavailable'; ?></dd>
+                        <dt class="rad-col-sm-4 uif-text-muted">Status</dt>
+                        <dd class="rad-col-sm-8">403 Forbidden</dd>
                     </dl>
-                    <div class="d-flex gap-2 flex-wrap">
-                        <a href="<?php echo htmlspecialchars($radAdminUrl); ?>/home/view" class="btn btn-outline-secondary">
-                            <i class="bi bi-house-door me-1"></i>Home
+                    <div class="uif-flex uif-gap-2 uif-flex-wrap">
+                        <a href="<?php echo htmlspecialchars($radAdminUrl); ?>/home/view" class="uif-btn uif-btn-outline-neutral">
+                            <span class="rad-me-1" data-uif-icon="home" aria-hidden="true"></span>Home
                         </a>
-                        <button class="btn btn-primary" onclick="location.reload();">
-                            <i class="bi bi-arrow-repeat me-1"></i>Try again
+                        <button class="uif-btn rad-btn-primary" onclick="location.reload();">
+                            <span class="rad-me-1" data-uif-icon="repeat" aria-hidden="true"></span>Try again
                         </button>
-                        <a href="mailto:office.corp@batoi.com" class="btn btn-link text-decoration-none">
-                            <i class="bi bi-envelope me-1"></i>Contact administrator
+                        <a href="mailto:office.corp@batoi.com" class="uif-btn rad-btn-link rad-text-decoration-none">
+                            <span class="rad-me-1" data-uif-icon="mail" aria-hidden="true"></span>Contact administrator
                         </a>
                     </div>
                 </div>

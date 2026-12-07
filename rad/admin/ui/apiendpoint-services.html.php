@@ -5,34 +5,34 @@ $apiNavActive = 'catalog';
 include __DIR__ . '/apiendpoint-nav.partial.php';
 ?>
 
-<div class="card mb-4 border-0 shadow-sm">
-    <div class="card-body">
-        <h4 class="mb-1">System Target Catalog</h4>
-        <p class="mb-0 text-muted">Reference list of all tables and service callables the gateway accepts. Update <code>api_services.php</code> / config files to change this roster.</p>
+<div class="uif-card uif-mb-4 rad-border-0 uif-shadow-sm">
+    <div class="uif-card-body">
+        <h4 class="uif-mb-1">System Target Catalog</h4>
+        <p class="rad-mb-0 uif-text-muted">Reference list of all tables and service callables the gateway accepts. Update <code>api_services.php</code> / config files to change this roster.</p>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title mb-3">System Tables</h5>
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <h5 class="uif-card-title uif-mb-3">System Tables</h5>
         <?php if (!empty($systemCatalog['tables'])) { ?>
-            <div class="d-flex flex-wrap gap-2">
+            <div class="uif-flex uif-flex-wrap uif-gap-2">
                 <?php foreach ($systemCatalog['tables'] as $table) { ?>
-                    <span class="badge text-bg-light"><?php echo htmlspecialchars($table); ?></span>
+                    <span class="uif-badge rad-text-bg-light"><?php echo htmlspecialchars($table); ?></span>
                 <?php } ?>
             </div>
         <?php } else { ?>
-            <p class="text-muted mb-0">No tables are currently whitelisted for the System API.</p>
+            <p class="uif-text-muted rad-mb-0">No tables are currently whitelisted for the System API.</p>
         <?php } ?>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title mb-3">Service Presets</h5>
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <h5 class="uif-card-title uif-mb-3">Service Presets</h5>
         <?php if (!empty($systemCatalog['services'])) { ?>
-            <div class="table-responsive">
-                <table class="table table-striped table-hover table-sm align-middle mb-0">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-striped rad-table-hover rad-table-sm rad-align-middle rad-mb-0">
                     <thead>
                         <tr>
                             <th>Label</th>
@@ -52,27 +52,27 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                                     <?php if (!empty($service['args_hint'])) { ?>
                                         <code><?php echo htmlspecialchars(implode(', ', $service['args_hint'])); ?></code>
                                     <?php } else { ?>
-                                        <span class="text-muted">—</span>
+                                        <span class="uif-text-muted">—</span>
                                     <?php } ?>
                                 </td>
-                                <td><small class="text-muted"><?php echo htmlspecialchars($service['description'] ?? ''); ?></small></td>
+                                <td><small class="uif-text-muted"><?php echo htmlspecialchars($service['description'] ?? ''); ?></small></td>
                             </tr>
                         <?php } ?>
                     </tbody>
                 </table>
             </div>
         <?php } else { ?>
-            <p class="text-muted mb-0">No service presets are registered.</p>
+            <p class="uif-text-muted rad-mb-0">No service presets are registered.</p>
         <?php } ?>
     </div>
 </div>
 
 <?php if (!empty($namedEndpoints)) { ?>
-    <div class="card">
-        <div class="card-body">
-            <h5 class="card-title mb-3">Named Endpoints</h5>
-            <div class="table-responsive">
-                <table class="table table-sm table-striped mb-0">
+    <div class="uif-card">
+        <div class="uif-card-body">
+            <h5 class="uif-card-title uif-mb-3">Named Endpoints</h5>
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-sm rad-table-striped rad-mb-0">
                     <thead>
                         <tr>
                             <th>Name</th>

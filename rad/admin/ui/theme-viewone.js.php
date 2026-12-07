@@ -429,11 +429,11 @@
         }
         if (themeAgentContextListEl) {
             var items = [
-                '<li class="list-group-item"><strong>Template</strong>: ' + escapeHtml(tpl.file || 'n/a') + '</li>',
-                '<li class="list-group-item"><strong>Path</strong>: ' + escapeHtml(tpl.path || 'n/a') + '</li>',
-                '<li class="list-group-item"><strong>Usage</strong>: ' + escapeHtml(usage.slice(0, 8).map(function(row){ return row.name; }).join(', ') || 'None') + '</li>',
-                '<li class="list-group-item"><strong>Recent Versions</strong>: ' + escapeHtml(versions.slice(0, 5).map(function(row){ return row.id; }).join(', ') || 'None') + '</li>',
-                '<li class="list-group-item"><strong>Related Templates</strong>: ' + escapeHtml((context.related_templates || []).map(function(row){ return row.name + " (" + row.mode + ")"; }).join(', ') || 'None') + '</li>'
+                '<li class="rad-list-group-item"><strong>Template</strong>: ' + escapeHtml(tpl.file || 'n/a') + '</li>',
+                '<li class="rad-list-group-item"><strong>Path</strong>: ' + escapeHtml(tpl.path || 'n/a') + '</li>',
+                '<li class="rad-list-group-item"><strong>Usage</strong>: ' + escapeHtml(usage.slice(0, 8).map(function(row){ return row.name; }).join(', ') || 'None') + '</li>',
+                '<li class="rad-list-group-item"><strong>Recent Versions</strong>: ' + escapeHtml(versions.slice(0, 5).map(function(row){ return row.id; }).join(', ') || 'None') + '</li>',
+                '<li class="rad-list-group-item"><strong>Related Templates</strong>: ' + escapeHtml((context.related_templates || []).map(function(row){ return row.name + " (" + row.mode + ")"; }).join(', ') || 'None') + '</li>'
             ];
             themeAgentContextListEl.innerHTML = items.join('');
         }
@@ -466,8 +466,8 @@
         if (themeAgentDiffWarningsEl) {
             var warnings = Array.isArray(proposal.warnings) ? proposal.warnings : [];
             themeAgentDiffWarningsEl.innerHTML = warnings.length
-                ? '<div class="alert alert-warning mb-0 small"><strong>Advisories:</strong> ' + warnings.map(escapeHtml).join(' ') + '</div>'
-                : '<div class="alert alert-light border mb-0 small">Review the generated diff before applying it to the template.</div>';
+                ? '<div class="uif-alert uif-alert-warning rad-mb-0 uif-text-sm"><strong>Advisories:</strong> ' + warnings.map(escapeHtml).join(' ') + '</div>'
+                : '<div class="uif-alert rad-alert-light uif-border rad-mb-0 uif-text-sm">Review the generated diff before applying it to the template.</div>';
         }
         ensureThemeDiffEditor();
         if (!themeAgentDiffEditor) return;
@@ -478,7 +478,7 @@
         themeAgentDiffEditor.setModel({ original: themeAgentDiffModels.original, modified: themeAgentDiffModels.modified });
         themeAgentDiffEditor.layout();
         if (themeTabPatchBadgeEl) {
-            themeTabPatchBadgeEl.classList.remove('d-none');
+            themeTabPatchBadgeEl.classList.remove('uif-hidden');
             themeTabPatchBadgeEl.textContent = 'Ready';
         }
         setThemeAgentStatus('Template patch ready for review.', 'success');
@@ -498,8 +498,8 @@
         }
         if (themeAgentDiffSummaryEl) themeAgentDiffSummaryEl.textContent = 'No patch generated yet.';
         if (themeAgentDiffMetaEl) themeAgentDiffMetaEl.textContent = 'Generate a patch to review it here while keeping the template editor unchanged.';
-        if (themeAgentDiffWarningsEl) themeAgentDiffWarningsEl.innerHTML = '<div class="alert alert-light border mb-0 small">Patch review opens in this tab. Nothing is written back until you explicitly apply.</div>';
-        if (themeTabPatchBadgeEl) themeTabPatchBadgeEl.classList.add('d-none');
+        if (themeAgentDiffWarningsEl) themeAgentDiffWarningsEl.innerHTML = '<div class="uif-alert rad-alert-light uif-border rad-mb-0 uif-text-sm">Patch review opens in this tab. Nothing is written back until you explicitly apply.</div>';
+        if (themeTabPatchBadgeEl) themeTabPatchBadgeEl.classList.add('uif-hidden');
         setThemeWorkflowState(themeAgentContextCache ? 'context' : 'task');
         setThemeAgentStatus('Template patch discarded.', 'muted');
         activateThemeWorkspaceTab('editor');
@@ -543,17 +543,17 @@
 
     function prependThemeVersionRow(entry) {
         if (!entry || !themeVersionsBodyEl) return;
-        if (themeVersionsEmptyEl) themeVersionsEmptyEl.classList.add('d-none');
-        if (themeVersionsTableWrapEl) themeVersionsTableWrapEl.classList.remove('d-none');
+        if (themeVersionsEmptyEl) themeVersionsEmptyEl.classList.add('uif-hidden');
+        if (themeVersionsTableWrapEl) themeVersionsTableWrapEl.classList.remove('uif-hidden');
         var row = document.createElement('tr');
         row.setAttribute('data-version-id', entry.id || '');
         row.innerHTML =
-            '<td class="fw-semibold theme-version-nowrap">' + escapeHtml(entry.id || '') + '</td>' +
+            '<td class="rad-fw-semibold theme-version-nowrap">' + escapeHtml(entry.id || '') + '</td>' +
             '<td class="theme-version-nowrap">' + escapeHtml(formatThemeTimestamp(entry.timestamp)) + '</td>' +
             '<td class="theme-version-nowrap">' + escapeHtml(entry.user || 'RAD Admin') + '</td>' +
             '<td class="theme-version-nowrap">' + escapeHtml(entry.size_human || '—') + '</td>' +
             '<td>' + escapeHtml(entry.note || '') + '</td>' +
-            '<td class="text-end theme-version-nowrap"><span class="badge bg-success-subtle text-success border">Latest</span></td>';
+            '<td class="uif-text-right theme-version-nowrap"><span class="uif-badge rad-bg-success-subtle uif-text-success uif-border">Latest</span></td>';
         themeVersionsBodyEl.insertBefore(row, themeVersionsBodyEl.firstChild);
     }
 
@@ -589,14 +589,14 @@
 
     function setThemeAgentStatus(message, tone) {
         if (!themeAgentStatusEl) return;
-        var toneMap = { success: 'text-success', danger: 'text-danger', info: 'text-primary', warning: 'text-warning' };
-        themeAgentStatusEl.className = 'small ' + (toneMap[tone] || 'text-muted');
+        var toneMap = { success: 'uif-text-success', danger: 'uif-text-danger', info: 'uif-text-primary', warning: 'uif-text-warning' };
+        themeAgentStatusEl.className = 'uif-text-sm ' + (toneMap[tone] || 'uif-text-muted');
         themeAgentStatusEl.textContent = message;
         if (themeAgentProgressEl) {
             themeAgentProgressEl.classList.toggle('is-busy', tone === 'info' || tone === 'warning');
         }
         if (themeAgentProgressSpinnerEl) {
-            themeAgentProgressSpinnerEl.classList.toggle('d-none', !(tone === 'info' || tone === 'warning'));
+            themeAgentProgressSpinnerEl.classList.toggle('uif-hidden', !(tone === 'info' || tone === 'warning'));
         }
     }
 
@@ -667,10 +667,10 @@
         [themeAgentRefreshBtn, themeAgentPlanBtn, themeAgentPatchBtn, themeAgentApplyBtn, themeAgentDiffDiscardBtn].forEach(function(btn) {
             if (btn) btn.disabled = true;
         });
-        if (themeAgentRefreshBtn && mode === 'context') themeAgentRefreshBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Refreshing…';
-        if (themeAgentPlanBtn && mode === 'plan') themeAgentPlanBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Planning…';
-        if (themeAgentPatchBtn && mode === 'patch') themeAgentPatchBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Patching…';
-        if (themeAgentApplyLabelEl && mode === 'apply') themeAgentApplyLabelEl.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Applying…';
+        if (themeAgentRefreshBtn && mode === 'context') themeAgentRefreshBtn.innerHTML = '<span class="uif-spinner rad-spinner-sm rad-me-1"></span>Refreshing…';
+        if (themeAgentPlanBtn && mode === 'plan') themeAgentPlanBtn.innerHTML = '<span class="uif-spinner rad-spinner-sm rad-me-1"></span>Planning…';
+        if (themeAgentPatchBtn && mode === 'patch') themeAgentPatchBtn.innerHTML = '<span class="uif-spinner rad-spinner-sm rad-me-1"></span>Patching…';
+        if (themeAgentApplyLabelEl && mode === 'apply') themeAgentApplyLabelEl.innerHTML = '<span class="uif-spinner rad-spinner-sm rad-me-1"></span>Applying…';
     }
 
     function setThemeAgentButtonsIdle() {
@@ -688,11 +688,11 @@
     function renderThemeSelectedRelatedTemplates() {
         if (!themeAgentRelatedTemplatesEl) return;
         if (!themeAgentSelectedRelatedTemplates.length) {
-            themeAgentRelatedTemplatesEl.innerHTML = '<span class="small text-muted">No related templates attached.</span>';
+            themeAgentRelatedTemplatesEl.innerHTML = '<span class="uif-text-sm uif-text-muted">No related templates attached.</span>';
             return;
         }
         themeAgentRelatedTemplatesEl.innerHTML = themeAgentSelectedRelatedTemplates.map(function(name) {
-            return '<span class="theme-context-pill">' + escapeHtml(name) + ' <button type="button" class="btn btn-link btn-sm p-0 ms-1 text-decoration-none" data-related-template-remove="' + escapeHtml(name) + '" aria-label="Remove ' + escapeHtml(name) + '">&times;</button></span>';
+            return '<span class="theme-context-pill">' + escapeHtml(name) + ' <button type="button" class="uif-btn rad-btn-link uif-btn-sm uif-p-0 rad-ms-1 rad-text-decoration-none" data-related-template-remove="' + escapeHtml(name) + '" aria-label="Remove ' + escapeHtml(name) + '">&times;</button></span>';
         }).join('');
         themeAgentRelatedTemplatesEl.querySelectorAll('[data-related-template-remove]').forEach(function(btn) {
             btn.addEventListener('click', function() {
@@ -716,15 +716,15 @@
 
     function setThemeAiStatus(message, tone) {
         if (!themeAiStatusEl) return;
-        var toneMap = { success: 'text-success', danger: 'text-danger', info: 'text-primary', warning: 'text-warning' };
-        themeAiStatusEl.className = 'small ' + (toneMap[tone] || 'text-muted');
+        var toneMap = { success: 'uif-text-success', danger: 'uif-text-danger', info: 'uif-text-primary', warning: 'uif-text-warning' };
+        themeAiStatusEl.className = 'uif-text-sm ' + (toneMap[tone] || 'uif-text-muted');
         themeAiStatusEl.textContent = message;
     }
 
     function setThemeSaveStatus(message, tone) {
         if (!themeSaveStatusEl) return;
-        var toneMap = { success: 'text-success', danger: 'text-danger', info: 'text-primary', warning: 'text-warning' };
-        themeSaveStatusEl.className = 'small text-nowrap ' + (toneMap[tone] || 'text-muted');
+        var toneMap = { success: 'uif-text-success', danger: 'uif-text-danger', info: 'uif-text-primary', warning: 'uif-text-warning' };
+        themeSaveStatusEl.className = 'uif-text-sm rad-text-nowrap ' + (toneMap[tone] || 'uif-text-muted');
         themeSaveStatusEl.textContent = message;
     }
 
@@ -768,7 +768,7 @@
     function updateThemeFullscreenUi() {
         var active = isThemeFullscreenActive();
         if (themeFullscreenButton) themeFullscreenButton.setAttribute('title', active ? 'Exit full screen mode' : 'Full screen mode');
-        if (themeFullscreenIcon) themeFullscreenIcon.className = active ? 'bi bi-fullscreen-exit' : 'bi bi-arrows-angle-expand';
+        if (themeFullscreenIcon) RadAdminUI.setIcon(themeFullscreenIcon, active ? 'minimize' : 'maximize');
         if (themeEditor) setTimeout(function() { themeEditor.layout(); }, 80);
     }
 

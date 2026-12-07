@@ -49,95 +49,95 @@ unset($route);
 
 if ($totalRoutes > 0) {
 ?>
-<h2 class="h5 mb-1">
+<h2 class="rad-h5 uif-mb-1">
     Routes of the Microservicelet <?php echo htmlspecialchars($microservice['s_name']); ?>
 </h2>
-<div class="text-muted small mb-2">
+<div class="uif-text-muted uif-text-sm uif-mb-2">
     ID: <?php echo (int)$microservice['id']; ?> · UID: <?php echo htmlspecialchars($microservice['uid']); ?>
 </div>
-<div class="text-muted mb-2">
+<div class="uif-text-muted uif-mb-2">
     <?php
         $msStatus = $microservice['livestatus'] == '1' ? ['success','Active'] : ($microservice['livestatus'] == '2' ? ['danger','Archived'] : ['secondary','Inactive']);
         $scope = $microservice['s_scope'] ?? 'platform';
         $scopeLabel = ($scope === 'workspace') ? 'SaaS (workspace)' : 'Non-SaaS';
         $accessBadge = $isPublicMicroservice ? ['primary', 'Public'] : ['success', 'Private'];
     ?>
-    <span class="badge bg-<?php echo $msStatus[0]; ?>"><?php echo $msStatus[1]; ?></span>
-    <span class="badge bg-<?php echo $accessBadge[0]; ?>"><?php echo $accessBadge[1]; ?></span>
-    <span class="badge bg-success"><?php echo htmlspecialchars($scopeLabel); ?></span>
+    <span class="uif-badge rad-bg-<?php echo $msStatus[0]; ?>"><?php echo $msStatus[1]; ?></span>
+    <span class="uif-badge rad-bg-<?php echo $accessBadge[0]; ?>"><?php echo $accessBadge[1]; ?></span>
+    <span class="uif-badge rad-bg-success"><?php echo htmlspecialchars($scopeLabel); ?></span>
 </div>
 
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-    <div class="text-muted small">
+<div class="uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2 uif-mb-3">
+    <div class="uif-text-muted uif-text-sm">
         Showing <span id="route-visible-count"><?php echo $totalRoutes; ?></span> of <?php echo $totalRoutes; ?> routes
     </div>
-    <div class="btn-group">
-        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/microservice/detail/<?php echo $microservice['uid']; ?>" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left-circle"></i> Microservicelet Overview
+    <div class="rad-btn-group">
+        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/microservice/detail/<?php echo $microservice['uid']; ?>" class="uif-btn uif-btn-outline-neutral">
+            <span data-uif-icon="arrow-left" aria-hidden="true"></span> Microservicelet Overview
         </a>
-        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/add/<?php echo $microservice['uid']; ?>" class="btn btn-primary">
-            <i class="bi bi-plus-circle-fill me-1"></i>Add Route
+        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/add/<?php echo $microservice['uid']; ?>" class="uif-btn rad-btn-primary">
+            <span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span>Add Route
         </a>
-        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/addmultiple/<?php echo $microservice['uid']; ?>" class="btn btn-outline-primary">
-            <i class="bi bi-list-check me-1"></i>Add Multiple Routes
+        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/addmultiple/<?php echo $microservice['uid']; ?>" class="uif-btn uif-btn-outline-primary">
+            <span class="rad-me-1" data-uif-icon="list-check" aria-hidden="true"></span>Add Multiple Routes
         </a>
     </div>
 </div>
 
-<div class="row g-3 mb-3">
-    <div class="col-md-3">
-        <div class="card h-100 route-metric-card">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small">Total Routes</div>
-                <div class="display-6 fw-semibold"><?php echo $totalRoutes; ?></div>
-                <div class="small text-muted">Under <?php echo htmlspecialchars($microservice['s_name']); ?></div>
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-3">
+    <div class="rad-col-md-3">
+        <div class="uif-card rad-h-full route-metric-card">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm">Total Routes</div>
+                <div class="rad-display-6 rad-fw-semibold"><?php echo $totalRoutes; ?></div>
+                <div class="uif-text-sm uif-text-muted">Under <?php echo htmlspecialchars($microservice['s_name']); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card h-100 route-metric-card">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small">Active</div>
-                <div class="display-6 fw-semibold text-success"><?php echo $activeCount; ?></div>
-                <div class="small text-muted">Serving traffic</div>
+    <div class="rad-col-md-3">
+        <div class="uif-card rad-h-full route-metric-card">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm">Active</div>
+                <div class="rad-display-6 rad-fw-semibold uif-text-success"><?php echo $activeCount; ?></div>
+                <div class="uif-text-sm uif-text-muted">Serving traffic</div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card h-100 route-metric-card">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small">Route Bindings</div>
-                <div class="display-6 fw-semibold text-info"><?php echo $boundCount; ?></div>
-                <div class="small text-muted">Explicit permission rules</div>
+    <div class="rad-col-md-3">
+        <div class="uif-card rad-h-full route-metric-card">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm">Route Bindings</div>
+                <div class="rad-display-6 rad-fw-semibold uif-text-info"><?php echo $boundCount; ?></div>
+                <div class="uif-text-sm uif-text-muted">Explicit permission rules</div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card h-100 route-metric-card">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small">Inherited Bindings</div>
-                <div class="display-6 fw-semibold text-primary"><?php echo $inheritCount; ?></div>
-                <div class="small text-muted">Using microservice rules</div>
+    <div class="rad-col-md-3">
+        <div class="uif-card rad-h-full route-metric-card">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm">Inherited Bindings</div>
+                <div class="rad-display-6 rad-fw-semibold uif-text-primary"><?php echo $inheritCount; ?></div>
+                <div class="uif-text-sm uif-text-muted">Using microservice rules</div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card mb-3">
-    <div class="card-body">
+<div class="uif-card uif-mb-3">
+    <div class="uif-card-body">
         <?php if ($isPublicMicroservice): ?>
-            <div class="alert alert-warning mb-4">
+            <div class="uif-alert uif-alert-warning uif-mb-4">
                 This microservicelet is <strong>public</strong>; all of its routes are publicly accessible and permission bindings are disabled.
             </div>
         <?php endif; ?>
-        <div class="row g-3 align-items-end">
-            <div class="col-lg-4">
-                <label class="form-label">Search</label>
-                <input type="text" class="form-control" id="route-filter-search" placeholder="Name, UID, description...">
+        <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
+            <div class="rad-col-lg-4">
+                <label class="uif-label">Search</label>
+                <input type="text" class="uif-input" id="route-filter-search" placeholder="Name, UID, description...">
             </div>
-            <div class="col-md-2">
-                <label class="form-label">Status</label>
-                <select class="form-select" id="route-filter-status">
+            <div class="rad-col-md-2">
+                <label class="uif-label">Status</label>
+                <select class="uif-input" id="route-filter-status">
                     <option value="">All</option>
                     <option value="active">Active</option>
                     <option value="inactive">Inactive</option>
@@ -145,18 +145,18 @@ if ($totalRoutes > 0) {
                     <option value="suspended">Suspended</option>
                 </select>
             </div>
-            <div class="col-md-2">
-                <label class="form-label">Scope</label>
-                <select class="form-select" id="route-filter-scope">
+            <div class="rad-col-md-2">
+                <label class="uif-label">Scope</label>
+                <select class="uif-input" id="route-filter-scope">
                     <option value="">All</option>
                     <option value="ua">User + API</option>
                     <option value="u">User only</option>
                     <option value="a">API only</option>
                 </select>
             </div>
-            <div class="col-md-2">
-                <label class="form-label">Permissions</label>
-                <select class="form-select" id="route-filter-binding">
+            <div class="rad-col-md-2">
+                <label class="uif-label">Permissions</label>
+                <select class="uif-input" id="route-filter-binding">
                     <option value="">All</option>
                     <option value="public">Public access</option>
                     <option value="bound">Route bindings</option>
@@ -164,9 +164,9 @@ if ($totalRoutes > 0) {
                     <option value="none">No bindings</option>
                 </select>
             </div>
-            <div class="col-md-2 text-md-end">
-                <button class="btn btn-outline-secondary w-100" id="route-filter-reset">
-                    <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+            <div class="rad-col-md-2 rad-text-md-end">
+                <button class="uif-btn uif-btn-outline-neutral uif-w-full" id="route-filter-reset">
+                    <span class="rad-me-1" data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span>Reset
                 </button>
             </div>
         </div>
@@ -177,33 +177,33 @@ if ($totalRoutes > 0) {
 <form method="post" id="route-bulk-archive-form" action="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/bulkarchive/<?php echo htmlspecialchars($microservice['uid']); ?>" data-archive-action="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/bulkarchive/<?php echo htmlspecialchars($microservice['uid']); ?>" data-delete-action="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/bulkdelete/<?php echo htmlspecialchars($microservice['uid']); ?>">
     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token ?? '', ENT_QUOTES, 'UTF-8'); ?>">
     <input type="hidden" name="bulk_intent" id="route-bulk-intent" value="archive">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-        <div class="small text-muted">
+    <div class="uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2 uif-mb-2">
+        <div class="uif-text-sm uif-text-muted">
             Selected routes: <span id="route-selected-count">0</span>
         </div>
-        <div class="d-flex gap-2">
-            <button type="button" class="btn btn-sm btn-outline-secondary" id="route-select-visible">Select visible</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary" id="route-clear-selection">Clear</button>
-            <button type="submit" class="btn btn-sm btn-outline-danger" id="route-bulk-archive-btn" disabled>
-                <i class="bi bi-archive me-1"></i>Bulk Archive
+        <div class="uif-flex uif-gap-2">
+            <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-neutral" id="route-select-visible">Select visible</button>
+            <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-neutral" id="route-clear-selection">Clear</button>
+            <button type="submit" class="uif-btn uif-btn-sm uif-btn-outline-danger" id="route-bulk-archive-btn" disabled>
+                <span class="rad-me-1" data-uif-icon="archive" aria-hidden="true"></span>Bulk Archive
             </button>
             <?php if ($canBulkDelete): ?>
-                <button type="button" class="btn btn-sm btn-danger" id="route-bulk-delete-btn" disabled>
-                    <i class="bi bi-trash me-1"></i>Bulk Delete
+                <button type="button" class="uif-btn uif-btn-sm uif-btn-danger" id="route-bulk-delete-btn" disabled>
+                    <span class="rad-me-1" data-uif-icon="trash" aria-hidden="true"></span>Bulk Delete
                 </button>
             <?php endif; ?>
         </div>
     </div>
 <?php endif; ?>
 
-<div class="card">
-    <div class="card-body">
-        <div class="table-responsive">
-            <table class="table align-middle" id="route-table">
+<div class="uif-card">
+    <div class="uif-card-body">
+        <div class="uif-table-scroll">
+            <table class="uif-table rad-align-middle" id="route-table">
                 <thead>
                     <tr>
                         <?php if ($canBulkArchive): ?>
-                            <th class="text-center" style="width: 36px;">
+                            <th class="uif-text-center" style="width: 36px;">
                                 <input type="checkbox" id="route-select-all-visible" aria-label="Select visible routes">
                             </th>
                         <?php endif; ?>
@@ -212,7 +212,7 @@ if ($totalRoutes > 0) {
                         <th>Scope</th>
                         <th>Permissions</th>
                         <th>Description</th>
-                        <th class="text-center">Actions</th>
+                        <th class="uif-text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -224,7 +224,7 @@ if ($totalRoutes > 0) {
                             data-search="<?php echo htmlspecialchars($route['search_blob'], ENT_QUOTES, 'UTF-8'); ?>"
                         >
                             <?php if ($canBulkArchive): ?>
-                                <td class="text-center">
+                                <td class="uif-text-center">
                                     <?php if ($route['livestatus'] === '2') { ?>
                                         <input type="checkbox" disabled aria-label="Archived route">
                                     <?php } else { ?>
@@ -233,71 +233,71 @@ if ($totalRoutes > 0) {
                                 </td>
                             <?php endif; ?>
                             <td>
-                                <div class="fw-semibold">
+                                <div class="rad-fw-semibold">
                                     <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/detail/<?php echo $route['uid']; ?>">
                                         <?php echo htmlspecialchars($route['s_name']); ?>
                                     </a>
                                 </div>
-                                <div class="text-muted small">ID: <?php echo $route['id']; ?> &middot; UID: <?php echo htmlspecialchars(substr($route['uid'], 0, 12)); ?>...</div>
+                                <div class="uif-text-muted uif-text-sm">ID: <?php echo $route['id']; ?> &middot; UID: <?php echo htmlspecialchars(substr($route['uid'], 0, 12)); ?>...</div>
                             </td>
                             <td>
-                                <span class="badge bg-<?php echo $route['status_meta']['badge']; ?>">
+                                <span class="uif-badge rad-bg-<?php echo $route['status_meta']['badge']; ?>">
                                     <?php echo $route['status_meta']['label']; ?>
                                 </span>
                             </td>
                             <td>
                                 <?php if ($route['scope_slug'] === 'a'): ?>
-                                    <span class="badge bg-dark-subtle text-dark"><i class="bi bi-code-slash me-1"></i>API only</span>
+                                    <span class="uif-badge rad-bg-dark-subtle rad-text-dark"><span class="rad-me-1" data-uif-icon="code" aria-hidden="true"></span>API only</span>
                                 <?php elseif ($route['scope_slug'] === 'ua'): ?>
-                                    <span class="badge bg-success-subtle text-success"><i class="bi bi-people me-1"></i>User + API</span>
+                                    <span class="uif-badge rad-bg-success-subtle uif-text-success"><span class="rad-me-1" data-uif-icon="users" aria-hidden="true"></span>User + API</span>
                                 <?php else: ?>
-                                    <span class="badge bg-primary-subtle text-primary"><i class="bi bi-person me-1"></i>User only</span>
+                                    <span class="uif-badge rad-bg-primary-subtle uif-text-primary"><span class="rad-me-1" data-uif-icon="user" aria-hidden="true"></span>User only</span>
                                 <?php endif; ?>
                             </td>
                             <td>
                                 <?php if ($isPublicMicroservice): ?>
-                                    <span class="badge bg-light text-dark">Public access</span>
+                                    <span class="uif-badge uif-bg-surface rad-text-dark">Public access</span>
                                 <?php elseif ($route['binding_slug'] === 'bound'): ?>
-                                    <span class="badge bg-info text-dark">Route bindings</span>
+                                    <span class="uif-badge rad-bg-info rad-text-dark">Route bindings</span>
                                 <?php elseif ($route['binding_slug'] === 'inherited'): ?>
-                                    <span class="badge bg-primary text-white">Inherits microservice</span>
+                                    <span class="uif-badge rad-bg-primary uif-text-white">Inherits microservice</span>
                                 <?php else: ?>
-                                    <span class="badge bg-secondary">No bindings</span>
+                                    <span class="uif-badge rad-bg-secondary">No bindings</span>
                                 <?php endif; ?>
                                 <?php if (!$isPublicMicroservice): ?>
-                                    <div class="small mt-1">
-                                        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/permissionbindings/view?object_type=route&object_id=<?php echo $route['id']; ?>" class="link-primary">
+                                    <div class="uif-text-sm uif-mt-1">
+                                        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/permissionbindings/view?object_type=route&object_id=<?php echo $route['id']; ?>" class="rad-link-primary">
                                             Manage route bindings
                                         </a>
                                         <?php if ($route['binding_slug'] === 'inherited'): ?>
-                                            <span class="text-muted mx-1">|</span>
-                                            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/permissionbindings/view?object_type=ms&object_id=<?php echo (int)$microservice['id']; ?>" class="link-secondary">
+                                            <span class="uif-text-muted rad-mx-1">|</span>
+                                            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/permissionbindings/view?object_type=ms&object_id=<?php echo (int)$microservice['id']; ?>" class="rad-link-secondary">
                                                 Manage microservice bindings
                                             </a>
                                         <?php endif; ?>
                                     </div>
                                 <?php endif; ?>
                             </td>
-                            <td class="small text-muted">
+                            <td class="uif-text-sm uif-text-muted">
                                 <?php echo $route['s_description'] ? htmlspecialchars($route['s_description']) : '—'; ?>
                             </td>
-                            <td class="text-center">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/detail/<?php echo $route['uid']; ?>" class="btn btn-outline-secondary" title="View details">
-                                        <i class="bi bi-eye"></i>
+                            <td class="uif-text-center">
+                                <div class="rad-btn-group rad-btn-group-sm" role="group">
+                                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/detail/<?php echo $route['uid']; ?>" class="uif-btn uif-btn-outline-neutral" title="View details">
+                                        <span data-uif-icon="eye" aria-hidden="true"></span>
                                     </a>
-                                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/help/<?php echo $route['uid']; ?>" class="btn btn-outline-dark" title="View help">
-                                        <i class="bi bi-journal-text"></i>
+                                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/help/<?php echo $route['uid']; ?>" class="uif-btn uif-btn-outline-neutral" title="View help">
+                                        <span data-uif-icon="book-open" aria-hidden="true"></span>
                                     </a>
-                                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/code/<?php echo $route['uid']; ?>/<?php echo $microservice['uid']; ?>" class="btn btn-outline-primary" title="Edit code">
-                                        <i class="bi bi-code"></i>
+                                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/code/<?php echo $route['uid']; ?>/<?php echo $microservice['uid']; ?>" class="uif-btn uif-btn-outline-primary" title="Edit code">
+                                        <span data-uif-icon="code" aria-hidden="true"></span>
                                     </a>
-                                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/edit/<?php echo $route['uid']; ?>/<?php echo $microservice['uid']; ?>" class="btn btn-outline-success" title="Edit route">
-                                        <i class="bi bi-pencil"></i>
+                                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/edit/<?php echo $route['uid']; ?>/<?php echo $microservice['uid']; ?>" class="uif-btn uif-btn-outline-success" title="Edit route">
+                                        <span data-uif-icon="pencil" aria-hidden="true"></span>
                                     </a>
                                     <?php if (!$isPublicMicroservice): ?>
-                                        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/permissionbindings/view?object_type=route&object_id=<?php echo $route['id']; ?>" class="btn btn-outline-info" title="Permissions">
-                                            <i class="bi bi-key"></i>
+                                        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/permissionbindings/view?object_type=route&object_id=<?php echo $route['id']; ?>" class="uif-btn uif-btn-outline-info" title="Permissions">
+                                            <span data-uif-icon="key" aria-hidden="true"></span>
                                         </a>
                                     <?php endif; ?>
                                 </div>
@@ -307,18 +307,18 @@ if ($totalRoutes > 0) {
                 </tbody>
             </table>
         </div>
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
-            <div class="small text-muted" id="route-page-summary"></div>
-            <div class="d-flex align-items-center gap-2">
-                <label for="route-page-size" class="form-label small mb-0">Rows</label>
-                <select class="form-select form-select-sm" id="route-page-size" style="width: auto;" data-pref="<?php echo $perPagePref; ?>">
+        <div class="uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2 uif-mt-3">
+            <div class="uif-text-sm uif-text-muted" id="route-page-summary"></div>
+            <div class="uif-flex uif-items-center uif-gap-2">
+                <label for="route-page-size" class="uif-label uif-text-sm rad-mb-0">Rows</label>
+                <select class="uif-input rad-form-select-sm" id="route-page-size" style="width: auto;" data-pref="<?php echo $perPagePref; ?>">
                     <?php foreach ([10, 25, 50, 100, 200] as $size) { ?>
                         <option value="<?php echo $size; ?>" <?php echo $perPagePref === $size ? 'selected' : ''; ?>><?php echo $size; ?></option>
                     <?php } ?>
                 </select>
-                <div class="btn-group btn-group-sm" role="group">
-                    <button class="btn btn-outline-secondary" id="route-page-prev">Prev</button>
-                    <button class="btn btn-outline-secondary" id="route-page-next">Next</button>
+                <div class="rad-btn-group rad-btn-group-sm" role="group">
+                    <button class="uif-btn uif-btn-outline-neutral" id="route-page-prev">Prev</button>
+                    <button class="uif-btn uif-btn-outline-neutral" id="route-page-next">Next</button>
                 </div>
             </div>
         </div>
@@ -328,10 +328,10 @@ if ($totalRoutes > 0) {
 </form>
 <?php endif; ?>
 <?php } else { ?>
-<div class="my-5 py-5 text-center">
+<div class="rad-my-5 rad-py-5 uif-text-center">
     <img src="<?php echo $this->runData['route']['rad_assets_url']; ?>/img/no-route.svg" alt="No route created." height="200">
-    <h1 class="h4 mt-3 text-center">There is no route available.</h1>
-    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/add/<?php echo $microservice['uid']; ?>" class="btn btn-primary mt-3"><i class="bi bi-plus-circle-fill me-1"></i> Add Route</a>
-    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/addmultiple/<?php echo $microservice['uid']; ?>" class="btn btn-outline-primary mt-3 ms-2"><i class="bi bi-list-check me-1"></i> Add Multiple Routes</a>
+    <h1 class="rad-h4 uif-mt-3 uif-text-center">There is no route available.</h1>
+    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/add/<?php echo $microservice['uid']; ?>" class="uif-btn rad-btn-primary uif-mt-3"><span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span> Add Route</a>
+    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/addmultiple/<?php echo $microservice['uid']; ?>" class="uif-btn uif-btn-outline-primary uif-mt-3 rad-ms-2"><span class="rad-me-1" data-uif-icon="list-check" aria-hidden="true"></span> Add Multiple Routes</a>
 </div>
 <?php } ?>

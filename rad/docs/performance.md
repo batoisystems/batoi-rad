@@ -13,6 +13,51 @@ stylesheets.
 | Release ZIP | 12 MiB |
 | Release-boundary PHP peak memory | 32 MiB |
 
+## UIF-only Admin against v3.0.6
+
+The standard ZIP omits Bootstrap, jQuery, and Bootstrap Icons. The measured
+archive was 4.76 MiB, compared with 7.22 MiB for signed v3.0.6. Chromium ran
+15 interleaved uncached visits per build and page on the same local Apache
+HTTPS testsite. The request count excludes HTML. Transfer includes HTML
+and same-origin resources.
+
+| Admin page | Resource requests, v3.0.6 → UIF | Median transfer, v3.0.6 → UIF |
+| --- | ---: | ---: |
+| Dashboard | 8 → 5 | 1,144.6 → 635.7 KiB |
+| Settings | 9 → 6 | 1,176.4 → 668.2 KiB |
+| Users | 8 → 5 | 1,146.0 → 637.2 KiB |
+| Database list | 8 → 5 | 1,147.5 → 638.6 KiB |
+
+The local checks exercised navigation, dialogs, asset sorting and upload,
+XML formatting, and the Developer Monaco editor. The routine pages
+continued to make zero Monaco requests.
+
+## Admin asset cleanup against v3.0.6
+
+Compared the signed v3.0.6 release and the cleanup build on the same local
+Apache HTTPS testsite. Chromium made 15 interleaved visits per page and build
+against the same synthetic database, with browser caching disabled and
+third-party requests blocked. Counts are same-origin resources at the load
+event. Transfer is the median for those resources and the HTML document.
+
+| Admin page | Resource requests, v3.0.6 → cleanup | Transfer, v3.0.6 → cleanup |
+| --- | ---: | ---: |
+| Sign-in | 5 → 5 | 820.3 → 820.3 KiB |
+| Dashboard | 8 → 7 | 1,144.6 → 1,056.5 KiB |
+| Settings | 9 → 8 | 1,176.4 → 1,088.3 KiB |
+| Users | 8 → 7 | 1,146.0 → 1,058.0 KiB |
+| Database list | 8 → 7 | 1,147.5 → 1,059.5 KiB |
+| Error Log | 8 → 8 | Varies with log size |
+
+All six pages made zero Monaco requests on both builds. The Developer theme
+editor loaded and displayed Monaco. Error Log, UI Assets, and XML Reader still
+loaded jQuery. Error Log reported the same existing `setActiveTab` error on
+both builds. The Bootstrap JavaScript fallback loaded with UIF disabled.
+
+The standard ZIP omits six duplicate UIF files and is about 480 KiB smaller. Admin
+uses the shared UIF assets, and the legacy Admin UIF URLs still serve those
+files. Those measurements describe the earlier asset-deduplication build.
+
 ## Admin asset delivery against v3.0.5
 
 Compared the signed v3.0.5 package with the versioned-asset candidate on the

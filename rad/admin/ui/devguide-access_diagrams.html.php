@@ -29,154 +29,155 @@ $seed = $this->runData['data']['access_diagram_seed'] ?? [
 .acc-chip { border:1px solid #e3e8ef; border-radius:999px; font-size:.75rem; padding:.2rem .55rem; background:#f8fafc; }
 </style>
 
-<div class="alert alert-info d-flex align-items-start">
-    <div class="me-2"><i class="bi bi-shield-lock" aria-hidden="true"></i></div>
-    <div class="small">
+<div class="uif-alert uif-alert-info uif-flex uif-items-start">
+    <div class="rad-me-2"><span data-uif-icon="shield-lock" aria-hidden="true"></span></div>
+    <div class="uif-text-sm">
         Visualizes how access is resolved: entity/API principal -> space membership -> role -> permission-bound route or microservice.
     </div>
 </div>
 
-<div class="row g-3">
-    <div class="col-lg-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 mb-3">Filters</h2>
+<div class="uif-form-grid-12 rad-grid rad-g-3">
+    <div class="rad-col-lg-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <h2 class="rad-h6 uif-mb-3">Filters</h2>
 
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="accSearch">Find node</label>
-                    <div class="input-group input-group-sm">
-                        <input id="accSearch" type="search" class="form-control" placeholder="Search label, ID, UID" aria-label="Search node">
-                        <button class="btn btn-outline-secondary" id="accFocus" type="button" aria-label="Focus matching node"><i class="bi bi-search"></i></button>
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="accSearch">Find node</label>
+                    <div class="uif-input-group rad-input-group-sm">
+                        <input id="accSearch" type="search" class="uif-input" placeholder="Search label, ID, UID" aria-label="Search node">
+                        <button class="uif-btn uif-btn-outline-neutral" id="accFocus" type="button" aria-label="Focus matching node"><span data-uif-icon="search" aria-hidden="true"></span></button>
                     </div>
-                    <div id="accSearchFeedback" class="small text-muted mt-1">Press Enter to focus.</div>
+                    <div id="accSearchFeedback" class="uif-text-sm uif-text-muted uif-mt-1">Press Enter to focus.</div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label form-label-sm">Node types</label>
-                    <div class="d-flex flex-wrap gap-2">
-                        <div class="form-check form-check-inline"><input class="form-check-input acc-type" type="checkbox" value="entity" id="accTypeEntity" checked><label class="form-check-label" for="accTypeEntity">Entity/API</label></div>
-                        <div class="form-check form-check-inline"><input class="form-check-input acc-type" type="checkbox" value="membership" id="accTypeMembership" checked><label class="form-check-label" for="accTypeMembership">Membership</label></div>
-                        <div class="form-check form-check-inline"><input class="form-check-input acc-type" type="checkbox" value="role" id="accTypeRole" checked><label class="form-check-label" for="accTypeRole">Role</label></div>
-                        <div class="form-check form-check-inline"><input class="form-check-input acc-type" type="checkbox" value="object" id="accTypeObject" checked><label class="form-check-label" for="accTypeObject">Object</label></div>
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm">Node types</label>
+                    <div class="uif-flex uif-flex-wrap uif-gap-2">
+                        <div class="rad-form-check rad-form-check-inline"><input class="rad-form-check-input acc-type" type="checkbox" value="entity" id="accTypeEntity" checked><label class="rad-form-check-label" for="accTypeEntity">Entity/API</label></div>
+                        <div class="rad-form-check rad-form-check-inline"><input class="rad-form-check-input acc-type" type="checkbox" value="membership" id="accTypeMembership" checked><label class="rad-form-check-label" for="accTypeMembership">Membership</label></div>
+                        <div class="rad-form-check rad-form-check-inline"><input class="rad-form-check-input acc-type" type="checkbox" value="role" id="accTypeRole" checked><label class="rad-form-check-label" for="accTypeRole">Role</label></div>
+                        <div class="rad-form-check rad-form-check-inline"><input class="rad-form-check-input acc-type" type="checkbox" value="object" id="accTypeObject" checked><label class="rad-form-check-label" for="accTypeObject">Object</label></div>
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="accObjectType">Object type</label>
-                    <select id="accObjectType" class="form-select form-select-sm" aria-label="Filter object node type">
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="accObjectType">Object type</label>
+                    <select id="accObjectType" class="uif-input rad-form-select-sm" aria-label="Filter object node type">
                         <option value="all">All</option>
                         <option value="ms">Microservice objects</option>
                         <option value="route">Route objects</option>
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="accIsolated" aria-label="Show isolated nodes only">
-                        <label class="form-check-label" for="accIsolated">Show isolated nodes only</label>
-                    </div>
+                <div class="uif-mb-3">
+                    <label class="uif-switch">
+                        <input role="switch" type="checkbox" id="accIsolated" aria-label="Show isolated nodes only">
+                        <span class="uif-switch-track" aria-hidden="true"></span>
+                        <span class="uif-switch-label">Show isolated nodes only</span>
+                    </label>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="accHighlight">Neighbor highlight</label>
-                    <select id="accHighlight" class="form-select form-select-sm" aria-label="Neighbor highlight mode">
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="accHighlight">Neighbor highlight</label>
+                    <select id="accHighlight" class="uif-input rad-form-select-sm" aria-label="Neighbor highlight mode">
                         <option value="none">Off</option>
                         <option value="1hop">Selected + 1 hop</option>
                     </select>
                 </div>
 
-                <button class="btn btn-outline-secondary btn-sm w-100" id="accRedraw"><i class="bi bi-arrow-clockwise"></i> Redraw</button>
+                <button class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" id="accRedraw"><span data-uif-icon="refresh" aria-hidden="true"></span> Redraw</button>
                 <hr>
-                <h2 class="h6 mb-2">Saved Views</h2>
-                <div class="mb-2">
-                    <select class="form-select form-select-sm" id="accPresetSelect" aria-label="Saved views"></select>
+                <h2 class="rad-h6 uif-mb-2">Saved Views</h2>
+                <div class="uif-mb-2">
+                    <select class="uif-input rad-form-select-sm" id="accPresetSelect" aria-label="Saved views"></select>
                 </div>
-                <div class="input-group input-group-sm">
-                    <input type="text" class="form-control" id="accPresetName" placeholder="Preset name" aria-label="Preset name">
-                    <button class="btn btn-outline-primary" id="accPresetSave" type="button">Save</button>
+                <div class="uif-input-group rad-input-group-sm">
+                    <input type="text" class="uif-input" id="accPresetName" placeholder="Preset name" aria-label="Preset name">
+                    <button class="uif-btn uif-btn-outline-primary" id="accPresetSave" type="button">Save</button>
                 </div>
-                <div class="d-flex gap-2 mt-2">
-                    <button class="btn btn-outline-secondary btn-sm w-100" id="accPresetLoad" type="button">Load</button>
-                    <button class="btn btn-outline-danger btn-sm w-100" id="accPresetDelete" type="button">Delete</button>
+                <div class="uif-flex uif-gap-2 uif-mt-2">
+                    <button class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" id="accPresetLoad" type="button">Load</button>
+                    <button class="uif-btn uif-btn-outline-danger uif-btn-sm uif-w-full" id="accPresetDelete" type="button">Delete</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-6">
-        <div class="card h-100">
-            <div class="card-body">
-                <div class="d-flex gap-2 flex-wrap mb-2">
+    <div class="rad-col-lg-6">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-flex uif-gap-2 uif-flex-wrap uif-mb-2">
                     <span class="acc-chip">Entity/API: <span id="accSumEntity"><?php echo (int)($seed['summary']['counts']['entity'] ?? 0); ?></span></span>
                     <span class="acc-chip">Membership: <span id="accSumMembership"><?php echo (int)($seed['summary']['counts']['membership'] ?? 0); ?></span></span>
                     <span class="acc-chip">Role: <span id="accSumRole"><?php echo (int)($seed['summary']['counts']['role'] ?? 0); ?></span></span>
                     <span class="acc-chip">Object: <span id="accSumObject"><?php echo (int)($seed['summary']['counts']['object'] ?? 0); ?></span></span>
                 </div>
                 <?php if (!empty($seed['generated_at'])): ?>
-                    <div class="small text-muted mb-2">Generated: <?php echo htmlspecialchars((string)$seed['generated_at']); ?></div>
+                    <div class="uif-text-sm uif-text-muted uif-mb-2">Generated: <?php echo htmlspecialchars((string)$seed['generated_at']); ?></div>
                 <?php endif; ?>
 
                 <?php if (!empty($seed['truncation']['is_truncated'])): ?>
-                    <div class="alert alert-warning py-2 small mb-3">
+                    <div class="uif-alert uif-alert-warning uif-py-2 uif-text-sm uif-mb-3">
                         Access graph may be truncated by query limits.
                     </div>
                 <?php endif; ?>
 
-                <div class="d-flex justify-content-between align-items-center mb-2 gap-3 flex-wrap">
-                    <div class="text-muted small">Nodes: <span id="accNodeCount"><?php echo count($seed['nodes'] ?? []); ?></span> • Edges: <span id="accEdgeCount"><?php echo count($seed['edges'] ?? []); ?></span></div>
-                    <div class="text-muted small" id="accPerfStatus"></div>
-                    <div class="d-flex gap-2 align-items-center">
-                        <div class="btn-group btn-group-sm" role="group" aria-label="Zoom controls">
-                            <button class="btn btn-outline-secondary" id="accZoomIn" aria-label="Zoom in"><i class="bi bi-zoom-in"></i></button>
-                            <button class="btn btn-outline-secondary" id="accZoomOut" aria-label="Zoom out"><i class="bi bi-zoom-out"></i></button>
-                            <button class="btn btn-outline-secondary" id="accZoomReset" aria-label="Reset view"><i class="bi bi-aspect-ratio"></i></button>
+                <div class="uif-flex uif-justify-between uif-items-center uif-mb-2 uif-gap-3 uif-flex-wrap">
+                    <div class="uif-text-muted uif-text-sm">Nodes: <span id="accNodeCount"><?php echo count($seed['nodes'] ?? []); ?></span> • Edges: <span id="accEdgeCount"><?php echo count($seed['edges'] ?? []); ?></span></div>
+                    <div class="uif-text-muted uif-text-sm" id="accPerfStatus"></div>
+                    <div class="uif-flex uif-gap-2 uif-items-center">
+                        <div class="rad-btn-group rad-btn-group-sm" role="group" aria-label="Zoom controls">
+                            <button class="uif-btn uif-btn-outline-neutral" id="accZoomIn" aria-label="Zoom in"><span data-uif-icon="zoom-in" aria-hidden="true"></span></button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="accZoomOut" aria-label="Zoom out"><span data-uif-icon="zoom-out" aria-hidden="true"></span></button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="accZoomReset" aria-label="Reset view"><span data-uif-icon="columns" aria-hidden="true"></span></button>
                         </div>
-                        <div class="btn-group btn-group-sm" role="group" aria-label="Export controls">
-                            <button class="btn btn-outline-secondary" id="accExportPng" aria-label="Export PNG"><i class="bi bi-download"></i> PNG</button>
-                            <button class="btn btn-outline-secondary" id="accExportSvg" aria-label="Export SVG">SVG</button>
-                            <button class="btn btn-outline-secondary" id="accExportJson" aria-label="Export JSON">JSON</button>
-                            <button class="btn btn-outline-secondary" id="accExportCsv" aria-label="Export CSV">CSV</button>
+                        <div class="rad-btn-group rad-btn-group-sm" role="group" aria-label="Export controls">
+                            <button class="uif-btn uif-btn-outline-neutral" id="accExportPng" aria-label="Export PNG"><span data-uif-icon="download" aria-hidden="true"></span> PNG</button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="accExportSvg" aria-label="Export SVG">SVG</button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="accExportJson" aria-label="Export JSON">JSON</button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="accExportCsv" aria-label="Export CSV">CSV</button>
                         </div>
                     </div>
                 </div>
 
-                <canvas id="accCanvas" class="border rounded w-100 mb-3" style="min-height:520px;"></canvas>
+                <canvas id="accCanvas" class="uif-border uif-rounded uif-w-full uif-mb-3" style="min-height:520px;"></canvas>
                 <details>
-                    <summary class="small text-muted">Raw data</summary>
-                    <pre class="small mb-0" style="max-height:220px; overflow:auto;"><?php echo htmlspecialchars(json_encode($seed, JSON_PRETTY_PRINT)); ?></pre>
+                    <summary class="uif-text-sm uif-text-muted">Raw data</summary>
+                    <pre class="uif-text-sm rad-mb-0" style="max-height:220px; overflow:auto;"><?php echo htmlspecialchars(json_encode($seed, JSON_PRETTY_PRINT)); ?></pre>
                 </details>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 mb-3">Details</h2>
-                <div id="accMetaDefault" class="text-muted small">
+    <div class="rad-col-lg-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <h2 class="rad-h6 uif-mb-3">Details</h2>
+                <div id="accMetaDefault" class="uif-text-muted uif-text-sm">
                     Select a node to inspect metadata and edge degree.
-                    <div class="mt-2">
-                        <span class="acc-dot acc-entity"></span><span class="text-muted">Entity/API</span><br>
-                        <span class="acc-dot acc-membership"></span><span class="text-muted">Membership</span><br>
-                        <span class="acc-dot acc-role"></span><span class="text-muted">Role</span><br>
-                        <span class="acc-dot acc-object"></span><span class="text-muted">Object (MS/Route)</span>
+                    <div class="uif-mt-2">
+                        <span class="acc-dot acc-entity"></span><span class="uif-text-muted">Entity/API</span><br>
+                        <span class="acc-dot acc-membership"></span><span class="uif-text-muted">Membership</span><br>
+                        <span class="acc-dot acc-role"></span><span class="uif-text-muted">Role</span><br>
+                        <span class="acc-dot acc-object"></span><span class="uif-text-muted">Object (MS/Route)</span>
                     </div>
                 </div>
-                <div id="accMetaDetails" class="d-none">
-                    <div class="fw-semibold" id="accMetaTitle"></div>
-                    <div class="text-muted small mb-2" id="accMetaType"></div>
-                    <div class="mb-2"><span class="badge text-bg-light border" id="accMetaTypeBadge">Type</span></div>
-                    <div class="small mb-1"><span class="text-muted">ID:</span> <code id="accMetaId"></code></div>
-                    <div class="small mb-1"><span class="text-muted">Degree:</span> <span id="accMetaDegree"></span></div>
-                    <div class="small mb-1 d-none" id="accMetaUidRow"><span class="text-muted">UID:</span> <span id="accMetaUid"></span></div>
-                    <div class="small mb-1 d-none" id="accMetaScopeRow"><span class="text-muted">Scope:</span> <span id="accMetaScope"></span></div>
-                    <div class="small mb-1 d-none" id="accMetaObjTypeRow"><span class="text-muted">Object Type:</span> <span id="accMetaObjType"></span></div>
-                    <div class="small mb-1 d-none" id="accMetaSpaceRow"><span class="text-muted">Space ID:</span> <span id="accMetaSpace"></span></div>
-                    <div class="small text-muted mt-2 mb-1">Relations</div>
-                    <div class="small mb-1" id="accMetaRelations"><span class="text-muted">No related edges.</span></div>
-                    <div class="mt-3 d-none d-flex gap-2 flex-wrap" id="accMetaActionRow">
-                        <a href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary d-none" id="accMetaOpenDetail">Open details</a>
-                        <a href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary d-none" id="accMetaOpenList">Open list</a>
+                <div id="accMetaDetails" class="uif-hidden">
+                    <div class="rad-fw-semibold" id="accMetaTitle"></div>
+                    <div class="uif-text-muted uif-text-sm uif-mb-2" id="accMetaType"></div>
+                    <div class="uif-mb-2"><span class="uif-badge rad-text-bg-light uif-border" id="accMetaTypeBadge">Type</span></div>
+                    <div class="uif-text-sm uif-mb-1"><span class="uif-text-muted">ID:</span> <code id="accMetaId"></code></div>
+                    <div class="uif-text-sm uif-mb-1"><span class="uif-text-muted">Degree:</span> <span id="accMetaDegree"></span></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="accMetaUidRow"><span class="uif-text-muted">UID:</span> <span id="accMetaUid"></span></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="accMetaScopeRow"><span class="uif-text-muted">Scope:</span> <span id="accMetaScope"></span></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="accMetaObjTypeRow"><span class="uif-text-muted">Object Type:</span> <span id="accMetaObjType"></span></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="accMetaSpaceRow"><span class="uif-text-muted">Space ID:</span> <span id="accMetaSpace"></span></div>
+                    <div class="uif-text-sm uif-text-muted uif-mt-2 uif-mb-1">Relations</div>
+                    <div class="uif-text-sm uif-mb-1" id="accMetaRelations"><span class="uif-text-muted">No related edges.</span></div>
+                    <div class="uif-mt-3 uif-hidden uif-flex uif-gap-2 uif-flex-wrap" id="accMetaActionRow">
+                        <a href="#" target="_blank" rel="noopener" class="uif-btn uif-btn-sm uif-btn-outline-primary uif-hidden" id="accMetaOpenDetail">Open details</a>
+                        <a href="#" target="_blank" rel="noopener" class="uif-btn uif-btn-sm uif-btn-outline-neutral uif-hidden" id="accMetaOpenList">Open list</a>
                     </div>
                 </div>
             </div>
@@ -427,8 +428,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const relButtons = Array.from(metaRelations.querySelectorAll('[data-rel-node]'));
         relButtons.forEach((btn, idx) => {
             const active = idx === state.relationIndex;
-            btn.classList.toggle('fw-semibold', active);
-            btn.classList.toggle('text-primary', active);
+            btn.classList.toggle('rad-fw-semibold', active);
+            btn.classList.toggle('uif-text-primary', active);
             if (active && focusBtn) {
                 btn.focus();
             }
@@ -538,8 +539,8 @@ document.addEventListener('DOMContentLoaded', function() {
         graph = buildGraph();
         if (state.selectedId && !graph.nodeById[state.selectedId]) {
             state.selectedId = '';
-            metaDetails.classList.add('d-none');
-            metaDefault.classList.remove('d-none');
+            metaDetails.classList.add('uif-hidden');
+            metaDefault.classList.remove('uif-hidden');
         }
 
         nodeCount.textContent = graph.nodes.length;
@@ -896,26 +897,26 @@ document.addEventListener('DOMContentLoaded', function() {
         metaDegree.textContent = String(graph.degree[node.id] || 0);
 
         const rows = ['accMetaUidRow','accMetaScopeRow','accMetaObjTypeRow','accMetaSpaceRow'];
-        rows.forEach(id => document.getElementById(id).classList.add('d-none'));
-        metaActionRow.classList.add('d-none');
-        metaOpenDetail.classList.add('d-none');
-        metaOpenList.classList.add('d-none');
+        rows.forEach(id => document.getElementById(id).classList.add('uif-hidden'));
+        metaActionRow.classList.add('uif-hidden');
+        metaOpenDetail.classList.add('uif-hidden');
+        metaOpenList.classList.add('uif-hidden');
 
         if (meta.uid) {
             document.getElementById('accMetaUid').textContent = meta.uid;
-            document.getElementById('accMetaUidRow').classList.remove('d-none');
+            document.getElementById('accMetaUidRow').classList.remove('uif-hidden');
         }
         if (meta.scope || meta.scope_level) {
             document.getElementById('accMetaScope').textContent = meta.scope || meta.scope_level;
-            document.getElementById('accMetaScopeRow').classList.remove('d-none');
+            document.getElementById('accMetaScopeRow').classList.remove('uif-hidden');
         }
         if (meta.object_type) {
             document.getElementById('accMetaObjType').textContent = meta.object_type;
-            document.getElementById('accMetaObjTypeRow').classList.remove('d-none');
+            document.getElementById('accMetaObjTypeRow').classList.remove('uif-hidden');
         }
         if (meta.space_id) {
             document.getElementById('accMetaSpace').textContent = meta.space_id;
-            document.getElementById('accMetaSpaceRow').classList.remove('d-none');
+            document.getElementById('accMetaSpaceRow').classList.remove('uif-hidden');
         }
 
         const relationLines = [];
@@ -939,54 +940,54 @@ document.addEventListener('DOMContentLoaded', function() {
         if (relationLines.length === 0) {
             state.relationNodeIds = [];
             state.relationIndex = -1;
-            metaRelations.innerHTML = '<span class="text-muted">No related edges.</span>';
+            metaRelations.innerHTML = '<span class="uif-text-muted">No related edges.</span>';
         } else {
             state.relationNodeIds = relationLines.map(item => item.nodeId);
             state.relationIndex = 0;
             metaRelations.innerHTML = relationLines.map(item =>
-                `<button type="button" class="btn btn-link btn-sm p-0 text-start" data-rel-node="${item.nodeId}">${item.text}</button>`
+                `<button type="button" class="uif-btn rad-btn-link uif-btn-sm uif-p-0 uif-text-left" data-rel-node="${item.nodeId}">${item.text}</button>`
             ).join('<br>');
             updateRelationFocusVisuals(false);
         }
 
         if (meta.detail_path) {
             metaOpenDetail.href = `${radAdminUrl}${meta.detail_path}`;
-            metaOpenDetail.classList.remove('d-none');
-            metaActionRow.classList.remove('d-none');
+            metaOpenDetail.classList.remove('uif-hidden');
+            metaActionRow.classList.remove('uif-hidden');
         }
 
         if (node.type === 'entity') {
             metaOpenList.href = `${radAdminUrl}/user/view`;
             metaOpenList.textContent = 'Open users';
-            metaOpenList.classList.remove('d-none');
-            metaActionRow.classList.remove('d-none');
+            metaOpenList.classList.remove('uif-hidden');
+            metaActionRow.classList.remove('uif-hidden');
         } else if (node.type === 'role') {
             metaOpenList.href = `${radAdminUrl}/role/view`;
             metaOpenList.textContent = 'Open roles';
-            metaOpenList.classList.remove('d-none');
-            metaActionRow.classList.remove('d-none');
+            metaOpenList.classList.remove('uif-hidden');
+            metaActionRow.classList.remove('uif-hidden');
         } else if (node.type === 'membership') {
             metaOpenList.href = `${radAdminUrl}/membership/view`;
             metaOpenList.textContent = 'Open memberships';
-            metaOpenList.classList.remove('d-none');
-            metaActionRow.classList.remove('d-none');
+            metaOpenList.classList.remove('uif-hidden');
+            metaActionRow.classList.remove('uif-hidden');
         } else if (node.type === 'object') {
             const objectType = String(meta.object_type || '');
             if (objectType === 'ms') {
                 metaOpenList.href = `${radAdminUrl}/microservice/view`;
                 metaOpenList.textContent = 'Open microservices';
-                metaOpenList.classList.remove('d-none');
-                metaActionRow.classList.remove('d-none');
+                metaOpenList.classList.remove('uif-hidden');
+                metaActionRow.classList.remove('uif-hidden');
             } else if (objectType === 'route') {
                 metaOpenList.href = `${radAdminUrl}/route/viewall`;
                 metaOpenList.textContent = 'Open routes';
-                metaOpenList.classList.remove('d-none');
-                metaActionRow.classList.remove('d-none');
+                metaOpenList.classList.remove('uif-hidden');
+                metaActionRow.classList.remove('uif-hidden');
             }
         }
 
-        metaDefault.classList.add('d-none');
-        metaDetails.classList.remove('d-none');
+        metaDefault.classList.add('uif-hidden');
+        metaDetails.classList.remove('uif-hidden');
     }
 
     function selectNodeById(nodeId, centerNode) {
@@ -1009,7 +1010,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const q = String(searchInput.value || '').trim().toLowerCase();
         if (!q) {
             searchFeedback.textContent = 'Enter a node label, ID, or UID.';
-            searchFeedback.className = 'small text-muted mt-1';
+            searchFeedback.className = 'uif-text-sm uif-text-muted uif-mt-1';
             return;
         }
 
@@ -1030,14 +1031,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (!matches.length) {
             searchFeedback.textContent = 'No match in current graph.';
-            searchFeedback.className = 'small text-danger mt-1';
+            searchFeedback.className = 'uif-text-sm uif-text-danger uif-mt-1';
             return;
         }
 
         const node = matches[0].n;
         selectNodeById(node.id, true);
         searchFeedback.textContent = `Focused: ${node.label || node.id}`;
-        searchFeedback.className = 'small text-success mt-1';
+        searchFeedback.className = 'uif-text-sm uif-text-success uif-mt-1';
     }
 
     resizeCanvas();
@@ -1091,8 +1092,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const node = hitNode(pt);
         if (!node) {
             state.selectedId = '';
-            metaDetails.classList.add('d-none');
-            metaDefault.classList.remove('d-none');
+            metaDetails.classList.add('uif-hidden');
+            metaDefault.classList.remove('uif-hidden');
             draw();
             return;
         }

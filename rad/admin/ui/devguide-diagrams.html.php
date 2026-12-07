@@ -54,107 +54,109 @@ $seed = $this->runData['data']['diagram_seed'] ?? [
 }
 </style>
 
-<div class="alert alert-info d-flex align-items-start">
-    <div class="me-2"><i class="bi bi-diagram-3" aria-hidden="true"></i></div>
-    <div class="small">
+<div class="uif-alert uif-alert-info uif-flex uif-items-start">
+    <div class="rad-me-2"><span data-uif-icon="org-chart" aria-hidden="true"></span></div>
+    <div class="uif-text-sm">
         Visualizes services, routes, and controllers detected from the database. Use filters, search, and highlighting to inspect architecture hotspots.
     </div>
 </div>
 
-<div class="row g-3">
-    <div class="col-lg-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 mb-3">Filters</h2>
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="nodeSearch">Find node</label>
-                    <div class="input-group input-group-sm">
-                        <input id="nodeSearch" type="search" class="form-control" placeholder="Search label, ID, or UID" aria-label="Search node by label ID or UID">
-                        <button class="btn btn-outline-secondary" id="focusNodeBtn" type="button" title="Focus first matching node" aria-label="Focus matching node"><i class="bi bi-search"></i></button>
+<div class="uif-form-grid-12 rad-grid rad-g-3">
+    <div class="rad-col-lg-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <h2 class="rad-h6 uif-mb-3">Filters</h2>
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="nodeSearch">Find node</label>
+                    <div class="uif-input-group rad-input-group-sm">
+                        <input id="nodeSearch" type="search" class="uif-input" placeholder="Search label, ID, or UID" aria-label="Search node by label ID or UID">
+                        <button class="uif-btn uif-btn-outline-neutral" id="focusNodeBtn" type="button" title="Focus first matching node" aria-label="Focus matching node"><span data-uif-icon="search" aria-hidden="true"></span></button>
                     </div>
-                    <div id="searchFeedback" class="small text-muted mt-1">Press Enter to focus.</div>
+                    <div id="searchFeedback" class="uif-text-sm uif-text-muted uif-mt-1">Press Enter to focus.</div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label form-label-sm">Node types</label>
-                    <div class="d-flex gap-2 flex-wrap">
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input filter-type" type="checkbox" value="ms" id="filterMs" checked>
-                            <label class="form-check-label" for="filterMs">Microservices</label>
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm">Node types</label>
+                    <div class="uif-flex uif-gap-2 uif-flex-wrap">
+                        <div class="rad-form-check rad-form-check-inline">
+                            <input class="rad-form-check-input filter-type" type="checkbox" value="ms" id="filterMs" checked>
+                            <label class="rad-form-check-label" for="filterMs">Microservices</label>
                         </div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input filter-type" type="checkbox" value="route" id="filterRoute" checked>
-                            <label class="form-check-label" for="filterRoute">Routes</label>
+                        <div class="rad-form-check rad-form-check-inline">
+                            <input class="rad-form-check-input filter-type" type="checkbox" value="route" id="filterRoute" checked>
+                            <label class="rad-form-check-label" for="filterRoute">Routes</label>
                         </div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input filter-type" type="checkbox" value="controller" id="filterController" checked>
-                            <label class="form-check-label" for="filterController">Controllers</label>
+                        <div class="rad-form-check rad-form-check-inline">
+                            <input class="rad-form-check-input filter-type" type="checkbox" value="controller" id="filterController" checked>
+                            <label class="rad-form-check-label" for="filterController">Controllers</label>
                         </div>
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="filterMsSelect">Microservice focus</label>
-                    <select class="form-select form-select-sm" id="filterMsSelect" aria-label="Filter by microservice">
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="filterMsSelect">Microservice focus</label>
+                    <select class="uif-input rad-form-select-sm" id="filterMsSelect" aria-label="Filter by microservice">
                         <option value="">Choose microservice</option>
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="depthRange">Depth (hops)</label>
-                    <input type="range" min="1" max="3" step="1" class="form-range" id="depthRange" value="2" aria-label="Traversal depth in hops">
-                    <div class="small text-muted">Depth: <span id="depthLabel">2</span></div>
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="depthRange">Depth (hops)</label>
+                    <input type="range" min="1" max="3" step="1" class="rad-form-range" id="depthRange" value="2" aria-label="Traversal depth in hops">
+                    <div class="uif-text-sm uif-text-muted">Depth: <span id="depthLabel">2</span></div>
                 </div>
 
-                <div class="mb-3">
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="orphansOnly" aria-label="Show orphan nodes only">
-                        <label class="form-check-label" for="orphansOnly">Show orphans only</label>
-                    </div>
-                    <div class="small text-muted">Orphans are nodes with no visible connections.</div>
+                <div class="uif-mb-3">
+                    <label class="uif-switch">
+                        <input role="switch" type="checkbox" id="orphansOnly" aria-label="Show orphan nodes only">
+                        <span class="uif-switch-track" aria-hidden="true"></span>
+                        <span class="uif-switch-label">Show orphans only</span>
+                    </label>
+                    <div class="uif-text-sm uif-text-muted">Orphans are nodes with no visible connections.</div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="neighborMode">Neighbor highlight</label>
-                    <select class="form-select form-select-sm" id="neighborMode" aria-label="Highlight neighbor mode">
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="neighborMode">Neighbor highlight</label>
+                    <select class="uif-input rad-form-select-sm" id="neighborMode" aria-label="Highlight neighbor mode">
                         <option value="none">Off</option>
                         <option value="1hop">Selected + 1 hop</option>
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="showInferred" aria-label="Show inferred route controller links">
-                        <label class="form-check-label" for="showInferred">Show inferred links</label>
-                    </div>
-                    <div class="small text-muted">Includes heuristics (name-matched route and controller pairs).</div>
+                <div class="uif-mb-3">
+                    <label class="uif-switch">
+                        <input role="switch" type="checkbox" id="showInferred" aria-label="Show inferred route controller links">
+                        <span class="uif-switch-track" aria-hidden="true"></span>
+                        <span class="uif-switch-label">Show inferred links</span>
+                    </label>
+                    <div class="uif-text-sm uif-text-muted">Includes heuristics (name-matched route and controller pairs).</div>
                 </div>
 
-                <div class="d-flex gap-2">
-                    <button class="btn btn-outline-secondary btn-sm w-100" id="redrawDiagram" aria-label="Redraw diagram"><i class="bi bi-arrow-clockwise"></i> Redraw</button>
+                <div class="uif-flex uif-gap-2">
+                    <button class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" id="redrawDiagram" aria-label="Redraw diagram"><span data-uif-icon="refresh" aria-hidden="true"></span> Redraw</button>
                 </div>
 
                 <hr>
-                <h2 class="h6 mb-2">Saved Views</h2>
-                <div class="mb-2">
-                    <select class="form-select form-select-sm" id="diagPresetSelect" aria-label="Saved views"></select>
+                <h2 class="rad-h6 uif-mb-2">Saved Views</h2>
+                <div class="uif-mb-2">
+                    <select class="uif-input rad-form-select-sm" id="diagPresetSelect" aria-label="Saved views"></select>
                 </div>
-                <div class="input-group input-group-sm">
-                    <input type="text" class="form-control" id="diagPresetName" placeholder="Preset name" aria-label="Preset name">
-                    <button class="btn btn-outline-primary" id="diagPresetSave" type="button">Save</button>
+                <div class="uif-input-group rad-input-group-sm">
+                    <input type="text" class="uif-input" id="diagPresetName" placeholder="Preset name" aria-label="Preset name">
+                    <button class="uif-btn uif-btn-outline-primary" id="diagPresetSave" type="button">Save</button>
                 </div>
-                <div class="d-flex gap-2 mt-2">
-                    <button class="btn btn-outline-secondary btn-sm w-100" id="diagPresetLoad" type="button">Load</button>
-                    <button class="btn btn-outline-danger btn-sm w-100" id="diagPresetDelete" type="button">Delete</button>
+                <div class="uif-flex uif-gap-2 uif-mt-2">
+                    <button class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" id="diagPresetLoad" type="button">Load</button>
+                    <button class="uif-btn uif-btn-outline-danger uif-btn-sm uif-w-full" id="diagPresetDelete" type="button">Delete</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-6">
-        <div class="card h-100">
-            <div class="card-body">
-                <div class="d-flex gap-2 flex-wrap mb-2" id="summaryStrip">
+    <div class="rad-col-lg-6">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-flex uif-gap-2 uif-flex-wrap uif-mb-2" id="summaryStrip">
                     <span class="diag-summary-chip">MS: <span id="sumMs"><?php echo (int)($seed['summary']['node_counts_by_type']['ms'] ?? 0); ?></span></span>
                     <span class="diag-summary-chip">Routes: <span id="sumRoute"><?php echo (int)($seed['summary']['node_counts_by_type']['route'] ?? 0); ?></span></span>
                     <span class="diag-summary-chip">Controllers: <span id="sumController"><?php echo (int)($seed['summary']['node_counts_by_type']['controller'] ?? 0); ?></span></span>
@@ -162,14 +164,14 @@ $seed = $this->runData['data']['diagram_seed'] ?? [
                     <span class="diag-summary-chip">Components: <span id="sumComponents"><?php echo (int)($seed['summary']['component_count'] ?? 0); ?></span></span>
                     <span class="diag-summary-chip">Inferred edges: <span id="sumInferred"><?php echo (int)($seed['summary']['inferred_edge_count'] ?? 0); ?></span></span>
                 </div>
-                <div class="small text-muted mb-2" id="seedMeta">
+                <div class="uif-text-sm uif-text-muted uif-mb-2" id="seedMeta">
                     Seed: <span id="seedVersion"><?php echo htmlspecialchars((string)($seed['seed_version'] ?? 'v2')); ?></span>
                     <?php if (!empty($seed['generated_at'])): ?>
                         • Generated: <span id="seedGeneratedAt"><?php echo htmlspecialchars((string)$seed['generated_at']); ?></span>
                     <?php endif; ?>
                 </div>
                 <?php if (!empty($seed['top_degree']) && is_array($seed['top_degree'])): ?>
-                    <div class="small text-muted mb-2">
+                    <div class="uif-text-sm uif-text-muted uif-mb-2">
                         Top connected:
                         <?php
                         $topItems = [];
@@ -186,7 +188,7 @@ $seed = $this->runData['data']['diagram_seed'] ?? [
                 <?php endif; ?>
 
                 <?php if (!empty($seed['truncation']['is_truncated'])): ?>
-                    <div class="alert alert-warning py-2 small mb-3">
+                    <div class="uif-alert uif-alert-warning uif-py-2 uif-text-sm uif-mb-3">
                         Diagram data may be truncated due to limits
                         (MS: <?php echo (int)($seed['limits']['microservices'] ?? 200); ?>,
                         Routes: <?php echo (int)($seed['limits']['routes'] ?? 400); ?>,
@@ -194,59 +196,59 @@ $seed = $this->runData['data']['diagram_seed'] ?? [
                     </div>
                 <?php endif; ?>
 
-                <div class="d-flex justify-content-between align-items-center mb-2 gap-3 flex-wrap">
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <div class="text-muted small">Nodes: <span id="nodeCount"><?php echo count($seed['nodes'] ?? []); ?></span> • Edges: <span id="edgeCount"><?php echo count($seed['edges'] ?? []); ?></span></div>
-                        <div class="text-muted small" id="selectionStatus" style="min-width: 150px;">No node selected</div>
-                        <div class="text-muted small" id="perfStatus"></div>
+                <div class="uif-flex uif-justify-between uif-items-center uif-mb-2 uif-gap-3 uif-flex-wrap">
+                    <div class="uif-flex uif-items-center uif-gap-2 uif-flex-wrap">
+                        <div class="uif-text-muted uif-text-sm">Nodes: <span id="nodeCount"><?php echo count($seed['nodes'] ?? []); ?></span> • Edges: <span id="edgeCount"><?php echo count($seed['edges'] ?? []); ?></span></div>
+                        <div class="uif-text-muted uif-text-sm" id="selectionStatus" style="min-width: 150px;">No node selected</div>
+                        <div class="uif-text-muted uif-text-sm" id="perfStatus"></div>
                     </div>
-                    <div class="d-flex gap-2 align-items-center flex-wrap">
-                        <div class="btn-group btn-group-sm" role="group" aria-label="Zoom controls">
-                            <button class="btn btn-outline-secondary" id="zoomIn" title="Zoom in" aria-label="Zoom in"><i class="bi bi-zoom-in"></i></button>
-                            <button class="btn btn-outline-secondary" id="zoomOut" title="Zoom out" aria-label="Zoom out"><i class="bi bi-zoom-out"></i></button>
-                            <button class="btn btn-outline-secondary" id="zoomReset" title="Reset view" aria-label="Reset view"><i class="bi bi-aspect-ratio"></i></button>
+                    <div class="uif-flex uif-gap-2 uif-items-center uif-flex-wrap">
+                        <div class="rad-btn-group rad-btn-group-sm" role="group" aria-label="Zoom controls">
+                            <button class="uif-btn uif-btn-outline-neutral" id="zoomIn" title="Zoom in" aria-label="Zoom in"><span data-uif-icon="zoom-in" aria-hidden="true"></span></button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="zoomOut" title="Zoom out" aria-label="Zoom out"><span data-uif-icon="zoom-out" aria-hidden="true"></span></button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="zoomReset" title="Reset view" aria-label="Reset view"><span data-uif-icon="columns" aria-hidden="true"></span></button>
                         </div>
-                        <div class="btn-group btn-group-sm" role="group" aria-label="Export controls">
-                            <button class="btn btn-outline-secondary" id="exportPng" aria-label="Export PNG"><i class="bi bi-download"></i> PNG</button>
-                            <button class="btn btn-outline-secondary" id="exportSvg" aria-label="Export SVG">SVG</button>
-                            <button class="btn btn-outline-secondary" id="exportJson" aria-label="Export JSON">JSON</button>
-                            <button class="btn btn-outline-secondary" id="exportCsv" aria-label="Export CSV">CSV</button>
+                        <div class="rad-btn-group rad-btn-group-sm" role="group" aria-label="Export controls">
+                            <button class="uif-btn uif-btn-outline-neutral" id="exportPng" aria-label="Export PNG"><span data-uif-icon="download" aria-hidden="true"></span> PNG</button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="exportSvg" aria-label="Export SVG">SVG</button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="exportJson" aria-label="Export JSON">JSON</button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="exportCsv" aria-label="Export CSV">CSV</button>
                         </div>
                     </div>
                 </div>
-                <canvas id="diagramCanvas" class="border rounded w-100 mb-3" style="min-height:480px;"></canvas>
+                <canvas id="diagramCanvas" class="uif-border uif-rounded uif-w-full uif-mb-3" style="min-height:480px;"></canvas>
                 <details>
-                    <summary class="small text-muted">Raw data</summary>
-                    <pre class="small mb-0" id="diagramSeed" style="max-height: 200px; overflow:auto;"><?php echo htmlspecialchars(json_encode($seed, JSON_PRETTY_PRINT)); ?></pre>
+                    <summary class="uif-text-sm uif-text-muted">Raw data</summary>
+                    <pre class="uif-text-sm rad-mb-0" id="diagramSeed" style="max-height: 200px; overflow:auto;"><?php echo htmlspecialchars(json_encode($seed, JSON_PRETTY_PRINT)); ?></pre>
                 </details>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 mb-3">Details</h2>
-                <div id="metaDefault" class="text-muted small">
+    <div class="rad-col-lg-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <h2 class="rad-h6 uif-mb-3">Details</h2>
+                <div id="metaDefault" class="uif-text-muted uif-text-sm">
                     Select a node to see its details and connections.
-                    <div class="mt-2">
-                        <span class="diag-legend-dot diag-legend-ms" aria-hidden="true"></span><span class="text-muted">Microservice</span><br>
-                        <span class="diag-legend-dot diag-legend-route" aria-hidden="true"></span><span class="text-muted">Route</span><br>
-                        <span class="diag-legend-dot diag-legend-controller" aria-hidden="true"></span><span class="text-muted">Controller</span><br>
-                        <span class="text-muted">Dashed edge = inferred link</span>
+                    <div class="uif-mt-2">
+                        <span class="diag-legend-dot diag-legend-ms" aria-hidden="true"></span><span class="uif-text-muted">Microservice</span><br>
+                        <span class="diag-legend-dot diag-legend-route" aria-hidden="true"></span><span class="uif-text-muted">Route</span><br>
+                        <span class="diag-legend-dot diag-legend-controller" aria-hidden="true"></span><span class="uif-text-muted">Controller</span><br>
+                        <span class="uif-text-muted">Dashed edge = inferred link</span>
                     </div>
                 </div>
-                <div id="metaDetails" class="d-none">
-                    <div class="fw-semibold" id="metaTitle"></div>
-                    <div class="text-muted small mb-2" id="metaType"></div>
-                    <div class="small mb-1"><span class="text-muted">Connected nodes:</span> <span id="metaDegree"></span></div>
-                    <div class="small mb-1"><span class="text-muted">ID:</span> <code id="metaId"></code></div>
-                    <div class="small mb-1 d-none" id="metaUidRow"><span class="text-muted">UID:</span> <a href="#" id="metaUidLink" target="_blank"></a></div>
-                    <div class="small mb-1 d-none" id="metaScopeRow"><span class="text-muted">Scope:</span> <span id="metaScope"></span></div>
-                    <div class="small mb-1 d-none" id="metaAccessRow"><span class="text-muted">Access:</span> <span id="metaAccess"></span></div>
-                    <div class="small mb-1 d-none" id="metaEntityScopeRow"><span class="text-muted">Entity Scope:</span> <span id="metaEntityScope"></span></div>
-                    <div class="small mb-1 d-none" id="metaDegreeRow"><span class="text-muted">Degree:</span> <span id="metaDegreeVal"></span></div>
-                    <div class="small mb-1 d-none" id="metaCtrlTypeRow"><span class="text-muted">Controller Type:</span> <span id="metaCtrlType"></span></div>
+                <div id="metaDetails" class="uif-hidden">
+                    <div class="rad-fw-semibold" id="metaTitle"></div>
+                    <div class="uif-text-muted uif-text-sm uif-mb-2" id="metaType"></div>
+                    <div class="uif-text-sm uif-mb-1"><span class="uif-text-muted">Connected nodes:</span> <span id="metaDegree"></span></div>
+                    <div class="uif-text-sm uif-mb-1"><span class="uif-text-muted">ID:</span> <code id="metaId"></code></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="metaUidRow"><span class="uif-text-muted">UID:</span> <a href="#" id="metaUidLink" target="_blank"></a></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="metaScopeRow"><span class="uif-text-muted">Scope:</span> <span id="metaScope"></span></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="metaAccessRow"><span class="uif-text-muted">Access:</span> <span id="metaAccess"></span></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="metaEntityScopeRow"><span class="uif-text-muted">Entity Scope:</span> <span id="metaEntityScope"></span></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="metaDegreeRow"><span class="uif-text-muted">Degree:</span> <span id="metaDegreeVal"></span></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="metaCtrlTypeRow"><span class="uif-text-muted">Controller Type:</span> <span id="metaCtrlType"></span></div>
                 </div>
             </div>
         </div>
@@ -654,8 +656,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (state.selectedId && !currentGraph.nodeById[state.selectedId]) {
             state.selectedId = '';
             selectionStatus.textContent = 'No node selected';
-            metaDetails.classList.add('d-none');
-            metaDefault.classList.remove('d-none');
+            metaDetails.classList.add('uif-hidden');
+            metaDefault.classList.remove('uif-hidden');
         }
 
         nodeCount.textContent = currentGraph.nodes.length;
@@ -938,7 +940,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         ['metaUidRow','metaScopeRow','metaAccessRow','metaEntityScopeRow','metaDegreeRow','metaCtrlTypeRow'].forEach(id => {
             const el = document.getElementById(id);
-            if (el) el.classList.add('d-none');
+            if (el) el.classList.add('uif-hidden');
         });
 
         const meta = node.meta || {};
@@ -946,31 +948,31 @@ document.addEventListener('DOMContentLoaded', function() {
             const link = document.getElementById('metaUidLink');
             link.textContent = meta.uid;
             link.href = detailUrlFor(node.type, meta.uid);
-            document.getElementById('metaUidRow').classList.remove('d-none');
+            document.getElementById('metaUidRow').classList.remove('uif-hidden');
         }
         if (meta.scope) {
             document.getElementById('metaScope').textContent = meta.scope;
-            document.getElementById('metaScopeRow').classList.remove('d-none');
+            document.getElementById('metaScopeRow').classList.remove('uif-hidden');
         }
         if (meta.access) {
             document.getElementById('metaAccess').textContent = meta.access;
-            document.getElementById('metaAccessRow').classList.remove('d-none');
+            document.getElementById('metaAccessRow').classList.remove('uif-hidden');
         }
         if (meta.entity_scope) {
             document.getElementById('metaEntityScope').textContent = meta.entity_scope;
-            document.getElementById('metaEntityScopeRow').classList.remove('d-none');
+            document.getElementById('metaEntityScopeRow').classList.remove('uif-hidden');
         }
         if (meta.degree) {
             document.getElementById('metaDegreeVal').textContent = meta.degree;
-            document.getElementById('metaDegreeRow').classList.remove('d-none');
+            document.getElementById('metaDegreeRow').classList.remove('uif-hidden');
         }
         if (meta.controller_type) {
             document.getElementById('metaCtrlType').textContent = meta.controller_type;
-            document.getElementById('metaCtrlTypeRow').classList.remove('d-none');
+            document.getElementById('metaCtrlTypeRow').classList.remove('uif-hidden');
         }
 
-        metaDefault.classList.add('d-none');
-        metaDetails.classList.remove('d-none');
+        metaDefault.classList.add('uif-hidden');
+        metaDetails.classList.remove('uif-hidden');
     }
 
     function selectNodeById(nodeId, centerNode) {
@@ -992,7 +994,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const q = String(searchInput.value || '').trim().toLowerCase();
         if (!q) {
             searchFeedback.textContent = 'Enter a node label, ID, or UID.';
-            searchFeedback.className = 'small text-muted mt-1';
+            searchFeedback.className = 'uif-text-sm uif-text-muted uif-mt-1';
             return;
         }
 
@@ -1013,13 +1015,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (!matches.length) {
             searchFeedback.textContent = 'No match in current filtered graph.';
-            searchFeedback.className = 'small text-danger mt-1';
+            searchFeedback.className = 'uif-text-sm uif-text-danger uif-mt-1';
             return;
         }
 
         const focused = matches[0].node;
         searchFeedback.textContent = `Focused: ${focused.label || focused.id}`;
-        searchFeedback.className = 'small text-success mt-1';
+        searchFeedback.className = 'uif-text-sm uif-text-success uif-mt-1';
         selectNodeById(focused.id, true);
     }
 
@@ -1270,8 +1272,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const node = hitNode(pt);
         if (!node) {
             state.selectedId = '';
-            metaDefault.classList.remove('d-none');
-            metaDetails.classList.add('d-none');
+            metaDefault.classList.remove('uif-hidden');
+            metaDetails.classList.add('uif-hidden');
             selectionStatus.textContent = 'No node selected';
             draw();
             return;

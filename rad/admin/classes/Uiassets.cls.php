@@ -232,38 +232,38 @@ class Uiassets{
     }        
 
     /**
-     * Find file bootstrap icons based on extension
+     * Select a UIF file icon based on its extension
      */
     private function getFileIcon($file_type) {
         switch($file_type) {
             case 'folder':
-                return '<i class="bi bi-folder"></i>';
+                return '<span data-uif-icon="folder" aria-hidden="true"></span>';
             case 'png':
             case 'jpg':
             case 'jpeg':
             case 'gif':
             case 'svg':
-                return '<i class="bi bi-image"></i>';
+                return '<span data-uif-icon="image" aria-hidden="true"></span>';
             case 'pdf':
-                return '<i class="bi bi-file-earmark-pdf"></i>';
+                return '<span data-uif-icon="file-pdf" aria-hidden="true"></span>';
             case 'doc':
             case 'docx':
-                return '<i class="bi bi-file-earmark-word"></i>';
+                return '<span data-uif-icon="document" aria-hidden="true"></span>';
             case 'xls':
             case 'xlsx':
-                return '<i class="bi bi-file-earmark-excel"></i>';
+                return '<span data-uif-icon="file-spreadsheet" aria-hidden="true"></span>';
             case 'ppt':
             case 'pptx':
-                return '<i class="bi bi-file-earmark-ppt"></i>';
+                return '<span data-uif-icon="presentation" aria-hidden="true"></span>';
             case 'zip':
             case 'rar':
             case 'tar':
             case 'gz':
-                return '<i class="bi bi-file-earmark-zip"></i>';
+                return '<span data-uif-icon="file-archive" aria-hidden="true"></span>';
             case 'txt':
-                return '<i class="bi bi-file-earmark-text"></i>';
+                return '<span data-uif-icon="file-text" aria-hidden="true"></span>';
             default:
-                return '<i class="bi bi-file-earmark"></i>';
+                return '<span data-uif-icon="file" aria-hidden="true"></span>';
         }
     }
 

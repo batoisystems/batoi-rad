@@ -25,29 +25,29 @@ foreach ($roles as $role) {
 }
 $workspaceCount = count($workspaces);
 ?>
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body d-flex flex-column flex-lg-row align-items-lg-center gap-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body uif-flex uif-flex-col rad-flex-lg-row rad-align-items-lg-center uif-gap-3">
         <div>
-            <p class="text-muted mb-0">Auto-assembled view of your application: microservicelets, routes, controllers, navigation, templates, APIs, roles, workspaces, and vendor dependencies.</p>
+            <p class="uif-text-muted rad-mb-0">Auto-assembled view of your application: microservicelets, routes, controllers, navigation, templates, APIs, roles, workspaces, and vendor dependencies.</p>
         </div>
-        <div class="ms-lg-auto d-flex gap-2 flex-wrap">
-            <a href="<?php echo $radAdminUrl; ?>/techdocs/accesscontrol" class="btn btn-outline-info btn-sm"><i class="bi bi-shield-lock me-1"></i>Access Control</a>
-            <a href="<?php echo $radAdminUrl; ?>/techdocs/dotphrases" class="btn btn-outline-secondary btn-sm"><i class="bi bi-three-dots me-1"></i>Dot Phrases</a>
-            <a href="<?php echo $radAdminUrl; ?>/microservice/view" class="btn btn-outline-primary btn-sm"><i class="bi bi-boxes me-1"></i>Microservicelets</a>
-            <a href="<?php echo $radAdminUrl; ?>/apiendpoint/view" class="btn btn-outline-secondary btn-sm"><i class="bi bi-plug me-1"></i>API Catalog</a>
-            <a href="<?php echo $radAdminUrl; ?>/techdocs/export/html" class="btn btn-outline-success btn-sm"><i class="bi bi-filetype-html me-1"></i>Export HTML</a>
-            <a href="<?php echo $radAdminUrl; ?>/techdocs/export/pdf" class="btn btn-outline-dark btn-sm"><i class="bi bi-file-pdf me-1"></i>Export PDF</a>
+        <div class="rad-ms-lg-auto uif-flex uif-gap-2 uif-flex-wrap">
+            <a href="<?php echo $radAdminUrl; ?>/techdocs/accesscontrol" class="uif-btn uif-btn-outline-info uif-btn-sm"><span class="rad-me-1" data-uif-icon="shield-lock" aria-hidden="true"></span>Access Control</a>
+            <a href="<?php echo $radAdminUrl; ?>/techdocs/dotphrases" class="uif-btn uif-btn-outline-neutral uif-btn-sm"><span class="rad-me-1" data-uif-icon="more-horizontal" aria-hidden="true"></span>Dot Phrases</a>
+            <a href="<?php echo $radAdminUrl; ?>/microservice/view" class="uif-btn uif-btn-outline-primary uif-btn-sm"><span class="rad-me-1" data-uif-icon="box" aria-hidden="true"></span>Microservicelets</a>
+            <a href="<?php echo $radAdminUrl; ?>/apiendpoint/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm"><span class="rad-me-1" data-uif-icon="plug-zap" aria-hidden="true"></span>API Catalog</a>
+            <a href="<?php echo $radAdminUrl; ?>/techdocs/export/html" class="uif-btn uif-btn-outline-success uif-btn-sm"><span class="rad-me-1" data-uif-icon="web-page" aria-hidden="true"></span>Export HTML</a>
+            <a href="<?php echo $radAdminUrl; ?>/techdocs/export/pdf" class="uif-btn uif-btn-outline-neutral uif-btn-sm"><span class="rad-me-1" data-uif-icon="file-pdf" aria-hidden="true"></span>Export PDF</a>
         </div>
     </div>
 </div>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-white">
-        <h3 class="h6 mb-0">Visualizations</h3>
-        <p class="text-muted small mb-0">Microservicelets, vendor libraries, route scopes, and roles/workspaces.</p>
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="rad-card-header uif-bg-elevated">
+        <h3 class="rad-h6 rad-mb-0">Visualizations</h3>
+        <p class="uif-text-muted uif-text-sm rad-mb-0">Microservicelets, vendor libraries, route scopes, and roles/workspaces.</p>
     </div>
-    <div class="card-body">
-        <div class="row g-3">
+    <div class="uif-card-body">
+        <div class="uif-form-grid-12 rad-grid rad-g-3">
             <?php
             $tdCharts = [
                 ['id' => 'ms', 'title' => 'Routes & Controllers per Microservicelet'],
@@ -56,12 +56,12 @@ $workspaceCount = count($workspaces);
                 ['id' => 'roles', 'title' => 'Roles & Workspaces'],
             ];
             foreach ($tdCharts as $chart) { ?>
-            <div class="col-12 col-md-6 col-xl-3">
-                <div class="border rounded p-3 h-100">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="fw-semibold small"><?php echo htmlspecialchars($chart['title']); ?></span>
-                        <button type="button" class="btn btn-outline-secondary btn-sm" data-td-chart-download="<?php echo htmlspecialchars($chart['id']); ?>">
-                            <i class="bi bi-download"></i>
+            <div class="uif-col-12 rad-col-md-6 rad-col-xl-3">
+                <div class="uif-border uif-rounded uif-p-3 rad-h-full">
+                    <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                        <span class="rad-fw-semibold uif-text-sm"><?php echo htmlspecialchars($chart['title']); ?></span>
+                        <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" data-td-chart-download="<?php echo htmlspecialchars($chart['id']); ?>">
+                            <span data-uif-icon="download" aria-hidden="true"></span>
                         </button>
                     </div>
                     <canvas id="td-chart-<?php echo htmlspecialchars($chart['id']); ?>" height="180"></canvas>
@@ -199,26 +199,26 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-<div class="row g-3 mb-4">
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
     <?php
     $statCards = [
-        ['label' => 'Microservicelets', 'value' => $summary['microservices'] ?? 0, 'icon' => 'bi bi-boxes', 'tone' => 'primary'],
-        ['label' => 'Routes', 'value' => $summary['routes'] ?? 0, 'icon' => 'bi bi-signpost-2', 'tone' => 'secondary'],
-        ['label' => 'Controllers', 'value' => $summary['controllers'] ?? 0, 'icon' => 'bi bi-diagram-3', 'tone' => 'info'],
-        ['label' => 'Nav Sets', 'value' => $summary['navsets'] ?? 0, 'icon' => 'bi bi-list-nested', 'tone' => 'dark'],
-        ['label' => 'Templates', 'value' => $summary['templates'] ?? 0, 'icon' => 'bi bi-filetype-php', 'tone' => 'warning'],
-        ['label' => 'APIs', 'value' => $summary['apis'] ?? 0, 'icon' => 'bi bi-plug', 'tone' => 'success'],
-        ['label' => 'Roles', 'value' => $summary['roles'] ?? 0, 'icon' => 'bi bi-person-badge', 'tone' => 'danger'],
-        ['label' => 'Workspaces', 'value' => $summary['workspaces'] ?? 0, 'icon' => 'bi bi-buildings', 'tone' => 'primary'],
+        ['label' => 'Microservicelets', 'value' => $summary['microservices'] ?? 0, 'icon' => 'box', 'tone' => 'primary'],
+        ['label' => 'Routes', 'value' => $summary['routes'] ?? 0, 'icon' => 'route', 'tone' => 'secondary'],
+        ['label' => 'Controllers', 'value' => $summary['controllers'] ?? 0, 'icon' => 'org-chart', 'tone' => 'info'],
+        ['label' => 'Nav Sets', 'value' => $summary['navsets'] ?? 0, 'icon' => 'list', 'tone' => 'dark'],
+        ['label' => 'Templates', 'value' => $summary['templates'] ?? 0, 'icon' => 'file-code', 'tone' => 'warning'],
+        ['label' => 'APIs', 'value' => $summary['apis'] ?? 0, 'icon' => 'plug-zap', 'tone' => 'success'],
+        ['label' => 'Roles', 'value' => $summary['roles'] ?? 0, 'icon' => 'id', 'tone' => 'danger'],
+        ['label' => 'Workspaces', 'value' => $summary['workspaces'] ?? 0, 'icon' => 'building', 'tone' => 'primary'],
     ];
     foreach ($statCards as $card) { ?>
-    <div class="col-6 col-lg-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body d-flex align-items-center gap-3">
-                <span class="badge bg-<?php echo $card['tone']; ?> rounded-circle p-3"><i class="<?php echo $card['icon']; ?>"></i></span>
+    <div class="uif-col-6 rad-col-lg-3">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body uif-flex uif-items-center uif-gap-3">
+                <span class="uif-badge rad-bg-<?php echo $card['tone']; ?> rad-rounded-circle uif-p-3"><span data-uif-icon="<?php echo htmlspecialchars($card['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></span></span>
                 <div>
-                    <div class="text-muted text-uppercase small"><?php echo $card['label']; ?></div>
-                    <div class="h4 mb-0"><?php echo (int)$card['value']; ?></div>
+                    <div class="uif-text-muted rad-text-uppercase uif-text-sm"><?php echo $card['label']; ?></div>
+                    <div class="rad-h4 rad-mb-0"><?php echo (int)$card['value']; ?></div>
                 </div>
             </div>
         </div>
@@ -226,21 +226,21 @@ document.addEventListener('DOMContentLoaded', function() {
     <?php } ?>
 </div>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
         <div>
-            <h3 class="h6 mb-0">Microservicelets</h3>
-            <p class="text-muted small mb-0">Base units of the app. Each entry aggregates its routes, controllers, and role bindings.</p>
+            <h3 class="rad-h6 rad-mb-0">Microservicelets</h3>
+            <p class="uif-text-muted uif-text-sm rad-mb-0">Base units of the app. Each entry aggregates its routes, controllers, and role bindings.</p>
         </div>
-        <a href="<?php echo $radAdminUrl; ?>/microservice/view" class="btn btn-outline-secondary btn-sm">Manage</a>
+        <a href="<?php echo $radAdminUrl; ?>/microservice/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Manage</a>
     </div>
-    <div class="card-body">
+    <div class="uif-card-body">
         <?php if (empty($microservices)) { ?>
-            <p class="text-muted mb-0">No microservicelets recorded.</p>
+            <p class="uif-text-muted rad-mb-0">No microservicelets recorded.</p>
         <?php } else { ?>
-            <div class="table-responsive">
-                <table class="table align-middle">
-                    <thead class="small text-muted">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-align-middle">
+                    <thead class="uif-text-sm uif-text-muted">
                         <tr>
                             <th>Name</th>
                             <th>Type</th>
@@ -257,20 +257,20 @@ document.addEventListener('DOMContentLoaded', function() {
                         ?>
                         <tr>
                             <td>
-                                <div class="fw-semibold"><?php echo htmlspecialchars($ms['s_name'] ?? ''); ?></div>
-                                <div class="text-muted small"><?php echo htmlspecialchars($ms['s_description'] ?? ''); ?></div>
+                                <div class="rad-fw-semibold"><?php echo htmlspecialchars($ms['s_name'] ?? ''); ?></div>
+                                <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($ms['s_description'] ?? ''); ?></div>
                             </td>
-                            <td class="text-muted small"><?php echo htmlspecialchars($ms['s_type'] ?? ''); ?></td>
-                            <td class="text-muted small"><?php echo count($msRoutes); ?> route(s)</td>
-                            <td class="text-muted small"><?php echo count($msControllers); ?> controller(s)</td>
-                            <td class="text-muted small">
+                            <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($ms['s_type'] ?? ''); ?></td>
+                            <td class="uif-text-muted uif-text-sm"><?php echo count($msRoutes); ?> route(s)</td>
+                            <td class="uif-text-muted uif-text-sm"><?php echo count($msControllers); ?> controller(s)</td>
+                            <td class="uif-text-muted uif-text-sm">
                                 <?php if (empty($msRoles)) { ?>
                                     — 
                                 <?php } else { ?>
                                     <?php foreach ($msRoles as $bind) {
                                         $roleName = $bind['role']['s_role_name'] ?? ($roleMap[$bind['s_role_id']] ?? 'Role');
                                     ?>
-                                        <span class="badge bg-light text-dark me-1 mb-1"><?php echo htmlspecialchars($roleName); ?></span>
+                                        <span class="uif-badge uif-bg-surface rad-text-dark rad-me-1 uif-mb-1"><?php echo htmlspecialchars($roleName); ?></span>
                                     <?php } ?>
                                 <?php } ?>
                             </td>
@@ -283,21 +283,21 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 </div>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
         <div>
-            <h3 class="h6 mb-0">Dependency Outline</h3>
-            <p class="text-muted small mb-0">Microservicelet → routes → controllers → vendor libraries.</p>
+            <h3 class="rad-h6 rad-mb-0">Dependency Outline</h3>
+            <p class="uif-text-muted uif-text-sm rad-mb-0">Microservicelet → routes → controllers → vendor libraries.</p>
         </div>
-        <a href="<?php echo $radAdminUrl; ?>/techdocs/graph" class="btn btn-outline-secondary btn-sm"><i class="bi bi-diagram-3 me-1"></i>Graph JSON</a>
+        <a href="<?php echo $radAdminUrl; ?>/techdocs/graph" class="uif-btn uif-btn-outline-neutral uif-btn-sm"><span class="rad-me-1" data-uif-icon="org-chart" aria-hidden="true"></span>Graph JSON</a>
     </div>
-    <div class="card-body">
+    <div class="uif-card-body">
         <?php
         $graph = $this->runData['data']['graph'] ?? [];
         if (empty($graph)) { ?>
-            <p class="text-muted mb-0">No dependencies to display.</p>
+            <p class="uif-text-muted rad-mb-0">No dependencies to display.</p>
         <?php } else { ?>
-            <div class="list-group list-group-flush">
+            <div class="rad-list-group rad-list-group-flush">
                 <?php foreach ($graph as $entry) {
                     $ms = $entry['ms'] ?? [];
                     $msTitle = $ms['s_name'] ?? 'Microservice';
@@ -305,37 +305,37 @@ document.addEventListener('DOMContentLoaded', function() {
                     $controllersForMs = $entry['controllers'] ?? [];
                     $vendorsForMs = $entry['vendors'] ?? [];
                 ?>
-                <div class="list-group-item">
-                    <div class="fw-semibold mb-2"><?php echo htmlspecialchars($msTitle); ?></div>
-                    <div class="small text-muted mb-1">Routes → Controllers → Vendors</div>
-                    <div class="d-flex flex-wrap gap-2 align-items-start">
+                <div class="rad-list-group-item">
+                    <div class="rad-fw-semibold uif-mb-2"><?php echo htmlspecialchars($msTitle); ?></div>
+                    <div class="uif-text-sm uif-text-muted uif-mb-1">Routes → Controllers → Vendors</div>
+                    <div class="uif-flex uif-flex-wrap uif-gap-2 uif-items-start">
                         <div>
-                            <div class="text-uppercase text-muted small">Routes</div>
+                            <div class="rad-text-uppercase uif-text-muted uif-text-sm">Routes</div>
                             <?php if (empty($routesForMs)) { ?>
-                                <div class="text-muted small">—</div>
+                                <div class="uif-text-muted uif-text-sm">—</div>
                             <?php } else { ?>
                                 <?php foreach ($routesForMs as $route) { ?>
-                                    <div class="badge bg-light text-dark me-1 mb-1"><?php echo htmlspecialchars($route['s_name'] ?? ''); ?></div>
+                                    <div class="uif-badge uif-bg-surface rad-text-dark rad-me-1 uif-mb-1"><?php echo htmlspecialchars($route['s_name'] ?? ''); ?></div>
                                 <?php } ?>
                             <?php } ?>
                         </div>
                         <div>
-                            <div class="text-uppercase text-muted small">Controllers</div>
+                            <div class="rad-text-uppercase uif-text-muted uif-text-sm">Controllers</div>
                             <?php if (empty($controllersForMs)) { ?>
-                                <div class="text-muted small">—</div>
+                                <div class="uif-text-muted uif-text-sm">—</div>
                             <?php } else { ?>
                                 <?php foreach ($controllersForMs as $ctrl) { ?>
-                                    <div class="badge bg-primary text-white me-1 mb-1"><?php echo htmlspecialchars($ctrl['s_name'] ?? ''); ?></div>
+                                    <div class="uif-badge rad-bg-primary uif-text-white rad-me-1 uif-mb-1"><?php echo htmlspecialchars($ctrl['s_name'] ?? ''); ?></div>
                                 <?php } ?>
                             <?php } ?>
                         </div>
                         <div>
-                            <div class="text-uppercase text-muted small">Vendors</div>
+                            <div class="rad-text-uppercase uif-text-muted uif-text-sm">Vendors</div>
                             <?php if (empty($vendorsForMs)) { ?>
-                                <div class="text-muted small">—</div>
+                                <div class="uif-text-muted uif-text-sm">—</div>
                             <?php } else { ?>
                                 <?php foreach ($vendorsForMs as $vendor) { ?>
-                                    <div class="badge bg-secondary text-white me-1 mb-1"><?php echo htmlspecialchars($vendor['s_title'] ?? $vendor['s_handle'] ?? ''); ?></div>
+                                    <div class="uif-badge rad-bg-secondary uif-text-white rad-me-1 uif-mb-1"><?php echo htmlspecialchars($vendor['s_title'] ?? $vendor['s_handle'] ?? ''); ?></div>
                                 <?php } ?>
                             <?php } ?>
                         </div>
@@ -347,23 +347,23 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 </div>
 
-<div class="row g-3 mb-4">
-    <div class="col-lg-7">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
+    <div class="rad-col-lg-7">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
                 <div>
-                    <h3 class="h6 mb-0">Routes</h3>
-                    <p class="text-muted small mb-0">Per microservicelet. Includes scope, degree, and role bindings.</p>
+                    <h3 class="rad-h6 rad-mb-0">Routes</h3>
+                    <p class="uif-text-muted uif-text-sm rad-mb-0">Per microservicelet. Includes scope, degree, and role bindings.</p>
                 </div>
-                <a href="<?php echo $radAdminUrl; ?>/microservice/view" class="btn btn-outline-secondary btn-sm">View Routes</a>
+                <a href="<?php echo $radAdminUrl; ?>/microservice/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">View Routes</a>
             </div>
-            <div class="card-body">
+            <div class="uif-card-body">
                 <?php if (empty($routes)) { ?>
-                    <p class="text-muted mb-0">No routes configured.</p>
+                    <p class="uif-text-muted rad-mb-0">No routes configured.</p>
                 <?php } else { ?>
-                    <div class="table-responsive">
-                        <table class="table table-sm align-middle">
-                            <thead class="small text-muted">
+                    <div class="uif-table-scroll">
+                        <table class="uif-table rad-table-sm rad-align-middle">
+                            <thead class="uif-text-sm uif-text-muted">
                                 <tr>
                                     <th>Route</th>
                                     <th>Microservicelet</th>
@@ -377,19 +377,19 @@ document.addEventListener('DOMContentLoaded', function() {
                                 ?>
                                 <tr>
                                     <td>
-                                        <div class="fw-semibold text-monospace"><?php echo htmlspecialchars($route['s_name'] ?? ''); ?></div>
-                                        <div class="text-muted small"><?php echo htmlspecialchars($route['s_description'] ?? ''); ?></div>
+                                        <div class="rad-fw-semibold text-monospace"><?php echo htmlspecialchars($route['s_name'] ?? ''); ?></div>
+                                        <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($route['s_description'] ?? ''); ?></div>
                                     </td>
-                                    <td class="text-muted small"><?php echo htmlspecialchars($msMap[$route['s_ms_id']]['s_name'] ?? ''); ?></td>
-                                    <td class="text-muted small text-uppercase"><?php echo htmlspecialchars($route['s_entity_scope'] ?? ''); ?></td>
-                                    <td class="text-muted small">
+                                    <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($msMap[$route['s_ms_id']]['s_name'] ?? ''); ?></td>
+                                    <td class="uif-text-muted uif-text-sm rad-text-uppercase"><?php echo htmlspecialchars($route['s_entity_scope'] ?? ''); ?></td>
+                                    <td class="uif-text-muted uif-text-sm">
                                         <?php if (empty($bindings)) { ?>
                                             —
                                         <?php } else { ?>
                                             <?php foreach ($bindings as $bind) {
                                                 $roleName = $bind['role']['s_role_name'] ?? ($roleMap[$bind['s_role_id']] ?? 'Role');
                                             ?>
-                                                <span class="badge bg-light text-dark me-1 mb-1"><?php echo htmlspecialchars($roleName); ?></span>
+                                                <span class="uif-badge uif-bg-surface rad-text-dark rad-me-1 uif-mb-1"><?php echo htmlspecialchars($roleName); ?></span>
                                             <?php } ?>
                                         <?php } ?>
                                     </td>
@@ -402,29 +402,29 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
-    <div class="col-lg-5">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <div class="rad-col-lg-5">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
                 <div>
-                    <h3 class="h6 mb-0">Controllers</h3>
-                    <p class="text-muted small mb-0">Business (BL) and Data (DM) controllers grouped by microservicelet.</p>
+                    <h3 class="rad-h6 rad-mb-0">Controllers</h3>
+                    <p class="uif-text-muted uif-text-sm rad-mb-0">Business (BL) and Data (DM) controllers grouped by microservicelet.</p>
                 </div>
-                <a href="<?php echo $radAdminUrl; ?>/microservice/view" class="btn btn-outline-secondary btn-sm">Manage</a>
+                <a href="<?php echo $radAdminUrl; ?>/microservice/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Manage</a>
             </div>
-            <div class="card-body">
+            <div class="uif-card-body">
                 <?php if (empty($controllers)) { ?>
-                    <p class="text-muted mb-0">No controllers defined.</p>
+                    <p class="uif-text-muted rad-mb-0">No controllers defined.</p>
                 <?php } else { ?>
-                    <div class="list-group list-group-flush">
+                    <div class="rad-list-group rad-list-group-flush">
                         <?php foreach ($controllers as $controller) { ?>
-                            <div class="list-group-item">
-                                <div class="d-flex justify-content-between align-items-start">
+                            <div class="rad-list-group-item">
+                                <div class="uif-flex uif-justify-between uif-items-start">
                                     <div>
-                                        <div class="fw-semibold"><?php echo htmlspecialchars($controller['s_name'] ?? ''); ?></div>
-                                        <div class="text-muted small"><?php echo htmlspecialchars($controller['s_description'] ?? ''); ?></div>
-                                        <div class="text-muted small"><?php echo htmlspecialchars($msMap[$controller['s_ms_id']]['s_name'] ?? ''); ?></div>
+                                        <div class="rad-fw-semibold"><?php echo htmlspecialchars($controller['s_name'] ?? ''); ?></div>
+                                        <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($controller['s_description'] ?? ''); ?></div>
+                                        <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($msMap[$controller['s_ms_id']]['s_name'] ?? ''); ?></div>
                                     </div>
-                                    <span class="badge bg-<?php echo ($controller['s_type'] ?? '') === 'DM' ? 'info' : 'primary'; ?>">
+                                    <span class="uif-badge rad-bg-<?php echo ($controller['s_type'] ?? '') === 'DM' ? 'info' : 'primary'; ?>">
                                         <?php echo ($controller['s_type'] ?? '') === 'DM' ? 'Data' : 'Business'; ?>
                                     </span>
                                 </div>
@@ -437,43 +437,43 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 </div>
 
-<div class="row g-3 mb-4">
-    <div class="col-lg-6">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
+    <div class="rad-col-lg-6">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
                 <div>
-                    <h3 class="h6 mb-0">Navigation</h3>
-                    <p class="text-muted small mb-0">Nav sets and their items; useful to see how UI maps to routes/controllers.</p>
+                    <h3 class="rad-h6 rad-mb-0">Navigation</h3>
+                    <p class="uif-text-muted uif-text-sm rad-mb-0">Nav sets and their items; useful to see how UI maps to routes/controllers.</p>
                 </div>
-                <a href="<?php echo $radAdminUrl; ?>/nav/view" class="btn btn-outline-secondary btn-sm">Nav Studio</a>
+                <a href="<?php echo $radAdminUrl; ?>/nav/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Nav Studio</a>
             </div>
-            <div class="card-body">
+            <div class="uif-card-body">
                 <?php if (empty($navsets)) { ?>
-                    <p class="text-muted mb-0">No navigation sets defined.</p>
+                    <p class="uif-text-muted rad-mb-0">No navigation sets defined.</p>
                 <?php } else { ?>
-                    <div class="accordion" id="navAccordion">
+                    <div class="rad-accordion" id="navAccordion">
                         <?php $idx = 0; foreach ($navsets as $navset) {
                             $items = $navitemsBySet[$navset['id']] ?? [];
                             $idx++;
                         ?>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="heading-<?php echo $idx; ?>">
-                                <button class="accordion-button <?php echo $idx > 1 ? 'collapsed' : ''; ?>" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-<?php echo $idx; ?>">
-                                    <span class="me-2 fw-semibold"><?php echo htmlspecialchars($navset['s_name'] ?? ''); ?></span>
-                                    <span class="badge bg-light text-dark"><?php echo count($items); ?> item(s)</span>
+                        <div class="rad-accordion-item">
+                            <h2 class="rad-accordion-header" id="heading-<?php echo $idx; ?>">
+                                <button class="rad-accordion-trigger <?php echo $idx > 1 ? 'collapsed' : ''; ?>" type="button" data-rad-toggle="disclosure" data-rad-target="#collapse-<?php echo $idx; ?>">
+                                    <span class="rad-me-2 rad-fw-semibold"><?php echo htmlspecialchars($navset['s_name'] ?? ''); ?></span>
+                                    <span class="uif-badge uif-bg-surface rad-text-dark"><?php echo count($items); ?> item(s)</span>
                                 </button>
                             </h2>
-                            <div id="collapse-<?php echo $idx; ?>" class="accordion-collapse collapse <?php echo $idx === 1 ? 'show' : ''; ?>" data-bs-parent="#navAccordion">
-                                <div class="accordion-body">
+                            <div id="collapse-<?php echo $idx; ?>" class="rad-accordion-panel rad-collapse <?php echo $idx === 1 ? 'show' : ''; ?>" data-rad-group="#navAccordion" <?php echo $idx !== 1 ? 'hidden' : ''; ?>>
+                                <div class="rad-accordion-body">
                                     <?php if (empty($items)) { ?>
-                                        <p class="text-muted small mb-0">No items in this set.</p>
+                                        <p class="uif-text-muted uif-text-sm rad-mb-0">No items in this set.</p>
                                     <?php } else { ?>
-                                        <ul class="list-unstyled mb-0">
+                                        <ul class="rad-list-unstyled rad-mb-0">
                                             <?php foreach ($items as $item) { ?>
-                                                <li class="mb-1">
-                                                    <span class="fw-semibold"><?php echo htmlspecialchars($item['s_title'] ?? ''); ?></span>
+                                                <li class="uif-mb-1">
+                                                    <span class="rad-fw-semibold"><?php echo htmlspecialchars($item['s_title'] ?? ''); ?></span>
                                                     <?php if (!empty($item['s_route_name'])) { ?>
-                                                        <span class="text-muted small ms-1">→ <?php echo htmlspecialchars($item['s_route_name']); ?></span>
+                                                        <span class="uif-text-muted uif-text-sm rad-ms-1">→ <?php echo htmlspecialchars($item['s_route_name']); ?></span>
                                                     <?php } ?>
                                                 </li>
                                             <?php } ?>
@@ -488,34 +488,34 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
-    <div class="col-lg-6">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <div class="rad-col-lg-6">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
                 <div>
-                    <h3 class="h6 mb-0">Templates (Views)</h3>
-                    <p class="text-muted small mb-0">Filesystem templates powering the application experience.</p>
+                    <h3 class="rad-h6 rad-mb-0">Templates (Views)</h3>
+                    <p class="uif-text-muted uif-text-sm rad-mb-0">Filesystem templates powering the application experience.</p>
                 </div>
-                <a href="<?php echo $radAdminUrl; ?>/theme/view" class="btn btn-outline-secondary btn-sm">Theme</a>
+                <a href="<?php echo $radAdminUrl; ?>/theme/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Theme</a>
             </div>
-            <div class="card-body">
+            <div class="uif-card-body">
                 <?php if (empty($templates)) { ?>
-                    <p class="text-muted mb-0">No templates detected under <code>rad/theme</code>.</p>
+                    <p class="uif-text-muted rad-mb-0">No templates detected under <code>rad/theme</code>.</p>
                 <?php } else { ?>
-                    <div class="table-responsive">
-                        <table class="table table-sm align-middle">
-                            <thead class="small text-muted">
+                    <div class="uif-table-scroll">
+                        <table class="uif-table rad-table-sm rad-align-middle">
+                            <thead class="uif-text-sm uif-text-muted">
                                 <tr>
                                     <th>Template</th>
                                     <th>Modified</th>
-                                    <th class="text-end">Size</th>
+                                    <th class="uif-text-right">Size</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php foreach ($templates as $tpl) { ?>
                                 <tr>
-                                    <td class="text-monospace small"><?php echo htmlspecialchars($tpl['path']); ?></td>
-                                    <td class="text-muted small"><?php echo htmlspecialchars($tpl['modified']); ?></td>
-                                    <td class="text-muted small text-end"><?php echo number_format((int)$tpl['size'] / 1024, 1); ?> KB</td>
+                                    <td class="text-monospace uif-text-sm"><?php echo htmlspecialchars($tpl['path']); ?></td>
+                                    <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($tpl['modified']); ?></td>
+                                    <td class="uif-text-muted uif-text-sm uif-text-right"><?php echo number_format((int)$tpl['size'] / 1024, 1); ?> KB</td>
                                 </tr>
                                 <?php } ?>
                             </tbody>
@@ -527,26 +527,26 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 </div>
 
-<div class="row g-3 mb-4">
-    <div class="col-lg-6">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
+    <div class="rad-col-lg-6">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
                 <div>
-                    <h3 class="h6 mb-0">API Endpoints</h3>
-                    <p class="text-muted small mb-0">System and application APIs with target and type.</p>
+                    <h3 class="rad-h6 rad-mb-0">API Endpoints</h3>
+                    <p class="uif-text-muted uif-text-sm rad-mb-0">System and application APIs with target and type.</p>
                 </div>
-                <a href="<?php echo $radAdminUrl; ?>/apiendpoint/view" class="btn btn-outline-secondary btn-sm">API Catalog</a>
+                <a href="<?php echo $radAdminUrl; ?>/apiendpoint/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">API Catalog</a>
             </div>
-            <div class="card-body">
+            <div class="uif-card-body">
                 <?php if (empty($apiEndpoints)) { ?>
-                    <p class="text-muted mb-0">No API endpoints found.</p>
+                    <p class="uif-text-muted rad-mb-0">No API endpoints found.</p>
                 <?php } else { ?>
-                    <div class="list-group list-group-flush">
+                    <div class="rad-list-group rad-list-group-flush">
                         <?php foreach ($apiEndpoints as $api) { ?>
-                            <div class="list-group-item">
-                                <div class="fw-semibold"><?php echo htmlspecialchars($api['s_name'] ?? ''); ?></div>
-                                <div class="text-muted small text-monospace"><?php echo htmlspecialchars($api['s_slug'] ?? ''); ?></div>
-                                <div class="text-muted small"><?php echo htmlspecialchars($api['s_type'] ?? ''); ?> → <?php echo htmlspecialchars($api['s_target'] ?? ''); ?></div>
+                            <div class="rad-list-group-item">
+                                <div class="rad-fw-semibold"><?php echo htmlspecialchars($api['s_name'] ?? ''); ?></div>
+                                <div class="uif-text-muted uif-text-sm text-monospace"><?php echo htmlspecialchars($api['s_slug'] ?? ''); ?></div>
+                                <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($api['s_type'] ?? ''); ?> → <?php echo htmlspecialchars($api['s_target'] ?? ''); ?></div>
                             </div>
                         <?php } ?>
                     </div>
@@ -554,39 +554,39 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
-    <div class="col-lg-6">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <div class="rad-col-lg-6">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
                 <div>
-                    <h3 class="h6 mb-0">Roles &amp; Workspaces</h3>
-                    <p class="text-muted small mb-0">Roles, scopes, and workspace coverage.</p>
+                    <h3 class="rad-h6 rad-mb-0">Roles &amp; Workspaces</h3>
+                    <p class="uif-text-muted uif-text-sm rad-mb-0">Roles, scopes, and workspace coverage.</p>
                 </div>
-                <a href="<?php echo $radAdminUrl; ?>/user/view" class="btn btn-outline-secondary btn-sm">Manage Roles</a>
+                <a href="<?php echo $radAdminUrl; ?>/user/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Manage Roles</a>
             </div>
-            <div class="card-body">
-                <div class="mb-3">
-                    <div class="fw-semibold">Roles</div>
+            <div class="uif-card-body">
+                <div class="uif-mb-3">
+                    <div class="rad-fw-semibold">Roles</div>
                     <?php if (empty($roles)) { ?>
-                        <p class="text-muted small mb-0">No roles defined.</p>
+                        <p class="uif-text-muted uif-text-sm rad-mb-0">No roles defined.</p>
                     <?php } else { ?>
-                        <ul class="list-inline mb-0">
+                        <ul class="rad-list-inline rad-mb-0">
                             <?php foreach ($roles as $role) { ?>
-                                <li class="list-inline-item mb-1">
-                                    <span class="badge bg-light text-dark"><?php echo htmlspecialchars($role['s_role_name'] ?? ''); ?> (<?php echo htmlspecialchars($role['s_scope'] ?? ''); ?>)</span>
+                                <li class="rad-list-inline-item uif-mb-1">
+                                    <span class="uif-badge uif-bg-surface rad-text-dark"><?php echo htmlspecialchars($role['s_role_name'] ?? ''); ?> (<?php echo htmlspecialchars($role['s_scope'] ?? ''); ?>)</span>
                                 </li>
                             <?php } ?>
                         </ul>
                     <?php } ?>
                 </div>
                 <div>
-                    <div class="fw-semibold">Workspaces</div>
+                    <div class="rad-fw-semibold">Workspaces</div>
                     <?php if ($workspaceCount === 0) { ?>
-                        <p class="text-muted small mb-0">No workspaces configured.</p>
+                        <p class="uif-text-muted uif-text-sm rad-mb-0">No workspaces configured.</p>
                     <?php } else { ?>
-                        <ul class="list-inline mb-0">
+                        <ul class="rad-list-inline rad-mb-0">
                             <?php foreach ($workspaces as $ws) { ?>
-                                <li class="list-inline-item mb-1">
-                                    <span class="badge bg-secondary"><?php echo htmlspecialchars($ws['s_name'] ?? ''); ?></span>
+                                <li class="rad-list-inline-item uif-mb-1">
+                                    <span class="uif-badge rad-bg-secondary"><?php echo htmlspecialchars($ws['s_name'] ?? ''); ?></span>
                                 </li>
                             <?php } ?>
                         </ul>
@@ -597,25 +597,25 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 </div>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
         <div>
-            <h3 class="h6 mb-0">Vendor Dependencies</h3>
-            <p class="text-muted small mb-0">Libraries (service_type_id = 3) referenced by the application.</p>
+            <h3 class="rad-h6 rad-mb-0">Vendor Dependencies</h3>
+            <p class="uif-text-muted uif-text-sm rad-mb-0">Libraries (service_type_id = 3) referenced by the application.</p>
         </div>
-        <a href="<?php echo $radAdminUrl; ?>/vendor/view" class="btn btn-outline-secondary btn-sm">Vendor Library</a>
+        <a href="<?php echo $radAdminUrl; ?>/vendor/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Vendor Library</a>
     </div>
-    <div class="card-body">
+    <div class="uif-card-body">
         <?php if (empty($vendors)) { ?>
-            <p class="text-muted mb-0">No vendor libraries catalogued.</p>
+            <p class="uif-text-muted rad-mb-0">No vendor libraries catalogued.</p>
         <?php } else { ?>
-            <div class="row g-3">
+            <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <?php foreach ($vendors as $vendor) { ?>
-                    <div class="col-lg-4">
-                        <div class="border rounded p-3 h-100">
-                            <div class="fw-semibold"><?php echo htmlspecialchars($vendor['s_title'] ?? $vendor['s_handle'] ?? ''); ?></div>
-                            <div class="text-muted small mb-2"><?php echo htmlspecialchars($vendor['s_summary'] ?? ''); ?></div>
-                            <div class="text-muted small">
+                    <div class="rad-col-lg-4">
+                        <div class="uif-border uif-rounded uif-p-3 rad-h-full">
+                            <div class="rad-fw-semibold"><?php echo htmlspecialchars($vendor['s_title'] ?? $vendor['s_handle'] ?? ''); ?></div>
+                            <div class="uif-text-muted uif-text-sm uif-mb-2"><?php echo htmlspecialchars($vendor['s_summary'] ?? ''); ?></div>
+                            <div class="uif-text-muted uif-text-sm">
                                 Version: <?php echo htmlspecialchars($vendor['s_version_installed'] ?? $vendor['s_version_available'] ?? 'n/a'); ?><br>
                                 Path: <span class="text-monospace"><?php echo htmlspecialchars($vendor['s_install_path'] ?? ''); ?></span>
                             </div>

@@ -54,41 +54,41 @@ foreach ($objects['route'] ?? [] as $route) {
 ?>
 
 <style>
-.permission-bindings-add .btn-success {
+.permission-bindings-add .uif-btn-success {
     background-color: #198754;
     border-color: #198754;
     color: #fff;
 }
-.permission-bindings-add .btn-success:hover,
-.permission-bindings-add .btn-success:focus {
+.permission-bindings-add .uif-btn-success:hover,
+.permission-bindings-add .uif-btn-success:focus {
     background-color: #157347;
     border-color: #146c43;
     color: #fff;
 }
 </style>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <div class="alert alert-info">
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <div class="uif-alert uif-alert-info">
             Permission bindings restrict access to a microservicelet or route by mapping it to one or more roles. Select the object, review current role bindings, and add or remove roles as needed. Route bindings apply only to private scopes; global routes ignore bindings.
             <?php if ($selectedRouteScope === 'global') { ?>
-                <div class="mt-2 mb-0 text-muted small">
+                <div class="uif-mt-2 rad-mb-0 uif-text-muted uif-text-sm">
                     This route is global; bindings are ignored at runtime.
                 </div>
             <?php } ?>
         </div>
-        <form method="get" class="row g-3">
-            <div class="col-md-3">
-                <label class="form-label">Object Type</label>
-                <select name="object_type" class="form-select" id="pb-object-type">
+        <form method="get" class="uif-form-grid-12 rad-grid rad-g-3">
+            <div class="rad-col-md-3">
+                <label class="uif-label">Object Type</label>
+                <select name="object_type" class="uif-input" id="pb-object-type">
                     <?php foreach ($objectTypes as $key => $label) { ?>
                         <option value="<?php echo $key; ?>" <?php echo $key === $objectType ? 'selected' : ''; ?>><?php echo $label; ?></option>
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-5">
-                <label class="form-label">Object</label>
-                <select name="object_id" class="form-select" id="pb-object-id">
+            <div class="rad-col-md-5">
+                <label class="uif-label">Object</label>
+                <select name="object_id" class="uif-input" id="pb-object-id">
                     <option value="0">Select</option>
                     <?php foreach ($objects[$objectType] as $object) { ?>
                         <option value="<?php echo $object['id']; ?>" <?php echo (int)$object['id'] === (int)$objectId ? 'selected' : ''; ?>>
@@ -122,8 +122,8 @@ foreach ($objects['route'] ?? [] as $route) {
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-2 d-flex align-items-end">
-                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search me-1"></i>Load</button>
+            <div class="rad-col-md-2 uif-flex uif-items-end">
+                <button type="submit" class="uif-btn rad-btn-primary uif-w-full"><span class="rad-me-1" data-uif-icon="search" aria-hidden="true"></span>Load</button>
             </div>
         </form>
     </div>
@@ -183,31 +183,31 @@ if ($selectedObject) {
     }
     ?>
     <?php if ($objectType === 'route' && $routeMeta) { ?>
-        <div class="card mb-4">
-            <div class="card-body d-flex flex-wrap justify-content-between gap-3">
+        <div class="uif-card uif-mb-4">
+            <div class="uif-card-body uif-flex uif-flex-wrap uif-justify-between uif-gap-3">
                 <div>
-                    <div class="text-muted small">Route</div>
-                    <h6 class="mb-1"><?php echo htmlspecialchars($routeMeta['s_name'] ?? $routeMeta['s_href'] ?? ('Route #' . (int)$objectId)); ?></h6>
-                    <div class="text-muted small">
+                    <div class="uif-text-muted uif-text-sm">Route</div>
+                    <h6 class="uif-mb-1"><?php echo htmlspecialchars($routeMeta['s_name'] ?? $routeMeta['s_href'] ?? ('Route #' . (int)$objectId)); ?></h6>
+                    <div class="uif-text-muted uif-text-sm">
                         ID: <?php echo (int)($routeMeta['id'] ?? $objectId); ?>
                         <?php if (!empty($routeMeta['uid'])) { ?> · UID: <?php echo htmlspecialchars($routeMeta['uid']); ?><?php } ?>
                     </div>
                     <?php if (!empty($routeMeta['ms_name']) || !empty($routeMeta['s_ms_id'])) { ?>
-                        <div class="text-muted small">
+                        <div class="uif-text-muted uif-text-sm">
                             MS: <?php echo htmlspecialchars($routeMeta['ms_name'] ?? 'Microservicelet'); ?>
                             <?php if (!empty($routeMeta['s_ms_id'])) { ?> (ID: <?php echo (int)$routeMeta['s_ms_id']; ?>)<?php } ?>
                         </div>
                     <?php } ?>
                 </div>
-                <div class="text-end">
-                    <div class="text-muted small">Scope</div>
-                    <span class="badge <?php echo $selectedRouteScope === 'public' ? 'bg-secondary' : 'bg-primary'; ?>">
+                <div class="uif-text-right">
+                    <div class="uif-text-muted uif-text-sm">Scope</div>
+                    <span class="uif-badge <?php echo $selectedRouteScope === 'public' ? 'rad-bg-secondary' : 'rad-bg-primary'; ?>">
                         <?php echo htmlspecialchars($selectedRouteScope ?: 'private'); ?>
                     </span>
                     <?php if ($objectLink) { ?>
-                        <div class="mt-2">
-                            <a href="<?php echo $objectLink; ?>" class="btn btn-sm btn-outline-secondary">
-                                <i class="bi bi-box-arrow-up-right"></i> <?php echo $objectLinkLabel; ?>
+                        <div class="uif-mt-2">
+                            <a href="<?php echo $objectLink; ?>" class="uif-btn uif-btn-sm uif-btn-outline-neutral">
+                                <span data-uif-icon="external-link" aria-hidden="true"></span> <?php echo $objectLinkLabel; ?>
                             </a>
                         </div>
                     <?php } ?>
@@ -215,27 +215,27 @@ if ($selectedObject) {
             </div>
         </div>
     <?php } ?>
-    <div class="card">
-        <div class="card-body">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div class="uif-card">
+        <div class="uif-card-body">
+            <div class="uif-flex uif-flex-wrap uif-items-center uif-justify-between uif-gap-2 uif-mb-3">
                 <div>
-                    <h6 class="card-title mb-1">Bindings</h6>
-                    <div class="text-muted small">Valid roles bound: <?php echo (int)count($validBindings); ?></div>
+                    <h6 class="uif-card-title uif-mb-1">Bindings</h6>
+                    <div class="uif-text-muted uif-text-sm">Valid roles bound: <?php echo (int)count($validBindings); ?></div>
                 </div>
-                <div class="d-flex flex-wrap gap-2">
-                    <button type="button" class="btn btn-sm btn-outline-secondary pb-filter-btn active" data-scope="all">All</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary pb-filter-btn" data-scope="platform">Platform (<?php echo (int)$boundScopes['platform']; ?>)</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary pb-filter-btn" data-scope="workspace">Workspace (<?php echo (int)$boundScopes['workspace']; ?>)</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary pb-filter-btn" data-scope="ms">MS (<?php echo (int)$boundScopes['ms']; ?>)</button>
+                <div class="uif-flex uif-flex-wrap uif-gap-2">
+                    <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-neutral pb-filter-btn active" data-scope="all">All</button>
+                    <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-neutral pb-filter-btn" data-scope="platform">Platform (<?php echo (int)$boundScopes['platform']; ?>)</button>
+                    <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-neutral pb-filter-btn" data-scope="workspace">Workspace (<?php echo (int)$boundScopes['workspace']; ?>)</button>
+                    <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-neutral pb-filter-btn" data-scope="ms">MS (<?php echo (int)$boundScopes['ms']; ?>)</button>
                 </div>
             </div>
 
-            <div class="row g-3">
-                <div class="col-lg-8">
+            <div class="uif-form-grid-12 rad-grid rad-g-3">
+                <div class="rad-col-lg-8">
                     <?php if (empty($validBindings)) { ?>
-                        <div class="alert alert-info">No bindings found for this object.</div>
+                        <div class="uif-alert uif-alert-info">No bindings found for this object.</div>
                     <?php } else { ?>
-                        <div class="list-group">
+                        <div class="rad-list-group">
                             <?php foreach ($validBindings as $binding) { ?>
                                 <?php
                                 $roleRow = $rolesById[(int)$binding['s_role_id']] ?? null;
@@ -244,16 +244,16 @@ if ($selectedObject) {
                                 $scopeBadge = $roleScope === 'platform' ? 'primary' : ($roleScope === 'workspace' ? 'success' : ($roleScope === 'ms' ? 'info' : 'secondary'));
                                 $roleLabel = $roleRow['s_role_name'] ?? ('Role #' . (int)$binding['s_role_id']);
                                 ?>
-                                <div class="list-group-item d-flex justify-content-between align-items-start gap-3 pb-binding-row" data-role-scope="<?php echo htmlspecialchars($roleScope !== '' ? $roleScope : 'other'); ?>">
+                                <div class="rad-list-group-item uif-flex uif-justify-between uif-items-start uif-gap-3 pb-binding-row" data-role-scope="<?php echo htmlspecialchars($roleScope !== '' ? $roleScope : 'other'); ?>">
                                     <div>
-                                        <div class="fw-semibold"><?php echo htmlspecialchars($roleLabel); ?></div>
-                                        <div class="text-muted small">Role ID: <?php echo (int)$binding['s_role_id']; ?></div>
-                                        <span class="badge bg-<?php echo $scopeBadge; ?>"><?php echo htmlspecialchars($roleScopeLabel); ?></span>
+                                        <div class="rad-fw-semibold"><?php echo htmlspecialchars($roleLabel); ?></div>
+                                        <div class="uif-text-muted uif-text-sm">Role ID: <?php echo (int)$binding['s_role_id']; ?></div>
+                                        <span class="uif-badge rad-bg-<?php echo $scopeBadge; ?>"><?php echo htmlspecialchars($roleScopeLabel); ?></span>
                                     </div>
                                     <?php if ($canManage) { ?>
                                         <form method="post" onsubmit="return confirm('Remove this binding?');">
                                             <input type="hidden" name="binding_id" value="<?php echo (int)$binding['id']; ?>">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Remove</button>
+                                            <button type="submit" class="uif-btn uif-btn-sm uif-btn-outline-danger"><span data-uif-icon="trash" aria-hidden="true"></span> Remove</button>
                                         </form>
                                     <?php } ?>
                                 </div>
@@ -261,22 +261,22 @@ if ($selectedObject) {
                         </div>
                     <?php } ?>
                     <?php if (!empty($invalidBindings)) { ?>
-                        <div class="mt-4">
-                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                        <div class="uif-mt-4">
+                            <div class="uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2 uif-mb-2">
                                 <div>
-                                    <h6 class="card-title mb-1 text-warning">Legacy / Incompatible Bindings</h6>
-                                    <div class="text-muted small">These bindings no longer match the current role-scope rules for this object.</div>
+                                    <h6 class="uif-card-title uif-mb-1 uif-text-warning">Legacy / Incompatible Bindings</h6>
+                                    <div class="uif-text-muted uif-text-sm">These bindings no longer match the current role-scope rules for this object.</div>
                                 </div>
                                 <?php if ($canManage) { ?>
                                     <form method="post" onsubmit="return confirm('Remove all incompatible bindings for this object?');">
                                         <input type="hidden" name="cleanup_invalid_bindings" value="1">
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">
-                                            <i class="bi bi-trash"></i> Cleanup Invalid Bindings
+                                        <button type="submit" class="uif-btn uif-btn-sm uif-btn-outline-danger">
+                                            <span data-uif-icon="trash" aria-hidden="true"></span> Cleanup Invalid Bindings
                                         </button>
                                     </form>
                                 <?php } ?>
                             </div>
-                            <div class="list-group">
+                            <div class="rad-list-group">
                                 <?php foreach ($invalidBindings as $binding) { ?>
                                     <?php
                                     $roleRow = $rolesById[(int)$binding['s_role_id']] ?? null;
@@ -284,17 +284,17 @@ if ($selectedObject) {
                                     $roleScopeLabel = $roleScope !== '' ? ucfirst($roleScope) : 'General';
                                     $roleLabel = $roleRow['s_role_name'] ?? ('Role #' . (int)$binding['s_role_id']);
                                     ?>
-                                    <div class="list-group-item d-flex justify-content-between align-items-start gap-3 border-warning-subtle">
+                                    <div class="rad-list-group-item uif-flex uif-justify-between uif-items-start uif-gap-3 rad-border-warning-subtle">
                                         <div>
-                                            <div class="fw-semibold"><?php echo htmlspecialchars($roleLabel); ?></div>
-                                            <div class="text-muted small">Role ID: <?php echo (int)$binding['s_role_id']; ?></div>
-                                            <span class="badge bg-warning text-dark"><?php echo htmlspecialchars($roleScopeLabel); ?></span>
-                                            <span class="badge bg-light text-dark border">Invalid for this object</span>
+                                            <div class="rad-fw-semibold"><?php echo htmlspecialchars($roleLabel); ?></div>
+                                            <div class="uif-text-muted uif-text-sm">Role ID: <?php echo (int)$binding['s_role_id']; ?></div>
+                                            <span class="uif-badge rad-bg-warning rad-text-dark"><?php echo htmlspecialchars($roleScopeLabel); ?></span>
+                                            <span class="uif-badge uif-bg-surface rad-text-dark uif-border">Invalid for this object</span>
                                         </div>
                                         <?php if ($canManage) { ?>
                                             <form method="post" onsubmit="return confirm('Remove this incompatible binding?');">
                                                 <input type="hidden" name="binding_id" value="<?php echo (int)$binding['id']; ?>">
-                                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Remove</button>
+                                                <button type="submit" class="uif-btn uif-btn-sm uif-btn-outline-danger"><span data-uif-icon="trash" aria-hidden="true"></span> Remove</button>
                                             </form>
                                         <?php } ?>
                                     </div>
@@ -303,30 +303,30 @@ if ($selectedObject) {
                         </div>
                     <?php } ?>
                 </div>
-                <div class="col-lg-4">
-                    <div class="border rounded p-3 h-100">
-                        <div class="text-muted small mb-1">Binding target</div>
+                <div class="rad-col-lg-4">
+                    <div class="uif-border uif-rounded uif-p-3 rad-h-full">
+                        <div class="uif-text-muted uif-text-sm uif-mb-1">Binding target</div>
                         <?php if ($objectType === 'route' && $routeMeta) { ?>
-                            <div class="fw-semibold"><?php echo htmlspecialchars($routeMeta['s_name'] ?? $routeMeta['s_href'] ?? ('Route #' . (int)$objectId)); ?></div>
-                            <div class="text-muted small">Route ID: <?php echo (int)($routeMeta['id'] ?? $objectId); ?></div>
+                            <div class="rad-fw-semibold"><?php echo htmlspecialchars($routeMeta['s_name'] ?? $routeMeta['s_href'] ?? ('Route #' . (int)$objectId)); ?></div>
+                            <div class="uif-text-muted uif-text-sm">Route ID: <?php echo (int)($routeMeta['id'] ?? $objectId); ?></div>
                             <?php if (!empty($routeMeta['uid'])) { ?>
-                                <div class="text-muted small">UID: <?php echo htmlspecialchars($routeMeta['uid']); ?></div>
+                                <div class="uif-text-muted uif-text-sm">UID: <?php echo htmlspecialchars($routeMeta['uid']); ?></div>
                             <?php } ?>
                         <?php } elseif ($objectType === 'ms' && $msMeta) { ?>
-                            <div class="fw-semibold"><?php echo htmlspecialchars($msMeta['s_name'] ?? ('Microservicelet #' . (int)$objectId)); ?></div>
-                            <div class="text-muted small">MS ID: <?php echo (int)($msMeta['id'] ?? $objectId); ?></div>
+                            <div class="rad-fw-semibold"><?php echo htmlspecialchars($msMeta['s_name'] ?? ('Microservicelet #' . (int)$objectId)); ?></div>
+                            <div class="uif-text-muted uif-text-sm">MS ID: <?php echo (int)($msMeta['id'] ?? $objectId); ?></div>
                             <?php if (!empty($msMeta['uid'])) { ?>
-                                <div class="text-muted small">UID: <?php echo htmlspecialchars($msMeta['uid']); ?></div>
+                                <div class="uif-text-muted uif-text-sm">UID: <?php echo htmlspecialchars($msMeta['uid']); ?></div>
                             <?php } ?>
                         <?php } ?>
                         <?php if ($msMeta) { ?>
-                            <div class="text-muted small mt-2">Microservicelet</div>
-                            <div class="fw-semibold"><?php echo htmlspecialchars($msMeta['s_name'] ?? 'Microservicelet'); ?></div>
-                            <div class="text-muted small">ID: <?php echo (int)($msMeta['id'] ?? 0); ?></div>
+                            <div class="uif-text-muted uif-text-sm uif-mt-2">Microservicelet</div>
+                            <div class="rad-fw-semibold"><?php echo htmlspecialchars($msMeta['s_name'] ?? 'Microservicelet'); ?></div>
+                            <div class="uif-text-muted uif-text-sm">ID: <?php echo (int)($msMeta['id'] ?? 0); ?></div>
                         <?php } ?>
                         <?php if ($objectType === 'route') { ?>
-                            <div class="text-muted small mt-2">Scope</div>
-                            <span class="badge <?php echo $selectedRouteScope === 'public' ? 'bg-secondary' : 'bg-primary'; ?>">
+                            <div class="uif-text-muted uif-text-sm uif-mt-2">Scope</div>
+                            <span class="uif-badge <?php echo $selectedRouteScope === 'public' ? 'rad-bg-secondary' : 'rad-bg-primary'; ?>">
                                 <?php echo htmlspecialchars($selectedRouteScope ?: 'private'); ?>
                             </span>
                         <?php } ?>
@@ -337,13 +337,13 @@ if ($selectedObject) {
             <?php if ($canManage) { ?>
                 <hr>
 
-                <h6 class="card-title">Add Binding</h6>
+                <h6 class="uif-card-title">Add Binding</h6>
                 <?php if ($objectType === 'ms' && $msGlobalRestricted): ?>
-                    <div class="alert alert-warning">
+                    <div class="uif-alert uif-alert-warning">
                         Global microservicelets do not support permission bindings.
                     </div>
                 <?php elseif ($objectType === 'route' && $routeRestriction): ?>
-                    <div class="alert alert-warning">
+                    <div class="uif-alert uif-alert-warning">
                         Routes under public microservicelets are already open to all users and APIs. Access control cannot be configured for these routes.
                     </div>
                 <?php else: ?>
@@ -355,13 +355,13 @@ if ($selectedObject) {
                     return !in_array((int)$role['id'], $boundRoleIds, true);
                 }));
                 ?>
-                <form method="post" class="row g-3 permission-bindings-add">
+                <form method="post" class="uif-form-grid-12 rad-grid rad-g-3 permission-bindings-add">
                     <input type="hidden" name="object_type" value="<?php echo htmlspecialchars($objectType); ?>">
                     <input type="hidden" name="object_id" value="<?php echo (int)$objectId; ?>">
 
-                    <div class="col-md-5">
-                        <label class="form-label">Role</label>
-                        <select name="role_id" class="form-select" required>
+                    <div class="rad-col-md-5">
+                        <label class="uif-label">Role</label>
+                        <select name="role_id" class="uif-input" required>
                             <option value="">Select a role</option>
                             <?php foreach ($availableRoles as $role) { ?>
                                 <?php
@@ -375,35 +375,35 @@ if ($selectedObject) {
                         </select>
                     </div>
                     <?php if ($objectType === 'ms' && !$msGlobalRestricted) { ?>
-                        <div class="col-12">
-                            <div class="border rounded p-3">
-                                <div class="fw-semibold mb-2">Route Binding Propagation</div>
-                                <div class="text-muted small mb-3">
+                        <div class="uif-col-12">
+                            <div class="uif-border uif-rounded uif-p-3">
+                                <div class="rad-fw-semibold uif-mb-2">Route Binding Propagation</div>
+                                <div class="uif-text-muted uif-text-sm uif-mb-3">
                                     Reset child route bindings only if you want affected routes to fall back to the parent microservicelet bindings at runtime.
                                 </div>
-                                <div class="d-flex flex-column gap-2">
-                                    <label class="form-check">
-                                        <input class="form-check-input pb-propagation-mode" type="radio" name="route_binding_propagation" value="none" checked>
-                                        <span class="form-check-label">Do not change child route bindings</span>
+                                <div class="uif-flex uif-flex-col uif-gap-2">
+                                    <label class="rad-form-check">
+                                        <input class="rad-form-check-input pb-propagation-mode" type="radio" name="route_binding_propagation" value="none" checked>
+                                        <span class="rad-form-check-label">Do not change child route bindings</span>
                                     </label>
-                                    <label class="form-check">
-                                        <input class="form-check-input pb-propagation-mode" type="radio" name="route_binding_propagation" value="inherit_all">
-                                        <span class="form-check-label">Reset all child routes to inherit this microservicelet</span>
+                                    <label class="rad-form-check">
+                                        <input class="rad-form-check-input pb-propagation-mode" type="radio" name="route_binding_propagation" value="inherit_all">
+                                        <span class="rad-form-check-label">Reset all child routes to inherit this microservicelet</span>
                                     </label>
-                                    <label class="form-check">
-                                        <input class="form-check-input pb-propagation-mode" type="radio" name="route_binding_propagation" value="inherit_selected">
-                                        <span class="form-check-label">Reset selected child routes to inherit this microservicelet</span>
+                                    <label class="rad-form-check">
+                                        <input class="rad-form-check-input pb-propagation-mode" type="radio" name="route_binding_propagation" value="inherit_selected">
+                                        <span class="rad-form-check-label">Reset selected child routes to inherit this microservicelet</span>
                                     </label>
                                 </div>
-                                <div class="alert alert-warning mt-3 mb-0">
+                                <div class="uif-alert uif-alert-warning uif-mt-3 rad-mb-0">
                                     Resetting a route to inherit removes its explicit route-level bindings.
                                 </div>
-                                <div class="pb-route-picker d-none mt-3">
+                                <div class="pb-route-picker uif-hidden uif-mt-3">
                                     <?php if (empty($childRoutes)) { ?>
-                                        <div class="alert alert-info mb-0">No child routes are available for this microservicelet.</div>
+                                        <div class="uif-alert uif-alert-info rad-mb-0">No child routes are available for this microservicelet.</div>
                                     <?php } else { ?>
-                                        <div class="table-responsive">
-                                            <table class="table table-sm align-middle mb-0">
+                                        <div class="uif-table-scroll">
+                                            <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
                                                 <thead>
                                                     <tr>
                                                         <th style="width: 36px;"></th>
@@ -424,11 +424,11 @@ if ($selectedObject) {
                                                                 <input type="checkbox" name="route_ids[]" value="<?php echo (int)$childRoute['id']; ?>">
                                                             </td>
                                                             <td>
-                                                                <div class="fw-semibold"><?php echo htmlspecialchars($routeLabel); ?></div>
-                                                                <div class="text-muted small">ID: <?php echo (int)$childRoute['id']; ?><?php if (!empty($childRoute['uid'])) { ?> · UID: <?php echo htmlspecialchars($childRoute['uid']); ?><?php } ?></div>
+                                                                <div class="rad-fw-semibold"><?php echo htmlspecialchars($routeLabel); ?></div>
+                                                                <div class="uif-text-muted uif-text-sm">ID: <?php echo (int)$childRoute['id']; ?><?php if (!empty($childRoute['uid'])) { ?> · UID: <?php echo htmlspecialchars($childRoute['uid']); ?><?php } ?></div>
                                                             </td>
                                                             <td>
-                                                                <span class="badge bg-<?php echo $stateBadge; ?>"><?php echo htmlspecialchars($stateLabel); ?></span>
+                                                                <span class="uif-badge rad-bg-<?php echo $stateBadge; ?>"><?php echo htmlspecialchars($stateLabel); ?></span>
                                                             </td>
                                                         </tr>
                                                     <?php } ?>
@@ -440,71 +440,71 @@ if ($selectedObject) {
                             </div>
                         </div>
                     <?php } ?>
-                    <div class="col-md-2 d-flex align-items-end">
-                        <button type="submit" class="btn btn-success w-100 d-flex align-items-center justify-content-center gap-2 text-white">
-                            <i class="bi bi-plus-circle"></i>
+                    <div class="rad-col-md-2 uif-flex uif-items-end">
+                        <button type="submit" class="uif-btn uif-btn-success uif-w-full uif-flex uif-items-center uif-justify-center uif-gap-2 uif-text-white">
+                            <span data-uif-icon="plus-circle" aria-hidden="true"></span>
                             <span>Add</span>
                         </button>
                     </div>
                 </form>
 
-                <div class="mt-4">
-                    <h6 class="card-title">Bulk Add Roles</h6>
+                <div class="uif-mt-4">
+                    <h6 class="uif-card-title">Bulk Add Roles</h6>
                     <?php if (empty($availableRoles)) { ?>
-                        <div class="alert alert-info mb-0">All roles are already bound to this object.</div>
+                        <div class="uif-alert uif-alert-info rad-mb-0">All roles are already bound to this object.</div>
                     <?php } else { ?>
-                        <div class="d-flex flex-wrap gap-2 mb-3">
-                            <button type="button" class="btn btn-sm btn-outline-secondary" id="pb-select-all">Select all</button>
-                            <button type="button" class="btn btn-sm btn-outline-secondary" id="pb-clear-all">Clear</button>
-                            <input type="text" class="form-control form-control-sm w-auto" id="pb-filter" placeholder="Filter roles">
+                        <div class="uif-flex uif-flex-wrap uif-gap-2 uif-mb-3">
+                            <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-neutral" id="pb-select-all">Select all</button>
+                            <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-neutral" id="pb-clear-all">Clear</button>
+                            <input type="text" class="uif-input rad-form-control-sm rad-w-auto" id="pb-filter" placeholder="Filter roles">
                         </div>
                         <form method="post" class="permission-bindings-bulk">
                             <input type="hidden" name="object_type" value="<?php echo htmlspecialchars($objectType); ?>">
                             <input type="hidden" name="object_id" value="<?php echo (int)$objectId; ?>">
-                            <div class="row g-2" id="pb-role-grid">
+                            <div class="uif-form-grid-12 rad-grid rad-g-2" id="pb-role-grid">
                                 <?php foreach ($availableRoles as $role) {
                                     $scope = strtolower($role['s_scope'] ?? '');
                                     $scopeLabel = $scope !== '' ? ucfirst($scope) : 'General';
                                     $scopeTone = $scope === 'platform' ? 'primary' : ($scope === 'workspace' ? 'success' : 'secondary');
                                 ?>
-                                    <div class="col-md-4 pb-role-item" data-role="<?php echo htmlspecialchars(strtolower($role['s_role_name'])); ?>">
-                                        <label class="border rounded p-2 w-100 d-flex align-items-center gap-2">
+                                    <div class="rad-col-md-4 pb-role-item" data-role="<?php echo htmlspecialchars(strtolower($role['s_role_name'])); ?>">
+                                        <label class="uif-border uif-rounded uif-p-2 uif-w-full uif-flex uif-items-center uif-gap-2">
                                             <input type="checkbox" name="role_ids[]" value="<?php echo (int)$role['id']; ?>">
                                             <div>
-                                                <div class="fw-semibold"><?php echo htmlspecialchars($role['s_role_name']); ?></div>
-                                                <div class="text-muted small">ID: <?php echo (int)$role['id']; ?></div>
-                                                <span class="badge bg-<?php echo $scopeTone; ?>"><?php echo htmlspecialchars($scopeLabel); ?></span>
+                                                <div class="rad-fw-semibold"><?php echo htmlspecialchars($role['s_role_name']); ?></div>
+                                                <div class="uif-text-muted uif-text-sm">ID: <?php echo (int)$role['id']; ?></div>
+                                                <span class="uif-badge rad-bg-<?php echo $scopeTone; ?>"><?php echo htmlspecialchars($scopeLabel); ?></span>
                                             </div>
                                         </label>
                                     </div>
                                 <?php } ?>
                             </div>
                             <?php if ($objectType === 'ms' && !$msGlobalRestricted) { ?>
-                                <div class="border rounded p-3 mt-3">
-                                    <div class="fw-semibold mb-2">Route Binding Propagation</div>
-                                    <div class="text-muted small mb-3">
+                                <div class="uif-border uif-rounded uif-p-3 uif-mt-3">
+                                    <div class="rad-fw-semibold uif-mb-2">Route Binding Propagation</div>
+                                    <div class="uif-text-muted uif-text-sm uif-mb-3">
                                         Use this only if affected child routes should stop using their explicit route bindings and inherit from the microservicelet.
                                     </div>
-                                    <div class="d-flex flex-column gap-2">
-                                        <label class="form-check">
-                                            <input class="form-check-input pb-propagation-mode" type="radio" name="route_binding_propagation" value="none" checked>
-                                            <span class="form-check-label">Do not change child route bindings</span>
+                                    <div class="uif-flex uif-flex-col uif-gap-2">
+                                        <label class="rad-form-check">
+                                            <input class="rad-form-check-input pb-propagation-mode" type="radio" name="route_binding_propagation" value="none" checked>
+                                            <span class="rad-form-check-label">Do not change child route bindings</span>
                                         </label>
-                                        <label class="form-check">
-                                            <input class="form-check-input pb-propagation-mode" type="radio" name="route_binding_propagation" value="inherit_all">
-                                            <span class="form-check-label">Reset all child routes to inherit this microservicelet</span>
+                                        <label class="rad-form-check">
+                                            <input class="rad-form-check-input pb-propagation-mode" type="radio" name="route_binding_propagation" value="inherit_all">
+                                            <span class="rad-form-check-label">Reset all child routes to inherit this microservicelet</span>
                                         </label>
-                                        <label class="form-check">
-                                            <input class="form-check-input pb-propagation-mode" type="radio" name="route_binding_propagation" value="inherit_selected">
-                                            <span class="form-check-label">Reset selected child routes to inherit this microservicelet</span>
+                                        <label class="rad-form-check">
+                                            <input class="rad-form-check-input pb-propagation-mode" type="radio" name="route_binding_propagation" value="inherit_selected">
+                                            <span class="rad-form-check-label">Reset selected child routes to inherit this microservicelet</span>
                                         </label>
                                     </div>
-                                    <div class="pb-route-picker d-none mt-3">
+                                    <div class="pb-route-picker uif-hidden uif-mt-3">
                                         <?php if (empty($childRoutes)) { ?>
-                                            <div class="alert alert-info mb-0">No child routes are available for this microservicelet.</div>
+                                            <div class="uif-alert uif-alert-info rad-mb-0">No child routes are available for this microservicelet.</div>
                                         <?php } else { ?>
-                                            <div class="table-responsive">
-                                                <table class="table table-sm align-middle mb-0">
+                                            <div class="uif-table-scroll">
+                                                <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
                                                     <thead>
                                                         <tr>
                                                             <th style="width: 36px;"></th>
@@ -525,11 +525,11 @@ if ($selectedObject) {
                                                                     <input type="checkbox" name="route_ids[]" value="<?php echo (int)$childRoute['id']; ?>">
                                                                 </td>
                                                                 <td>
-                                                                    <div class="fw-semibold"><?php echo htmlspecialchars($routeLabel); ?></div>
-                                                                    <div class="text-muted small">ID: <?php echo (int)$childRoute['id']; ?><?php if (!empty($childRoute['uid'])) { ?> · UID: <?php echo htmlspecialchars($childRoute['uid']); ?><?php } ?></div>
+                                                                    <div class="rad-fw-semibold"><?php echo htmlspecialchars($routeLabel); ?></div>
+                                                                    <div class="uif-text-muted uif-text-sm">ID: <?php echo (int)$childRoute['id']; ?><?php if (!empty($childRoute['uid'])) { ?> · UID: <?php echo htmlspecialchars($childRoute['uid']); ?><?php } ?></div>
                                                                 </td>
                                                                 <td>
-                                                                    <span class="badge bg-<?php echo $stateBadge; ?>"><?php echo htmlspecialchars($stateLabel); ?></span>
+                                                                    <span class="uif-badge rad-bg-<?php echo $stateBadge; ?>"><?php echo htmlspecialchars($stateLabel); ?></span>
                                                                 </td>
                                                             </tr>
                                                         <?php } ?>
@@ -540,9 +540,9 @@ if ($selectedObject) {
                                     </div>
                                 </div>
                             <?php } ?>
-                            <div class="mt-3">
-                                <button type="submit" class="btn btn-success text-white">
-                                    <i class="bi bi-check2-square me-1"></i>Apply bindings
+                            <div class="uif-mt-3">
+                                <button type="submit" class="uif-btn uif-btn-success uif-text-white">
+                                    <span class="rad-me-1" data-uif-icon="check-square" aria-hidden="true"></span>Apply bindings
                                 </button>
                             </div>
                         </form>
@@ -553,7 +553,7 @@ if ($selectedObject) {
         </div>
     </div>
 <?php } else { ?>
-    <div class="alert alert-info">Select an object to view or add bindings.</div>
+    <div class="uif-alert uif-alert-info">Select an object to view or add bindings.</div>
 <?php } ?>
 
 <script>
@@ -571,9 +571,9 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('.pb-binding-row').forEach(function (row) {
             var rowScope = (row.getAttribute('data-role-scope') || 'other').toLowerCase();
             if (scope === 'all' || rowScope === scope) {
-                row.classList.remove('d-none');
+                row.classList.remove('uif-hidden');
             } else {
-                row.classList.add('d-none');
+                row.classList.add('uif-hidden');
             }
         });
     }
@@ -657,7 +657,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     selectedMode = input.value;
                 }
             });
-            routePicker.classList.toggle('d-none', selectedMode !== 'inherit_selected');
+            routePicker.classList.toggle('uif-hidden', selectedMode !== 'inherit_selected');
         }
         propagationInputs.forEach(function (input) {
             input.addEventListener('change', syncRoutePicker);

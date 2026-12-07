@@ -4,24 +4,24 @@ $relative = $detail['relative'] ?? '';
 $version = $detail['version'] ?? '';
 $diff = $this->runData['data']['diff'] ?? [];
 ?>
-<div class="container-fluid py-3">
-    <div class="card mb-3">
-        <div class="card-body d-flex justify-content-between flex-wrap gap-2">
+<div class="rad-container-wide uif-py-3">
+    <div class="uif-card uif-mb-3">
+        <div class="uif-card-body uif-flex uif-justify-between uif-flex-wrap uif-gap-2">
             <div>
-                <div class="text-muted small">Diff</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($relative); ?></div>
-                <div class="small text-muted">Version: <code><?php echo htmlspecialchars($version); ?></code></div>
+                <div class="uif-text-muted uif-text-sm">Diff</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($relative); ?></div>
+                <div class="uif-text-sm uif-text-muted">Version: <code><?php echo htmlspecialchars($version); ?></code></div>
             </div>
-            <a href="<?php echo $this->runData['route']['backlink']; ?>" class="btn btn-outline-secondary">Back</a>
+            <a href="<?php echo $this->runData['route']['backlink']; ?>" class="uif-btn uif-btn-outline-neutral">Back</a>
         </div>
     </div>
-    <div class="card">
-        <div class="card-body">
+    <div class="uif-card">
+        <div class="uif-card-body">
             <?php if (empty($diff)) { ?>
-                <div class="alert alert-warning mb-0">No diff available.</div>
+                <div class="uif-alert uif-alert-warning rad-mb-0">No diff available.</div>
             <?php } else { ?>
-                <div class="table-responsive">
-                    <table class="table table-sm font-monospace">
+                <div class="uif-table-scroll">
+                    <table class="uif-table rad-table-sm rad-font-monospace">
                         <thead>
                             <tr>
                                 <th style="width:60px;">Old</th>

@@ -3,29 +3,29 @@ $maps = $this->runData['data']['scope_maps'] ?? ['ms' => [], 'route' => [], 'api
 $defaults = $this->runData['data']['add_defaults'] ?? [];
 $scopeDefault = $defaults['s_scope'] ?? 'microservice';
 ?>
-<div class="card">
-    <div class="card-body">
-        <h4 class="mb-3">Add Test Plan</h4>
-        <form method="post" class="row g-3" id="tp-add-form">
-            <div class="col-md-6">
-                <label class="form-label">Name</label>
-                <input type="text" name="s_name" class="form-control" id="tp-name" required>
+<div class="uif-card">
+    <div class="uif-card-body">
+        <h4 class="uif-mb-3">Add Test Plan</h4>
+        <form method="post" class="uif-form-grid-12 rad-grid rad-g-3" id="tp-add-form">
+            <div class="rad-col-md-6">
+                <label class="uif-label">Name</label>
+                <input type="text" name="s_name" class="uif-input" id="tp-name" required>
             </div>
-            <div class="col-md-6">
-                <label class="form-label">Scope</label>
-                <select name="s_scope" class="form-select" id="tp-scope">
+            <div class="rad-col-md-6">
+                <label class="uif-label">Scope</label>
+                <select name="s_scope" class="uif-input" id="tp-scope">
                     <option value="microservice" <?php echo $scopeDefault === 'microservice' ? 'selected' : ''; ?>>Microservicelet</option>
                     <option value="route" <?php echo $scopeDefault === 'route' ? 'selected' : ''; ?>>Route</option>
                     <option value="api" <?php echo $scopeDefault === 'api' ? 'selected' : ''; ?>>API</option>
                 </select>
             </div>
-            <div class="col-md-12">
-                <label class="form-label">Description</label>
-                <textarea name="s_description" class="form-control" rows="2"></textarea>
+            <div class="rad-col-md-12">
+                <label class="uif-label">Description</label>
+                <textarea name="s_description" class="uif-input" rows="2"></textarea>
             </div>
-            <div class="col-md-6 scope-ms">
-                <label class="form-label">Microservicelet</label>
-                <select name="s_ms_id" class="form-select" id="tp-ms">
+            <div class="rad-col-md-6 scope-ms">
+                <label class="uif-label">Microservicelet</label>
+                <select name="s_ms_id" class="uif-input" id="tp-ms">
                     <option value="">Select</option>
                     <?php foreach ($maps['ms'] as $id => $name) { ?>
                         <option value="<?php echo (int)$id; ?>" <?php echo (!empty($defaults['s_ms_id']) && (int)$defaults['s_ms_id'] === (int)$id) ? 'selected' : ''; ?>>
@@ -34,9 +34,9 @@ $scopeDefault = $defaults['s_scope'] ?? 'microservice';
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-6 scope-route d-none">
-                <label class="form-label">Route</label>
-                <select name="s_route_id" class="form-select" id="tp-route">
+            <div class="rad-col-md-6 scope-route uif-hidden">
+                <label class="uif-label">Route</label>
+                <select name="s_route_id" class="uif-input" id="tp-route">
                     <option value="">Select</option>
                     <?php foreach ($maps['route'] as $id => $name) { ?>
                         <option value="<?php echo (int)$id; ?>" <?php echo (!empty($defaults['s_route_id']) && (int)$defaults['s_route_id'] === (int)$id) ? 'selected' : ''; ?>>
@@ -45,9 +45,9 @@ $scopeDefault = $defaults['s_scope'] ?? 'microservice';
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-6 scope-api d-none">
-                <label class="form-label">API Endpoint</label>
-                <select name="s_apiendpoint_id" class="form-select" id="tp-api">
+            <div class="rad-col-md-6 scope-api uif-hidden">
+                <label class="uif-label">API Endpoint</label>
+                <select name="s_apiendpoint_id" class="uif-input" id="tp-api">
                     <option value="">Select</option>
                     <?php foreach ($maps['api'] as $id => $name) { ?>
                         <option value="<?php echo (int)$id; ?>" <?php echo (!empty($defaults['s_apiendpoint_id']) && (int)$defaults['s_apiendpoint_id'] === (int)$id) ? 'selected' : ''; ?>>
@@ -56,16 +56,16 @@ $scopeDefault = $defaults['s_scope'] ?? 'microservice';
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-6">
-                <label class="form-label">Auto?</label>
-                <select name="s_auto" class="form-select">
+            <div class="rad-col-md-6">
+                <label class="uif-label">Auto?</label>
+                <select name="s_auto" class="uif-input">
                     <option value="N">Manual</option>
                     <option value="Y">Auto</option>
                 </select>
             </div>
-            <div class="col-12">
-                <button type="submit" class="btn btn-primary">Create</button>
-                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/testplan/view" class="btn btn-outline-secondary">Cancel</a>
+            <div class="uif-col-12">
+                <button type="submit" class="uif-btn rad-btn-primary">Create</button>
+                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/testplan/view" class="uif-btn uif-btn-outline-neutral">Cancel</a>
             </div>
         </form>
     </div>
@@ -83,9 +83,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const apiSelect = document.getElementById('tp-api');
     const refresh = () => {
         const val = scopeSelect.value;
-        msBlock.classList.toggle('d-none', val !== 'microservice');
-        routeBlock.classList.toggle('d-none', val !== 'route');
-        apiBlock.classList.toggle('d-none', val !== 'api');
+        msBlock.classList.toggle('uif-hidden', val !== 'microservice');
+        routeBlock.classList.toggle('uif-hidden', val !== 'route');
+        apiBlock.classList.toggle('uif-hidden', val !== 'api');
         autoFillName();
     };
     const autoFillName = () => {

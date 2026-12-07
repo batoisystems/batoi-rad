@@ -22,79 +22,79 @@ class Devguide {
                 'title' => 'Tools & Utilities',
                 'desc' => 'Curated list of built-in tools and utilities for RAD Admin and app development.',
                 'href' => $this->runData['route']['rad_admin_url'] . '/devguide/tools',
-                'icon' => 'bi-wrench'
+                'icon' => 'wrench'
             ],
             [
                 'title' => 'Application Classes',
                 'desc' => 'Read-only documentation of application classes discovered under core/app.',
                 'href' => $this->runData['route']['rad_admin_url'] . '/devguide/appclasses',
-                'icon' => 'bi-journal-code'
+                'icon' => 'book-open'
             ],
             [
                 'title' => 'Data Field Types',
                 'desc' => 'Reference for available data field types from s_data_field_type.',
                 'href' => $this->runData['route']['rad_admin_url'] . '/devguide/datatypes',
-                'icon' => 'bi-list-check'
+                'icon' => 'list-check'
             ],
             [
                 'title' => 'Architecture Diagrams',
                 'desc' => 'Interactive architecture visuals generated on-canvas (coming soon).',
                 'href' => $this->runData['route']['rad_admin_url'] . '/devguide/diagrams',
-                'icon' => 'bi-diagram-3'
+                'icon' => 'org-chart'
             ],
             [
                 'title' => 'Access Resolution Diagrams',
                 'desc' => 'Visualize principal-to-role-to-permission binding chains for route and microservice access.',
                 'href' => $this->runData['route']['rad_admin_url'] . '/devguide/access-diagrams',
-                'icon' => 'bi-shield-lock'
+                'icon' => 'shield-lock'
             ],
             [
                 'title' => 'Request Flow Diagram',
                 'desc' => 'Sequence view of bootstrap, dispatch, and render flow for Web, API, and RAD Admin requests.',
                 'href' => $this->runData['route']['rad_admin_url'] . '/devguide/request-flow',
-                'icon' => 'bi-diagram-2'
+                'icon' => 'workflow'
             ],
             [
                 'title' => 'Navigation Authorization Map',
                 'desc' => 'Visual map of navsets, nav items, role assignments, and permission-bound objects.',
                 'href' => $this->runData['route']['rad_admin_url'] . '/devguide/navmap',
-                'icon' => 'bi-menu-button-wide'
+                'icon' => 'menu'
             ],
             [
                 'title' => 'Database Viewer',
                 'desc' => 'Visualize database tables and their relationships.',
                 'href' => $this->runData['route']['rad_admin_url'] . '/devguide/dbview',
-                'icon' => 'bi-diagram-3-fill'
+                'icon' => 'org-chart'
             ],
             [
                 'title' => 'UI Templates',
                 'desc' => 'Manage embedded UI templates stored under rad/data/uitpl.',
                 'href' => $this->runData['route']['rad_admin_url'] . '/uitpl/view',
-                'icon' => 'bi-files'
+                'icon' => 'copy'
             ],
             [
                 'title' => 'RunData Reference',
                 'desc' => 'Runtime keys available for non-admin routes (config, route, entity, workspace, and access).',
                 'href' => $this->runData['route']['rad_admin_url'] . '/devguide/rundatadoc',
-                'icon' => 'bi-diagram-2'
+                'icon' => 'workflow'
             ],
             [
                 'title' => 'RAD Cache',
                 'desc' => 'How file caching works, configuration options, and usage examples.',
                 'href' => $this->runData['route']['rad_admin_url'] . '/devguide/cache',
-                'icon' => 'bi-lightning-charge'
+                'icon' => 'plug-zap'
             ],
             [
                 'title' => 'Blue/Green Versioning',
                 'desc' => 'Beta/live branching for routes, controllers, content, and data-model schema changes.',
                 'href' => $this->runData['route']['rad_admin_url'] . '/devguide/branching',
-                'icon' => 'bi-branch'
+                'icon' => 'branch'
             ],
             [
                 'title' => 'IP Access Control',
                 'desc' => 'Operator guide for platform DYN and workspace DYN IP restrictions.',
                 'href' => $this->runData['route']['rad_admin_url'] . '/devguide/ip-access-control',
-                'icon' => 'bi-shield-lock'
+                'icon' => 'shield-lock'
             ],
         ];
         return $this->runData;

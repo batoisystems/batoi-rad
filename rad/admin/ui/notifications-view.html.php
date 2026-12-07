@@ -21,10 +21,10 @@ if (!function_exists('rad_notifications_space_label')) {
     }
 }
 ?>
-<div class="card mb-3">
-    <div class="card-body">
-        <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
-            <div class="d-flex flex-wrap gap-2 align-items-center">
+<div class="uif-card uif-mb-3">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-wrap uif-gap-2 uif-items-center uif-justify-between">
+            <div class="uif-flex uif-flex-wrap uif-gap-2 uif-items-center">
             <?php foreach ($scopeOptions as $value => $label) { ?>
                 <?php
                 $isActive = $filters['scope'] === $value;
@@ -36,24 +36,24 @@ if (!function_exists('rad_notifications_space_label')) {
                     'event_type' => $filters['event_type'],
                 ]);
                 ?>
-                <a href="<?php echo htmlspecialchars($url); ?>" class="btn btn-sm <?php echo $isActive ? 'btn-primary' : 'btn-outline-secondary'; ?>">
+                <a href="<?php echo htmlspecialchars($url); ?>" class="uif-btn uif-btn-sm <?php echo $isActive ? 'rad-btn-primary' : 'uif-btn-outline-neutral'; ?>">
                     <?php echo htmlspecialchars($label); ?>
                 </a>
             <?php } ?>
             </div>
             <?php if (!empty($isSuperAdmin)) { ?>
-                <a class="btn btn-outline-primary btn-sm" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/notifications/settings">Settings</a>
+                <a class="uif-btn uif-btn-outline-primary uif-btn-sm" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/notifications/settings">Settings</a>
             <?php } ?>
         </div>
-        <form class="row g-3 mt-3" method="get">
+        <form class="uif-form-grid-12 rad-grid rad-g-3 uif-mt-3" method="get">
             <input type="hidden" name="scope" value="<?php echo htmlspecialchars($filters['scope']); ?>">
-            <div class="col-md-4">
-                <label class="form-label small text-muted">Search</label>
-                <input type="search" name="q" class="form-control form-control-sm" placeholder="Search message or metadata" value="<?php echo htmlspecialchars($filters['q']); ?>">
+            <div class="rad-col-md-4">
+                <label class="uif-label uif-text-sm uif-text-muted">Search</label>
+                <input type="search" name="q" class="uif-input rad-form-control-sm" placeholder="Search message or metadata" value="<?php echo htmlspecialchars($filters['q']); ?>">
             </div>
-            <div class="col-md-4">
-                <label class="form-label small text-muted">Workspace</label>
-                <select name="space_id" class="form-select form-select-sm">
+            <div class="rad-col-md-4">
+                <label class="uif-label uif-text-sm uif-text-muted">Workspace</label>
+                <select name="space_id" class="uif-input rad-form-select-sm">
                     <option value="0">All Workspaces</option>
                     <?php foreach ($spaceOptions as $spaceId => $name) { ?>
                         <option value="<?php echo $spaceId; ?>" <?php echo ($filters['space_id'] == $spaceId) ? 'selected' : ''; ?>>
@@ -62,28 +62,28 @@ if (!function_exists('rad_notifications_space_label')) {
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-4">
-                <label class="form-label small text-muted">Event type</label>
-                <input type="text" name="event_type" class="form-control form-control-sm" placeholder="e.g. membership_role_change" value="<?php echo htmlspecialchars($filters['event_type']); ?>">
+            <div class="rad-col-md-4">
+                <label class="uif-label uif-text-sm uif-text-muted">Event type</label>
+                <input type="text" name="event_type" class="uif-input rad-form-control-sm" placeholder="e.g. membership_role_change" value="<?php echo htmlspecialchars($filters['event_type']); ?>">
             </div>
-            <div class="col-md-4">
-                <label class="form-label small text-muted">Severity</label>
-                <select name="severity" class="form-select form-select-sm">
+            <div class="rad-col-md-4">
+                <label class="uif-label uif-text-sm uif-text-muted">Severity</label>
+                <select name="severity" class="uif-input rad-form-select-sm">
                     <option value="">All severities</option>
                     <option value="info" <?php echo $filters['severity'] === 'info' ? 'selected' : ''; ?>>Info</option>
                     <option value="warn" <?php echo $filters['severity'] === 'warn' ? 'selected' : ''; ?>>Warn</option>
                     <option value="critical" <?php echo $filters['severity'] === 'critical' ? 'selected' : ''; ?>>Critical</option>
                 </select>
             </div>
-            <div class="col-md-4 d-flex align-items-end">
-                <button type="submit" class="btn btn-primary btn-sm me-2">Apply</button>
+            <div class="rad-col-md-4 uif-flex uif-items-end">
+                <button type="submit" class="uif-btn rad-btn-primary uif-btn-sm rad-me-2">Apply</button>
                 <?php if ($filters['q'] !== '' || $filters['space_id'] !== 0 || $filters['severity'] !== '' || $filters['event_type'] !== '') { ?>
-                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/notifications/view" class="btn btn-outline-secondary btn-sm">Reset</a>
+                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/notifications/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Reset</a>
                 <?php } ?>
             </div>
-            <div class="col-md-4">
-                <label class="form-label small text-muted">Per page</label>
-                <select name="per_page" class="form-select form-select-sm">
+            <div class="rad-col-md-4">
+                <label class="uif-label uif-text-sm uif-text-muted">Per page</label>
+                <select name="per_page" class="uif-input rad-form-select-sm">
                     <?php foreach ([10, 25, 50, 100, 200] as $value) { ?>
                         <option value="<?php echo $value; ?>" <?php echo $perPage === $value ? 'selected' : ''; ?>>
                             <?php echo $value; ?>
@@ -95,54 +95,54 @@ if (!function_exists('rad_notifications_space_label')) {
     </div>
 </div>
 
-<form class="card" onsubmit="return false;">
-    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+<form class="uif-card" onsubmit="return false;">
+    <div class="rad-card-header uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-2">
         <div>
             <strong><?php echo (int)$metrics['total']; ?> notifications</strong>
-            <span class="text-muted small">(<?php echo (int)$metrics['unread']; ?> unread)</span>
+            <span class="uif-text-muted uif-text-sm">(<?php echo (int)$metrics['unread']; ?> unread)</span>
         </div>
-        <div class="d-flex gap-2">
-            <button type="button" class="btn btn-success btn-sm" id="notif-bulk-read">Mark selected as read</button>
-            <button type="button" class="btn btn-outline-danger btn-sm" id="notif-bulk-archive">Archive selected</button>
+        <div class="uif-flex uif-gap-2">
+            <button type="button" class="uif-btn uif-btn-success uif-btn-sm" id="notif-bulk-read">Mark selected as read</button>
+            <button type="button" class="uif-btn uif-btn-outline-danger uif-btn-sm" id="notif-bulk-archive">Archive selected</button>
             <?php if (!empty($notifications) && !empty($canMarkAll)) { ?>
-                <button type="button" class="btn btn-outline-primary btn-sm" id="notif-mark-all">Mark all read</button>
+                <button type="button" class="uif-btn uif-btn-outline-primary uif-btn-sm" id="notif-mark-all">Mark all read</button>
             <?php } ?>
         </div>
     </div>
-    <div class="table-responsive">
-        <table class="table table-sm align-middle mb-0">
-            <thead class="table-light">
+    <div class="uif-table-scroll">
+        <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
+            <thead class="rad-table-head">
             <tr>
-                <th style="width:32px;"><input type="checkbox" class="form-check-input" onclick="document.querySelectorAll('.notif-check').forEach(cb => cb.checked = this.checked);"></th>
+                <th style="width:32px;"><input type="checkbox" class="rad-form-check-input" onclick="document.querySelectorAll('.notif-check').forEach(cb => cb.checked = this.checked);"></th>
                 <th>Message</th>
-                <th class="text-nowrap">Scope</th>
-                <th class="text-nowrap">Workspace</th>
-                <th class="text-nowrap">Severity</th>
-                <th class="text-nowrap">Created</th>
+                <th class="rad-text-nowrap">Scope</th>
+                <th class="rad-text-nowrap">Workspace</th>
+                <th class="rad-text-nowrap">Severity</th>
+                <th class="rad-text-nowrap">Created</th>
                 <th></th>
             </tr>
             </thead>
             <tbody>
             <?php if (empty($notifications)) { ?>
                 <tr>
-                    <td colspan="7" class="text-center py-4 text-muted">
+                    <td colspan="7" class="uif-text-center uif-py-4 uif-text-muted">
                         No notifications found for the selected filters.
                         <?php if (($filters['scope'] ?? '') !== 'all') { ?>
-                            <div class="mt-1">Try widening the scope to “All” or clearing the search.</div>
+                            <div class="uif-mt-1">Try widening the scope to “All” or clearing the search.</div>
                         <?php } ?>
                     </td>
                 </tr>
             <?php } ?>
             <?php foreach ($notifications as $row) { ?>
-                <tr class="<?php echo $row['is_read'] ? '' : 'fw-semibold'; ?>">
+                <tr class="<?php echo $row['is_read'] ? '' : 'rad-fw-semibold'; ?>">
                     <td>
-                        <input type="checkbox" class="form-check-input notif-check" name="selected[]" value="<?php echo (int)$row['id']; ?>">
+                        <input type="checkbox" class="rad-form-check-input notif-check" name="selected[]" value="<?php echo (int)$row['id']; ?>">
                     </td>
                     <td>
                         <div><?php echo htmlspecialchars($row['s_message'] ?? ''); ?></div>
-                        <div class="small text-muted">
+                        <div class="uif-text-sm uif-text-muted">
                             <?php if (!empty($row['metadata']['event_type'])) { ?>
-                                <span class="badge bg-secondary-subtle border text-dark me-1"><?php echo htmlspecialchars($row['metadata']['event_type']); ?></span>
+                                <span class="uif-badge rad-bg-secondary-subtle uif-border rad-text-dark rad-me-1"><?php echo htmlspecialchars($row['metadata']['event_type']); ?></span>
                             <?php } ?>
                             <?php if (!empty($row['metadata']['ip'])) { ?>
                                 IP: <?php echo htmlspecialchars($row['metadata']['ip']); ?>
@@ -150,35 +150,35 @@ if (!function_exists('rad_notifications_space_label')) {
                         </div>
                     </td>
                     <td>
-                        <span class="badge <?php echo $row['scope'] === 'user' ? 'bg-info' : ($row['scope'] === 'workspace' ? 'bg-primary' : 'bg-secondary'); ?>">
+                        <span class="uif-badge <?php echo $row['scope'] === 'user' ? 'rad-bg-info' : ($row['scope'] === 'workspace' ? 'rad-bg-primary' : 'rad-bg-secondary'); ?>">
                             <?php echo htmlspecialchars($row['scope_label']); ?>
                         </span>
                     </td>
-                    <td class="text-nowrap"><?php echo htmlspecialchars(rad_notifications_space_label($spaceOptions, $row)); ?></td>
-                    <td class="text-nowrap">
+                    <td class="rad-text-nowrap"><?php echo htmlspecialchars(rad_notifications_space_label($spaceOptions, $row)); ?></td>
+                    <td class="rad-text-nowrap">
                         <?php
                         $severity = $row['severity'] ?? 'info';
-                        $badgeClass = 'text-bg-secondary';
+                        $badgeClass = 'rad-text-bg-secondary';
                         if ($severity === 'warn') {
-                            $badgeClass = 'text-bg-warning';
+                            $badgeClass = 'rad-text-bg-warning';
                         } elseif ($severity === 'critical') {
-                            $badgeClass = 'text-bg-danger';
+                            $badgeClass = 'rad-text-bg-danger';
                         } elseif ($severity === 'info') {
-                            $badgeClass = 'text-bg-info';
+                            $badgeClass = 'rad-text-bg-info';
                         }
                         ?>
-                        <span class="badge <?php echo $badgeClass; ?>"><?php echo htmlspecialchars(ucfirst($severity)); ?></span>
+                        <span class="uif-badge <?php echo $badgeClass; ?>"><?php echo htmlspecialchars(ucfirst($severity)); ?></span>
                     </td>
-                    <td class="text-nowrap">
+                    <td class="rad-text-nowrap">
                         <div><?php echo htmlspecialchars($row['relative_time']); ?></div>
-                        <div class="small text-muted"><?php echo htmlspecialchars($row['createstamp'] ?? ''); ?></div>
+                        <div class="uif-text-sm uif-text-muted"><?php echo htmlspecialchars($row['createstamp'] ?? ''); ?></div>
                     </td>
-                    <td class="text-end">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button type="button" class="btn btn-outline-secondary notif-action-read" data-id="<?php echo (int)$row['id']; ?>">Mark read</button>
-                            <button type="button" class="btn btn-outline-danger notif-action-archive" data-id="<?php echo (int)$row['id']; ?>">Archive</button>
+                    <td class="uif-text-right">
+                        <div class="rad-btn-group rad-btn-group-sm" role="group">
+                            <button type="button" class="uif-btn uif-btn-outline-neutral notif-action-read" data-id="<?php echo (int)$row['id']; ?>">Mark read</button>
+                            <button type="button" class="uif-btn uif-btn-outline-danger notif-action-archive" data-id="<?php echo (int)$row['id']; ?>">Archive</button>
                             <?php if (!empty($row['link'])) { ?>
-                                <a href="<?php echo htmlspecialchars($row['link']); ?>" target="_blank" class="btn btn-outline-primary">Open</a>
+                                <a href="<?php echo htmlspecialchars($row['link']); ?>" target="_blank" class="uif-btn uif-btn-outline-primary">Open</a>
                             <?php } ?>
                         </div>
                     </td>
@@ -203,16 +203,16 @@ if (!function_exists('rad_notifications_space_label')) {
     $prev = max(1, $page - 1);
     $next = min($pages, $page + 1);
     ?>
-    <nav class="mt-3" aria-label="Notification pagination">
-        <ul class="pagination">
-            <li class="page-item <?php echo $page <= 1 ? 'disabled' : ''; ?>">
-                <a class="page-link" href="<?php echo $baseUrl . http_build_query(array_merge($query, ['page' => $prev])); ?>">Previous</a>
+    <nav class="uif-mt-3" aria-label="Notification pagination">
+        <ul class="uif-pagination">
+            <li class="rad-page-item <?php echo $page <= 1 ? 'disabled' : ''; ?>">
+                <a class="rad-page-link" href="<?php echo $baseUrl . http_build_query(array_merge($query, ['page' => $prev])); ?>">Previous</a>
             </li>
-            <li class="page-item disabled">
-                <span class="page-link">Page <?php echo $page; ?> of <?php echo $pages; ?> · <?php echo $total; ?> total</span>
+            <li class="rad-page-item disabled">
+                <span class="rad-page-link">Page <?php echo $page; ?> of <?php echo $pages; ?> · <?php echo $total; ?> total</span>
             </li>
-            <li class="page-item <?php echo $page >= $pages ? 'disabled' : ''; ?>">
-                <a class="page-link" href="<?php echo $baseUrl . http_build_query(array_merge($query, ['page' => $next])); ?>">Next</a>
+            <li class="rad-page-item <?php echo $page >= $pages ? 'disabled' : ''; ?>">
+                <a class="rad-page-link" href="<?php echo $baseUrl . http_build_query(array_merge($query, ['page' => $next])); ?>">Next</a>
             </li>
         </ul>
     </nav>

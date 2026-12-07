@@ -39,20 +39,20 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         padding: 0.75rem;
         overflow: auto;
     }
-    #controller-editor-shell:fullscreen .card,
-    #controller-editor-shell:-webkit-full-screen .card {
+    #controller-editor-shell:fullscreen .uif-card,
+    #controller-editor-shell:-webkit-full-screen .uif-card {
         height: calc(100vh - 1.5rem);
         margin: 0;
     }
-    #controller-editor-shell:fullscreen .card-body,
-    #controller-editor-shell:-webkit-full-screen .card-body {
+    #controller-editor-shell:fullscreen .uif-card-body,
+    #controller-editor-shell:-webkit-full-screen .uif-card-body {
         height: calc(100% - 56px);
     }
     #controller-editor-shell:fullscreen #code_class,
     #controller-editor-shell:-webkit-full-screen #code_class {
         height: 100% !important;
     }
-    .controller-agent-card .list-group-item {
+    .controller-agent-card .rad-list-group-item {
         padding: 0.5rem 0.75rem;
     }
     .controller-agent-scroll {
@@ -67,10 +67,10 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         width: 0.9rem;
         height: 0.9rem;
     }
-    .controller-workspace-nav .nav-link {
+    .controller-workspace-nav .rad-nav-link {
         font-weight: 600;
     }
-    .controller-workspace-nav .nav-link .badge {
+    .controller-workspace-nav .rad-nav-link .uif-badge {
         font-size: 0.7rem;
     }
     .controller-tab-pane {
@@ -90,7 +90,7 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         border: 0;
         box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
     }
-    .controller-hero-card .card-body {
+    .controller-hero-card .uif-card-body {
         padding: 1rem 1.1rem;
     }
     .controller-meta-chip {
@@ -182,8 +182,8 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         background: rgba(108, 117, 125, 0.35);
         border-radius: 999px;
     }
-    .controller-action-strip .btn,
-    .controller-action-strip .btn-group {
+    .controller-action-strip .uif-btn,
+    .controller-action-strip .rad-btn-group {
         flex: 0 0 auto;
         white-space: nowrap;
     }
@@ -213,8 +213,8 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         flex: 1 1 auto;
         min-width: 0;
     }
-    .controller-editor-toolbar .btn-group,
-    .controller-editor-toolbar .btn {
+    .controller-editor-toolbar .rad-btn-group,
+    .controller-editor-toolbar .uif-btn {
         flex: 0 0 auto;
     }
     .controller-toolbar-secondary {
@@ -226,7 +226,7 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         border-radius: 0.45rem;
         background: #fff;
     }
-    .controller-toolbar-secondary .btn {
+    .controller-toolbar-secondary .uif-btn {
         border: 0;
         box-shadow: none;
     }
@@ -235,25 +235,25 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         align-self: stretch;
         background: #dee2e6;
     }
-    .controller-workspace-sidebar .card {
+    .controller-workspace-sidebar .uif-card {
         border-radius: 0.6rem;
     }
-    .controller-workspace-sidebar .card-header {
+    .controller-workspace-sidebar .rad-card-header {
         padding: 0.65rem 0.85rem;
     }
-    .controller-workspace-sidebar .card-body {
+    .controller-workspace-sidebar .uif-card-body {
         padding: 0.85rem;
     }
-    .controller-workspace-sidebar .form-label {
+    .controller-workspace-sidebar .uif-label {
         margin-bottom: 0.35rem;
         font-size: 0.84rem;
         font-weight: 600;
     }
-    .controller-workspace-sidebar .form-text,
-    .controller-workspace-sidebar .small {
+    .controller-workspace-sidebar .rad-field-help,
+    .controller-workspace-sidebar .uif-text-sm {
         font-size: 0.78rem;
     }
-    .controller-workspace-sidebar .btn {
+    .controller-workspace-sidebar .uif-btn {
         white-space: nowrap;
     }
     .controller-agent-action-row {
@@ -261,7 +261,7 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         gap: 0.45rem;
         flex-wrap: nowrap;
     }
-    .controller-agent-action-row .btn {
+    .controller-agent-action-row .uif-btn {
         flex: 1 1 0;
         min-width: 0;
         padding-left: 0.55rem;
@@ -270,21 +270,21 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
     .controller-workspace-sidebar .controller-agent-scroll {
         max-height: 180px;
     }
-    .controller-workspace-sidebar .list-group-item {
+    .controller-workspace-sidebar .rad-list-group-item {
         padding-left: 0;
         padding-right: 0;
     }
-    .controller-code-card .card-header {
+    .controller-code-card .rad-card-header {
         padding: 0.7rem 0.85rem;
     }
-    .controller-code-card .card-header > span {
+    .controller-code-card .rad-card-header > span {
         font-size: 0.95rem;
         font-weight: 600;
     }
-    .controller-version-card .card-body {
+    .controller-version-card .uif-card-body {
         padding: 0.9rem 1rem;
     }
-    .controller-version-card .card-title {
+    .controller-version-card .uif-card-title {
         font-size: 1rem;
     }
     .controller-version-table {
@@ -306,7 +306,7 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         gap: 0.3rem;
         flex-wrap: nowrap;
     }
-    .controller-version-actions .btn {
+    .controller-version-actions .uif-btn {
         padding: 0.2rem 0.45rem;
         line-height: 1.1;
     }
@@ -340,96 +340,96 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         .controller-agent-action-row {
             flex-wrap: wrap;
         }
-        .controller-agent-action-row .btn {
+        .controller-agent-action-row .uif-btn {
             flex: 1 1 calc(50% - 0.45rem);
         }
     }
 </style>
 <?php if ($branchMissing && $branchCanManage) { ?>
-    <div class="alert alert-warning d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="uif-alert uif-alert-warning uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2">
         <div>
             <strong>Beta branch not initialized.</strong>
-            <div class="small text-muted">Create a beta branch to start editing without affecting live traffic.</div>
+            <div class="uif-text-sm uif-text-muted">Create a beta branch to start editing without affecting live traffic.</div>
         </div>
-        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/branchcreate/<?php echo urlencode($this->runData['data']['controller']['uid'] ?? ''); ?>" class="btn btn-outline-primary btn-sm">
-            <i class="bi bi-branch"></i> Create Beta Branch
+        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/branchcreate/<?php echo urlencode($this->runData['data']['controller']['uid'] ?? ''); ?>" class="uif-btn uif-btn-outline-primary uif-btn-sm">
+            <span data-uif-icon="branch" aria-hidden="true"></span> Create Beta Branch
         </a>
     </div>
 <?php } ?>
-<div class="card controller-hero-card mb-3">
-    <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+<div class="uif-card controller-hero-card uif-mb-3">
+    <div class="uif-card-body uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-3">
         <div>
-            <div class="d-flex flex-wrap gap-2 mb-2">
+            <div class="uif-flex uif-flex-wrap uif-gap-2 uif-mb-2">
                 <span class="controller-meta-chip">
-                    <i class="bi bi-box"></i>
+                    <span data-uif-icon="box" aria-hidden="true"></span>
                     <?php echo htmlspecialchars($this->runData['route']['ms_name']); ?>
                 </span>
                 <span class="controller-meta-chip">
-                    <i class="bi bi-cpu"></i>
+                    <span data-uif-icon="cpu" aria-hidden="true"></span>
                     <?php echo htmlspecialchars($controllerTypeLabel); ?>
                 </span>
                 <span class="controller-meta-chip">
-                    <i class="bi bi-git"></i>
+                    <span data-uif-icon="git-branch" aria-hidden="true"></span>
                     <?php echo strtoupper($branch); ?>
                 </span>
                 <?php if ($previewActive) { ?>
                     <span class="controller-meta-chip">
-                        <i class="bi bi-eye"></i>
+                        <span data-uif-icon="eye" aria-hidden="true"></span>
                         Runtime Preview Active
                     </span>
                 <?php } ?>
                 <span class="controller-meta-chip">
-                    <i class="bi bi-file-earmark-code"></i>
+                    <span data-uif-icon="file-code" aria-hidden="true"></span>
                     <?php echo htmlspecialchars($sourceFileLabel); ?>
                 </span>
             </div>
-            <h5 class="mb-1">Controller Workspace</h5>
-            <div class="text-muted small">
+            <h5 class="uif-mb-1">Controller Workspace</h5>
+            <div class="uif-text-muted uif-text-sm">
                 Work in a guided flow: capture the task, review the plan, inspect the patch, then apply and version without leaving the page.
             </div>
             <?php if ($resolvedPathLabel !== '') { ?>
-                <div class="small text-muted mt-2">
+                <div class="uif-text-sm uif-text-muted uif-mt-2">
                     <strong>Resolved path:</strong> <?php echo htmlspecialchars($resolvedPathLabel); ?>
                 </div>
             <?php } ?>
             <?php if ($previewActive && !empty($previewContext['expires_at'])) { ?>
-                <div class="small text-muted mt-1">
+                <div class="uif-text-sm uif-text-muted uif-mt-1">
                     Beta runtime preview is active for this microservice until <?php echo htmlspecialchars($previewContext['expires_at']); ?>.
                 </div>
             <?php } ?>
         </div>
         <div class="controller-action-strip">
-            <button type="button" class="btn btn-outline-secondary btn-sm" id="controller-open-versions-top">
-                <i class="bi bi-clock-history me-1"></i>Versions
+            <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="controller-open-versions-top">
+                <span class="rad-me-1" data-uif-icon="history" aria-hidden="true"></span>Versions
             </button>
             <?php if ($branchCanManage) { ?>
-                <div class="btn-group btn-group-sm" role="group" aria-label="Branch actions">
+                <div class="rad-btn-group rad-btn-group-sm" role="group" aria-label="Branch actions">
                     <?php if ($branch === 'beta') { ?>
-                        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/code/<?php echo urlencode($this->runData['route']['pathparts'][3] ?? $this->runData['route']['ms_name']); ?>/<?php echo urlencode($this->runData['data']['controller']['s_name']); ?>?branch=live" class="btn btn-outline-secondary">
+                        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/code/<?php echo urlencode($this->runData['route']['pathparts'][3] ?? $this->runData['route']['ms_name']); ?>/<?php echo urlencode($this->runData['data']['controller']['s_name']); ?>?branch=live" class="uif-btn uif-btn-outline-neutral">
                             Open Live
                         </a>
                         <?php if ($branchCanMerge) { ?>
-                            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/branchmerge/<?php echo urlencode($this->runData['data']['controller']['uid'] ?? ''); ?>" class="btn btn-success" onclick="return confirm('Merge beta into live?');">
+                            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/branchmerge/<?php echo urlencode($this->runData['data']['controller']['uid'] ?? ''); ?>" class="uif-btn uif-btn-success" onclick="return confirm('Merge beta into live?');">
                                 Merge
                             </a>
                         <?php } ?>
                         <?php if ($previewCanManage) { ?>
                             <?php if ($previewActive) { ?>
-                                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/previewstop/<?php echo urlencode($this->runData['data']['controller']['uid'] ?? ''); ?>" class="btn btn-info">
+                                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/previewstop/<?php echo urlencode($this->runData['data']['controller']['uid'] ?? ''); ?>" class="uif-btn uif-btn-info">
                                     Stop Preview
                                 </a>
                             <?php } else { ?>
-                                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/previewstart/<?php echo urlencode($this->runData['data']['controller']['uid'] ?? ''); ?>" class="btn btn-outline-info">
+                                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/previewstart/<?php echo urlencode($this->runData['data']['controller']['uid'] ?? ''); ?>" class="uif-btn uif-btn-outline-info">
                                     Start Preview
                                 </a>
                             <?php } ?>
                         <?php } ?>
                     <?php } elseif ($branchHasBeta) { ?>
-                        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/code/<?php echo urlencode($this->runData['route']['pathparts'][3] ?? $this->runData['route']['ms_name']); ?>/<?php echo urlencode($this->runData['data']['controller']['s_name']); ?>?branch=beta" class="btn btn-warning">
+                        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/code/<?php echo urlencode($this->runData['route']['pathparts'][3] ?? $this->runData['route']['ms_name']); ?>/<?php echo urlencode($this->runData['data']['controller']['s_name']); ?>?branch=beta" class="uif-btn uif-btn-warning">
                             Open Beta
                         </a>
                     <?php } else { ?>
-                        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/branchcreate/<?php echo urlencode($this->runData['data']['controller']['uid'] ?? ''); ?>" class="btn btn-outline-primary">
+                        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/branchcreate/<?php echo urlencode($this->runData['data']['controller']['uid'] ?? ''); ?>" class="uif-btn uif-btn-outline-primary">
                             Create Beta
                         </a>
                     <?php } ?>
@@ -438,8 +438,8 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         </div>
     </div>
 </div>
-<div class="card border-0 shadow-sm mb-3">
-    <div class="card-body">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-3">
+    <div class="uif-card-body">
         <div class="controller-stepbar">
             <div class="controller-step is-active" id="controller-step-context">
                 <div class="controller-step-label">1</div>
@@ -470,12 +470,12 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
     </div>
 </div>
 <?php if (!empty($branchHistory)) { ?>
-    <div class="card border-0 shadow-sm mb-3">
-        <div class="card-body">
-            <h6 class="mb-2">Branch Timeline</h6>
-            <div class="table-responsive">
-                <table class="table table-sm align-middle mb-0">
-                    <thead class="small text-muted">
+    <div class="uif-card rad-border-0 uif-shadow-sm uif-mb-3">
+        <div class="uif-card-body">
+            <h6 class="uif-mb-2">Branch Timeline</h6>
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
+                    <thead class="uif-text-sm uif-text-muted">
                         <tr>
                             <th>Status</th>
                             <th>Note</th>
@@ -485,9 +485,9 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
                     <tbody>
                         <?php foreach ($branchHistory as $entry) { ?>
                             <tr>
-                                <td class="fw-semibold"><?php echo htmlspecialchars($entry['s_status'] ?? ''); ?></td>
+                                <td class="rad-fw-semibold"><?php echo htmlspecialchars($entry['s_status'] ?? ''); ?></td>
                                 <td><?php echo htmlspecialchars($entry['s_note'] ?? ''); ?></td>
-                                <td class="text-muted small"><?php echo htmlspecialchars($entry['createstamp'] ?? ''); ?></td>
+                                <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($entry['createstamp'] ?? ''); ?></td>
                             </tr>
                         <?php } ?>
                     </tbody>
@@ -496,64 +496,64 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         </div>
     </div>
 <?php } ?>
-<div class="row">
-    <div class="<?php echo !empty($this->runData['config']['sys']['ai_code_assist_enabled']) ? 'col-xl-8' : 'col-12'; ?> controller-workspace-left">
-        <ul class="nav nav-tabs controller-workspace-nav mb-3" id="controller-workspace-tabs" role="tablist">
-            <li class="nav-item" role="presentation">
-                <button class="nav-link active" type="button" id="controller-tab-editor" data-controller-tab="editor" aria-selected="true">
-                    <i class="bi bi-code-square me-1"></i>Code Editor
+<div class="uif-form-grid-12 rad-grid">
+    <div class="<?php echo !empty($this->runData['config']['sys']['ai_code_assist_enabled']) ? 'rad-col-xl-8' : 'uif-col-12'; ?> controller-workspace-left">
+        <ul class="rad-navigation rad-tab-list controller-workspace-nav uif-mb-3" id="controller-workspace-tabs" role="tablist">
+            <li class="rad-nav-item" role="presentation">
+                <button class="rad-nav-link active" type="button" id="controller-tab-editor" data-controller-tab="editor" aria-selected="true">
+                    <span class="rad-me-1" data-uif-icon="code-block" aria-hidden="true"></span>Code Editor
                 </button>
             </li>
 <?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" type="button" id="controller-tab-patch" data-controller-tab="patch" aria-selected="false">
-                    <i class="bi bi-file-diff me-1"></i>Patch Review
-                    <span class="badge bg-secondary ms-1 d-none" id="controller-tab-patch-badge">Ready</span>
+            <li class="rad-nav-item" role="presentation">
+                <button class="rad-nav-link" type="button" id="controller-tab-patch" data-controller-tab="patch" aria-selected="false">
+                    <span class="rad-me-1" data-uif-icon="file-diff" aria-hidden="true"></span>Patch Review
+                    <span class="uif-badge rad-bg-secondary rad-ms-1 uif-hidden" id="controller-tab-patch-badge">Ready</span>
                 </button>
             </li>
 <?php } ?>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" type="button" id="controller-tab-versions" data-controller-tab="versions" aria-selected="false">
-                    <i class="bi bi-clock-history me-1"></i>Version History
+            <li class="rad-nav-item" role="presentation">
+                <button class="rad-nav-link" type="button" id="controller-tab-versions" data-controller-tab="versions" aria-selected="false">
+                    <span class="rad-me-1" data-uif-icon="history" aria-hidden="true"></span>Version History
                 </button>
             </li>
         </ul>
 
         <div class="controller-tab-pane active" id="controller-pane-editor">
             <div id="controller-editor-shell">
-            <div class="card controller-code-card">
-                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="uif-card controller-code-card">
+                <div class="rad-card-header uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-2">
                     <span>Microservicelet Controller Code</span>
                     <div class="controller-editor-toolbar">
                         <div class="controller-editor-toolbar-group controller-editor-toolbar-group--grow">
-                            <div class="btn-group btn-group-sm" role="group" aria-label="Controller editor toolbar">
-                                <button class="btn btn-outline-secondary" onclick="controllerPerformUndo()" title="Undo"><i class="bi bi-arrow-counterclockwise"></i></button>
-                                <button class="btn btn-outline-secondary" onclick="controllerPerformRedo()" title="Redo"><i class="bi bi-arrow-clockwise"></i></button>
-                                <button class="btn btn-outline-secondary" onclick="controllerToggleComment()" title="Toggle Comment"><i class="bi bi-slash-square"></i></button>
-                                <button class="btn btn-outline-secondary" onclick="controllerFormatCode()" title="Format Code"><i class="bi bi-code-square"></i></button>
-                                <button class="btn btn-outline-secondary" onclick="controllerGoToLine()" title="Go to Line"><i class="bi bi-arrow-up-square"></i></button>
-                                <button class="btn btn-outline-secondary" onclick="controllerToggleWrap()" title="Toggle Line Wrap"><i class="bi bi-text-wrap"></i></button>
-                                <button class="btn btn-outline-secondary" onclick="controllerFindReplace()" title="Find & Replace"><i class="bi bi-search"></i></button>
+                            <div class="rad-btn-group rad-btn-group-sm" role="group" aria-label="Controller editor toolbar">
+                                <button class="uif-btn uif-btn-outline-neutral" onclick="controllerPerformUndo()" title="Undo"><span data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span></button>
+                                <button class="uif-btn uif-btn-outline-neutral" onclick="controllerPerformRedo()" title="Redo"><span data-uif-icon="refresh" aria-hidden="true"></span></button>
+                                <button class="uif-btn uif-btn-outline-neutral" onclick="controllerToggleComment()" title="Toggle Comment"><span data-uif-icon="ban" aria-hidden="true"></span></button>
+                                <button class="uif-btn uif-btn-outline-neutral" onclick="controllerFormatCode()" title="Format Code"><span data-uif-icon="code-block" aria-hidden="true"></span></button>
+                                <button class="uif-btn uif-btn-outline-neutral" onclick="controllerGoToLine()" title="Go to Line"><span data-uif-icon="upload" aria-hidden="true"></span></button>
+                                <button class="uif-btn uif-btn-outline-neutral" onclick="controllerToggleWrap()" title="Toggle Line Wrap"><span data-uif-icon="textarea" aria-hidden="true"></span></button>
+                                <button class="uif-btn uif-btn-outline-neutral" onclick="controllerFindReplace()" title="Find & Replace"><span data-uif-icon="search" aria-hidden="true"></span></button>
                             </div>
-                            <small class="text-muted text-nowrap controller-inline-status" id="controller-save-status">All changes saved.</small>
+                            <small class="uif-text-muted rad-text-nowrap controller-inline-status" id="controller-save-status">All changes saved.</small>
                         </div>
                         <div class="controller-inline-divider"></div>
                         <div class="controller-editor-toolbar-group">
-                            <button type="button" class="btn btn-sm btn-warning" id="controller-version-btn">
-                                <i class="bi bi-save"></i> Save & Version
+                            <button type="button" class="uif-btn uif-btn-sm uif-btn-warning" id="controller-version-btn">
+                                <span data-uif-icon="save" aria-hidden="true"></span> Save & Version
                             </button>
                             <div class="controller-toolbar-secondary">
-                                <button type="button" class="btn btn-sm btn-outline-secondary" id="controller-open-versions-editor" title="Version History">
-                                    <i class="bi bi-clock-history"></i>
+                                <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-neutral" id="controller-open-versions-editor" title="Version History">
+                                    <span data-uif-icon="history" aria-hidden="true"></span>
                                 </button>
-                                <button type="button" class="btn btn-sm btn-outline-secondary" id="controller-fullscreen-btn" onclick="controllerToggleExpand()" title="Full screen mode">
-                                    <i class="bi bi-arrows-angle-expand" id="controller-fullscreen-icon"></i>
+                                <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-neutral" id="controller-fullscreen-btn" onclick="controllerToggleExpand()" title="Full screen mode">
+                                    <span data-uif-icon="maximize" id="controller-fullscreen-icon" aria-hidden="true"></span>
                                 </button>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="card-body px-0 py-0">
+                <div class="uif-card-body rad-px-0 rad-py-0">
                     <div id="code_class" style="height: 760px; width: 100%;"></div>
                 </div>
             </div>
@@ -562,25 +562,25 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
 
 <?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
         <div class="controller-tab-pane" id="controller-pane-patch">
-            <div class="card" id="controller-agent-diff-panel">
-                <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="uif-card" id="controller-agent-diff-panel">
+                <div class="rad-card-header uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2">
                     <div>
                         <strong>Agent Patch Preview</strong>
-                        <div class="small text-muted" id="controller-agent-diff-summary">No patch generated yet.</div>
+                        <div class="uif-text-sm uif-text-muted" id="controller-agent-diff-summary">No patch generated yet.</div>
                     </div>
-                    <div class="d-flex gap-2">
-                        <button type="button" class="btn btn-outline-secondary" id="controller-agent-diff-discard">
-                            <i class="bi bi-x-lg"></i> Discard
+                    <div class="uif-flex uif-gap-2">
+                        <button type="button" class="uif-btn uif-btn-outline-neutral" id="controller-agent-diff-discard">
+                            <span data-uif-icon="close" aria-hidden="true"></span> Discard
                         </button>
-                        <button type="button" class="btn btn-primary" id="controller-agent-apply">
-                            <i class="bi bi-check-lg"></i> <span id="controller-agent-apply-label">Apply + Lint + Version</span>
+                        <button type="button" class="uif-btn rad-btn-primary" id="controller-agent-apply">
+                            <span data-uif-icon="check" aria-hidden="true"></span> <span id="controller-agent-apply-label">Apply + Lint + Version</span>
                         </button>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div class="small text-muted mb-2" id="controller-agent-diff-meta">Generate a patch to review it here while keeping the code editor unchanged in the Code Editor tab.</div>
-                    <div class="small mb-3" id="controller-agent-diff-warnings">
-                        <div class="alert alert-light border mb-0 small">Patch review opens in this tab. Nothing is written back into the editor until you explicitly apply.</div>
+                <div class="uif-card-body">
+                    <div class="uif-text-sm uif-text-muted uif-mb-2" id="controller-agent-diff-meta">Generate a patch to review it here while keeping the code editor unchanged in the Code Editor tab.</div>
+                    <div class="uif-text-sm uif-mb-3" id="controller-agent-diff-warnings">
+                        <div class="uif-alert rad-alert-light uif-border rad-mb-0 uif-text-sm">Patch review opens in this tab. Nothing is written back into the editor until you explicitly apply.</div>
                     </div>
                     <div id="controller-agent-diff-editor" style="height: 480px; width: 100%; border: 1px solid #dee2e6; border-radius: 0.5rem;"></div>
                 </div>
@@ -589,13 +589,13 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
 
 <?php } ?>
         <div class="controller-tab-pane" id="controller-pane-versions">
-            <div class="card controller-version-card" id="controller-version-history">
-                <div class="card-body">
-                    <h5 class="card-title mb-3">Version History</h5>
-                    <div id="controller-versions-empty" class="alert alert-secondary mb-0<?php echo empty($versions) ? '' : ' d-none'; ?>">No versions captured yet.</div>
-                    <div id="controller-versions-table-wrap"<?php echo empty($versions) ? ' class="d-none"' : ''; ?>>
-                        <div class="table-responsive">
-                            <table class="table table-sm align-middle mb-0 controller-version-table">
+            <div class="uif-card controller-version-card" id="controller-version-history">
+                <div class="uif-card-body">
+                    <h5 class="uif-card-title uif-mb-3">Version History</h5>
+                    <div id="controller-versions-empty" class="uif-alert rad-alert-secondary rad-mb-0<?php echo empty($versions) ? '' : ' uif-hidden'; ?>">No versions captured yet.</div>
+                    <div id="controller-versions-table-wrap"<?php echo empty($versions) ? ' class="uif-hidden"' : ''; ?>>
+                        <div class="uif-table-scroll">
+                            <table class="uif-table rad-table-sm rad-align-middle rad-mb-0 controller-version-table">
                                 <thead>
                                     <tr>
                                         <th>Version</th>
@@ -603,28 +603,28 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
                                         <th>User</th>
                                         <th>Size</th>
                                         <th>Note</th>
-                                        <th class="text-end">Actions</th>
+                                        <th class="uif-text-right">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody id="controller-versions-body">
                                     <?php foreach ($versions as $entry) { ?>
                                         <tr data-version-id="<?php echo htmlspecialchars($entry['id']); ?>">
-                                            <td class="fw-semibold controller-version-nowrap"><?php echo htmlspecialchars($entry['id']); ?></td>
+                                            <td class="rad-fw-semibold controller-version-nowrap"><?php echo htmlspecialchars($entry['id']); ?></td>
                                             <td class="controller-version-nowrap"><?php echo isset($entry['timestamp']) ? \Core\Sys\TimeHelper::formatUtc($entry['timestamp'], $timezone) : '—'; ?></td>
                                             <td class="controller-version-nowrap"><?php echo htmlspecialchars($entry['user'] ?? 'RAD Admin'); ?></td>
                                             <td class="controller-version-nowrap"><?php echo htmlspecialchars($entry['size_human'] ?? '—'); ?></td>
                                             <td><?php echo htmlspecialchars($entry['note'] ?? ''); ?></td>
-                                            <td class="text-end controller-version-nowrap">
+                                            <td class="uif-text-right controller-version-nowrap">
                                                 <span class="controller-version-actions">
-                                                <a href="<?php echo $radAdminUrl; ?>/controller/downloadversion/<?php echo urlencode($msSlug); ?>/<?php echo urlencode($controllerSlug); ?>/<?php echo urlencode($entry['id']); ?><?php echo $branchQuery; ?>" class="btn btn-outline-primary btn-sm" title="Download Version">
-                                                    <i class="bi bi-download"></i>
+                                                <a href="<?php echo $radAdminUrl; ?>/controller/downloadversion/<?php echo urlencode($msSlug); ?>/<?php echo urlencode($controllerSlug); ?>/<?php echo urlencode($entry['id']); ?><?php echo $branchQuery; ?>" class="uif-btn uif-btn-outline-primary uif-btn-sm" title="Download Version">
+                                                    <span data-uif-icon="download" aria-hidden="true"></span>
                                                 </a>
-                                                <a href="<?php echo $radAdminUrl; ?>/controller/diffversion/<?php echo urlencode($msSlug); ?>/<?php echo urlencode($controllerSlug); ?>/<?php echo urlencode($entry['id']); ?><?php echo $branchQuery; ?>" class="btn btn-outline-info btn-sm" title="Compare Version">
-                                                    <i class="bi bi-arrow-left-right"></i>
+                                                <a href="<?php echo $radAdminUrl; ?>/controller/diffversion/<?php echo urlencode($msSlug); ?>/<?php echo urlencode($controllerSlug); ?>/<?php echo urlencode($entry['id']); ?><?php echo $branchQuery; ?>" class="uif-btn uif-btn-outline-info uif-btn-sm" title="Compare Version">
+                                                    <span data-uif-icon="arrow-left-right" aria-hidden="true"></span>
                                                 </a>
-                                                <form action="<?php echo $radAdminUrl; ?>/controller/restoreversion/<?php echo urlencode($msSlug); ?>/<?php echo urlencode($controllerSlug); ?>/<?php echo urlencode($entry['id']); ?><?php echo $branchQuery; ?>" method="post" class="d-inline">
-                                                    <button type="submit" class="btn btn-outline-danger btn-sm" title="Restore Version" onclick="return confirm('Restore this version?');">
-                                                        <i class="bi bi-arrow-counterclockwise"></i>
+                                                <form action="<?php echo $radAdminUrl; ?>/controller/restoreversion/<?php echo urlencode($msSlug); ?>/<?php echo urlencode($controllerSlug); ?>/<?php echo urlencode($entry['id']); ?><?php echo $branchQuery; ?>" method="post" class="rad-d-inline">
+                                                    <button type="submit" class="uif-btn uif-btn-outline-danger uif-btn-sm" title="Restore Version" onclick="return confirm('Restore this version?');">
+                                                        <span data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span>
                                                     </button>
                                                 </form>
                                                 </span>
@@ -640,93 +640,93 @@ $controllerSlug = $this->runData['data']['controller']['s_name'];
         </div>
     </div>
 <?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
-    <div class="col-xl-4 mt-3 mt-xl-0">
+    <div class="rad-col-xl-4 uif-mt-3 rad-mt-xl-0">
         <div class="controller-workspace-sidebar">
-        <div class="card controller-agent-card mb-3">
-            <div class="card-header d-flex justify-content-between align-items-center">
+        <div class="uif-card controller-agent-card uif-mb-3">
+            <div class="rad-card-header uif-flex uif-justify-between uif-items-center">
                 <div>
                     <strong>Agent Workspace</strong>
-                    <div class="small text-muted">Prompt, plan, patch, apply</div>
+                    <div class="uif-text-sm uif-text-muted">Prompt, plan, patch, apply</div>
                 </div>
-                <span class="badge bg-light text-dark border"><?php echo strtoupper(htmlspecialchars($branch)); ?></span>
+                <span class="uif-badge uif-bg-surface rad-text-dark uif-border"><?php echo strtoupper(htmlspecialchars($branch)); ?></span>
             </div>
-            <div class="card-body d-flex flex-column gap-3">
-                <div class="small text-muted">
+            <div class="uif-card-body uif-flex uif-flex-col uif-gap-3">
+                <div class="uif-text-sm uif-text-muted">
                     Use this panel as a guided workflow. Start with a task, review the plan, then generate a patch only when the proposed scope looks correct.
                 </div>
                 <div>
-                    <label for="controller-agent-task" class="form-label">Task</label>
-                    <textarea class="form-control" id="controller-agent-task" rows="4" placeholder="Describe what you want changed in this controller..."></textarea>
-                    <div class="form-text">Be specific about behavior, constraints, and whether related routes or models should be considered.</div>
+                    <label for="controller-agent-task" class="uif-label">Task</label>
+                    <textarea class="uif-input" id="controller-agent-task" rows="4" placeholder="Describe what you want changed in this controller..."></textarea>
+                    <div class="rad-field-help">Be specific about behavior, constraints, and whether related routes or models should be considered.</div>
                 </div>
                 <div>
-                    <label for="controller-agent-scope" class="form-label">Scope</label>
-                    <select class="form-select" id="controller-agent-scope">
+                    <label for="controller-agent-scope" class="uif-label">Scope</label>
+                    <select class="uif-input" id="controller-agent-scope">
                         <option value="controller_only">Current controller only</option>
                         <option value="controller_routes">Controller + related routes</option>
                         <option value="microservice">Whole microservicelet context</option>
                     </select>
                 </div>
                 <div class="controller-agent-action-row">
-                    <button type="button" class="btn btn-outline-secondary" id="controller-agent-refresh">
-                        <i class="bi bi-arrow-repeat"></i> Refresh
+                    <button type="button" class="uif-btn uif-btn-outline-neutral" id="controller-agent-refresh">
+                        <span data-uif-icon="repeat" aria-hidden="true"></span> Refresh
                     </button>
-                    <button type="button" class="btn btn-primary" id="controller-agent-plan">
-                        <i class="bi bi-magic"></i> Plan
+                    <button type="button" class="uif-btn rad-btn-primary" id="controller-agent-plan">
+                        <span data-uif-icon="wand" aria-hidden="true"></span> Plan
                     </button>
-                    <button type="button" class="btn btn-success" id="controller-agent-patch">
-                        <i class="bi bi-file-earmark-code"></i> Patch
+                    <button type="button" class="uif-btn uif-btn-success" id="controller-agent-patch">
+                        <span data-uif-icon="file-code" aria-hidden="true"></span> Patch
                     </button>
                 </div>
-                <div id="controller-agent-progress" class="controller-agent-progress border rounded p-3 bg-light">
-                    <div class="d-flex align-items-center gap-2 mb-1">
-                        <div id="controller-agent-progress-spinner" class="spinner-border spinner-border-sm text-primary controller-agent-progress-spinner d-none" role="status" aria-hidden="true"></div>
-                        <strong class="small text-uppercase text-muted">Processing</strong>
+                <div id="controller-agent-progress" class="controller-agent-progress uif-border uif-rounded uif-p-3 uif-bg-surface">
+                    <div class="uif-flex uif-items-center uif-gap-2 uif-mb-1">
+                        <div id="controller-agent-progress-spinner" class="uif-spinner rad-spinner-sm uif-text-primary controller-agent-progress-spinner uif-hidden" role="status" aria-hidden="true"></div>
+                        <strong class="uif-text-sm rad-text-uppercase uif-text-muted">Processing</strong>
                     </div>
-                    <div id="controller-agent-status" class="small text-muted">Context not loaded yet.</div>
-                    <div id="controller-agent-progress-detail" class="small text-muted mt-1">Idle.</div>
+                    <div id="controller-agent-status" class="uif-text-sm uif-text-muted">Context not loaded yet.</div>
+                    <div id="controller-agent-progress-detail" class="uif-text-sm uif-text-muted uif-mt-1">Idle.</div>
                 </div>
             </div>
         </div>
-        <div class="card mb-3">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <strong class="small text-uppercase text-muted">Workspace Context</strong>
-                    <span class="small text-muted" id="controller-agent-context-meta">Loading…</span>
+        <div class="uif-card uif-mb-3">
+            <div class="uif-card-body">
+                <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                    <strong class="uif-text-sm rad-text-uppercase uif-text-muted">Workspace Context</strong>
+                    <span class="uif-text-sm uif-text-muted" id="controller-agent-context-meta">Loading…</span>
                 </div>
-                <div class="small mb-2" id="controller-agent-context-summary">Preparing controller workspace context…</div>
-                <div class="mb-2" id="controller-agent-context-tags"></div>
+                <div class="uif-text-sm uif-mb-2" id="controller-agent-context-summary">Preparing controller workspace context…</div>
+                <div class="uif-mb-2" id="controller-agent-context-tags"></div>
                 <div class="controller-agent-scroll">
-                    <ul class="list-group list-group-flush small" id="controller-agent-context-list"></ul>
+                    <ul class="rad-list-group rad-list-group-flush uif-text-sm" id="controller-agent-context-list"></ul>
                 </div>
             </div>
         </div>
-        <div class="card mb-3">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <strong class="small text-uppercase text-muted">Implementation Plan</strong>
-                    <span class="small text-muted" id="controller-agent-plan-meta">No plan yet</span>
+        <div class="uif-card uif-mb-3">
+            <div class="uif-card-body">
+                <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                    <strong class="uif-text-sm rad-text-uppercase uif-text-muted">Implementation Plan</strong>
+                    <span class="uif-text-sm uif-text-muted" id="controller-agent-plan-meta">No plan yet</span>
                 </div>
-                <div class="small mb-2" id="controller-agent-plan-summary">Generate a plan to review scope, risks, files, and checks before changing code.</div>
+                <div class="uif-text-sm uif-mb-2" id="controller-agent-plan-summary">Generate a plan to review scope, risks, files, and checks before changing code.</div>
                 <div class="controller-agent-scroll">
-                    <ol class="small mb-3 ps-3" id="controller-agent-plan-steps">
+                    <ol class="uif-text-sm uif-mb-3 rad-ps-3" id="controller-agent-plan-steps">
                         <li>Agent planning is idle.</li>
                     </ol>
-                    <div class="small mb-2"><strong>Risks</strong></div>
-                    <ul class="small ps-3 mb-3" id="controller-agent-plan-risks">
+                    <div class="uif-text-sm uif-mb-2"><strong>Risks</strong></div>
+                    <ul class="uif-text-sm rad-ps-3 uif-mb-3" id="controller-agent-plan-risks">
                         <li>No plan generated yet.</li>
                     </ul>
-                    <div class="small mb-2"><strong>Suggested Files</strong></div>
-                    <ul class="small ps-3 mb-0" id="controller-agent-plan-files">
+                    <div class="uif-text-sm uif-mb-2"><strong>Suggested Files</strong></div>
+                    <ul class="uif-text-sm rad-ps-3 rad-mb-0" id="controller-agent-plan-files">
                         <li>No files proposed yet.</li>
                     </ul>
                 </div>
             </div>
         </div>
-        <div class="card border-0 bg-light">
-            <div class="card-body small text-muted">
-                <strong class="d-block text-dark mb-2">Operating Rules</strong>
-                <ul class="mb-0 ps-3">
+        <div class="uif-card rad-border-0 uif-bg-surface">
+            <div class="uif-card-body uif-text-sm uif-text-muted">
+                <strong class="rad-d-block rad-text-dark uif-mb-2">Operating Rules</strong>
+                <ul class="rad-mb-0 rad-ps-3">
                     <li>Patch generation is limited to the current controller file.</li>
                     <li>Apply runs checksum protection and captures a version snapshot.</li>
                     <li>Work on beta when you want review isolation before touching live code.</li>

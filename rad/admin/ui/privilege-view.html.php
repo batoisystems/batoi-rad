@@ -10,43 +10,43 @@ $filters = $this->runData['data']['filters'] ?? ['q' => ''];
 
 function render_entity_badges(array $ids, array $nameMap): string {
     if (empty($ids)) {
-        return '<span class="badge text-bg-secondary">None</span>';
+        return '<span class="uif-badge rad-text-bg-secondary">None</span>';
     }
     $out = [];
     foreach ($ids as $id) {
         $label = $nameMap[(int)$id] ?? 'Unknown';
-        $out[] = '<span class="badge text-bg-light border text-dark me-1 mb-1">' . htmlspecialchars($label) . ' <span class="text-muted">#' . (int)$id . '</span></span>';
+        $out[] = '<span class="uif-badge rad-text-bg-light uif-border rad-text-dark rad-me-1 uif-mb-1">' . htmlspecialchars($label) . ' <span class="uif-text-muted">#' . (int)$id . '</span></span>';
     }
     return implode('', $out);
 }
 ?>
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-2">
             <div>
-                <h2 class="h5 mb-2">RAD Admin Privileges</h2>
-                <p class="text-muted mb-0">Only system admin (entity id = 1) sees this page. Configure privilege IDs and IP rules (stored in <code>rad/admin/rad-vals.config.php</code>).</p>
+                <h2 class="rad-h5 uif-mb-2">RAD Admin Privileges</h2>
+                <p class="uif-text-muted rad-mb-0">Only system admin (entity id = 1) sees this page. Configure privilege IDs and IP rules (stored in <code>rad/admin/rad-vals.config.php</code>).</p>
             </div>
-            <form class="d-flex gap-2" method="get">
-                <div class="input-group input-group-sm">
-                    <span class="input-group-text"><i class="bi bi-search"></i></span>
-                    <input type="text" name="q" class="form-control" placeholder="Filter entities" value="<?php echo htmlspecialchars($filters['q']); ?>">
+            <form class="uif-flex uif-gap-2" method="get">
+                <div class="uif-input-group rad-input-group-sm">
+                    <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
+                    <input type="text" name="q" class="uif-input" placeholder="Filter entities" value="<?php echo htmlspecialchars($filters['q']); ?>">
                 </div>
                 <?php if ($filters['q'] !== '') { ?>
-                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/privilege/view" class="btn btn-outline-secondary btn-sm">Reset</a>
+                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/privilege/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Reset</a>
                 <?php } ?>
             </form>
         </div>
     </div>
 </div>
 
-<div class="card border-0 shadow-sm mb-3">
-    <div class="card-header bg-white">
-        <h3 class="h6 mb-0">Roles & Access</h3>
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-3">
+    <div class="rad-card-header uif-bg-elevated">
+        <h3 class="rad-h6 rad-mb-0">Roles & Access</h3>
     </div>
-    <div class="card-body">
-        <table class="table table-sm align-middle mb-0">
-            <thead class="small text-muted">
+    <div class="uif-card-body">
+        <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
+            <thead class="uif-text-sm uif-text-muted">
                 <tr>
                     <th>Role</th>
                     <th>Access</th>
@@ -74,72 +74,72 @@ function render_entity_badges(array $ids, array $nameMap): string {
     </div>
 </div>
 
-<div class="card border-0 shadow-sm">
-    <div class="card-header bg-white">
-        <h3 class="h6 mb-0">Manage Entity IDs</h3>
+<div class="uif-card rad-border-0 uif-shadow-sm">
+    <div class="rad-card-header uif-bg-elevated">
+        <h3 class="rad-h6 rad-mb-0">Manage Entity IDs</h3>
     </div>
-    <div class="card-body">
-        <form method="post" action="<?php echo $this->runData['route']['rad_admin_url']; ?>/privilege/view" class="row g-3">
+    <div class="uif-card-body">
+        <form method="post" action="<?php echo $this->runData['route']['rad_admin_url']; ?>/privilege/view" class="uif-form-grid-12 rad-grid rad-g-3">
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
-            <div class="col-md-6">
-                <label class="form-label d-flex justify-content-between align-items-center">
+            <div class="rad-col-md-6">
+                <label class="uif-label uif-flex uif-justify-between uif-items-center">
                     <span>Developers (comma-separated IDs)</span>
-                    <button type="button" class="btn btn-sm btn-outline-primary manage-entities" data-role="developers">Edit list</button>
+                    <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-primary manage-entities" data-role="developers">Edit list</button>
                 </label>
-                <input type="text" name="developers" class="form-control entity-input" value="<?php echo htmlspecialchars(implode(',', $config['developers'] ?? [])); ?>" data-role="developers">
-                <div class="mt-1 d-flex flex-wrap gap-1 align-items-center entity-chips" data-role-display="developers"><?php echo render_entity_badges($config['developers'] ?? [], $entityNames); ?></div>
+                <input type="text" name="developers" class="uif-input entity-input" value="<?php echo htmlspecialchars(implode(',', $config['developers'] ?? [])); ?>" data-role="developers">
+                <div class="uif-mt-1 uif-flex uif-flex-wrap uif-gap-1 uif-items-center entity-chips" data-role-display="developers"><?php echo render_entity_badges($config['developers'] ?? [], $entityNames); ?></div>
             </div>
-            <div class="col-md-6">
-                <label class="form-label d-flex justify-content-between align-items-center">
+            <div class="rad-col-md-6">
+                <label class="uif-label uif-flex uif-justify-between uif-items-center">
                     <span>Analysts (comma-separated IDs)</span>
-                    <button type="button" class="btn btn-sm btn-outline-primary manage-entities" data-role="analysts">Edit list</button>
+                    <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-primary manage-entities" data-role="analysts">Edit list</button>
                 </label>
-                <input type="text" name="analysts" class="form-control entity-input" value="<?php echo htmlspecialchars(implode(',', $config['analysts'] ?? [])); ?>" data-role="analysts">
-                <div class="mt-1 d-flex flex-wrap gap-1 align-items-center entity-chips" data-role-display="analysts"><?php echo render_entity_badges($config['analysts'] ?? [], $entityNames); ?></div>
+                <input type="text" name="analysts" class="uif-input entity-input" value="<?php echo htmlspecialchars(implode(',', $config['analysts'] ?? [])); ?>" data-role="analysts">
+                <div class="uif-mt-1 uif-flex uif-flex-wrap uif-gap-1 uif-items-center entity-chips" data-role-display="analysts"><?php echo render_entity_badges($config['analysts'] ?? [], $entityNames); ?></div>
             </div>
-            <div class="col-md-6">
-                <label class="form-label d-flex justify-content-between align-items-center">
+            <div class="rad-col-md-6">
+                <label class="uif-label uif-flex uif-justify-between uif-items-center">
                     <span>Access Admin (comma-separated IDs)</span>
-                    <button type="button" class="btn btn-sm btn-outline-primary manage-entities" data-role="access_admin">Edit list</button>
+                    <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-primary manage-entities" data-role="access_admin">Edit list</button>
                 </label>
-                <input type="text" name="access_admin" class="form-control entity-input" value="<?php echo htmlspecialchars(implode(',', $config['access_admins'] ?? [])); ?>" data-role="access_admin">
-                <div class="form-text">Access Admins manage identity/governance but cannot see restricted microservicelets in RAD Admin.</div>
-                <div class="mt-1 d-flex flex-wrap gap-1 align-items-center entity-chips" data-role-display="access_admin"><?php echo render_entity_badges($config['access_admins'] ?? [], $entityNames); ?></div>
+                <input type="text" name="access_admin" class="uif-input entity-input" value="<?php echo htmlspecialchars(implode(',', $config['access_admins'] ?? [])); ?>" data-role="access_admin">
+                <div class="rad-field-help">Access Admins manage identity/governance but cannot see restricted microservicelets in RAD Admin.</div>
+                <div class="uif-mt-1 uif-flex uif-flex-wrap uif-gap-1 uif-items-center entity-chips" data-role-display="access_admin"><?php echo render_entity_badges($config['access_admins'] ?? [], $entityNames); ?></div>
             </div>
-            <div class="col-12">
+            <div class="uif-col-12">
                 <hr>
-                <h6 class="h6">Microservicelet Visibility (RAD Admin only)</h6>
-                <p class="text-muted small">Restricted microservicelets are hidden/blocked for access_admin/developer/analyst inside RAD Admin. Runtime access is unaffected. System admin always sees them.</p>
-                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-2">
+                <h6 class="rad-h6">Microservicelet Visibility (RAD Admin only)</h6>
+                <p class="uif-text-muted uif-text-sm">Restricted microservicelets are hidden/blocked for access_admin/developer/analyst inside RAD Admin. Runtime access is unaffected. System admin always sees them.</p>
+                <div class="uif-form-grid-12 rad-grid rad-row-cols-1 rad-row-cols-md-2 rad-row-cols-lg-3 rad-g-2">
                     <?php foreach ($microservices as $ms) {
                         $checked = in_array((int)$ms['id'], $visibility['restricted_ms_ids'] ?? [], true) ? 'checked' : '';
                     ?>
-                    <div class="col">
-                        <div class="form-check border rounded p-2 h-100">
-                            <input class="form-check-input" type="checkbox" id="ms-<?php echo (int)$ms['id']; ?>" name="restricted_ms[]" value="<?php echo (int)$ms['id']; ?>" <?php echo $checked; ?>>
-                            <label class="form-check-label fw-semibold" for="ms-<?php echo (int)$ms['id']; ?>">
+                    <div class="rad-col">
+                        <div class="rad-form-check uif-border uif-rounded uif-p-2 rad-h-full">
+                            <input class="rad-form-check-input" type="checkbox" id="ms-<?php echo (int)$ms['id']; ?>" name="restricted_ms[]" value="<?php echo (int)$ms['id']; ?>" <?php echo $checked; ?>>
+                            <label class="rad-form-check-label rad-fw-semibold" for="ms-<?php echo (int)$ms['id']; ?>">
                                 <?php echo htmlspecialchars($ms['s_name'] ?? 'Microservice'); ?>
                             </label>
-                            <div class="text-muted small">UID: <?php echo htmlspecialchars($ms['uid'] ?? ''); ?></div>
+                            <div class="uif-text-muted uif-text-sm">UID: <?php echo htmlspecialchars($ms['uid'] ?? ''); ?></div>
                         </div>
                     </div>
                     <?php } ?>
                 </div>
-                <div class="form-text mt-2">Check to restrict from non-system-admin RAD Admin users.</div>
+                <div class="rad-field-help uif-mt-2">Check to restrict from non-system-admin RAD Admin users.</div>
             </div>
-            <div class="col-12">
+            <div class="uif-col-12">
                 <hr>
-                <h6 class="h6">Privilege Flags</h6>
-                <p class="text-muted small mb-2">Toggle which roles can perform these actions inside RAD Admin. System Admin always has all privileges.</p>
-                <div class="table-responsive">
-                    <table class="table table-sm align-middle">
-                        <thead class="small text-muted">
+                <h6 class="rad-h6">Privilege Flags</h6>
+                <p class="uif-text-muted uif-text-sm uif-mb-2">Toggle which roles can perform these actions inside RAD Admin. System Admin always has all privileges.</p>
+                <div class="uif-table-scroll">
+                    <table class="uif-table rad-table-sm rad-align-middle">
+                        <thead class="uif-text-sm uif-text-muted">
                             <tr>
                                 <th>Privilege</th>
-                                <th class="text-center">System Admin</th>
-                                <th class="text-center">Developer</th>
-                                <th class="text-center">Analyst</th>
-                                <th class="text-center">Access Admin</th>
+                                <th class="uif-text-center">System Admin</th>
+                                <th class="uif-text-center">Developer</th>
+                                <th class="uif-text-center">Analyst</th>
+                                <th class="uif-text-center">Access Admin</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -174,17 +174,17 @@ function render_entity_badges(array $ids, array $nameMap): string {
                                 $row = $privKeys[$key] ?? [];
                             ?>
                             <tr>
-                                <td class="small"><?php echo htmlspecialchars($label); ?></td>
+                                <td class="uif-text-sm"><?php echo htmlspecialchars($label); ?></td>
                                 <?php foreach ($roleKeys as $roleKey) { 
                                     $checked = in_array($roleKey, $row ?? [], true);
                                     $disabled = ($roleKey === 'system_admin'); // implicit
                                 ?>
-                                    <td class="text-center">
+                                    <td class="uif-text-center">
                                         <?php if ($disabled) { ?>
-                                            <span class="badge bg-success">Yes</span>
+                                            <span class="uif-badge rad-bg-success">Yes</span>
                                         <?php } else { ?>
-                                        <div class="form-check form-switch d-inline-block">
-                                            <input class="form-check-input" type="checkbox" name="privilege_map[<?php echo htmlspecialchars($key); ?>][]" value="<?php echo $roleKey; ?>" <?php echo $checked ? 'checked' : ''; ?>>
+                                        <div class="rad-form-check rad-d-inline-block">
+                                            <input class="rad-form-check-input" type="checkbox" name="privilege_map[<?php echo htmlspecialchars($key); ?>][]" value="<?php echo $roleKey; ?>" <?php echo $checked ? 'checked' : ''; ?>>
                                         </div>
                                         <?php } ?>
                                     </td>
@@ -195,8 +195,8 @@ function render_entity_badges(array $ids, array $nameMap): string {
                     </table>
                 </div>
             </div>
-            <div class="col-12 text-end">
-                <button class="btn btn-primary" type="submit">Save Settings</button>
+            <div class="uif-col-12 uif-text-right">
+                <button class="uif-btn rad-btn-primary" type="submit">Save Settings</button>
             </div>
         </form>
     </div>
@@ -205,22 +205,21 @@ function render_entity_badges(array $ids, array $nameMap): string {
 <style>
 /* Keep the picker above sticky headers/sidebars */
 #entityPickerModal { z-index: 2005 !important; position: fixed; }
-.modal-backdrop.show.entity-picker-backdrop { z-index: 2000 !important; }
 </style>
 <!-- Entity picker modal -->
-<div class="modal fade" id="entityPickerModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-scrollable">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Select entities</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+<dialog class="rad-dialog" id="entityPickerModal" aria-labelledby="entityPickerModalTitle">
+  <div class="rad-dialog-panel rad-dialog-lg rad-dialog-scroll">
+    <div class="rad-dialog-content">
+      <div class="rad-dialog-header">
+        <h5 class="rad-dialog-title" id="entityPickerModalTitle">Select entities</h5>
+        <button type="button" class="rad-close" data-rad-close aria-label="Close"><span data-uif-icon="close" aria-hidden="true"></span></button>
       </div>
-      <div class="modal-body">
-        <div class="mb-3">
-            <label class="form-label">Search</label>
-            <input type="text" class="form-control" id="entity-search" placeholder="Type to filter by name or ID">
+      <div class="uif-modal-body">
+        <div class="uif-mb-3">
+            <label class="uif-label">Search</label>
+            <input type="text" class="uif-input" id="entity-search" placeholder="Type to filter by name or ID">
         </div>
-        <div class="row row-cols-1 row-cols-md-2 g-2" id="entity-list" data-entities='<?php echo json_encode(array_map(function ($row) {
+        <div class="uif-form-grid-12 rad-grid rad-row-cols-1 rad-row-cols-md-2 rad-g-2" id="entity-list" data-entities='<?php echo json_encode(array_map(function ($row) {
             return [
                 'id' => (int)($row['id'] ?? 0),
                 'name' => $row['s_name'] ?? '',
@@ -229,14 +228,14 @@ function render_entity_badges(array $ids, array $nameMap): string {
         }, $entities)); ?>'>
         </div>
       </div>
-      <div class="modal-footer">
-        <div class="me-auto small text-muted"><span id="entity-selected-count">0</span> selected</div>
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button type="button" class="btn btn-primary" id="entity-apply">Apply</button>
+      <div class="rad-dialog-footer">
+        <div class="rad-me-auto uif-text-sm uif-text-muted"><span id="entity-selected-count">0</span> selected</div>
+        <button type="button" class="uif-btn uif-btn-secondary" data-rad-close>Cancel</button>
+        <button type="button" class="uif-btn rad-btn-primary" id="entity-apply">Apply</button>
       </div>
     </div>
   </div>
-</div>
+</dialog>
 
 <script>
 (function() {
@@ -262,18 +261,18 @@ function render_entity_badges(array $ids, array $nameMap): string {
         }).map(e => {
             const checked = selected.has(String(e.id)) ? 'checked' : '';
             return `
-                <div class="col">
-                    <div class="form-check border rounded p-2 h-100">
-                        <input class="form-check-input entity-option" type="checkbox" value="${e.id}" id="entity-${e.id}" ${checked}>
-                        <label class="form-check-label" for="entity-${e.id}">
-                            <div class="fw-semibold">${e.name || 'Unnamed'}</div>
-                            <div class="text-muted small">ID: ${e.id}${e.type ? ' · ' + e.type : ''}</div>
+                <div class="rad-col">
+                    <div class="rad-form-check uif-border uif-rounded uif-p-2 rad-h-full">
+                        <input class="rad-form-check-input entity-option" type="checkbox" value="${e.id}" id="entity-${e.id}" ${checked}>
+                        <label class="rad-form-check-label" for="entity-${e.id}">
+                            <div class="rad-fw-semibold">${e.name || 'Unnamed'}</div>
+                            <div class="uif-text-muted uif-text-sm">ID: ${e.id}${e.type ? ' · ' + e.type : ''}</div>
                         </label>
                     </div>
                 </div>
             `;
         }).join('');
-        listEl.innerHTML = html || '<div class="col text-muted">No matches.</div>';
+        listEl.innerHTML = html || '<div class="rad-col uif-text-muted">No matches.</div>';
         selectedCount.textContent = selected.size;
     }
 
@@ -295,13 +294,13 @@ function render_entity_badges(array $ids, array $nameMap): string {
         }
         if (chipContainer) {
             if (ids.length === 0) {
-                chipContainer.innerHTML = '<span class="badge text-bg-secondary">None</span>';
+                chipContainer.innerHTML = '<span class="uif-badge rad-text-bg-secondary">None</span>';
                 return;
             }
             chipContainer.innerHTML = ids.map(id => {
                 const entity = entities.find(e => e.id === id);
                 const name = entity ? entity.name : 'Unknown';
-                return '<span class="badge text-bg-light border text-dark me-1 mb-1">' + name + ' <span class="text-muted">#' + id + '</span></span>';
+                return '<span class="uif-badge rad-text-bg-light uif-border rad-text-dark rad-me-1 uif-mb-1">' + name + ' <span class="uif-text-muted">#' + id + '</span></span>';
             }).join('');
         }
     }
@@ -339,11 +338,5 @@ function render_entity_badges(array $ids, array $nameMap): string {
         }
     });
 
-    modalEl.addEventListener('shown.bs.modal', () => {
-        const backdrop = document.querySelector('.modal-backdrop');
-        if (backdrop) {
-            backdrop.classList.add('entity-picker-backdrop');
-        }
-    });
 })();
 </script>

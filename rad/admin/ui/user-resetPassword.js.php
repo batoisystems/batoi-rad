@@ -20,7 +20,7 @@
         if (!button) { return; }
         const original = button.getAttribute('data-original-label') || button.innerHTML;
         button.setAttribute('data-original-label', original);
-        button.innerHTML = '<i class="bi bi-check2 me-1"></i>Copied';
+        button.innerHTML = '<span class="rad-me-1" data-uif-icon="check-check" aria-hidden="true"></span>Copied';
         button.disabled = true;
         setTimeout(function() {
             button.innerHTML = original;
@@ -35,9 +35,10 @@
             if (!input) { return; }
             const isPassword = input.getAttribute('type') === 'password';
             input.setAttribute('type', isPassword ? 'text' : 'password');
-            const icon = button.querySelector('i');
+            const icon = button.querySelector('[data-uif-icon]');
             if (icon) {
-                icon.className = isPassword ? 'bi bi-eye-slash' : 'bi bi-eye';
+                RadAdminUI.setIcon(icon, isPassword ? 'eye-off' : 'eye');
+                button.setAttribute('aria-pressed', String(isPassword));
             }
         });
     });
@@ -54,9 +55,10 @@
             }
             input.value = value;
             input.setAttribute('type', 'text');
-            const toggle = document.querySelector('[data-toggle-password="reset-password-input"] i');
+            const toggle = document.querySelector('[data-toggle-password="reset-password-input"] [data-uif-icon]');
             if (toggle) {
-                toggle.className = 'bi bi-eye-slash';
+                RadAdminUI.setIcon(toggle, 'eye-off');
+                toggle.closest('button').setAttribute('aria-pressed', 'true');
             }
         });
     }

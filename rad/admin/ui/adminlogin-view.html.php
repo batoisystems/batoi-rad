@@ -18,30 +18,28 @@ $ssoClientLabel = trim((string)($runData['config']['auth']['sso_client']['label'
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>RAD Admin Login</title>
-    <link href="<?php echo $radAssets; ?>/bootstrap/bootstrap-5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="<?php echo $radAssets; ?>/rad-admin.css" rel="stylesheet">
     <?php echo \RadAdmin\RadAdminAssets::renderUifHead($runData); ?>
 </head>
-<body class="bg-light">
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
-            <div class="card shadow-sm">
-                <div class="card-body p-4">
-                    <div class="text-center mb-3">
+<body class="uif-bg-surface">
+<div class="rad-container rad-py-5">
+    <div class="uif-form-grid-12 rad-grid uif-justify-center">
+        <div class="rad-col-md-6 rad-col-lg-5">
+            <div class="uif-card uif-shadow-sm">
+                <div class="uif-card-body uif-p-4">
+                    <div class="uif-text-center uif-mb-3">
                         <img src="<?php echo $radAssets; ?>/img/batoi-rad-framework-logo.svg" alt="RAD Admin" height="48">
-                        <h1 class="h4 mt-3 mb-0">Sign in to RAD Admin</h1>
+                        <h1 class="rad-h4 uif-mt-3 rad-mb-0">Sign in to RAD Admin</h1>
                     </div>
                     <?php if (!empty($runData['route']['alert'])) { ?>
-                        <div class="alert alert-<?php echo htmlspecialchars($runData['route']['alert']); ?>">
+                        <div class="uif-alert rad-alert-<?php echo htmlspecialchars($runData['route']['alert']); ?>">
                             <?php echo htmlspecialchars($runData['route']['alert_message'] ?? ''); ?>
                         </div>
                     <?php } ?>
                     <?php if (!empty($runData['route']['debug_enabled'])) { ?>
-                        <div class="alert alert-warning small">
-                            <div class="fw-semibold mb-2">Login debug (dev_debug_flag = Y)</div>
+                        <div class="uif-alert uif-alert-warning uif-text-sm">
+                            <div class="rad-fw-semibold uif-mb-2">Login debug (dev_debug_flag = Y)</div>
                             <?php if (!empty($runData['route']['login_debug'])) { ?>
-                                <pre class="mb-0"><code><?php
+                                <pre class="rad-mb-0"><code><?php
                                     echo htmlspecialchars(json_encode($runData['route']['login_debug'], JSON_PRETTY_PRINT));
                                 ?></code></pre>
                             <?php } else { ?>
@@ -52,23 +50,23 @@ $ssoClientLabel = trim((string)($runData['config']['auth']['sso_client']['label'
                     <form action="<?php echo $baseUrl; ?>/login/localsession" method="post" class="needs-validation">
                         <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($runData['request']->csrf_token ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                         <input type="hidden" name="redirect_url_post_login" value="<?php echo htmlspecialchars($redirect); ?>">
-                        <div class="mb-3">
-                            <label class="form-label" for="rad-admin-username">Username</label>
-                            <input type="text" id="rad-admin-username" name="s_username" class="form-control" required autocomplete="username">
+                        <div class="uif-mb-3">
+                            <label class="uif-label" for="rad-admin-username">Username</label>
+                            <input type="text" id="rad-admin-username" name="s_username" class="uif-input" required autocomplete="username">
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label" for="rad-admin-password">Password</label>
-                            <input type="password" id="rad-admin-password" name="s_password" class="form-control" required autocomplete="current-password">
+                        <div class="uif-mb-3">
+                            <label class="uif-label" for="rad-admin-password">Password</label>
+                            <input type="password" id="rad-admin-password" name="s_password" class="uif-input" required autocomplete="current-password">
                         </div>
-                        <button type="submit" class="btn btn-primary w-100">Sign in</button>
+                        <button type="submit" class="uif-btn rad-btn-primary uif-w-full">Sign in</button>
                         <?php if ($ssoClientEnabled) { ?>
-                            <div class="text-center text-muted small my-2">or</div>
-                            <a class="btn btn-outline-primary w-100" href="<?php echo htmlspecialchars($ssoClientLoginUrl); ?>">
+                            <div class="uif-text-center uif-text-muted uif-text-sm rad-my-2">or</div>
+                            <a class="uif-btn uif-btn-outline-primary uif-w-full" href="<?php echo htmlspecialchars($ssoClientLoginUrl); ?>">
                                 <?php echo htmlspecialchars($ssoClientLabel); ?>
                             </a>
                         <?php } ?>
                     </form>
-                    <div class="mt-3 text-center">
+                    <div class="uif-mt-3 uif-text-center">
                         <a href="<?php echo $baseUrl; ?>/login">Use standard login</a>
                     </div>
                 </div>
@@ -76,9 +74,5 @@ $ssoClientLabel = trim((string)($runData['config']['auth']['sso_client']['label'
         </div>
     </div>
 </div>
-<?php if (!\RadAdmin\RadAdminAssets::isUifEnabled($runData)) { ?>
-<script src="<?php echo $radAssets; ?>/bootstrap/bootstrap-5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<?php } ?>
-<?php echo \RadAdmin\RadAdminAssets::renderUifBody($runData); ?>
 </body>
 </html>

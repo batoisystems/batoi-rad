@@ -4,21 +4,21 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
 ?>
 
 <?php if (empty($tools)) { ?>
-    <div class="alert alert-warning mb-0">No tools listed yet.</div>
+    <div class="uif-alert uif-alert-warning rad-mb-0">No tools listed yet.</div>
 <?php } else { ?>
-    <div class="d-flex justify-content-between align-items-center mb-2">
-        <div class="text-muted small"><?php echo count($tools); ?> tools</div>
-        <input type="search" id="toolsFilter" class="form-control form-control-sm" placeholder="Filter tools by name or path" style="max-width:280px;">
+    <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+        <div class="uif-text-muted uif-text-sm"><?php echo count($tools); ?> tools</div>
+        <input type="search" id="toolsFilter" class="uif-input rad-form-control-sm" placeholder="Filter tools by name or path" style="max-width:280px;">
     </div>
-    <div class="list-group" id="toolsList">
+    <div class="rad-list-group" id="toolsList">
         <?php foreach ($tools as $tool): ?>
-            <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-start tool-item" href="<?php echo htmlspecialchars($radAdminUrl . $tool['path']); ?>" data-name="<?php echo htmlspecialchars(strtolower($tool['name'] . ' ' . $tool['path'] . ' ' . $tool['desc'])); ?>">
+            <a class="rad-list-group-item rad-list-group-item-action uif-flex uif-justify-between uif-items-start tool-item" href="<?php echo htmlspecialchars($radAdminUrl . $tool['path']); ?>" data-name="<?php echo htmlspecialchars(strtolower($tool['name'] . ' ' . $tool['path'] . ' ' . $tool['desc'])); ?>">
                 <div>
-                    <div class="fw-semibold"><?php echo htmlspecialchars($tool['name']); ?></div>
-                    <div class="text-muted small"><?php echo htmlspecialchars($tool['desc']); ?></div>
-                    <div class="text-muted small">Path: <code><?php echo htmlspecialchars($tool['path']); ?></code></div>
+                    <div class="rad-fw-semibold"><?php echo htmlspecialchars($tool['name']); ?></div>
+                    <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($tool['desc']); ?></div>
+                    <div class="uif-text-muted uif-text-sm">Path: <code><?php echo htmlspecialchars($tool['path']); ?></code></div>
                 </div>
-                <i class="bi bi-arrow-right-short fs-4 text-muted"></i>
+                <span class="rad-fs-4 uif-text-muted" data-uif-icon="arrow-right" aria-hidden="true"></span>
             </a>
         <?php endforeach; ?>
     </div>
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const q = (input.value || '').toLowerCase();
         items.forEach(el => {
             const hay = el.getAttribute('data-name') || '';
-            el.classList.toggle('d-none', q && !hay.includes(q));
+            el.classList.toggle('uif-hidden', q && !hay.includes(q));
         });
     });
 });

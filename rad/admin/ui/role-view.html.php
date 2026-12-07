@@ -11,21 +11,21 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
 ?>
 
 <?php if ($numOfRoles === 0): ?>
-    <div class="text-center py-5">
-        <i class="bi bi-shield-slash text-muted" style="font-size: 6rem;"></i>
-        <p class="lead mt-3">No roles defined yet. Create your first role to manage permissions.</p>
+    <div class="uif-text-center rad-py-5">
+        <span class="uif-text-muted" data-uif-icon="shield-x" style="font-size: 6rem;" aria-hidden="true"></span>
+        <p class="rad-lead uif-mt-3">No roles defined yet. Create your first role to manage permissions.</p>
         <?php if ($canManage) { ?>
-            <a href="<?php echo $radAdminUrl; ?>/role/add" class="btn btn-primary">
-                <i class="bi bi-plus-circle me-1"></i>Add Role
+            <a href="<?php echo $radAdminUrl; ?>/role/add" class="uif-btn rad-btn-primary">
+                <span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span>Add Role
             </a>
         <?php } ?>
     </div>
 <?php else: ?>
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-        <div class="text-muted small">
+    <div class="uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2 uif-mb-3">
+        <div class="uif-text-muted uif-text-sm">
             Showing <?php echo number_format($pagination['total']); ?> role(s)
         </div>
-        <div class="btn-group">
+        <div class="rad-btn-group">
             <?php
                 $sniffQuery = http_build_query(array_filter([
                     'q' => $filters['q'],
@@ -38,69 +38,69 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
                 }));
                 $sniffUrl = $radAdminUrl . '/role/sniff' . ($sniffQuery !== '' ? '?' . $sniffQuery : '');
             ?>
-            <a href="<?php echo $sniffUrl; ?>" class="btn btn-outline-secondary">
-                <i class="bi bi-clipboard-data me-1"></i>Meta Sniff
+            <a href="<?php echo $sniffUrl; ?>" class="uif-btn uif-btn-outline-neutral">
+                <span class="rad-me-1" data-uif-icon="clipboard-list" aria-hidden="true"></span>Meta Sniff
             </a>
-            <a href="<?php echo $radAdminUrl; ?>/user/view" class="btn btn-outline-secondary">
-                <i class="bi bi-people me-1"></i>Users
+            <a href="<?php echo $radAdminUrl; ?>/user/view" class="uif-btn uif-btn-outline-neutral">
+                <span class="rad-me-1" data-uif-icon="users" aria-hidden="true"></span>Users
             </a>
             <?php if ($canManage) { ?>
-                <a href="<?php echo $radAdminUrl; ?>/role/add" class="btn btn-primary">
-                    <i class="bi bi-plus-circle me-1"></i>Add Role
+                <a href="<?php echo $radAdminUrl; ?>/role/add" class="uif-btn rad-btn-primary">
+                    <span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span>Add Role
                 </a>
             <?php } ?>
         </div>
     </div>
 
-    <div class="row g-3 mb-3">
-        <div class="col-md-3">
-            <div class="card h-100 shadow-sm role-metric-card">
-                <div class="card-body">
-                    <div class="text-muted text-uppercase small">Total</div>
-                    <div class="display-6 fw-semibold"><?php echo $stats['total']; ?></div>
-                    <div class="text-muted small">Defined roles</div>
+    <div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-3">
+        <div class="rad-col-md-3">
+            <div class="uif-card rad-h-full uif-shadow-sm role-metric-card">
+                <div class="uif-card-body">
+                    <div class="uif-text-muted rad-text-uppercase uif-text-sm">Total</div>
+                    <div class="rad-display-6 rad-fw-semibold"><?php echo $stats['total']; ?></div>
+                    <div class="uif-text-muted uif-text-sm">Defined roles</div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card h-100 shadow-sm role-metric-card">
-                <div class="card-body">
-                    <div class="text-muted text-uppercase small">SaaS Ready</div>
-                    <div class="display-6 fw-semibold text-info"><?php echo $stats['saas']; ?></div>
-                    <div class="text-muted small">Available to workspaces</div>
+        <div class="rad-col-md-3">
+            <div class="uif-card rad-h-full uif-shadow-sm role-metric-card">
+                <div class="uif-card-body">
+                    <div class="uif-text-muted rad-text-uppercase uif-text-sm">SaaS Ready</div>
+                    <div class="rad-display-6 rad-fw-semibold uif-text-info"><?php echo $stats['saas']; ?></div>
+                    <div class="uif-text-muted uif-text-sm">Available to workspaces</div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card h-100 shadow-sm role-metric-card">
-                <div class="card-body">
-                    <div class="text-muted text-uppercase small">Non-SaaS</div>
-                    <div class="display-6 fw-semibold text-secondary"><?php echo $stats['non_saas']; ?></div>
-                    <div class="text-muted small">Platform/API roles</div>
+        <div class="rad-col-md-3">
+            <div class="uif-card rad-h-full uif-shadow-sm role-metric-card">
+                <div class="uif-card-body">
+                    <div class="uif-text-muted rad-text-uppercase uif-text-sm">Non-SaaS</div>
+                    <div class="rad-display-6 rad-fw-semibold uif-text-muted"><?php echo $stats['non_saas']; ?></div>
+                    <div class="uif-text-muted uif-text-sm">Platform/API roles</div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card h-100 shadow-sm role-metric-card">
-                <div class="card-body">
-                    <div class="text-muted text-uppercase small">Default Route</div>
-                    <div class="display-6 fw-semibold text-success"><?php echo $stats['with_route']; ?></div>
-                    <div class="text-muted small">Roles mapped to routes</div>
+        <div class="rad-col-md-3">
+            <div class="uif-card rad-h-full uif-shadow-sm role-metric-card">
+                <div class="uif-card-body">
+                    <div class="uif-text-muted rad-text-uppercase uif-text-sm">Default Route</div>
+                    <div class="rad-display-6 rad-fw-semibold uif-text-success"><?php echo $stats['with_route']; ?></div>
+                    <div class="uif-text-muted uif-text-sm">Roles mapped to routes</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <form class="card mb-3" method="get" action="<?php echo $radAdminUrl; ?>/role/view">
-        <div class="card-body">
-            <div class="row g-3 align-items-end">
-                <div class="col-lg-4">
-                    <label class="form-label">Search</label>
-                    <input type="text" class="form-control" id="role-filter-search" name="q" placeholder="Title, scope, code, UID..." value="<?php echo htmlspecialchars($filters['q']); ?>">
+    <form class="uif-card uif-mb-3" method="get" action="<?php echo $radAdminUrl; ?>/role/view">
+        <div class="uif-card-body">
+            <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
+                <div class="rad-col-lg-4">
+                    <label class="uif-label">Search</label>
+                    <input type="text" class="uif-input" id="role-filter-search" name="q" placeholder="Title, scope, code, UID..." value="<?php echo htmlspecialchars($filters['q']); ?>">
                 </div>
-                <div class="col-md-2 col-lg-2">
-                    <label class="form-label">Status</label>
-                    <select class="form-select" id="role-filter-status" name="status">
+                <div class="rad-col-md-2 rad-col-lg-2">
+                    <label class="uif-label">Status</label>
+                    <select class="uif-input" id="role-filter-status" name="status">
                         <option value="">All</option>
                         <option value="1" <?php echo $filters['status'] === '1' ? 'selected' : ''; ?>>Active</option>
                         <option value="0" <?php echo $filters['status'] === '0' ? 'selected' : ''; ?>>Inactive</option>
@@ -108,46 +108,46 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
                         <option value="3" <?php echo $filters['status'] === '3' ? 'selected' : ''; ?>>Suspended</option>
                     </select>
                 </div>
-                <div class="col-md-2 col-lg-2">
-                    <label class="form-label">SaaS</label>
-                    <select class="form-select" id="role-filter-saas" name="saas">
+                <div class="rad-col-md-2 rad-col-lg-2">
+                    <label class="uif-label">SaaS</label>
+                    <select class="uif-input" id="role-filter-saas" name="saas">
                         <option value="">All</option>
                         <option value="saas" <?php echo $filters['saas'] === 'saas' ? 'selected' : ''; ?>>SaaS</option>
                         <option value="non_saas" <?php echo $filters['saas'] === 'non_saas' ? 'selected' : ''; ?>>Non-SaaS</option>
                     </select>
                 </div>
-                <div class="col-md-2 col-lg-2">
-                    <label class="form-label">Scope</label>
-                    <select class="form-select" id="role-filter-scope" name="scope">
+                <div class="rad-col-md-2 rad-col-lg-2">
+                    <label class="uif-label">Scope</label>
+                    <select class="uif-input" id="role-filter-scope" name="scope">
                         <option value="">All</option>
                         <option value="global" <?php echo $filters['scope'] === 'global' ? 'selected' : ''; ?>>Global</option>
                         <option value="platform" <?php echo $filters['scope'] === 'platform' ? 'selected' : ''; ?>>Platform</option>
                         <option value="workspace" <?php echo $filters['scope'] === 'workspace' ? 'selected' : ''; ?>>Workspace</option>
                     </select>
                 </div>
-                <div class="col-md-2 col-lg-2">
-                    <label class="form-label">Default Route</label>
-                    <select class="form-select" id="role-filter-route" name="has_route">
+                <div class="rad-col-md-2 rad-col-lg-2">
+                    <label class="uif-label">Default Route</label>
+                    <select class="uif-input" id="role-filter-route" name="has_route">
                         <option value="">All</option>
                         <option value="yes" <?php echo $filters['has_route'] === 'yes' ? 'selected' : ''; ?>>Has Route</option>
                         <option value="no" <?php echo $filters['has_route'] === 'no' ? 'selected' : ''; ?>>Not Set</option>
                     </select>
                 </div>
-                <div class="col-md-2 col-lg-2 text-lg-end">
-                    <button class="btn btn-primary w-100" type="submit">
-                        <i class="bi bi-funnel me-1"></i>Apply
+                <div class="rad-col-md-2 rad-col-lg-2 rad-text-lg-end">
+                    <button class="uif-btn rad-btn-primary uif-w-full" type="submit">
+                        <span class="rad-me-1" data-uif-icon="filter" aria-hidden="true"></span>Apply
                     </button>
                 </div>
-                <div class="col-md-2 col-lg-2 text-lg-end">
+                <div class="rad-col-md-2 rad-col-lg-2 rad-text-lg-end">
                     <?php if (!empty($filters['q']) || !empty($filters['status']) || !empty($filters['scope']) || !empty($filters['has_route']) || !empty($filters['saas'])): ?>
-                        <a class="btn btn-outline-secondary w-100" id="role-filter-reset" href="<?php echo $radAdminUrl; ?>/role/view">
-                            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                        <a class="uif-btn uif-btn-outline-neutral uif-w-full" id="role-filter-reset" href="<?php echo $radAdminUrl; ?>/role/view">
+                            <span class="rad-me-1" data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span>Reset
                         </a>
                     <?php endif; ?>
                 </div>
-                <div class="col-md-2 col-lg-2">
-                    <label class="form-label">Per page</label>
-                    <select class="form-select" name="per_page">
+                <div class="rad-col-md-2 rad-col-lg-2">
+                    <label class="uif-label">Per page</label>
+                    <select class="uif-input" name="per_page">
                         <?php foreach ([25, 50, 100, 200] as $size) { ?>
                             <option value="<?php echo $size; ?>" <?php echo (int)$filters['per_page'] === $size ? 'selected' : ''; ?>><?php echo $size; ?></option>
                         <?php } ?>
@@ -157,26 +157,18 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
         </div>
     </form>
 
-    <div class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" id="role-toast">
-        <div class="d-flex">
-            <div class="toast-body">
-                UID copied to clipboard.
-            </div>
-            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-        </div>
-    </div>
 
-    <div class="card">
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table align-middle role-table" id="role-table">
+    <div class="uif-card">
+        <div class="uif-card-body">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-align-middle role-table" id="role-table">
                     <thead>
                         <tr>
                             <th>Role</th>
                             <th>Scope & Status</th>
                             <th>Default Route</th>
                             <th>Description</th>
-                            <th class="text-end">Actions</th>
+                            <th class="uif-text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -199,66 +191,66 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
                             data-route="<?php echo htmlspecialchars($role['has_route']); ?>"
                         >
                             <td>
-                                <div class="fw-semibold">
+                                <div class="rad-fw-semibold">
                                     <a href="<?php echo $radAdminUrl; ?>/role/viewone/<?php echo $uid; ?>">
                                         <?php echo htmlspecialchars($role['s_role_name'] ?? 'Role'); ?>
                                     </a>
                                 </div>
-                                <div class="text-muted small">ID: <?php echo (int)($role['id'] ?? 0); ?></div>
-                                <div class="text-muted small">UID:
+                                <div class="uif-text-muted uif-text-sm">ID: <?php echo (int)($role['id'] ?? 0); ?></div>
+                                <div class="uif-text-muted uif-text-sm">UID:
                                     <span class="role-uid"><?php echo $uid; ?></span>
-                                    <button type="button" class="btn btn-link btn-sm p-0 ms-1 copy-uid" data-uid="<?php echo $uid; ?>">
-                                        <i class="bi bi-clipboard"></i>
+                                    <button type="button" class="uif-btn rad-btn-link uif-btn-sm uif-p-0 rad-ms-1 copy-uid" data-uid="<?php echo $uid; ?>">
+                                        <span data-uif-icon="clipboard" aria-hidden="true"></span>
                                     </button>
                                 </div>
                                 <?php if (!empty($role['s_code'])): ?>
-                                    <div class="text-muted small">Code: <?php echo htmlspecialchars($role['s_code']); ?></div>
+                                    <div class="uif-text-muted uif-text-sm">Code: <?php echo htmlspecialchars($role['s_code']); ?></div>
                                 <?php endif; ?>
                                 <?php if (!empty($diagnostics)): ?>
-                                    <div class="mt-1 d-flex flex-wrap gap-1">
+                                    <div class="uif-mt-1 uif-flex uif-flex-wrap uif-gap-1">
                                         <?php if (in_array('missing_default_route', $diagnostics, true)) { ?>
-                                            <span class="badge bg-warning text-dark">Default route missing</span>
+                                            <span class="uif-badge rad-bg-warning rad-text-dark">Default route missing</span>
                                         <?php } ?>
                                         <?php if (in_array('unused', $diagnostics, true)) { ?>
-                                            <span class="badge bg-light text-dark">Unused</span>
+                                            <span class="uif-badge uif-bg-surface rad-text-dark">Unused</span>
                                         <?php } ?>
                                     </div>
                                 <?php endif; ?>
                             </td>
                             <td>
-                                <span class="badge bg-<?php echo htmlspecialchars($statusMeta['badge']); ?> me-1">
+                                <span class="uif-badge rad-bg-<?php echo htmlspecialchars($statusMeta['badge']); ?> rad-me-1">
                                     <?php echo htmlspecialchars($statusMeta['label']); ?>
                                 </span>
-                                <span class="badge bg-<?php echo htmlspecialchars($role['saas_badge']); ?> me-1">
+                                <span class="uif-badge rad-bg-<?php echo htmlspecialchars($role['saas_badge']); ?> rad-me-1">
                                     <?php echo htmlspecialchars($role['saas_label']); ?>
                                 </span>
-                                <span class="badge bg-<?php echo htmlspecialchars($scopeMeta['badge']); ?>">
+                                <span class="uif-badge rad-bg-<?php echo htmlspecialchars($scopeMeta['badge']); ?>">
                                     <?php echo htmlspecialchars($scopeMeta['label']); ?>
                                 </span>
                             </td>
                             <td>
                                 <?php if ($routeInfo && $routeUrl): ?>
-                                    <a href="<?php echo $routeUrl; ?>" class="text-decoration-none">
+                                    <a href="<?php echo $routeUrl; ?>" class="rad-text-decoration-none">
                                         <?php echo htmlspecialchars($routeLabel); ?>
                                     </a>
                                 <?php else: ?>
-                                    <span class="text-muted">Not configured</span>
+                                    <span class="uif-text-muted">Not configured</span>
                                 <?php endif; ?>
                             </td>
                             <td>
                                 <?php if (!empty($role['description_excerpt'])): ?>
-                                    <div class="text-muted"><?php echo htmlspecialchars($role['description_excerpt']); ?></div>
+                                    <div class="uif-text-muted"><?php echo htmlspecialchars($role['description_excerpt']); ?></div>
                                 <?php else: ?>
-                                    <span class="text-muted small">No description.</span>
+                                    <span class="uif-text-muted uif-text-sm">No description.</span>
                                 <?php endif; ?>
                             </td>
-                            <td class="text-end">
-                                <div class="btn-group role-actions">
-                                    <a href="<?php echo $radAdminUrl; ?>/role/viewone/<?php echo $uid; ?>" class="btn btn-outline-primary btn-sm">
-                                        <i class="bi bi-eye"></i>
+                            <td class="uif-text-right">
+                                <div class="rad-btn-group role-actions">
+                                    <a href="<?php echo $radAdminUrl; ?>/role/viewone/<?php echo $uid; ?>" class="uif-btn uif-btn-outline-primary uif-btn-sm">
+                                        <span data-uif-icon="eye" aria-hidden="true"></span>
                                     </a>
-                                    <a href="<?php echo $radAdminUrl; ?>/role/edit/<?php echo $uid; ?>" class="btn btn-outline-secondary btn-sm<?php echo $canEdit ? '' : ' disabled'; ?>"<?php echo $canEdit ? '' : ' tabindex="-1" aria-disabled="true"'; ?>>
-                                        <i class="bi bi-pencil"></i>
+                                    <a href="<?php echo $radAdminUrl; ?>/role/edit/<?php echo $uid; ?>" class="uif-btn uif-btn-outline-neutral uif-btn-sm<?php echo $canEdit ? '' : ' disabled'; ?>"<?php echo $canEdit ? '' : ' tabindex="-1" aria-disabled="true"'; ?>>
+                                        <span data-uif-icon="pencil" aria-hidden="true"></span>
                                     </a>
                                 </div>
                             </td>
@@ -268,11 +260,11 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
                 </table>
             </div>
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
-                <div class="text-muted small">
+            <div class="uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2 uif-mt-3">
+                <div class="uif-text-muted uif-text-sm">
                     Page <?php echo $currentPage; ?> of <?php echo $totalPages; ?>
                 </div>
-                <div class="btn-group" role="group">
+                <div class="rad-btn-group" role="group">
                     <?php
                         $queryBase = [
                             'q' => $filters['q'],
@@ -285,11 +277,11 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
                         $prevQuery = http_build_query(array_merge($queryBase, ['page' => max(1, $currentPage - 1)]));
                         $nextQuery = http_build_query(array_merge($queryBase, ['page' => min($totalPages, $currentPage + 1)]));
                     ?>
-                    <a class="btn btn-outline-secondary btn-sm<?php echo $currentPage <= 1 ? ' disabled' : ''; ?>" href="<?php echo $radAdminUrl . '/role/view?' . $prevQuery; ?>">
-                        <i class="bi bi-arrow-left"></i>
+                    <a class="uif-btn uif-btn-outline-neutral uif-btn-sm<?php echo $currentPage <= 1 ? ' disabled' : ''; ?>" href="<?php echo $radAdminUrl . '/role/view?' . $prevQuery; ?>">
+                        <span data-uif-icon="arrow-left" aria-hidden="true"></span>
                     </a>
-                    <a class="btn btn-outline-secondary btn-sm<?php echo $currentPage >= $totalPages ? ' disabled' : ''; ?>" href="<?php echo $radAdminUrl . '/role/view?' . $nextQuery; ?>">
-                        <i class="bi bi-arrow-right"></i>
+                    <a class="uif-btn uif-btn-outline-neutral uif-btn-sm<?php echo $currentPage >= $totalPages ? ' disabled' : ''; ?>" href="<?php echo $radAdminUrl . '/role/view?' . $nextQuery; ?>">
+                        <span data-uif-icon="arrow-right" aria-hidden="true"></span>
                     </a>
                 </div>
             </div>

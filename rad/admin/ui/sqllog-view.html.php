@@ -29,30 +29,30 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
     || $typeFilter !== '';
 ?>
 
-<div class="card mb-4 shadow-sm border-0">
-    <div class="card-body">
-        <form class="row g-3 align-items-end">
-            <div class="col-md-4">
-                <label for="sql-log-date" class="form-label">Select Date</label>
+<div class="uif-card uif-mb-4 uif-shadow-sm rad-border-0">
+    <div class="uif-card-body">
+        <form class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
+            <div class="rad-col-md-4">
+                <label for="sql-log-date" class="uif-label">Select Date</label>
                 <input type="date"
                        id="sql-log-date"
                        name="date"
-                       class="form-control"
+                       class="uif-input"
                        value="<?php echo htmlspecialchars($selectedDate); ?>"
                        min="<?php echo htmlspecialchars($minDate); ?>"
                        max="<?php echo htmlspecialchars($maxDate); ?>">
             </div>
-            <div class="col-md-2">
-                <label class="form-label">Last N days</label>
-                <select class="form-select" name="range_days">
+            <div class="rad-col-md-2">
+                <label class="uif-label">Last N days</label>
+                <select class="uif-input" name="range_days">
                     <?php foreach ([1, 3, 7, 14, 30] as $opt) { ?>
                         <option value="<?php echo $opt; ?>" <?php echo $rangeDays === $opt ? 'selected' : ''; ?>><?php echo $opt; ?></option>
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-2">
-                <label class="form-label">Hour</label>
-                <select class="form-select" name="hour">
+            <div class="rad-col-md-2">
+                <label class="uif-label">Hour</label>
+                <select class="uif-input" name="hour">
                     <option value="">All</option>
                     <?php for ($h = 0; $h < 24; $h++) { ?>
                         <?php $label = sprintf('%02d:00', $h); ?>
@@ -60,50 +60,50 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-2">
-                <label class="form-label">Type</label>
-                <select class="form-select" name="type">
+            <div class="rad-col-md-2">
+                <label class="uif-label">Type</label>
+                <select class="uif-input" name="type">
                     <option value="">All</option>
                     <?php foreach (['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'REPLACE', 'ALTER', 'CREATE', 'DROP'] as $typeOpt) { ?>
                         <option value="<?php echo $typeOpt; ?>" <?php echo strtoupper($typeFilter) === $typeOpt ? 'selected' : ''; ?>><?php echo $typeOpt; ?></option>
                     <?php } ?>
                 </select>
             </div>
-            <div class="col-md-4">
-                <label class="form-label">Search</label>
-                <input type="text" name="q" class="form-control" placeholder="Query or parameters" value="<?php echo htmlspecialchars($searchQuery); ?>">
+            <div class="rad-col-md-4">
+                <label class="uif-label">Search</label>
+                <input type="text" name="q" class="uif-input" placeholder="Query or parameters" value="<?php echo htmlspecialchars($searchQuery); ?>">
             </div>
-            <div class="col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-arrow-repeat me-1"></i>Load</button>
+            <div class="rad-col-md-2 uif-flex uif-gap-2">
+                <button type="submit" class="uif-btn rad-btn-primary uif-w-full"><span class="rad-me-1" data-uif-icon="repeat" aria-hidden="true"></span>Load</button>
                 <?php if ($hasFilters) { ?>
-                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/sqllog/view" class="btn btn-outline-secondary w-100">Reset</a>
+                    <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/sqllog/view" class="uif-btn uif-btn-outline-neutral uif-w-full">Reset</a>
                 <?php } ?>
             </div>
-            <div class="col-md-3 ms-auto text-end d-flex justify-content-end gap-2">
-                <a class="btn btn-outline-secondary" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/sqllog/exportcsv?<?php echo htmlspecialchars($exportQuery); ?>">
-                    <i class="bi bi-download"></i> Export CSV
+            <div class="rad-col-md-3 rad-ms-auto uif-text-right uif-flex rad-justify-content-end uif-gap-2">
+                <a class="uif-btn uif-btn-outline-neutral" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/sqllog/exportcsv?<?php echo htmlspecialchars($exportQuery); ?>">
+                    <span data-uif-icon="download" aria-hidden="true"></span> Export CSV
                 </a>
-                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#sqlPurgeModal">
-                    <i class="bi bi-trash"></i> Purge Logs
+                <button type="button" class="uif-btn uif-btn-outline-danger" data-rad-open data-rad-target="#sqlPurgeModal">
+                    <span data-uif-icon="trash" aria-hidden="true"></span> Purge Logs
                 </button>
             </div>
             <?php if (!empty($dateOptions)) { ?>
-            <div class="col-12">
-                <div class="form-text mb-1">Dates with SQL logs</div>
-                <div class="d-flex flex-wrap gap-2">
+            <div class="uif-col-12">
+                <div class="rad-field-help uif-mb-1">Dates with SQL logs</div>
+                <div class="uif-flex uif-flex-wrap uif-gap-2">
                     <?php foreach ($highlightDates as $dateOption) { 
                         $isSelected = $dateOption === $selectedDate;
                         $formatted = \DateTime::createFromFormat('Y-m-d', $dateOption);
                         $label = $formatted ? $formatted->format('M j') : $dateOption;
                     ?>
                     <button type="button"
-                            class="btn btn-sm <?php echo $isSelected ? 'btn-primary text-white' : 'btn-outline-secondary'; ?> sql-date-pill"
+                            class="uif-btn uif-btn-sm <?php echo $isSelected ? 'rad-btn-primary uif-text-white' : 'uif-btn-outline-neutral'; ?> sql-date-pill"
                             data-date="<?php echo htmlspecialchars($dateOption); ?>">
                         <?php echo htmlspecialchars($label); ?>
                     </button>
                     <?php } ?>
                     <?php if (count($dateOptions) > count($highlightDates)) { ?>
-                        <span class="text-muted small align-self-center">
+                        <span class="uif-text-muted uif-text-sm rad-align-self-center">
                             +<?php echo count($dateOptions) - count($highlightDates); ?> more
                         </span>
                     <?php } ?>
@@ -114,19 +114,19 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
     </div>
 </div>
 
-<div class="modal fade" id="sqlPurgeModal" tabindex="-1" aria-labelledby="sqlPurgeModalLabel" aria-hidden="true" data-bs-backdrop="false">
-    <div class="modal-dialog">
-        <div class="modal-content">
+<dialog class="rad-dialog" id="sqlPurgeModal" aria-labelledby="sqlPurgeModalLabel">
+    <div class="rad-dialog-panel">
+        <div class="rad-dialog-content">
             <form method="post" action="<?php echo $this->runData['route']['rad_admin_url']; ?>/sqllog/purge">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="sqlPurgeModalLabel">Purge Old SQL Logs</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="rad-dialog-header">
+                    <h5 class="rad-dialog-title" id="sqlPurgeModalLabel">Purge Old SQL Logs</h5>
+                    <button type="button" class="rad-close" data-rad-close aria-label="Close"><span data-uif-icon="close" aria-hidden="true"></span></button>
                 </div>
-                <div class="modal-body">
-                    <p class="text-muted mb-3">Select a window to permanently delete SQL logs older than the chosen period.</p>
-                    <div class="mb-3">
-                        <label for="sql-purge-window" class="form-label">Remove logs older than</label>
-                        <select class="form-select" id="sql-purge-window" name="purge_window" required>
+                <div class="uif-modal-body">
+                    <p class="uif-text-muted uif-mb-3">Select a window to permanently delete SQL logs older than the chosen period.</p>
+                    <div class="uif-mb-3">
+                        <label for="sql-purge-window" class="uif-label">Remove logs older than</label>
+                        <select class="uif-input" id="sql-purge-window" name="purge_window" required>
                             <option value="">Select an option</option>
                             <option value="30">More than last 30 days</option>
                             <option value="60">More than last 60 days</option>
@@ -139,129 +139,129 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                             <option value="1825">More than last 5 years</option>
                             <option value="2190">More than last 6 years</option>
                         </select>
-                        <div class="invalid-feedback">Please choose a purge window.</div>
+                        <div class="rad-invalid-feedback">Please choose a purge window.</div>
                     </div>
-                    <div class="alert alert-warning mb-0" id="sql-purge-warning">
+                    <div class="uif-alert uif-alert-warning rad-mb-0" id="sql-purge-warning">
                         Select a window to see what will be removed.
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-danger" id="sql-purge-confirm" disabled>
-                        <i class="bi bi-exclamation-triangle"></i> Confirm Purge
+                <div class="rad-dialog-footer">
+                    <button type="button" class="uif-btn uif-btn-outline-neutral" data-rad-close>Cancel</button>
+                    <button type="submit" class="uif-btn uif-btn-danger" id="sql-purge-confirm" disabled>
+                        <span data-uif-icon="warning" aria-hidden="true"></span> Confirm Purge
                     </button>
                 </div>
             </form>
         </div>
     </div>
-</div>
+</dialog>
 
 <?php if (!empty($sqlLog)) { ?>
-<div class="row g-3 mb-4">
-    <div class="col-md-3">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-2">Total Queries</div>
-                <div class="display-6 fw-semibold"><?php echo number_format($metrics['total']); ?></div>
-                <div class="text-muted small">Captured for <?php echo htmlspecialchars($selectedDate); ?></div>
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
+    <div class="rad-col-md-3">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2">Total Queries</div>
+                <div class="rad-display-6 rad-fw-semibold"><?php echo number_format($metrics['total']); ?></div>
+                <div class="uif-text-muted uif-text-sm">Captured for <?php echo htmlspecialchars($selectedDate); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-2">Reads</div>
-                <div class="display-6 fw-semibold text-success"><?php echo number_format($metrics['reads']); ?></div>
-                <div class="text-muted small">SELECT statements</div>
+    <div class="rad-col-md-3">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2">Reads</div>
+                <div class="rad-display-6 rad-fw-semibold uif-text-success"><?php echo number_format($metrics['reads']); ?></div>
+                <div class="uif-text-muted uif-text-sm">SELECT statements</div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-2">Writes</div>
-                <div class="display-6 fw-semibold text-primary"><?php echo number_format($metrics['writes']); ?></div>
-                <div class="text-muted small">INSERT/UPDATE/DELETE</div>
+    <div class="rad-col-md-3">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2">Writes</div>
+                <div class="rad-display-6 rad-fw-semibold uif-text-primary"><?php echo number_format($metrics['writes']); ?></div>
+                <div class="uif-text-muted uif-text-sm">INSERT/UPDATE/DELETE</div>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-2">Avg Parameters</div>
-                <div class="display-6 fw-semibold"><?php echo number_format($metrics['avg_params'], 2); ?></div>
-                <div class="text-muted small">Per executed query</div>
+    <div class="rad-col-md-3">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2">Avg Parameters</div>
+                <div class="rad-display-6 rad-fw-semibold"><?php echo number_format($metrics['avg_params'], 2); ?></div>
+                <div class="uif-text-muted uif-text-sm">Per executed query</div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row g-4 mb-4">
-    <div class="col-lg-8">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="card-title mb-0">Hourly Throughput</h5>
-                    <span class="badge bg-light text-dark">queries/hour</span>
+<div class="uif-form-grid-12 rad-grid rad-g-4 uif-mb-4">
+    <div class="rad-col-lg-8">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-flex uif-justify-between uif-items-center uif-mb-3">
+                    <h5 class="uif-card-title rad-mb-0">Hourly Throughput</h5>
+                    <span class="uif-badge uif-bg-surface rad-text-dark">queries/hour</span>
                 </div>
                 <canvas id="sqlHourlyChart" height="180"></canvas>
             </div>
         </div>
     </div>
-    <div class="col-lg-4">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <h5 class="card-title mb-3">Query Mix</h5>
+    <div class="rad-col-lg-4">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <h5 class="uif-card-title uif-mb-3">Query Mix</h5>
                 <canvas id="sqlTypeChart" height="220"></canvas>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row g-4 mb-4">
-    <div class="col-lg-5">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-body">
-                <h5 class="card-title mb-3">Top Tables</h5>
+<div class="uif-form-grid-12 rad-grid rad-g-4 uif-mb-4">
+    <div class="rad-col-lg-5">
+        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
+            <div class="uif-card-body">
+                <h5 class="uif-card-title uif-mb-3">Top Tables</h5>
                 <?php if (!empty($topTables)) { ?>
-                    <ul class="list-group list-group-flush">
+                    <ul class="rad-list-group rad-list-group-flush">
                         <?php foreach ($topTables as $table) { ?>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span class="text-truncate" style="max-width: 230px;"><?php echo htmlspecialchars($table['table']); ?></span>
-                            <span class="badge bg-primary-subtle text-primary"><?php echo number_format($table['count']); ?></span>
+                        <li class="rad-list-group-item uif-flex uif-justify-between uif-items-center">
+                            <span class="rad-text-truncate" style="max-width: 230px;"><?php echo htmlspecialchars($table['table']); ?></span>
+                            <span class="uif-badge rad-bg-primary-subtle uif-text-primary"><?php echo number_format($table['count']); ?></span>
                         </li>
                         <?php } ?>
                     </ul>
                 <?php } else { ?>
-                    <p class="text-muted mb-0">Insufficient data to rank tables.</p>
+                    <p class="uif-text-muted rad-mb-0">Insufficient data to rank tables.</p>
                 <?php } ?>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card shadow-sm border-0">
-    <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-            <h5 class="card-title mb-2">SQL Statement Details</h5>
-            <div class="d-flex gap-2 mb-2">
-                <input type="search" id="sql-log-search" class="form-control" placeholder="Search query or table…">
-                <select id="sql-page-size" class="form-select" style="width: 120px;" data-pref="<?php echo $perPagePref; ?>">
+<div class="uif-card uif-shadow-sm rad-border-0">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-mb-3">
+            <h5 class="uif-card-title uif-mb-2">SQL Statement Details</h5>
+            <div class="uif-flex uif-gap-2 uif-mb-2">
+                <input type="search" id="sql-log-search" class="uif-input" placeholder="Search query or table…">
+                <select id="sql-page-size" class="uif-input" style="width: 120px;" data-pref="<?php echo $perPagePref; ?>">
                     <?php foreach ([25, 50, 100, 200] as $size) { ?>
                         <option value="<?php echo $size; ?>" <?php echo $perPagePref === $size ? 'selected' : ''; ?>><?php echo $size; ?> / page</option>
                     <?php } ?>
                 </select>
             </div>
         </div>
-        <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle" id="sql-log-table">
-                <thead class="table-light">
+        <div class="uif-table-scroll">
+            <table class="uif-table rad-table-striped rad-table-hover rad-align-middle" id="sql-log-table">
+                <thead class="rad-table-head">
                     <tr>
-                        <th class="small">Timestamp</th>
-                        <th class="small">Query</th>
-                        <th class="small">Type</th>
-                        <th class="small">Table</th>
-                        <th class="small text-end">Parameters</th>
+                        <th class="uif-text-sm">Timestamp</th>
+                        <th class="uif-text-sm">Query</th>
+                        <th class="uif-text-sm">Type</th>
+                        <th class="uif-text-sm">Table</th>
+                        <th class="uif-text-sm uif-text-right">Parameters</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -273,56 +273,56 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                         $searchBlob = $entry['search_blob'] ?? '';
                     ?>
                     <tr class="sql-log-row" data-detail-id="<?php echo $detailId; ?>" data-search="<?php echo htmlspecialchars($searchBlob, ENT_QUOTES); ?>">
-                        <td class="small text-nowrap">
-                            <button class="btn btn-link btn-sm p-0 me-2 sql-log-toggle collapsed" type="button"
-                                    data-bs-toggle="collapse" data-bs-target="#<?php echo $detailId; ?>"
+                        <td class="uif-text-sm rad-text-nowrap">
+                            <button class="uif-btn rad-btn-link uif-btn-sm uif-p-0 rad-me-2 sql-log-toggle rad-collapsed" type="button"
+                                    data-rad-toggle="disclosure" data-rad-target="#<?php echo $detailId; ?>"
                                     aria-expanded="false" aria-controls="<?php echo $detailId; ?>">
-                                <i class="bi bi-chevron-down"></i>
+                                <span data-uif-icon="chevron-down" aria-hidden="true"></span>
                             </button>
-                            <div class="fw-semibold"><?php echo htmlspecialchars($entry['timestamp']); ?></div>
+                            <div class="rad-fw-semibold"><?php echo htmlspecialchars($entry['timestamp']); ?></div>
                         </td>
-                        <td class="small text-truncate" style="max-width: 340px;" title="<?php echo htmlspecialchars($entry['query']); ?>">
+                        <td class="uif-text-sm rad-text-truncate" style="max-width: 340px;" title="<?php echo htmlspecialchars($entry['query']); ?>">
                             <?php echo htmlspecialchars($entry['query']); ?>
                         </td>
-                        <td class="small">
-                            <span class="badge bg-secondary-subtle text-secondary text-uppercase"><?php echo htmlspecialchars($entry['query_type']); ?></span>
+                        <td class="uif-text-sm">
+                            <span class="uif-badge rad-bg-secondary-subtle uif-text-muted rad-text-uppercase"><?php echo htmlspecialchars($entry['query_type']); ?></span>
                         </td>
-                        <td class="small">
+                        <td class="uif-text-sm">
                             <?php if ($primaryTable) { ?>
-                                <span class="fw-semibold"><?php echo htmlspecialchars($primaryTable); ?></span>
+                                <span class="rad-fw-semibold"><?php echo htmlspecialchars($primaryTable); ?></span>
                             <?php } else { ?>
-                                <span class="text-muted">n/a</span>
+                                <span class="uif-text-muted">n/a</span>
                             <?php } ?>
                         </td>
-                        <td class="small text-end">
+                        <td class="uif-text-sm uif-text-right">
                             <?php echo $paramCount ? $paramCount . ' values' : '-'; ?>
                         </td>
                     </tr>
-                    <tr class="sql-log-detail collapse bg-body-tertiary" id="<?php echo $detailId; ?>">
-                        <td colspan="5" class="border-top">
-                            <div class="row g-4 small py-3">
-                                <div class="col-md-7">
-                                    <div class="text-uppercase text-muted small mb-2">Statement</div>
-                                    <pre class="bg-dark text-light rounded p-3 mb-0" style="white-space: pre-wrap;"><?php echo htmlspecialchars($entry['query']); ?></pre>
+                    <tr class="sql-log-detail rad-collapse uif-bg-muted" id="<?php echo $detailId; ?>" hidden>
+                        <td colspan="5" class="rad-border-top">
+                            <div class="uif-form-grid-12 rad-grid rad-g-4 uif-text-sm uif-py-3">
+                                <div class="rad-col-md-7">
+                                    <div class="rad-text-uppercase uif-text-muted uif-text-sm uif-mb-2">Statement</div>
+                                    <pre class="rad-bg-dark rad-text-light uif-rounded uif-p-3 rad-mb-0" style="white-space: pre-wrap;"><?php echo htmlspecialchars($entry['query']); ?></pre>
                                 </div>
-                                <div class="col-md-5">
-                                    <div class="d-flex justify-content-between align-items-center mb-2">
-                                        <span class="text-uppercase text-muted small">Parameters</span>
-                                        <span class="badge bg-light text-dark"><?php echo $paramCount; ?></span>
+                                <div class="rad-col-md-5">
+                                    <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                                        <span class="rad-text-uppercase uif-text-muted uif-text-sm">Parameters</span>
+                                        <span class="uif-badge uif-bg-surface rad-text-dark"><?php echo $paramCount; ?></span>
                                     </div>
                                     <?php if ($paramCount) { ?>
-                                        <ul class="list-group list-group-flush">
+                                        <ul class="rad-list-group rad-list-group-flush">
                                             <?php foreach ($params as $key => $value) { 
                                                 $displayValue = is_scalar($value) ? $value : json_encode($value);
                                             ?>
-                                            <li class="list-group-item d-flex justify-content-between align-items-start">
-                                                <span class="fw-semibold me-2"><?php echo htmlspecialchars((string)$key); ?></span>
-                                                <span class="text-break text-muted"><?php echo htmlspecialchars((string)$displayValue); ?></span>
+                                            <li class="rad-list-group-item uif-flex uif-justify-between uif-items-start">
+                                                <span class="rad-fw-semibold rad-me-2"><?php echo htmlspecialchars((string)$key); ?></span>
+                                                <span class="rad-text-break uif-text-muted"><?php echo htmlspecialchars((string)$displayValue); ?></span>
                                             </li>
                                             <?php } ?>
                                         </ul>
                                     <?php } else { ?>
-                                        <p class="text-muted mb-0">No bound parameters.</p>
+                                        <p class="uif-text-muted rad-mb-0">No bound parameters.</p>
                                     <?php } ?>
                                 </div>
                             </div>
@@ -332,29 +332,29 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                 </tbody>
             </table>
         </div>
-        <div class="d-flex justify-content-between align-items-center mt-3" id="sql-log-pagination">
-            <div class="small text-muted" id="sql-log-count"></div>
-            <div class="btn-group" role="group" aria-label="Pagination controls">
-                <button class="btn btn-outline-secondary btn-sm" id="sql-prev-page">Prev</button>
-                <button class="btn btn-outline-secondary btn-sm" id="sql-next-page">Next</button>
+        <div class="uif-flex uif-justify-between uif-items-center uif-mt-3" id="sql-log-pagination">
+            <div class="uif-text-sm uif-text-muted" id="sql-log-count"></div>
+            <div class="rad-btn-group" role="group" aria-label="Pagination controls">
+                <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="sql-prev-page">Prev</button>
+                <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="sql-next-page">Next</button>
             </div>
         </div>
     </div>
 </div>
 
 <?php } else { ?>
-<div class="my-5 py-5 text-center">
+<div class="rad-my-5 rad-py-5 uif-text-center">
     <img src="<?php echo $this->runData['route']['rad_assets_url'];?>/img/no-sql-log.svg" alt="No SQL log yet today." height="200">
-    <h2 class="h4 mt-3 text-center">No SQL activity for the selected date.</h2>
-    <p class="text-muted">Choose a different day from the filter above.</p>
+    <h2 class="rad-h4 uif-mt-3 uif-text-center">No SQL activity for the selected date.</h2>
+    <p class="uif-text-muted">Choose a different day from the filter above.</p>
 </div>
 <?php } ?>
 
 <style>
-.sql-log-toggle .bi {
+.sql-log-toggle .rad-bi {
     transition: transform 0.2s ease;
 }
-.sql-log-toggle:not(.collapsed) .bi {
+.sql-log-toggle:not(.rad-collapsed) .rad-bi {
     transform: rotate(180deg);
 }
 </style>
@@ -488,13 +488,13 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
         const start = (currentPage - 1) * pageSize;
         const end = start + pageSize;
 
-        rows.forEach(row => row.classList.add('d-none'));
-        detailMap.forEach(detail => detail.classList.add('d-none'));
+        rows.forEach(row => row.classList.add('uif-hidden'));
+        detailMap.forEach(detail => detail.classList.add('uif-hidden'));
         filteredRows.slice(start, end).forEach(row => {
-            row.classList.remove('d-none');
+            row.classList.remove('uif-hidden');
             const detail = detailMap.get(row);
             if (detail) {
-                detail.classList.remove('d-none');
+                detail.classList.remove('uif-hidden');
             }
         });
 

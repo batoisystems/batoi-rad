@@ -3,21 +3,21 @@ $updated = $this->runData['data']['backfill']['updated'] ?? [];
 $targetRole = $this->runData['data']['backfill']['target_role'] ?? null;
 ?>
 
-<div class="card shadow-sm">
-    <div class="card-body">
+<div class="uif-card uif-shadow-sm">
+    <div class="uif-card-body">
         <p>
             Default portal role ID: <strong><?php echo $targetRole ? (int)$targetRole : 'not configured'; ?></strong>
         </p>
         <?php if (empty($updated)): ?>
-            <div class="alert alert-info mb-0">
+            <div class="uif-alert uif-alert-info rad-mb-0">
                 No SaaS user required changes.
             </div>
         <?php else: ?>
-            <div class="alert alert-success">
+            <div class="uif-alert uif-alert-success">
                 <?php echo count($updated); ?> SaaS user(s) were updated.
             </div>
-            <div class="table-responsive">
-                <table class="table table-sm align-middle">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-sm rad-align-middle">
                     <thead>
                         <tr>
                             <th>ID</th>

@@ -8,48 +8,48 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
 $latestLabel = $stats['latest'] ? \Core\Sys\TimeHelper::formatUtc($stats['latest'], $timezone) : '—';
 ?>
 
-<div class="container-fluid py-3">
-    <div class="card mb-3">
-        <div class="card-body d-flex flex-wrap justify-content-between align-items-start gap-3">
+<div class="rad-container-wide uif-py-3">
+    <div class="uif-card uif-mb-3">
+        <div class="uif-card-body uif-flex uif-flex-wrap uif-justify-between uif-items-start uif-gap-3">
             <div>
-                <div class="text-muted small">Trash Overview</div>
-                <div class="fs-4 fw-semibold"><?php echo (int)$stats['count']; ?> item(s)</div>
-                <div class="small text-muted">Total size: <code><?php echo htmlspecialchars($stats['size_readable']); ?></code></div>
-                <div class="small text-muted">Latest archive: <?php echo htmlspecialchars($latestLabel); ?></div>
+                <div class="uif-text-muted uif-text-sm">Trash Overview</div>
+                <div class="rad-fs-4 rad-fw-semibold"><?php echo (int)$stats['count']; ?> item(s)</div>
+                <div class="uif-text-sm uif-text-muted">Total size: <code><?php echo htmlspecialchars($stats['size_readable']); ?></code></div>
+                <div class="uif-text-sm uif-text-muted">Latest archive: <?php echo htmlspecialchars($latestLabel); ?></div>
             </div>
-            <div class="btn-group" role="group">
-                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/uiassets/view" class="btn btn-outline-secondary">
-                    <i class="bi bi-arrow-left me-2"></i>Back to Assets
+            <div class="rad-btn-group" role="group">
+                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/uiassets/view" class="uif-btn uif-btn-outline-neutral">
+                    <span class="rad-me-2" data-uif-icon="arrow-left" aria-hidden="true"></span>Back to Assets
                 </a>
             </div>
         </div>
     </div>
 
-    <div class="alert alert-warning border d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="uif-alert uif-alert-warning uif-border uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-3">
         <div>
             <strong>Reminder:</strong> Archived files stay here until restored or permanently deleted. Emptying the trash removes everything.
         </div>
-        <button class="btn btn-outline-danger btn-sm" id="empty-trash-btn">
-            <i class="bi bi-trash3-fill me-1"></i>Empty Trash
+        <button class="uif-btn uif-btn-outline-danger uif-btn-sm" id="empty-trash-btn">
+            <span class="rad-me-1" data-uif-icon="trash" aria-hidden="true"></span>Empty Trash
         </button>
     </div>
 
     <div id="trash-feedback"></div>
 
-    <div class="card">
-        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-archive text-secondary"></i>
+    <div class="uif-card">
+        <div class="rad-card-header uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-2">
+            <div class="uif-flex uif-items-center uif-gap-2">
+                <span class="uif-text-muted" data-uif-icon="archive" aria-hidden="true"></span>
                 <strong>Archived Items</strong>
             </div>
-            <button class="btn btn-outline-secondary btn-sm" id="refresh-trash-btn">
-                <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+            <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="refresh-trash-btn">
+                <span class="rad-me-1" data-uif-icon="refresh" aria-hidden="true"></span>Refresh
             </button>
         </div>
-        <div class="card-body">
-            <div id="trash-empty" class="alert alert-info mb-0">No archived files at the moment.</div>
-            <div class="table-responsive d-none" id="trash-table-wrapper">
-                <table class="table table-striped align-middle" id="trash-table">
+        <div class="uif-card-body">
+            <div id="trash-empty" class="uif-alert uif-alert-info rad-mb-0">No archived files at the moment.</div>
+            <div class="uif-table-scroll uif-hidden" id="trash-table-wrapper">
+                <table class="uif-table rad-table-striped rad-align-middle" id="trash-table">
                     <thead>
                         <tr>
                             <th>Name</th>

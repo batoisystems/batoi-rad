@@ -190,12 +190,12 @@
             return;
         }
         const toneMap = {
-            success: 'text-success',
-            danger: 'text-danger',
-            info: 'text-primary',
-            warning: 'text-warning'
+            success: 'uif-text-success',
+            danger: 'uif-text-danger',
+            info: 'uif-text-primary',
+            warning: 'uif-text-warning'
         };
-        routeAiStatusEl.className = 'small ' + (toneMap[tone] || 'text-muted');
+        routeAiStatusEl.className = 'uif-text-sm ' + (toneMap[tone] || 'uif-text-muted');
         routeAiStatusEl.textContent = message;
     }
 
@@ -204,12 +204,12 @@
             return;
         }
         const toneMap = {
-            success: 'text-success',
-            danger: 'text-danger',
-            info: 'text-primary',
-            warning: 'text-warning'
+            success: 'uif-text-success',
+            danger: 'uif-text-danger',
+            info: 'uif-text-primary',
+            warning: 'uif-text-warning'
         };
-        routeSaveStatusEl.className = 'small ' + (toneMap[tone] || 'text-muted');
+        routeSaveStatusEl.className = 'uif-text-sm ' + (toneMap[tone] || 'uif-text-muted');
         routeSaveStatusEl.textContent = message;
     }
 
@@ -286,13 +286,13 @@
         var leftPanel = document.getElementById('left-panel');
         var rightPanel = document.getElementById('right-panel');
         if (panel === 'left') {
-            leftPanel.classList.toggle('col-md-12');
-            leftPanel.classList.toggle('col-md-6');
-            rightPanel.classList.toggle('d-none');
+            leftPanel.classList.toggle('rad-col-md-12');
+            leftPanel.classList.toggle('rad-col-md-6');
+            rightPanel.classList.toggle('uif-hidden');
         } else if (panel === 'right') {
-            rightPanel.classList.toggle('col-md-12');
-            rightPanel.classList.toggle('col-md-6');
-            leftPanel.classList.toggle('d-none');
+            rightPanel.classList.toggle('rad-col-md-12');
+            rightPanel.classList.toggle('rad-col-md-6');
+            leftPanel.classList.toggle('uif-hidden');
         }
     }
 </script>

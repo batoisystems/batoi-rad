@@ -2,18 +2,18 @@
 $links = $this->runData['data']['devguide_links'] ?? [];
 ?>
 
-<div class="row g-3">
+<div class="uif-form-grid-12 rad-grid rad-g-3">
     <?php foreach ($links as $card): ?>
-        <div class="col-md-6">
-            <div class="card h-100">
-                <div class="card-body d-flex flex-column">
-                    <div class="d-flex align-items-center mb-2">
-                        <span class="badge bg-light text-dark me-2"><i class="bi <?php echo $card['icon']; ?>"></i></span>
-                        <h2 class="h6 mb-0"><?php echo htmlspecialchars($card['title']); ?></h2>
+        <div class="rad-col-md-6">
+            <div class="uif-card rad-h-full">
+                <div class="uif-card-body uif-flex uif-flex-col">
+                    <div class="uif-flex uif-items-center uif-mb-2">
+                        <span class="uif-badge uif-bg-surface rad-text-dark rad-me-2"><span data-uif-icon="<?php echo htmlspecialchars($card['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></span></span>
+                        <h2 class="rad-h6 rad-mb-0"><?php echo htmlspecialchars($card['title']); ?></h2>
                     </div>
-                    <p class="text-muted small mb-3"><?php echo htmlspecialchars($card['desc']); ?></p>
-                    <div class="mt-auto">
-                        <a class="btn btn-outline-primary btn-sm" href="<?php echo htmlspecialchars($card['href']); ?>">Open</a>
+                    <p class="uif-text-muted uif-text-sm uif-mb-3"><?php echo htmlspecialchars($card['desc']); ?></p>
+                    <div class="rad-mt-auto">
+                        <a class="uif-btn uif-btn-outline-primary uif-btn-sm" href="<?php echo htmlspecialchars($card['href']); ?>">Open</a>
                     </div>
                 </div>
             </div>

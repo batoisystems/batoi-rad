@@ -19,94 +19,94 @@ $seed = $this->runData['data']['request_flow_seed'] ?? [
 }
 </style>
 
-<div class="alert alert-info d-flex align-items-start">
-    <div class="me-2"><i class="bi bi-diagram-2" aria-hidden="true"></i></div>
-    <div class="small">
+<div class="uif-alert uif-alert-info uif-flex uif-items-start">
+    <div class="rad-me-2"><span data-uif-icon="workflow" aria-hidden="true"></span></div>
+    <div class="uif-text-sm">
         Sequence view of request lifecycle across Web, API, and RAD Admin gateways. Select a flow mode and click any step for details.
     </div>
 </div>
 
-<div class="row g-3">
-    <div class="col-lg-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 mb-3">Controls</h2>
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="rfMode">Flow mode</label>
-                    <select id="rfMode" class="form-select form-select-sm" aria-label="Select request flow mode"></select>
+<div class="uif-form-grid-12 rad-grid rad-g-3">
+    <div class="rad-col-lg-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <h2 class="rad-h6 uif-mb-3">Controls</h2>
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="rfMode">Flow mode</label>
+                    <select id="rfMode" class="uif-input rad-form-select-sm" aria-label="Select request flow mode"></select>
                 </div>
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="rfSearch">Find step</label>
-                    <div class="input-group input-group-sm">
-                        <input id="rfSearch" type="search" class="form-control" placeholder="Search step or file" aria-label="Search step">
-                        <button class="btn btn-outline-secondary" id="rfSearchBtn" type="button" aria-label="Find step"><i class="bi bi-search"></i></button>
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="rfSearch">Find step</label>
+                    <div class="uif-input-group rad-input-group-sm">
+                        <input id="rfSearch" type="search" class="uif-input" placeholder="Search step or file" aria-label="Search step">
+                        <button class="uif-btn uif-btn-outline-neutral" id="rfSearchBtn" type="button" aria-label="Find step"><span data-uif-icon="search" aria-hidden="true"></span></button>
                     </div>
-                    <div id="rfSearchFeedback" class="small text-muted mt-1">Press Enter to focus.</div>
+                    <div id="rfSearchFeedback" class="uif-text-sm uif-text-muted uif-mt-1">Press Enter to focus.</div>
                 </div>
-                <div class="small text-muted mb-2" id="rfModeNote">Mode notes appear here.</div>
+                <div class="uif-text-sm uif-text-muted uif-mb-2" id="rfModeNote">Mode notes appear here.</div>
                 <?php if (!empty($seed['generated_at'])): ?>
-                    <div class="small text-muted">Generated: <?php echo htmlspecialchars((string)$seed['generated_at']); ?></div>
+                    <div class="uif-text-sm uif-text-muted">Generated: <?php echo htmlspecialchars((string)$seed['generated_at']); ?></div>
                 <?php endif; ?>
                 <hr>
-                <h2 class="h6 mb-2">Saved Views</h2>
-                <div class="mb-2">
-                    <select id="rfPresetSelect" class="form-select form-select-sm" aria-label="Saved views"></select>
+                <h2 class="rad-h6 uif-mb-2">Saved Views</h2>
+                <div class="uif-mb-2">
+                    <select id="rfPresetSelect" class="uif-input rad-form-select-sm" aria-label="Saved views"></select>
                 </div>
-                <div class="input-group input-group-sm">
-                    <input id="rfPresetName" type="text" class="form-control" placeholder="Preset name" aria-label="Preset name">
-                    <button class="btn btn-outline-primary" id="rfPresetSave" type="button">Save</button>
+                <div class="uif-input-group rad-input-group-sm">
+                    <input id="rfPresetName" type="text" class="uif-input" placeholder="Preset name" aria-label="Preset name">
+                    <button class="uif-btn uif-btn-outline-primary" id="rfPresetSave" type="button">Save</button>
                 </div>
-                <div class="d-flex gap-2 mt-2">
-                    <button class="btn btn-outline-secondary btn-sm w-100" id="rfPresetLoad" type="button">Load</button>
-                    <button class="btn btn-outline-danger btn-sm w-100" id="rfPresetDelete" type="button">Delete</button>
+                <div class="uif-flex uif-gap-2 uif-mt-2">
+                    <button class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" id="rfPresetLoad" type="button">Load</button>
+                    <button class="uif-btn uif-btn-outline-danger uif-btn-sm uif-w-full" id="rfPresetDelete" type="button">Delete</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-6">
-        <div class="card h-100">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2 gap-3 flex-wrap">
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <div class="text-muted small">Steps: <span id="rfStepCount">0</span></div>
-                        <div class="text-muted small">Selected: <span id="rfSelectedLabel">None</span></div>
-                        <div class="text-muted small" id="rfPerfStatus"></div>
+    <div class="rad-col-lg-6">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-flex uif-justify-between uif-items-center uif-mb-2 uif-gap-3 uif-flex-wrap">
+                    <div class="uif-flex uif-items-center uif-gap-2 uif-flex-wrap">
+                        <div class="uif-text-muted uif-text-sm">Steps: <span id="rfStepCount">0</span></div>
+                        <div class="uif-text-muted uif-text-sm">Selected: <span id="rfSelectedLabel">None</span></div>
+                        <div class="uif-text-muted uif-text-sm" id="rfPerfStatus"></div>
                     </div>
-                    <div class="d-flex gap-2">
-                        <button class="btn btn-outline-secondary btn-sm" id="rfZoomIn" aria-label="Zoom in"><i class="bi bi-zoom-in"></i></button>
-                        <button class="btn btn-outline-secondary btn-sm" id="rfZoomOut" aria-label="Zoom out"><i class="bi bi-zoom-out"></i></button>
-                        <button class="btn btn-outline-secondary btn-sm" id="rfZoomReset" aria-label="Reset zoom"><i class="bi bi-aspect-ratio"></i></button>
-                        <div class="btn-group btn-group-sm" role="group" aria-label="Export controls">
-                            <button class="btn btn-outline-secondary" id="rfExportPng" aria-label="Export PNG"><i class="bi bi-download"></i> PNG</button>
-                            <button class="btn btn-outline-secondary" id="rfExportSvg" aria-label="Export SVG">SVG</button>
-                            <button class="btn btn-outline-secondary" id="rfExportJson" aria-label="Export JSON">JSON</button>
-                            <button class="btn btn-outline-secondary" id="rfExportCsv" aria-label="Export CSV">CSV</button>
+                    <div class="uif-flex uif-gap-2">
+                        <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="rfZoomIn" aria-label="Zoom in"><span data-uif-icon="zoom-in" aria-hidden="true"></span></button>
+                        <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="rfZoomOut" aria-label="Zoom out"><span data-uif-icon="zoom-out" aria-hidden="true"></span></button>
+                        <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="rfZoomReset" aria-label="Reset zoom"><span data-uif-icon="columns" aria-hidden="true"></span></button>
+                        <div class="rad-btn-group rad-btn-group-sm" role="group" aria-label="Export controls">
+                            <button class="uif-btn uif-btn-outline-neutral" id="rfExportPng" aria-label="Export PNG"><span data-uif-icon="download" aria-hidden="true"></span> PNG</button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="rfExportSvg" aria-label="Export SVG">SVG</button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="rfExportJson" aria-label="Export JSON">JSON</button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="rfExportCsv" aria-label="Export CSV">CSV</button>
                         </div>
                     </div>
                 </div>
-                <canvas id="rfCanvas" class="border rounded w-100 mb-3" style="min-height:460px;"></canvas>
-                <div id="rfStepsList" class="d-flex flex-wrap gap-2"></div>
+                <canvas id="rfCanvas" class="uif-border uif-rounded uif-w-full uif-mb-3" style="min-height:460px;"></canvas>
+                <div id="rfStepsList" class="uif-flex uif-flex-wrap uif-gap-2"></div>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 mb-3">Step Details</h2>
-                <div id="rfMetaDefault" class="small text-muted">
+    <div class="rad-col-lg-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <h2 class="rad-h6 uif-mb-3">Step Details</h2>
+                <div id="rfMetaDefault" class="uif-text-sm uif-text-muted">
                     Select a step in the diagram or list to inspect implementation details.
                 </div>
-                <div id="rfMetaDetails" class="d-none">
-                    <div class="fw-semibold" id="rfMetaTitle"></div>
-                    <div class="text-muted small mb-2" id="rfMetaId"></div>
-                    <div class="small mb-2" id="rfMetaDetail"></div>
-                    <div class="small text-muted">File:</div>
-                    <div class="small"><code id="rfMetaFile"></code></div>
-                    <div class="mt-3 d-none d-flex gap-2 flex-wrap" id="rfMetaToolRow">
-                        <a href="#" class="btn btn-sm btn-outline-primary" id="rfMetaToolLink" target="_blank" rel="noopener">Open related tool</a>
-                        <a href="#" class="btn btn-sm btn-outline-secondary" id="rfMetaDocsLink" target="_blank" rel="noopener">Open docs</a>
+                <div id="rfMetaDetails" class="uif-hidden">
+                    <div class="rad-fw-semibold" id="rfMetaTitle"></div>
+                    <div class="uif-text-muted uif-text-sm uif-mb-2" id="rfMetaId"></div>
+                    <div class="uif-text-sm uif-mb-2" id="rfMetaDetail"></div>
+                    <div class="uif-text-sm uif-text-muted">File:</div>
+                    <div class="uif-text-sm"><code id="rfMetaFile"></code></div>
+                    <div class="uif-mt-3 uif-hidden uif-flex uif-gap-2 uif-flex-wrap" id="rfMetaToolRow">
+                        <a href="#" class="uif-btn uif-btn-sm uif-btn-outline-primary" id="rfMetaToolLink" target="_blank" rel="noopener">Open related tool</a>
+                        <a href="#" class="uif-btn uif-btn-sm uif-btn-outline-neutral" id="rfMetaDocsLink" target="_blank" rel="noopener">Open docs</a>
                     </div>
                 </div>
             </div>
@@ -545,7 +545,7 @@ document.addEventListener('DOMContentLoaded', function() {
         (mode.steps || []).forEach(step => {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'btn btn-sm btn-light border rf-step-item' + (state.selectedStepId === step.id ? ' active' : '');
+            btn.className = 'uif-btn uif-btn-sm uif-btn-secondary uif-border rf-step-item' + (state.selectedStepId === step.id ? ' active' : '');
             btn.textContent = step.label;
             btn.addEventListener('click', () => {
                 state.selectedStepId = step.id;
@@ -561,9 +561,9 @@ document.addEventListener('DOMContentLoaded', function() {
         const step = (mode.steps || []).find(s => s.id === state.selectedStepId);
         if (!step) {
             selectedLabel.textContent = 'None';
-            metaToolRow.classList.add('d-none');
-            metaDetails.classList.add('d-none');
-            metaDefault.classList.remove('d-none');
+            metaToolRow.classList.add('uif-hidden');
+            metaDetails.classList.add('uif-hidden');
+            metaDefault.classList.remove('uif-hidden');
             return;
         }
         selectedLabel.textContent = step.label;
@@ -571,24 +571,24 @@ document.addEventListener('DOMContentLoaded', function() {
         metaId.textContent = `Step ID: ${step.id}`;
         metaDetail.textContent = step.detail || '';
         metaFile.textContent = step.file || '';
-        metaToolRow.classList.add('d-none');
-        metaToolLink.classList.add('d-none');
-        metaDocsLink.classList.add('d-none');
+        metaToolRow.classList.add('uif-hidden');
+        metaToolLink.classList.add('uif-hidden');
+        metaDocsLink.classList.add('uif-hidden');
 
         if (step.tool && step.tool.path) {
             metaToolLink.textContent = step.tool.label || 'Open related tool';
             metaToolLink.href = `${radAdminUrl}${step.tool.path}`;
-            metaToolLink.classList.remove('d-none');
-            metaToolRow.classList.remove('d-none');
+            metaToolLink.classList.remove('uif-hidden');
+            metaToolRow.classList.remove('uif-hidden');
         }
         if (step.docs && step.docs.path) {
             metaDocsLink.textContent = step.docs.label || 'Open docs';
             metaDocsLink.href = `${radAdminUrl}${step.docs.path}`;
-            metaDocsLink.classList.remove('d-none');
-            metaToolRow.classList.remove('d-none');
+            metaDocsLink.classList.remove('uif-hidden');
+            metaToolRow.classList.remove('uif-hidden');
         }
-        metaDefault.classList.add('d-none');
-        metaDetails.classList.remove('d-none');
+        metaDefault.classList.add('uif-hidden');
+        metaDetails.classList.remove('uif-hidden');
     }
 
     function toCanvasCoords(evt) {
@@ -618,7 +618,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const q = String(searchInput.value || '').trim().toLowerCase();
         if (!q) {
             searchFeedback.textContent = 'Enter a step label or file path.';
-            searchFeedback.className = 'small text-muted mt-1';
+            searchFeedback.className = 'uif-text-sm uif-text-muted uif-mt-1';
             return;
         }
         const mode = currentMode();
@@ -629,14 +629,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         if (!matches.length) {
             searchFeedback.textContent = 'No matching step in this mode.';
-            searchFeedback.className = 'small text-danger mt-1';
+            searchFeedback.className = 'uif-text-sm uif-text-danger uif-mt-1';
             return;
         }
         state.selectedStepId = matches[0].id;
         centerSelected();
         draw();
         searchFeedback.textContent = `Focused: ${matches[0].label}`;
-        searchFeedback.className = 'small text-success mt-1';
+        searchFeedback.className = 'uif-text-sm uif-text-success uif-mt-1';
     }
 
     renderModeSelect();

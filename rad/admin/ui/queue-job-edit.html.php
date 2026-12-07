@@ -12,13 +12,13 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
 
 <link rel="stylesheet" href="<?php echo htmlspecialchars(\RadAdmin\RadAdminAssets::monacoBaseUrl($this->runData), ENT_QUOTES, 'UTF-8'); ?>/editor/editor.main.css">
 
-<div class="card mb-4">
-    <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-2 uif-mb-3">
             <div>
-                <div class="text-muted small"><?php echo $mode === 'create' ? 'Create Queue Job' : 'Edit Queue Job'; ?></div>
-                <div class="fw-semibold fs-5"><?php echo htmlspecialchars($form['s_queue_title'] ?? ($scriptName ?: 'New Job')); ?></div>
-                <div class="small text-muted">
+                <div class="uif-text-muted uif-text-sm"><?php echo $mode === 'create' ? 'Create Queue Job' : 'Edit Queue Job'; ?></div>
+                <div class="rad-fw-semibold rad-fs-5"><?php echo htmlspecialchars($form['s_queue_title'] ?? ($scriptName ?: 'New Job')); ?></div>
+                <div class="uif-text-sm uif-text-muted">
                     Script path:
                     <code>
                         <?php
@@ -28,64 +28,64 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                     </code>
                 </div>
             </div>
-            <div class="d-flex gap-2">
-                <a href="<?php echo $radAdminUrl; ?>/queue/jobs" class="btn btn-outline-secondary btn-sm">Back to Jobs</a>
+            <div class="uif-flex uif-gap-2">
+                <a href="<?php echo $radAdminUrl; ?>/queue/jobs" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Back to Jobs</a>
                 <?php if (!empty($scriptName)) { ?>
-                    <form method="post" action="<?php echo $radAdminUrl; ?>/queue/run" class="d-inline">
+                    <form method="post" action="<?php echo $radAdminUrl; ?>/queue/run" class="rad-d-inline">
                         <input type="hidden" name="job" value="<?php echo htmlspecialchars($scriptName); ?>">
-                        <button type="submit" class="btn btn-outline-primary btn-sm">Run now</button>
+                        <button type="submit" class="uif-btn uif-btn-outline-primary uif-btn-sm">Run now</button>
                     </form>
                 <?php } ?>
             </div>
         </div>
         <form method="post" action="<?php echo $radAdminUrl; ?>/queue/save">
             <?php if ($isBuiltin) { ?>
-                <div class="alert alert-info">
+                <div class="uif-alert uif-alert-info">
                     This is a built-in system job. Code is managed in core files and is read-only here.
                 </div>
             <?php } ?>
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <label class="form-label">Job title</label>
-                    <input type="text" class="form-control" name="s_queue_title" value="<?php echo htmlspecialchars($form['s_queue_title'] ?? ''); ?>" placeholder="Human-friendly job name" <?php echo $isBuiltin ? 'readonly' : ''; ?>>
+            <div class="uif-form-grid-12 rad-grid rad-g-3">
+                <div class="rad-col-md-6">
+                    <label class="uif-label">Job title</label>
+                    <input type="text" class="uif-input" name="s_queue_title" value="<?php echo htmlspecialchars($form['s_queue_title'] ?? ''); ?>" placeholder="Human-friendly job name" <?php echo $isBuiltin ? 'readonly' : ''; ?>>
                 </div>
-                <div class="col-md-3">
-                    <label class="form-label">Frequency</label>
-                    <select class="form-select" name="s_execution_frequency" <?php echo $isBuiltin ? 'disabled' : ''; ?>>
+                <div class="rad-col-md-3">
+                    <label class="uif-label">Frequency</label>
+                    <select class="uif-input" name="s_execution_frequency" <?php echo $isBuiltin ? 'disabled' : ''; ?>>
                         <?php foreach ($frequencies as $freq): ?>
                             <option value="<?php echo htmlspecialchars($freq); ?>" <?php echo ($form['s_execution_frequency'] ?? '') === $freq ? 'selected' : ''; ?>><?php echo htmlspecialchars($freq); ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="col-md-3">
-                    <label class="form-label">Status</label>
-                    <select class="form-select" name="livestatus" <?php echo $isBuiltin ? 'disabled' : ''; ?>>
+                <div class="rad-col-md-3">
+                    <label class="uif-label">Status</label>
+                    <select class="uif-input" name="livestatus" <?php echo $isBuiltin ? 'disabled' : ''; ?>>
                         <option value="1" <?php echo ($form['livestatus'] ?? '1') === '1' ? 'selected' : ''; ?>>Active</option>
                         <option value="0" <?php echo ($form['livestatus'] ?? '') === '0' ? 'selected' : ''; ?>>Inactive</option>
                     </select>
                 </div>
-                <div class="col-md-6">
-                    <label class="form-label">Script name</label>
-                    <input type="text" class="form-control" name="s_queue_script_name" value="<?php echo htmlspecialchars($scriptName); ?>" <?php echo $mode === 'edit' ? 'readonly' : ''; ?> placeholder="letters-numbers-dashes">
-                    <div class="form-text">Used for file name and queue runner.</div>
+                <div class="rad-col-md-6">
+                    <label class="uif-label">Script name</label>
+                    <input type="text" class="uif-input" name="s_queue_script_name" value="<?php echo htmlspecialchars($scriptName); ?>" <?php echo $mode === 'edit' ? 'readonly' : ''; ?> placeholder="letters-numbers-dashes">
+                    <div class="rad-field-help">Used for file name and queue runner.</div>
                 </div>
-                <div class="col-md-6">
-                    <label class="form-label">Version note (optional)</label>
-                    <input type="text" class="form-control" name="version_note" placeholder="What changed in this update?" <?php echo $isBuiltin ? 'readonly' : ''; ?>>
+                <div class="rad-col-md-6">
+                    <label class="uif-label">Version note (optional)</label>
+                    <input type="text" class="uif-input" name="version_note" placeholder="What changed in this update?" <?php echo $isBuiltin ? 'readonly' : ''; ?>>
                 </div>
             </div>
 
-            <div class="mt-4">
-                <label class="form-label mb-2">Job code</label>
+            <div class="uif-mt-4">
+                <label class="uif-label uif-mb-2">Job code</label>
                 <div id="queue-job-editor" style="height: 460px; border: 1px solid #dee2e6;"></div>
-                <textarea name="code" id="queue_job_code" class="form-control d-none"><?php echo htmlspecialchars($form['code'] ?? ''); ?></textarea>
+                <textarea name="code" id="queue_job_code" class="uif-input uif-hidden"><?php echo htmlspecialchars($form['code'] ?? ''); ?></textarea>
             </div>
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
-                <div class="small text-muted">Save to apply changes and create a version snapshot.</div>
+            <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-2 uif-mt-3">
+                <div class="uif-text-sm uif-text-muted">Save to apply changes and create a version snapshot.</div>
                 <?php if (!$isBuiltin) { ?>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-save me-1"></i><?php echo $mode === 'create' ? 'Create Job' : 'Save Changes'; ?>
+                    <button type="submit" class="uif-btn rad-btn-primary">
+                        <span class="rad-me-1" data-uif-icon="save" aria-hidden="true"></span><?php echo $mode === 'create' ? 'Create Job' : 'Save Changes'; ?>
                     </button>
                 <?php } ?>
             </div>
@@ -94,16 +94,16 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
 </div>
 
 <?php if (!$isBuiltin) { ?>
-    <div class="card">
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h3 class="h6 mb-0">Version History</h3>
+    <div class="uif-card">
+        <div class="uif-card-body">
+            <div class="uif-flex uif-justify-between uif-items-center uif-mb-3">
+                <h3 class="rad-h6 rad-mb-0">Version History</h3>
             </div>
             <?php if (empty($versions)) { ?>
-                <div class="alert alert-secondary mb-0">No versions captured yet.</div>
+                <div class="uif-alert rad-alert-secondary rad-mb-0">No versions captured yet.</div>
             <?php } else { ?>
-                <div class="table-responsive">
-                    <table class="table table-sm align-middle mb-0">
+                <div class="uif-table-scroll">
+                    <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
                         <thead>
                             <tr>
                                 <th>Version</th>
@@ -111,27 +111,27 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                                 <th>User</th>
                                 <th>Size</th>
                                 <th>Note</th>
-                                <th class="text-end">Actions</th>
+                                <th class="uif-text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php foreach ($versions as $entry) { ?>
                                 <tr>
-                                    <td class="fw-semibold"><?php echo htmlspecialchars($entry['id']); ?></td>
+                                    <td class="rad-fw-semibold"><?php echo htmlspecialchars($entry['id']); ?></td>
                                     <td><?php echo isset($entry['timestamp']) ? \Core\Sys\TimeHelper::formatUtc($entry['timestamp'], $timezone) : '—'; ?></td>
                                     <td><?php echo htmlspecialchars($entry['user'] ?? 'RAD Admin'); ?></td>
                                     <td><?php echo htmlspecialchars($entry['size_human'] ?? '—'); ?></td>
                                     <td><?php echo htmlspecialchars($entry['note'] ?? ''); ?></td>
-                                    <td class="text-end">
-                                        <a href="<?php echo $radAdminUrl; ?>/queue/downloadversion/<?php echo urlencode($scriptName); ?>/<?php echo urlencode($entry['id']); ?>" class="btn btn-outline-primary btn-sm">
-                                            <i class="bi bi-download"></i>
+                                    <td class="uif-text-right">
+                                        <a href="<?php echo $radAdminUrl; ?>/queue/downloadversion/<?php echo urlencode($scriptName); ?>/<?php echo urlencode($entry['id']); ?>" class="uif-btn uif-btn-outline-primary uif-btn-sm">
+                                            <span data-uif-icon="download" aria-hidden="true"></span>
                                         </a>
-                                        <a href="<?php echo $radAdminUrl; ?>/queue/diffversion/<?php echo urlencode($scriptName); ?>/<?php echo urlencode($entry['id']); ?>" class="btn btn-outline-info btn-sm">
-                                            <i class="bi bi-arrow-left-right"></i>
+                                        <a href="<?php echo $radAdminUrl; ?>/queue/diffversion/<?php echo urlencode($scriptName); ?>/<?php echo urlencode($entry['id']); ?>" class="uif-btn uif-btn-outline-info uif-btn-sm">
+                                            <span data-uif-icon="arrow-left-right" aria-hidden="true"></span>
                                         </a>
-                                        <form action="<?php echo $radAdminUrl; ?>/queue/restoreversion/<?php echo urlencode($scriptName); ?>/<?php echo urlencode($entry['id']); ?>" method="post" class="d-inline">
-                                            <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Restore this version?');">
-                                                <i class="bi bi-arrow-counterclockwise"></i>
+                                        <form action="<?php echo $radAdminUrl; ?>/queue/restoreversion/<?php echo urlencode($scriptName); ?>/<?php echo urlencode($entry['id']); ?>" method="post" class="rad-d-inline">
+                                            <button type="submit" class="uif-btn uif-btn-outline-danger uif-btn-sm" onclick="return confirm('Restore this version?');">
+                                                <span data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span>
                                             </button>
                                         </form>
                                     </td>

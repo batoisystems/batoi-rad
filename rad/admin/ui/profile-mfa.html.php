@@ -55,109 +55,109 @@ if (!empty($otpauth)) {
 }
 ?>
 <?php include $profileNav; ?>
-<div class="card shadow-sm">
-    <div class="card-body">
-        <h2 class="h5 mb-3">Multi-factor Authentication</h2>
-        <p class="text-muted small">Use a TOTP authenticator app and backup codes to protect your account.</p>
-        <p class="text-muted small">Recommended apps: Google Authenticator, Microsoft Authenticator, Authy, 1Password, Bitwarden.</p>
-        <div class="mb-3">
-            <span class="badge <?php echo !empty($mfa['enabled']) ? 'bg-success' : 'bg-secondary'; ?>">
+<div class="uif-card uif-shadow-sm">
+    <div class="uif-card-body">
+        <h2 class="rad-h5 uif-mb-3">Multi-factor Authentication</h2>
+        <p class="uif-text-muted uif-text-sm">Use a TOTP authenticator app and backup codes to protect your account.</p>
+        <p class="uif-text-muted uif-text-sm">Recommended apps: Google Authenticator, Microsoft Authenticator, Authy, 1Password, Bitwarden.</p>
+        <div class="uif-mb-3">
+            <span class="uif-badge <?php echo !empty($mfa['enabled']) ? 'rad-bg-success' : 'rad-bg-secondary'; ?>">
                 <?php echo !empty($mfa['enabled']) ? 'Enabled' : 'Disabled'; ?>
             </span>
             <?php if ($mfa['backup_count'] ?? 0) { ?>
-                <span class="badge bg-info text-dark"><?php echo (int)$mfa['backup_count']; ?> backup codes</span>
+                <span class="uif-badge rad-bg-info rad-text-dark"><?php echo (int)$mfa['backup_count']; ?> backup codes</span>
             <?php } ?>
         </div>
-        <div class="row g-3">
-            <div class="col-lg-5">
-                <div class="border rounded p-3 h-100">
-                    <div class="fw-semibold mb-2">Step 1 · Generate secret</div>
-                    <p class="text-muted small mb-3">Create a new secret key to pair your authenticator app.</p>
-                    <form method="post" class="d-flex gap-2 flex-wrap" action="<?php echo $radAdminUrl; ?>/profile/mfa">
+        <div class="uif-form-grid-12 rad-grid rad-g-3">
+            <div class="rad-col-lg-5">
+                <div class="uif-border uif-rounded uif-p-3 rad-h-full">
+                    <div class="rad-fw-semibold uif-mb-2">Step 1 · Generate secret</div>
+                    <p class="uif-text-muted uif-text-sm uif-mb-3">Create a new secret key to pair your authenticator app.</p>
+                    <form method="post" class="uif-flex uif-gap-2 uif-flex-wrap" action="<?php echo $radAdminUrl; ?>/profile/mfa">
                         <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
-                        <button type="submit" name="action" value="reset" class="btn btn-outline-primary btn-sm">Generate secret</button>
+                        <button type="submit" name="action" value="reset" class="uif-btn uif-btn-outline-primary uif-btn-sm">Generate secret</button>
                         <?php if (!empty($mfa['enabled'])) { ?>
-                            <button type="submit" name="action" value="disable" class="btn btn-outline-danger btn-sm">Disable MFA</button>
+                            <button type="submit" name="action" value="disable" class="uif-btn uif-btn-outline-danger uif-btn-sm">Disable MFA</button>
                         <?php } ?>
                     </form>
                 </div>
             </div>
-            <div class="col-lg-7">
-                <div class="border rounded p-3 h-100">
-                    <div class="fw-semibold mb-2">Step 2 · Scan QR or copy key</div>
+            <div class="rad-col-lg-7">
+                <div class="uif-border uif-rounded uif-p-3 rad-h-full">
+                    <div class="rad-fw-semibold uif-mb-2">Step 2 · Scan QR or copy key</div>
                     <?php if ($secret) { ?>
-                        <div class="row g-3 align-items-center">
-                            <div class="col-md-6">
+                        <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-center">
+                            <div class="rad-col-md-6">
                                 <?php if (!empty($qrDataUri)) { ?>
-                                    <div class="small text-muted mb-2">Scan this QR code in your authenticator app</div>
-                                    <div class="border rounded p-2 d-inline-block bg-white">
+                                    <div class="uif-text-sm uif-text-muted uif-mb-2">Scan this QR code in your authenticator app</div>
+                                    <div class="uif-border uif-rounded uif-p-2 rad-d-inline-block uif-bg-elevated">
                                         <img src="<?php echo $qrDataUri; ?>" alt="MFA QR code" width="200" height="200">
                                     </div>
                                 <?php } elseif ($qrError !== '') { ?>
-                                    <div class="alert alert-warning small"><?php echo htmlspecialchars($qrError); ?></div>
+                                    <div class="uif-alert uif-alert-warning uif-text-sm"><?php echo htmlspecialchars($qrError); ?></div>
                                 <?php } ?>
                             </div>
-                            <div class="col-md-6">
-                                <div class="mb-2">
-                                    <div class="small text-muted">Secret</div>
-                                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                                        <code class="px-2 py-1 bg-light border rounded"><?php echo htmlspecialchars($secret); ?></code>
-                                        <button class="btn btn-outline-secondary btn-sm" type="button" data-copy="<?php echo htmlspecialchars($secret); ?>">Copy</button>
+                            <div class="rad-col-md-6">
+                                <div class="uif-mb-2">
+                                    <div class="uif-text-sm uif-text-muted">Secret</div>
+                                    <div class="uif-flex uif-items-center uif-gap-2 uif-flex-wrap">
+                                        <code class="uif-px-2 rad-py-1 uif-bg-surface uif-border uif-rounded"><?php echo htmlspecialchars($secret); ?></code>
+                                        <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" type="button" data-copy="<?php echo htmlspecialchars($secret); ?>">Copy</button>
                                     </div>
                                 </div>
                                 <?php if ($otpauth) { ?>
-                                    <div class="mb-2">
-                                        <div class="small text-muted">TOTP URL</div>
-                                        <div class="d-flex align-items-center gap-2 flex-wrap">
-                                            <code class="px-2 py-1 bg-light border rounded text-truncate" style="max-width: 260px;"><?php echo htmlspecialchars($otpauth); ?></code>
-                                            <button class="btn btn-outline-secondary btn-sm" type="button" data-copy="<?php echo htmlspecialchars($otpauth); ?>">Copy</button>
+                                    <div class="uif-mb-2">
+                                        <div class="uif-text-sm uif-text-muted">TOTP URL</div>
+                                        <div class="uif-flex uif-items-center uif-gap-2 uif-flex-wrap">
+                                            <code class="uif-px-2 rad-py-1 uif-bg-surface uif-border uif-rounded rad-text-truncate" style="max-width: 260px;"><?php echo htmlspecialchars($otpauth); ?></code>
+                                            <button class="uif-btn uif-btn-outline-neutral uif-btn-sm" type="button" data-copy="<?php echo htmlspecialchars($otpauth); ?>">Copy</button>
                                         </div>
                                     </div>
                                 <?php } ?>
                             </div>
                         </div>
                     <?php } else { ?>
-                        <p class="text-muted small mb-0">Generate a secret to show the QR code and setup key.</p>
+                        <p class="uif-text-muted uif-text-sm rad-mb-0">Generate a secret to show the QR code and setup key.</p>
                     <?php } ?>
                 </div>
             </div>
         </div>
-        <div class="border rounded p-3 mt-3">
-            <div class="fw-semibold mb-2">Step 3 · Verify to enable</div>
+        <div class="uif-border uif-rounded uif-p-3 uif-mt-3">
+            <div class="rad-fw-semibold uif-mb-2">Step 3 · Verify to enable</div>
             <?php if ($secret) { ?>
-                <form method="post" action="<?php echo $radAdminUrl; ?>/profile/mfa" class="row g-2 align-items-end">
+                <form method="post" action="<?php echo $radAdminUrl; ?>/profile/mfa" class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end">
                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
                     <input type="hidden" name="action" value="verify">
-                    <div class="col-sm-6">
-                        <label class="form-label">Enter 6-digit code</label>
-                        <input type="text" name="code" class="form-control" required inputmode="numeric">
+                    <div class="rad-col-sm-6">
+                        <label class="uif-label">Enter 6-digit code</label>
+                        <input type="text" name="code" class="uif-input" required inputmode="numeric">
                     </div>
-                    <div class="col-sm-3">
-                        <button type="submit" class="btn btn-success w-100">Verify & Enable</button>
+                    <div class="rad-col-sm-3">
+                        <button type="submit" class="uif-btn uif-btn-success uif-w-full">Verify & Enable</button>
                     </div>
                 </form>
             <?php } else { ?>
-                <p class="text-muted small mb-0">Generate and scan the secret before verifying.</p>
+                <p class="uif-text-muted uif-text-sm rad-mb-0">Generate and scan the secret before verifying.</p>
             <?php } ?>
         </div>
-        <div class="border rounded p-3 mt-3">
-            <div class="fw-semibold mb-2">Step 4 · Backup codes</div>
-            <p class="text-muted small">Keep backup codes in a safe place. Each code can be used once.</p>
-            <form method="post" action="<?php echo $radAdminUrl; ?>/profile/mfa" class="d-flex gap-2 flex-wrap mb-3">
+        <div class="uif-border uif-rounded uif-p-3 uif-mt-3">
+            <div class="rad-fw-semibold uif-mb-2">Step 4 · Backup codes</div>
+            <p class="uif-text-muted uif-text-sm">Keep backup codes in a safe place. Each code can be used once.</p>
+            <form method="post" action="<?php echo $radAdminUrl; ?>/profile/mfa" class="uif-flex uif-gap-2 uif-flex-wrap uif-mb-3">
                 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
-                <button type="submit" name="action" value="regen-codes" class="btn btn-outline-secondary btn-sm">Generate backup codes</button>
+                <button type="submit" name="action" value="regen-codes" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Generate backup codes</button>
             </form>
             <?php if (!empty($plainBackup)) { ?>
-                <div class="alert alert-info">
-                    <div class="fw-semibold mb-2">Save these backup codes (shown once):</div>
-                    <div class="d-flex flex-wrap gap-2 mb-2">
+                <div class="uif-alert uif-alert-info">
+                    <div class="rad-fw-semibold uif-mb-2">Save these backup codes (shown once):</div>
+                    <div class="uif-flex uif-flex-wrap uif-gap-2 uif-mb-2">
                         <?php foreach ($plainBackup as $code) { ?>
                             <code><?php echo htmlspecialchars($code); ?></code>
                         <?php } ?>
                     </div>
-                    <div class="d-flex gap-2 flex-wrap">
-                        <button type="button" class="btn btn-outline-secondary btn-sm" data-copy="<?php echo htmlspecialchars(implode("\n", $plainBackup)); ?>">Copy codes</button>
-                        <button type="button" class="btn btn-outline-secondary btn-sm" id="download-codes" data-codes="<?php echo htmlspecialchars(implode("\n", $plainBackup)); ?>">Download .txt</button>
+                    <div class="uif-flex uif-gap-2 uif-flex-wrap">
+                        <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" data-copy="<?php echo htmlspecialchars(implode("\n", $plainBackup)); ?>">Copy codes</button>
+                        <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="download-codes" data-codes="<?php echo htmlspecialchars(implode("\n", $plainBackup)); ?>">Download .txt</button>
                     </div>
                 </div>
             <?php } ?>

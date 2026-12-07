@@ -5,21 +5,21 @@ $content = $detail['content'] ?? '';
 $encoded = rtrim(strtr(base64_encode($relative), '+/', '-_'), '=');
 $backUrl = $this->runData['route']['rad_admin_url'] . '/uitpl/viewone/' . $encoded;
 ?>
-<div class="container-fluid py-3">
-    <div class="card mb-3">
-        <div class="card-body d-flex justify-content-between flex-wrap gap-2">
+<div class="rad-container-wide uif-py-3">
+    <div class="uif-card uif-mb-3">
+        <div class="uif-card-body uif-flex uif-justify-between uif-flex-wrap uif-gap-2">
             <div>
-                <div class="text-muted small">Editing</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($relative); ?></div>
+                <div class="uif-text-muted uif-text-sm">Editing</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($relative); ?></div>
             </div>
-            <div class="d-flex gap-2">
-                <a href="<?php echo $backUrl; ?>" class="btn btn-outline-secondary">Back</a>
-                <button type="submit" form="uitpl-edit-form" class="btn btn-primary">Save & Version</button>
+            <div class="uif-flex uif-gap-2">
+                <a href="<?php echo $backUrl; ?>" class="uif-btn uif-btn-outline-neutral">Back</a>
+                <button type="submit" form="uitpl-edit-form" class="uif-btn rad-btn-primary">Save & Version</button>
             </div>
         </div>
     </div>
-    <div class="card">
-        <div class="card-body">
+    <div class="uif-card">
+        <div class="uif-card-body">
             <form method="post" id="uitpl-edit-form">
                 <input type="hidden" name="template_content" id="uitpl-editor-input" value="<?php echo htmlspecialchars($content); ?>">
                 <div id="uitpl-editor"

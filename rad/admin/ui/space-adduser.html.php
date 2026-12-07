@@ -8,21 +8,21 @@ $availableRoles = array_values(array_filter($roles, function ($role) {
 $radAdminUrl = $this->runData['route']['rad_admin_url'];
 ?>
 
-<div class="card border-0 shadow-sm mb-4 bg-body-tertiary">
-    <div class="card-body p-4">
-        <div class="row g-3 align-items-start">
-            <div class="col-lg-8">
-                <div class="text-uppercase text-muted small fw-semibold mb-2">Membership Assignment</div>
-                <h2 class="h3 mb-2">Add a member to <?php echo htmlspecialchars((string)($space['s_name'] ?? 'this workspace')); ?></h2>
-                <p class="text-muted mb-0">Search for an active user, choose a workspace role, and add the membership without leaving the workspace context.</p>
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4 uif-bg-muted">
+    <div class="uif-card-body uif-p-4">
+        <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-start">
+            <div class="rad-col-lg-8">
+                <div class="rad-text-uppercase uif-text-muted uif-text-sm rad-fw-semibold uif-mb-2">Membership Assignment</div>
+                <h2 class="rad-h3 uif-mb-2">Add a member to <?php echo htmlspecialchars((string)($space['s_name'] ?? 'this workspace')); ?></h2>
+                <p class="uif-text-muted rad-mb-0">Search for an active user, choose a workspace role, and add the membership without leaving the workspace context.</p>
             </div>
-            <div class="col-lg-4">
-                <div class="card border-0 shadow-sm-sm h-100">
-                    <div class="card-body">
-                        <div class="small text-muted">Workspace UID</div>
-                        <div class="fw-semibold"><?php echo htmlspecialchars((string)($space['uid'] ?? '')); ?></div>
-                        <div class="small text-muted mt-3">Already assigned users</div>
-                        <div class="fw-semibold"><?php echo number_format(count($assignedIds)); ?></div>
+            <div class="rad-col-lg-4">
+                <div class="uif-card rad-border-0 shadow-sm-sm rad-h-full">
+                    <div class="uif-card-body">
+                        <div class="uif-text-sm uif-text-muted">Workspace UID</div>
+                        <div class="rad-fw-semibold"><?php echo htmlspecialchars((string)($space['uid'] ?? '')); ?></div>
+                        <div class="uif-text-sm uif-text-muted uif-mt-3">Already assigned users</div>
+                        <div class="rad-fw-semibold"><?php echo number_format(count($assignedIds)); ?></div>
                     </div>
                 </div>
             </div>
@@ -30,28 +30,28 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
     </div>
 </div>
 
-<div class="row g-4">
-    <div class="col-lg-8">
-        <div class="card border-0 shadow-sm">
-            <div class="card-body">
+<div class="uif-form-grid-12 rad-grid rad-g-4">
+    <div class="rad-col-lg-8">
+        <div class="uif-card rad-border-0 uif-shadow-sm">
+            <div class="uif-card-body">
                 <form action="<?php echo htmlspecialchars($radAdminUrl . '/space/adduser/' . ($space['uid'] ?? '')); ?>" method="post">
                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token ?? '', ENT_QUOTES); ?>">
-                    <div class="mb-3">
-                        <label for="space_user_search" class="form-label">Search User</label>
-                        <input type="text" id="space_user_search" class="form-control" placeholder="Type name, username, or email">
-                        <div class="form-text">Only active users who are not already assigned to this workspace will appear.</div>
+                    <div class="uif-mb-3">
+                        <label for="space_user_search" class="uif-label">Search User</label>
+                        <input type="text" id="space_user_search" class="uif-input" placeholder="Type name, username, or email">
+                        <div class="rad-field-help">Only active users who are not already assigned to this workspace will appear.</div>
                     </div>
 
-                    <div class="mb-3">
-                        <label for="s_entity_id" class="form-label">Select User</label>
-                        <select id="s_entity_id" name="s_entity_id" class="form-select" required>
+                    <div class="uif-mb-3">
+                        <label for="s_entity_id" class="uif-label">Select User</label>
+                        <select id="s_entity_id" name="s_entity_id" class="uif-input" required>
                             <option value="">Start typing to load matching users</option>
                         </select>
                     </div>
 
-                    <div class="mb-4">
-                        <label for="s_role_id" class="form-label">Workspace Role</label>
-                        <select id="s_role_id" name="s_role_id" class="form-select" required>
+                    <div class="uif-mb-4">
+                        <label for="s_role_id" class="uif-label">Workspace Role</label>
+                        <select id="s_role_id" name="s_role_id" class="uif-input" required>
                             <option value="">Select a workspace role</option>
                             <?php if (empty($availableRoles)) { ?>
                                 <option disabled>No workspace roles available</option>
@@ -63,12 +63,12 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
                         </select>
                     </div>
 
-                    <div class="d-flex flex-wrap gap-2">
-                        <button type="submit" class="btn btn-primary" <?php echo empty($availableRoles) ? 'disabled' : ''; ?>>
-                            <i class="bi bi-person-plus me-1"></i>Add Member
+                    <div class="uif-flex uif-flex-wrap uif-gap-2">
+                        <button type="submit" class="uif-btn rad-btn-primary" <?php echo empty($availableRoles) ? 'disabled' : ''; ?>>
+                            <span class="rad-me-1" data-uif-icon="user-plus" aria-hidden="true"></span>Add Member
                         </button>
-                        <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/viewone/' . ($space['uid'] ?? '')); ?>" class="btn btn-outline-secondary">
-                            <i class="bi bi-arrow-left-circle me-1"></i>Back to Workspace
+                        <a href="<?php echo htmlspecialchars($radAdminUrl . '/space/viewone/' . ($space['uid'] ?? '')); ?>" class="uif-btn uif-btn-outline-neutral">
+                            <span class="rad-me-1" data-uif-icon="arrow-left" aria-hidden="true"></span>Back to Workspace
                         </a>
                     </div>
                 </form>
@@ -76,11 +76,11 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
         </div>
     </div>
 
-    <div class="col-lg-4">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <h3 class="h5 mb-3">Guidance</h3>
-                <ul class="small text-muted mb-0 ps-3">
+    <div class="rad-col-lg-4">
+        <div class="uif-card rad-border-0 uif-shadow-sm rad-h-full">
+            <div class="uif-card-body">
+                <h3 class="rad-h5 uif-mb-3">Guidance</h3>
+                <ul class="uif-text-sm uif-text-muted rad-mb-0 rad-ps-3">
                     <li>Use workspace roles only. Platform roles are intentionally excluded.</li>
                     <li>If no users appear, the workspace may already contain all active users.</li>
                     <li>If no roles appear, create a workspace-scoped role first.</li>

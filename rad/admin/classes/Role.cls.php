@@ -797,7 +797,7 @@ class Role{
             // print '<pre>';print_r($routesDropdown);print '</pre>';die('here');
             // return the routes dropdown
             print '<div class="form-group" id="route_form_group">
-                <label for="s_default_route_id">Default Route <span class="text-danger">*</span></label>
+                <label for="s_default_route_id">Default Route <span class="uif-text-danger">*</span></label>
                 <select class="form-control" name="s_default_route_id" id="s_default_route_id" required>
                     ' . $routesDropdown . '
                 </select>

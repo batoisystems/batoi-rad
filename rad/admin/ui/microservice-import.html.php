@@ -1,21 +1,21 @@
-<div class="card">
-    <div class="card-body">
-        <h1 class="h4 mb-3">Import Microservicelet</h1>
-        <p class="text-muted">Upload a Microservicelet package ZIP exported from another RAD installation.</p>
+<div class="uif-card">
+    <div class="uif-card-body">
+        <h1 class="rad-h4 uif-mb-3">Import Microservicelet</h1>
+        <p class="uif-text-muted">Upload a Microservicelet package ZIP exported from another RAD installation.</p>
         <form action="<?php echo htmlspecialchars($this->runData['route']['url']); ?>" method="post" enctype="multipart/form-data">
-            <div class="mb-3">
-                <label class="form-label">Package file (ZIP)</label>
-                <input type="file" name="package" class="form-control" accept=".zip" required>
+            <div class="uif-mb-3">
+                <label class="uif-label">Package file (ZIP)</label>
+                <input type="file" name="package" class="uif-input" accept=".zip" required>
             </div>
-            <div class="mb-3">
-                <label class="form-label">On name collision</label>
-                <select name="collision_strategy" class="form-select">
+            <div class="uif-mb-3">
+                <label class="uif-label">On name collision</label>
+                <select name="collision_strategy" class="uif-input">
                     <option value="abort" selected>Abort import</option>
                     <option value="rename">Auto-rename microservicelet</option>
                 </select>
-                <div class="form-text">If the microservicelet name exists, choose whether to abort or auto-rename.</div>
+                <div class="rad-field-help">If the microservicelet name exists, choose whether to abort or auto-rename.</div>
             </div>
-            <button type="submit" class="btn btn-primary"><i class="bi bi-box-arrow-in-down"></i> Import</button>
+            <button type="submit" class="uif-btn rad-btn-primary"><span data-uif-icon="download" aria-hidden="true"></span> Import</button>
         </form>
     </div>
 </div>

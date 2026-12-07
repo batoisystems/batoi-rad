@@ -30,7 +30,7 @@
 
     function getVisibleSelectableCheckboxes() {
         return rows
-            .filter(row => !row.classList.contains('d-none'))
+            .filter(row => !row.classList.contains('uif-hidden'))
             .map(row => row.querySelector('.route-row-checkbox'))
             .filter(cb => cb && !cb.disabled);
     }
@@ -67,7 +67,7 @@
                 (!scope || row.dataset.scope === scope) &&
                 (!binding || row.dataset.binding === binding);
 
-            row.classList.add('d-none');
+            row.classList.add('uif-hidden');
             if (matches) {
                 filteredRows.push(row);
             }
@@ -97,11 +97,11 @@
         const totalPages = Math.max(1, Math.ceil(total / pageSize));
         currentPage = Math.min(Math.max(currentPage, 1), totalPages);
 
-        rows.forEach(row => row.classList.add('d-none'));
+        rows.forEach(row => row.classList.add('uif-hidden'));
         const startIndex = (currentPage - 1) * pageSize;
         const endIndex = Math.min(startIndex + pageSize, total);
         for (let i = startIndex; i < endIndex; i++) {
-            filteredRows[i].classList.remove('d-none');
+            filteredRows[i].classList.remove('uif-hidden');
         }
 
         if (pageSummary) {

@@ -8,70 +8,70 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
 $uid = htmlspecialchars($user['uid'] ?? '');
 ?>
 
-<div class="card mb-3 shadow-sm">
-    <div class="card-body">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+<div class="uif-card uif-mb-3 uif-shadow-sm">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-col rad-flex-md-row uif-justify-between uif-items-start uif-gap-3">
             <div>
-                <h2 class="h5 mb-1">Non-SaaS Role</h2>
-                <div class="text-muted small">Platform-scope role for core application access.</div>
+                <h2 class="rad-h5 uif-mb-1">Non-SaaS Role</h2>
+                <div class="uif-text-muted uif-text-sm">Platform-scope role for core application access.</div>
             </div>
-            <a class="btn btn-outline-secondary" href="<?php echo $radAdminUrl; ?>/user/viewone/<?php echo $uid; ?>">
-                <i class="bi bi-arrow-left"></i> Back to User
+            <a class="uif-btn uif-btn-outline-neutral" href="<?php echo $radAdminUrl; ?>/user/viewone/<?php echo $uid; ?>">
+                <span data-uif-icon="arrow-left" aria-hidden="true"></span> Back to User
             </a>
         </div>
     </div>
 </div>
 
 <?php if ($hasConflict): ?>
-    <div class="alert alert-warning d-flex align-items-start gap-2">
-        <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+    <div class="uif-alert uif-alert-warning uif-flex uif-items-start uif-gap-2">
+        <span class="uif-mt-1" data-uif-icon="warning" aria-hidden="true"></span>
         <div>
-            <div class="fw-semibold">Multiple platform roles detected</div>
-            <div class="small">Select one role to keep. Others will be removed.</div>
+            <div class="rad-fw-semibold">Multiple platform roles detected</div>
+            <div class="uif-text-sm">Select one role to keep. Others will be removed.</div>
         </div>
     </div>
 <?php endif; ?>
 
-<div class="card mb-3 shadow-sm">
-    <div class="card-header bg-white">
-        <h3 class="h6 mb-0">Role Audit</h3>
+<div class="uif-card uif-mb-3 uif-shadow-sm">
+    <div class="rad-card-header uif-bg-elevated">
+        <h3 class="rad-h6 rad-mb-0">Role Audit</h3>
     </div>
-    <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-justify-between uif-items-center">
             <div>
-                <div class="text-muted small">Created</div>
+                <div class="uif-text-muted uif-text-sm">Created</div>
                 <div><?php echo htmlspecialchars($history['created']['timestamp'] ?? '—'); ?></div>
             </div>
-            <div class="text-end">
-                <div class="text-muted small">Actor</div>
+            <div class="uif-text-right">
+                <div class="uif-text-muted uif-text-sm">Actor</div>
                 <div><?php echo htmlspecialchars($history['created']['actor'] ?? 'System'); ?></div>
             </div>
         </div>
         <hr>
-        <div class="d-flex justify-content-between align-items-center">
+        <div class="uif-flex uif-justify-between uif-items-center">
             <div>
-                <div class="text-muted small">Last Updated</div>
+                <div class="uif-text-muted uif-text-sm">Last Updated</div>
                 <div><?php echo htmlspecialchars($history['updated']['timestamp'] ?? '—'); ?></div>
             </div>
-            <div class="text-end">
-                <div class="text-muted small">Actor</div>
+            <div class="uif-text-right">
+                <div class="uif-text-muted uif-text-sm">Actor</div>
                 <div><?php echo htmlspecialchars($history['updated']['actor'] ?? 'System'); ?></div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card shadow-sm">
-    <div class="card-header bg-white">
-        <h3 class="h6 mb-0"><?php echo empty($platformRoles) ? 'Add Non-SaaS Role' : 'Current Non-SaaS Role'; ?></h3>
+<div class="uif-card uif-shadow-sm">
+    <div class="rad-card-header uif-bg-elevated">
+        <h3 class="rad-h6 rad-mb-0"><?php echo empty($platformRoles) ? 'Add Non-SaaS Role' : 'Current Non-SaaS Role'; ?></h3>
     </div>
-    <div class="card-body">
+    <div class="uif-card-body">
         <?php if (empty($platformRoles)): ?>
-            <p class="text-muted">No platform role assigned yet.</p>
+            <p class="uif-text-muted">No platform role assigned yet.</p>
         <?php else: ?>
-            <div class="d-flex flex-wrap gap-2 mb-3">
+            <div class="uif-flex uif-flex-wrap uif-gap-2 uif-mb-3">
                 <?php foreach ($platformRoles as $role): ?>
-                    <span class="badge bg-light text-dark">
+                    <span class="uif-badge uif-bg-surface rad-text-dark">
                         <?php echo htmlspecialchars($role['name'] ?? 'Role'); ?> (ID <?php echo (int)($role['id'] ?? 0); ?>)
                     </span>
                 <?php endforeach; ?>
@@ -79,28 +79,28 @@ $uid = htmlspecialchars($user['uid'] ?? '');
         <?php endif; ?>
 
         <?php if ($hasConflict && !empty($platformRoles)): ?>
-            <div class="list-group mb-3">
+            <div class="rad-list-group uif-mb-3">
                 <?php foreach ($platformRoles as $role): ?>
-                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div class="rad-list-group-item uif-flex uif-justify-between uif-items-center">
                         <div>
-                            <div class="fw-semibold"><?php echo htmlspecialchars($role['name'] ?? 'Role'); ?></div>
-                            <div class="text-muted small">ID <?php echo (int)($role['id'] ?? 0); ?></div>
+                            <div class="rad-fw-semibold"><?php echo htmlspecialchars($role['name'] ?? 'Role'); ?></div>
+                            <div class="uif-text-muted uif-text-sm">ID <?php echo (int)($role['id'] ?? 0); ?></div>
                         </div>
                         <form method="post" action="<?php echo $radAdminUrl; ?>/user/managePlatformRole/<?php echo $uid; ?>">
                             <input type="hidden" name="action" value="keep_role">
                             <input type="hidden" name="role_id" value="<?php echo (int)($role['id'] ?? 0); ?>">
-                            <button type="submit" class="btn btn-sm btn-outline-primary">Keep This Role</button>
+                            <button type="submit" class="uif-btn uif-btn-sm uif-btn-outline-primary">Keep This Role</button>
                         </form>
                     </div>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
 
-        <form method="post" action="<?php echo $radAdminUrl; ?>/user/managePlatformRole/<?php echo $uid; ?>" class="row g-3 align-items-end">
+        <form method="post" action="<?php echo $radAdminUrl; ?>/user/managePlatformRole/<?php echo $uid; ?>" class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
             <input type="hidden" name="action" value="<?php echo $hasConflict ? 'keep_role' : 'set_role'; ?>">
-            <div class="col-md-8">
-                <label class="form-label">Select Platform Role</label>
-                <select class="form-select" name="role_id" required>
+            <div class="rad-col-md-8">
+                <label class="uif-label">Select Platform Role</label>
+                <select class="uif-input" name="role_id" required>
                     <option value="">Choose a role</option>
                     <?php foreach ($roleOptions as $role): ?>
                         <option value="<?php echo (int)$role['id']; ?>">
@@ -109,8 +109,8 @@ $uid = htmlspecialchars($user['uid'] ?? '');
                     <?php endforeach; ?>
                 </select>
             </div>
-            <div class="col-md-4">
-                <button type="submit" class="btn btn-primary w-100">
+            <div class="rad-col-md-4">
+                <button type="submit" class="uif-btn rad-btn-primary uif-w-full">
                     <?php echo $hasConflict ? 'Keep This Role' : (empty($platformRoles) ? 'Add Role' : 'Change Role'); ?>
                 </button>
             </div>

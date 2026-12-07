@@ -15,67 +15,67 @@ $apiNavActive = 'verify';
 include __DIR__ . '/apiendpoint-nav.partial.php';
 ?>
 
-<div class="card mb-4 border-0 shadow-sm bg-light">
-    <div class="card-body d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+<div class="uif-card uif-mb-4 rad-border-0 uif-shadow-sm uif-bg-surface">
+    <div class="uif-card-body uif-flex uif-flex-col rad-flex-lg-row uif-justify-between rad-align-items-lg-center uif-gap-3">
         <div>
-            <h4 class="mb-1">Gateway Payload Tester</h4>
-            <p class="mb-0 text-muted">Craft JSON payloads, attach credentials, and send live requests against <code><?php echo htmlspecialchars($gatewayUrl); ?></code>.</p>
+            <h4 class="uif-mb-1">Gateway Payload Tester</h4>
+            <p class="rad-mb-0 uif-text-muted">Craft JSON payloads, attach credentials, and send live requests against <code><?php echo htmlspecialchars($gatewayUrl); ?></code>.</p>
         </div>
-        <div class="d-flex flex-wrap gap-2">
-            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/services" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-collection me-1"></i>Browse Targets
+        <div class="uif-flex uif-flex-wrap uif-gap-2">
+            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/services" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                <span class="rad-me-1" data-uif-icon="collection" aria-hidden="true"></span>Browse Targets
             </a>
-            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/endpoints" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-hdd-network me-1"></i>Named Endpoints
+            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/endpoints" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                <span class="rad-me-1" data-uif-icon="server" aria-hidden="true"></span>Named Endpoints
             </a>
         </div>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <h6 class="card-title">How to Verify a Payload</h6>
-        <ol class="mb-0 ps-3">
-            <li class="mb-2">Choose the <strong>API Type</strong>. Application APIs target microservice routes; System APIs operate on <code>s_</code> tables or approved service methods.</li>
-            <li class="mb-2">For Application APIs, choose the <strong>Microservicelet</strong> and <strong>Route</strong>. The Route list auto-filters when you change the microservice.</li>
-            <li class="mb-2">Pick the <strong>Route</strong> you want to invoke. If the route expects parameters, note their names from the Docs page.</li>
-            <li class="mb-2">Select the <strong>API Account</strong> that should issue the call, then paste its <strong>Security Key</strong>. This is the secret stored when the API key was created.</li>
-            <li class="mb-2">Enter payload parameters (for application) or table criteria/data/service arguments (for system) in the JSON fields. Nested structures are allowed; ensure quotes and commas are correct.</li>
-            <li class="mb-2">Click <strong>Send Test Request</strong>. The final payload that goes to the gateway is shown under “Request Payload”; the HTTP status and raw/decoded response appear in the “Response” panel so you can quickly debug errors.</li>
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <h6 class="uif-card-title">How to Verify a Payload</h6>
+        <ol class="rad-mb-0 rad-ps-3">
+            <li class="uif-mb-2">Choose the <strong>API Type</strong>. Application APIs target microservice routes; System APIs operate on <code>s_</code> tables or approved service methods.</li>
+            <li class="uif-mb-2">For Application APIs, choose the <strong>Microservicelet</strong> and <strong>Route</strong>. The Route list auto-filters when you change the microservice.</li>
+            <li class="uif-mb-2">Pick the <strong>Route</strong> you want to invoke. If the route expects parameters, note their names from the Docs page.</li>
+            <li class="uif-mb-2">Select the <strong>API Account</strong> that should issue the call, then paste its <strong>Security Key</strong>. This is the secret stored when the API key was created.</li>
+            <li class="uif-mb-2">Enter payload parameters (for application) or table criteria/data/service arguments (for system) in the JSON fields. Nested structures are allowed; ensure quotes and commas are correct.</li>
+            <li class="uif-mb-2">Click <strong>Send Test Request</strong>. The final payload that goes to the gateway is shown under “Request Payload”; the HTTP status and raw/decoded response appear in the “Response” panel so you can quickly debug errors.</li>
         </ol>
-        <small class="text-muted d-block mt-3">Tip: if the gateway responds with an auth error, double-check the security key and confirm the API account is allowed to access the chosen microservice/route.</small>
+        <small class="uif-text-muted rad-d-block uif-mt-3">Tip: if the gateway responds with an auth error, double-check the security key and confirm the API account is allowed to access the chosen microservice/route.</small>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-2 uif-mb-3">
             <div>
-                <h5 class="card-title mb-1">System Targets & Named Endpoints</h5>
-                <p class="mb-0 text-muted">Reference the catalog below when crafting a System API payload or select a named endpoint to auto-fill the definition.</p>
+                <h5 class="uif-card-title uif-mb-1">System Targets & Named Endpoints</h5>
+                <p class="rad-mb-0 uif-text-muted">Reference the catalog below when crafting a System API payload or select a named endpoint to auto-fill the definition.</p>
             </div>
-            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/endpoints" class="btn btn-outline-primary btn-sm">
-                <i class="bi bi-hdd-network me-1"></i>Manage Endpoints
+            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/endpoints" class="uif-btn uif-btn-outline-primary uif-btn-sm">
+                <span class="rad-me-1" data-uif-icon="server" aria-hidden="true"></span>Manage Endpoints
             </a>
         </div>
-        <div class="row g-4">
-            <div class="col-lg-4">
-                <h6 class="text-uppercase small text-muted">Allowed Tables</h6>
+        <div class="uif-form-grid-12 rad-grid rad-g-4">
+            <div class="rad-col-lg-4">
+                <h6 class="rad-text-uppercase uif-text-sm uif-text-muted">Allowed Tables</h6>
                 <?php if (!empty($systemCatalog['tables'])) { ?>
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="uif-flex uif-flex-wrap uif-gap-2">
                         <?php foreach ($systemCatalog['tables'] as $table) { ?>
-                            <span class="badge text-bg-light"><?php echo htmlspecialchars($table); ?></span>
+                            <span class="uif-badge rad-text-bg-light"><?php echo htmlspecialchars($table); ?></span>
                         <?php } ?>
                     </div>
                 <?php } else { ?>
-                    <p class="text-muted mb-0">No tables configured.</p>
+                    <p class="uif-text-muted rad-mb-0">No tables configured.</p>
                 <?php } ?>
             </div>
-            <div class="col-lg-8">
-                <h6 class="text-uppercase small text-muted">Service Presets</h6>
+            <div class="rad-col-lg-8">
+                <h6 class="rad-text-uppercase uif-text-sm uif-text-muted">Service Presets</h6>
                 <?php if (!empty($systemCatalog['services'])) { ?>
-                    <div class="table-responsive">
-                        <table class="table table-sm align-middle mb-0">
+                    <div class="uif-table-scroll">
+                        <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
                             <thead>
                                 <tr>
                                     <th>Label</th>
@@ -94,7 +94,7 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                                             <?php if (!empty($service['args_hint'])) { ?>
                                                 <code><?php echo htmlspecialchars(implode(', ', $service['args_hint'])); ?></code>
                                             <?php } else { ?>
-                                                <span class="text-muted">—</span>
+                                                <span class="uif-text-muted">—</span>
                                             <?php } ?>
                                         </td>
                                     </tr>
@@ -103,15 +103,15 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                         </table>
                     </div>
                 <?php } else { ?>
-                    <p class="text-muted mb-0">No service manifest entries yet.</p>
+                    <p class="uif-text-muted rad-mb-0">No service manifest entries yet.</p>
                 <?php } ?>
             </div>
         </div>
         <hr>
         <?php if (!empty($namedEndpoints)) { ?>
-            <h6 class="text-uppercase small text-muted">Named Endpoints (s_api_endpoint)</h6>
-            <div class="table-responsive">
-                <table class="table table-sm mb-0">
+            <h6 class="rad-text-uppercase uif-text-sm uif-text-muted">Named Endpoints (s_api_endpoint)</h6>
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-sm rad-mb-0">
                     <thead>
                         <tr>
                             <th>Name</th>
@@ -133,25 +133,25 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                 </table>
             </div>
         <?php } else { ?>
-            <p class="text-muted mb-0">No named endpoints yet. Create one to reuse a compound payload.</p>
+            <p class="uif-text-muted rad-mb-0">No named endpoints yet. Create one to reuse a compound payload.</p>
         <?php } ?>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
         <form method="post" action="#gateway-response">
-            <div class="row">
-                <div class="col-md-4 mb-3">
-                    <label for="api_type" class="form-label">API Type</label>
-                    <select class="form-select" id="api_type" name="api_type">
+            <div class="uif-form-grid-12 rad-grid">
+                <div class="rad-col-md-4 uif-mb-3">
+                    <label for="api_type" class="uif-label">API Type</label>
+                    <select class="uif-input" id="api_type" name="api_type">
                         <option value="application" <?php echo $form['api_type'] === 'application' ? 'selected' : ''; ?>>Application API</option>
                         <option value="system" <?php echo $form['api_type'] === 'system' ? 'selected' : ''; ?>>System API</option>
                     </select>
                 </div>
-                <div class="col-md-4 mb-3">
-                    <label for="endpoint_slug" class="form-label">Named Endpoint (optional)</label>
-                    <select class="form-select" id="endpoint_slug" name="endpoint_slug">
+                <div class="rad-col-md-4 uif-mb-3">
+                    <label for="endpoint_slug" class="uif-label">Named Endpoint (optional)</label>
+                    <select class="uif-input" id="endpoint_slug" name="endpoint_slug">
                         <option value="">(Optional)</option>
                         <?php foreach ($endpoints as $endpoint) { ?>
                             <option value="<?php echo htmlspecialchars($endpoint['s_slug']); ?>" data-type="<?php echo htmlspecialchars($endpoint['s_type']); ?>" <?php echo ($form['endpoint_slug'] === $endpoint['s_slug']) ? 'selected' : ''; ?>>
@@ -159,11 +159,11 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                             </option>
                         <?php } ?>
                     </select>
-                    <small class="text-muted">Managed via s_api_endpoint. Selecting one overrides manual target settings.</small>
+                    <small class="uif-text-muted">Managed via s_api_endpoint. Selecting one overrides manual target settings.</small>
                 </div>
-                <div class="col-md-4 mb-3">
-                    <label for="ms_id" class="form-label">Microservicelet</label>
-                    <select class="form-select" id="ms_id" name="ms_id">
+                <div class="rad-col-md-4 uif-mb-3">
+                    <label for="ms_id" class="uif-label">Microservicelet</label>
+                    <select class="uif-input" id="ms_id" name="ms_id">
                         <option value="">Select Microservicelet</option>
                         <?php foreach ($msList as $ms) { ?>
                             <option value="<?php echo $ms['id']; ?>"
@@ -176,9 +176,9 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                         <?php } ?>
                     </select>
                 </div>
-                <div class="col-md-4 mb-3">
-                    <label for="route_id" class="form-label">Route</label>
-                    <select class="form-select" id="route_id" name="route_id">
+                <div class="rad-col-md-4 uif-mb-3">
+                    <label for="route_id" class="uif-label">Route</label>
+                    <select class="uif-input" id="route_id" name="route_id">
                         <option value="">Select Route</option>
                         <?php foreach ($routes as $route) { ?>
                             <option value="<?php echo $route['id']; ?>" data-ms="<?php echo $route['s_ms_id']; ?>" <?php echo ($form['route_id'] == $route['id']) ? 'selected' : ''; ?>>
@@ -187,16 +187,16 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                             </option>
                         <?php } ?>
                     </select>
-                    <small class="text-muted">Route list auto-filters when you change the microservicelet.</small>
-                    <div class="small text-muted mt-1" id="dyn-url-hint" data-hint="<?php echo htmlspecialchars($dynUrlHint, ENT_QUOTES); ?>">
+                    <small class="uif-text-muted">Route list auto-filters when you change the microservicelet.</small>
+                    <div class="uif-text-sm uif-text-muted uif-mt-1" id="dyn-url-hint" data-hint="<?php echo htmlspecialchars($dynUrlHint, ENT_QUOTES); ?>">
                         <?php if ($dynUrlHint !== '') { ?>
                             DYN URL pattern: <code><?php echo htmlspecialchars($dynUrlHint); ?></code>
                         <?php } ?>
                     </div>
                 </div>
-                <div class="col-md-4 mb-3">
-                    <label for="api_id" class="form-label">API Account</label>
-                    <select class="form-select" id="api_id" name="api_id" required>
+                <div class="rad-col-md-4 uif-mb-3">
+                    <label for="api_id" class="uif-label">API Account</label>
+                    <select class="uif-input" id="api_id" name="api_id" required>
                         <option value="">Select API</option>
                         <?php foreach ($apis as $api) { ?>
                             <option value="<?php echo $api['id']; ?>" <?php echo ($form['api_id'] == $api['id']) ? 'selected' : ''; ?>>
@@ -207,100 +207,100 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label for="security_key" class="form-label">Security Key</label>
-                    <input type="password" class="form-control" id="security_key" name="security_key" value="<?php echo htmlspecialchars($form['security_key']); ?>" required>
-                    <small class="text-muted">Enter the secret value defined when the API was created.</small>
+            <div class="uif-form-grid-12 rad-grid">
+                <div class="rad-col-md-6 uif-mb-3">
+                    <label for="security_key" class="uif-label">Security Key</label>
+                    <input type="password" class="uif-input" id="security_key" name="security_key" value="<?php echo htmlspecialchars($form['security_key']); ?>" required>
+                    <small class="uif-text-muted">Enter the secret value defined when the API was created.</small>
                 </div>
-                <div class="col-md-6 mb-3">
-                    <label for="params_json" class="form-label">Payload Parameters (JSON)</label>
-                    <textarea class="form-control" id="params_json" name="params_json" rows="5" placeholder='{"key":"value"}'><?php echo htmlspecialchars($form['params_json']); ?></textarea>
-                    <small class="text-muted">Application API only. Provide parameters as a JSON object.</small>
+                <div class="rad-col-md-6 uif-mb-3">
+                    <label for="params_json" class="uif-label">Payload Parameters (JSON)</label>
+                    <textarea class="uif-input" id="params_json" name="params_json" rows="5" placeholder='{"key":"value"}'><?php echo htmlspecialchars($form['params_json']); ?></textarea>
+                    <small class="uif-text-muted">Application API only. Provide parameters as a JSON object.</small>
                 </div>
             </div>
 
-            <div id="systemFields" class="border rounded p-3 mb-3" style="<?php echo $form['api_type'] === 'system' ? '' : 'display:none;'; ?>">
-                <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <label for="system_target_type" class="form-label">System target type</label>
-                        <select class="form-select" id="system_target_type" name="system_target_type">
+            <div id="systemFields" class="uif-border uif-rounded uif-p-3 uif-mb-3" style="<?php echo $form['api_type'] === 'system' ? '' : 'display:none;'; ?>">
+                <div class="uif-form-grid-12 rad-grid">
+                    <div class="rad-col-md-4 uif-mb-3">
+                        <label for="system_target_type" class="uif-label">System target type</label>
+                        <select class="uif-input" id="system_target_type" name="system_target_type">
                             <option value="table" <?php echo $form['system_target_type'] === 'table' ? 'selected' : ''; ?>>Table</option>
                             <option value="service" <?php echo $form['system_target_type'] === 'service' ? 'selected' : ''; ?>>Service</option>
                         </select>
                     </div>
-                    <div class="col-md-4 mb-3">
-                        <label for="system_target_select" class="form-label">Target</label>
-                        <select class="form-select" id="system_target_select">
+                    <div class="rad-col-md-4 uif-mb-3">
+                        <label for="system_target_select" class="uif-label">Target</label>
+                        <select class="uif-input" id="system_target_select">
                             <option value="">Select a target</option>
                         </select>
                         <input type="text"
-                               class="form-control mt-2 d-none"
+                               class="uif-input uif-mt-2 uif-hidden"
                                id="system_target_custom"
                                placeholder="Enter custom target">
                         <input type="hidden" id="system_target" name="system_target" value="<?php echo htmlspecialchars($form['system_target']); ?>">
-                        <small class="text-muted">Choose from configured tables/services or pick “Custom target” to type one.</small>
+                        <small class="uif-text-muted">Choose from configured tables/services or pick “Custom target” to type one.</small>
                     </div>
-                    <div class="col-md-4 mb-3">
-                        <label for="system_action" class="form-label">Action</label>
-                        <select class="form-select" id="system_action" name="system_action">
+                    <div class="rad-col-md-4 uif-mb-3">
+                        <label for="system_action" class="uif-label">Action</label>
+                        <select class="uif-input" id="system_action" name="system_action">
                             <option value="select" <?php echo $form['system_action'] === 'select' ? 'selected' : ''; ?>>Select</option>
                             <option value="insert" <?php echo $form['system_action'] === 'insert' ? 'selected' : ''; ?>>Insert</option>
                             <option value="update" <?php echo $form['system_action'] === 'update' ? 'selected' : ''; ?>>Update</option>
                             <option value="delete" <?php echo $form['system_action'] === 'delete' ? 'selected' : ''; ?>>Delete</option>
                         </select>
-                        <small class="text-muted">For services this is ignored.</small>
+                        <small class="uif-text-muted">For services this is ignored.</small>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <label for="system_criteria" class="form-label">Criteria (JSON object)</label>
-                        <textarea class="form-control" id="system_criteria" name="system_criteria" rows="4" placeholder='{"id":1}'><?php echo htmlspecialchars($form['system_criteria']); ?></textarea>
+                <div class="uif-form-grid-12 rad-grid">
+                    <div class="rad-col-md-4 uif-mb-3">
+                        <label for="system_criteria" class="uif-label">Criteria (JSON object)</label>
+                        <textarea class="uif-input" id="system_criteria" name="system_criteria" rows="4" placeholder='{"id":1}'><?php echo htmlspecialchars($form['system_criteria']); ?></textarea>
                     </div>
-                    <div class="col-md-4 mb-3">
-                        <label for="system_data" class="form-label">Data (JSON object)</label>
-                        <textarea class="form-control" id="system_data" name="system_data" rows="4" placeholder='{"column":"value"}'><?php echo htmlspecialchars($form['system_data']); ?></textarea>
+                    <div class="rad-col-md-4 uif-mb-3">
+                        <label for="system_data" class="uif-label">Data (JSON object)</label>
+                        <textarea class="uif-input" id="system_data" name="system_data" rows="4" placeholder='{"column":"value"}'><?php echo htmlspecialchars($form['system_data']); ?></textarea>
                     </div>
-                    <div class="col-md-4 mb-3">
-                        <label for="system_arguments" class="form-label">Service Arguments (JSON array)</label>
-                        <textarea class="form-control" id="system_arguments" name="system_arguments" rows="4" placeholder='["arg1","arg2"]'><?php echo htmlspecialchars($form['system_arguments']); ?></textarea>
+                    <div class="rad-col-md-4 uif-mb-3">
+                        <label for="system_arguments" class="uif-label">Service Arguments (JSON array)</label>
+                        <textarea class="uif-input" id="system_arguments" name="system_arguments" rows="4" placeholder='["arg1","arg2"]'><?php echo htmlspecialchars($form['system_arguments']); ?></textarea>
                     </div>
                 </div>
             </div>
 
-            <div class="d-flex justify-content-end gap-2">
-                <button type="submit" class="btn btn-primary"><i class="bi bi-play-fill me-1"></i>Send Test Request</button>
+            <div class="uif-flex rad-justify-content-end uif-gap-2">
+                <button type="submit" class="uif-btn rad-btn-primary"><span class="rad-me-1" data-uif-icon="play" aria-hidden="true"></span>Send Test Request</button>
             </div>
         </form>
     </div>
 </div>
 
 <?php if ($payloadPreview) { ?>
-    <div class="card mb-4">
-        <div class="card-body">
-            <h6 class="card-title">Request Payload</h6>
-            <pre class="mb-0"><code><?php echo htmlspecialchars(json_encode($payloadPreview, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)); ?></code></pre>
+    <div class="uif-card uif-mb-4">
+        <div class="uif-card-body">
+            <h6 class="uif-card-title">Request Payload</h6>
+            <pre class="rad-mb-0"><code><?php echo htmlspecialchars(json_encode($payloadPreview, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)); ?></code></pre>
         </div>
     </div>
 <?php } ?>
 
 <?php if ($verification) { ?>
-    <div class="card" id="gateway-response">
-        <div class="card-body">
-            <h6 class="card-title">Response</h6>
-            <p class="mb-1"><strong>HTTP Status:</strong> <?php echo $verification['http_code'] ?: 'N/A'; ?></p>
+    <div class="uif-card" id="gateway-response">
+        <div class="uif-card-body">
+            <h6 class="uif-card-title">Response</h6>
+            <p class="uif-mb-1"><strong>HTTP Status:</strong> <?php echo $verification['http_code'] ?: 'N/A'; ?></p>
             <?php if ($verification['error']) { ?>
-                <div class="alert alert-danger">cURL Error: <?php echo htmlspecialchars($verification['error']); ?></div>
+                <div class="uif-alert uif-alert-danger">cURL Error: <?php echo htmlspecialchars($verification['error']); ?></div>
             <?php } ?>
             <?php if ($verification['body'] !== false) { ?>
-                <pre class="mb-2"><code><?php echo htmlspecialchars($verification['body']); ?></code></pre>
+                <pre class="uif-mb-2"><code><?php echo htmlspecialchars($verification['body']); ?></code></pre>
             <?php } else { ?>
-                <p class="text-muted mb-2">No response body.</p>
+                <p class="uif-text-muted uif-mb-2">No response body.</p>
             <?php } ?>
             <?php if ($verification['decoded']) { ?>
                 <details>
                     <summary>Decoded JSON</summary>
-                    <pre class="mt-2 mb-0"><code><?php echo htmlspecialchars(json_encode($verification['decoded'], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)); ?></code></pre>
+                    <pre class="uif-mt-2 rad-mb-0"><code><?php echo htmlspecialchars(json_encode($verification['decoded'], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)); ?></code></pre>
                 </details>
             <?php } ?>
         </div>
@@ -377,9 +377,9 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
             apiTypeSelect.value = 'system';
         }
         const isSystem = apiTypeSelect.value === 'system';
-        document.getElementById('ms_id').closest('.col-md-4').style.display = (isSystem && endpointChosen) ? 'none' : (isSystem ? 'none' : '');
-        document.getElementById('route_id').closest('.col-md-4').style.display = (isSystem && endpointChosen) ? 'none' : (isSystem ? 'none' : '');
-        paramsField.closest('.col-md-6').style.display = isSystem && !endpointChosen ? 'none' : '';
+        document.getElementById('ms_id').closest('.rad-col-md-4').style.display = (isSystem && endpointChosen) ? 'none' : (isSystem ? 'none' : '');
+        document.getElementById('route_id').closest('.rad-col-md-4').style.display = (isSystem && endpointChosen) ? 'none' : (isSystem ? 'none' : '');
+        paramsField.closest('.rad-col-md-6').style.display = isSystem && !endpointChosen ? 'none' : '';
         systemFields.style.display = isSystem ? '' : 'none';
     }
     apiTypeSelect.addEventListener('change', toggleSections);
@@ -454,13 +454,13 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
             return;
         }
         if (show) {
-            targetCustom.classList.remove('d-none');
+            targetCustom.classList.remove('uif-hidden');
             if (targetCustom.value.trim() === '') {
                 targetCustom.value = targetHidden.value.trim();
             }
             targetHidden.value = targetCustom.value.trim();
         } else {
-            targetCustom.classList.add('d-none');
+            targetCustom.classList.add('uif-hidden');
             targetCustom.value = '';
         }
     }

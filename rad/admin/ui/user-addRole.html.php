@@ -9,37 +9,37 @@ $hasNonSaas = !empty($nonSaaSRoles);
 $hasSaas = !empty($roles);
 ?>
 
-<div class="container">
+<div class="rad-container">
     <h1><?php echo $this->runData['route']['h1']; ?></h1>
-    <p class="text-muted">Assign a primary platform role and optional SaaS workspace/MS roles (one SaaS role per workspace).</p>
+    <p class="uif-text-muted">Assign a primary platform role and optional SaaS workspace/MS roles (one SaaS role per workspace).</p>
 
     <?php if (!$hasNonSaas): ?>
-        <div class="alert alert-warning">
+        <div class="uif-alert uif-alert-warning">
             <strong>No Non-SaaS roles found.</strong> Create a platform-scope role first to keep users compliant with the “one non-SaaS per user” rule.
         </div>
     <?php endif; ?>
     <?php if (!$hasSaas): ?>
-        <div class="alert alert-info">
+        <div class="uif-alert uif-alert-info">
             <strong>No SaaS roles available.</strong> Add workspace scoped roles to enable workspace assignments.
         </div>
     <?php endif; ?>
 
     <form action="<?php echo $this->runData['route']['url']; ?>" method="post">
-        <div class="mb-3">
-            <label class="form-label">Role Type</label>
-            <div class="form-check">
-                <input class="form-check-input" type="radio" name="role_kind" id="roleKindNonSaas" value="non_saas" checked>
-                <label class="form-check-label" for="roleKindNonSaas">Non-SaaS (platform)</label>
+        <div class="uif-mb-3">
+            <label class="uif-label">Role Type</label>
+            <div class="rad-form-check">
+                <input class="rad-form-check-input" type="radio" name="role_kind" id="roleKindNonSaas" value="non_saas" checked>
+                <label class="rad-form-check-label" for="roleKindNonSaas">Non-SaaS (platform)</label>
             </div>
-            <div class="form-check">
-                <input class="form-check-input" type="radio" name="role_kind" id="roleKindSaas" value="saas">
-                <label class="form-check-label" for="roleKindSaas">SaaS (workspace/ms)</label>
+            <div class="rad-form-check">
+                <input class="rad-form-check-input" type="radio" name="role_kind" id="roleKindSaas" value="saas">
+                <label class="rad-form-check-label" for="roleKindSaas">SaaS (workspace/ms)</label>
             </div>
         </div>
 
-        <div class="mb-3" data-role-kind="non_saas">
-            <label for="role_id_global" class="form-label">Global Role (Non-SaaS)</label>
-            <select class="form-control" id="role_id_global" name="role_id" required>
+        <div class="uif-mb-3" data-role-kind="non_saas">
+            <label for="role_id_global" class="uif-label">Global Role (Non-SaaS)</label>
+            <select class="uif-input" id="role_id_global" name="role_id" required>
                 <?php if (empty($nonSaaSRoles)): ?>
                     <option value="">No non-SaaS roles available</option>
                 <?php else: ?>
@@ -51,9 +51,9 @@ $hasSaas = !empty($roles);
             <input type="hidden" name="space_id" value="0">
         </div>
 
-        <div class="mb-3" data-role-kind="saas" style="display:none;">
-            <label for="space_id" class="form-label">Workspace</label>
-            <select class="form-control" id="space_id" name="space_id">
+        <div class="uif-mb-3" data-role-kind="saas" style="display:none;">
+            <label for="space_id" class="uif-label">Workspace</label>
+            <select class="uif-input" id="space_id" name="space_id">
                 <?php
                 $availableSpaces = array_filter($spaces, function ($space) use ($associatedSpaceIds) {
                     return !in_array($space['id'], $associatedSpaceIds, true);
@@ -68,9 +68,9 @@ $hasSaas = !empty($roles);
                 <?php endif; ?>
             </select>
         </div>
-        <div class="mb-3" data-role-kind="saas" style="display:none;">
-            <label for="role_id_saas" class="form-label">Workspace Role (SaaS)</label>
-            <select class="form-control" id="role_id_saas" name="role_id">
+        <div class="uif-mb-3" data-role-kind="saas" style="display:none;">
+            <label for="role_id_saas" class="uif-label">Workspace Role (SaaS)</label>
+            <select class="uif-input" id="role_id_saas" name="role_id">
                 <?php if (empty($roles)): ?>
                     <option value="">No SaaS roles available</option>
                 <?php else: ?>
@@ -80,9 +80,9 @@ $hasSaas = !empty($roles);
                 <?php endif; ?>
             </select>
         </div>
-        <div class="mb-3" data-role-kind="saas" style="display:none;">
-            <label for="ms_id" class="form-label">Microservice (required for ms-scoped roles)</label>
-            <select class="form-control" id="ms_id" name="ms_id">
+        <div class="uif-mb-3" data-role-kind="saas" style="display:none;">
+            <label for="ms_id" class="uif-label">Microservice (required for ms-scoped roles)</label>
+            <select class="uif-input" id="ms_id" name="ms_id">
                 <option value="">(Optional unless role scope = ms)</option>
                 <?php foreach ($microservices as $ms): ?>
                     <option value="<?php echo $ms['id']; ?>"><?php echo $ms['s_name']; ?></option>
@@ -90,8 +90,8 @@ $hasSaas = !empty($roles);
             </select>
         </div>
 
-        <button type="submit" class="btn btn-primary">Add Role</button>
-        <a href="<?php echo isset($this->runData['route']['backlink']) ? $this->runData['route']['backlink'] : $this->runData['route']['rad_admin_url'] . '/user/view'; ?>" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="uif-btn rad-btn-primary">Add Role</button>
+        <a href="<?php echo isset($this->runData['route']['backlink']) ? $this->runData['route']['backlink'] : $this->runData['route']['rad_admin_url'] . '/user/view'; ?>" class="uif-btn uif-btn-outline-neutral">Cancel</a>
     </form>
 </div>
 

@@ -111,25 +111,25 @@ $availableTemplates = $detail['available_templates'] ?? [];
     .theme-workspace-aside {
         width: 100%;
     }
-    .theme-workspace-sidebar .card {
+    .theme-workspace-sidebar .uif-card {
         border-radius: 0.6rem;
     }
-    .theme-workspace-sidebar .card-header {
+    .theme-workspace-sidebar .rad-card-header {
         padding: 0.65rem 0.85rem;
     }
-    .theme-workspace-sidebar .card-body {
+    .theme-workspace-sidebar .uif-card-body {
         padding: 0.85rem;
     }
-    .theme-workspace-sidebar .form-label {
+    .theme-workspace-sidebar .uif-label {
         margin-bottom: 0.35rem;
         font-size: 0.84rem;
         font-weight: 600;
     }
-    .theme-workspace-sidebar .small,
-    .theme-workspace-sidebar .form-text {
+    .theme-workspace-sidebar .uif-text-sm,
+    .theme-workspace-sidebar .rad-field-help {
         font-size: 0.78rem;
     }
-    .theme-workspace-sidebar .btn {
+    .theme-workspace-sidebar .uif-btn {
         white-space: nowrap;
     }
     .theme-agent-action-row {
@@ -137,7 +137,7 @@ $availableTemplates = $detail['available_templates'] ?? [];
         gap: 0.45rem;
         flex-wrap: nowrap;
     }
-    .theme-agent-action-row .btn {
+    .theme-agent-action-row .uif-btn {
         flex: 1 1 0;
         min-width: 0;
         padding-left: 0.55rem;
@@ -197,7 +197,7 @@ $availableTemplates = $detail['available_templates'] ?? [];
         border-radius: 0.45rem;
         background: #fff;
     }
-    .theme-toolbar-secondary .btn {
+    .theme-toolbar-secondary .uif-btn {
         border: 0;
         box-shadow: none;
     }
@@ -218,7 +218,7 @@ $availableTemplates = $detail['available_templates'] ?? [];
         gap: 0.3rem;
         flex-wrap: nowrap;
     }
-    .theme-version-actions .btn {
+    .theme-version-actions .uif-btn {
         padding: 0.2rem 0.45rem;
         line-height: 1.1;
     }
@@ -228,13 +228,13 @@ $availableTemplates = $detail['available_templates'] ?? [];
         padding: 0.75rem;
         overflow: auto;
     }
-    #theme-code-fullscreen:fullscreen .card,
-    #theme-code-fullscreen:-webkit-full-screen .card {
+    #theme-code-fullscreen:fullscreen .uif-card,
+    #theme-code-fullscreen:-webkit-full-screen .uif-card {
         height: calc(100vh - 1.5rem);
         margin: 0;
     }
-    #theme-code-fullscreen:fullscreen .card-body,
-    #theme-code-fullscreen:-webkit-full-screen .card-body {
+    #theme-code-fullscreen:fullscreen .uif-card-body,
+    #theme-code-fullscreen:-webkit-full-screen .uif-card-body {
         height: calc(100% - 56px);
     }
     #theme-code-fullscreen:fullscreen #theme_code_editor,
@@ -271,38 +271,38 @@ $availableTemplates = $detail['available_templates'] ?? [];
         .theme-agent-action-row {
             flex-wrap: wrap;
         }
-        .theme-agent-action-row .btn {
+        .theme-agent-action-row .uif-btn {
             flex: 1 1 calc(50% - 0.45rem);
         }
     }
 </style>
 
-<div class="card theme-workspace-hero mb-3">
-    <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+<div class="uif-card theme-workspace-hero uif-mb-3">
+    <div class="uif-card-body uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-3">
         <div>
-            <div class="d-flex flex-wrap gap-2 mb-2">
-                <span class="theme-workspace-chip"><i class="bi bi-file-earmark-code"></i><?php echo htmlspecialchars($templateFile); ?></span>
-                <span class="theme-workspace-chip"><i class="bi bi-aspect-ratio"></i><?php echo htmlspecialchars($stats['lines'] ?? '—'); ?> lines</span>
-                <span class="theme-workspace-chip"><i class="bi bi-hdd"></i><?php echo htmlspecialchars($stats['size_human'] ?? '—'); ?></span>
-                <span class="theme-workspace-chip"><i class="bi bi-diagram-3"></i><?php echo count($usage); ?> usages</span>
+            <div class="uif-flex uif-flex-wrap uif-gap-2 uif-mb-2">
+                <span class="theme-workspace-chip"><span data-uif-icon="file-code" aria-hidden="true"></span><?php echo htmlspecialchars($templateFile); ?></span>
+                <span class="theme-workspace-chip"><span data-uif-icon="columns" aria-hidden="true"></span><?php echo htmlspecialchars($stats['lines'] ?? '—'); ?> lines</span>
+                <span class="theme-workspace-chip"><span data-uif-icon="hard-drive" aria-hidden="true"></span><?php echo htmlspecialchars($stats['size_human'] ?? '—'); ?></span>
+                <span class="theme-workspace-chip"><span data-uif-icon="org-chart" aria-hidden="true"></span><?php echo count($usage); ?> usages</span>
             </div>
-            <h5 class="mb-1">Theme Template Workspace</h5>
-            <div class="small text-muted">Edit the template, review the patch, and version the result from one workspace.</div>
-            <div class="small text-muted mt-2"><strong>Path:</strong> <?php echo htmlspecialchars($templatePath); ?></div>
+            <h5 class="uif-mb-1">Theme Template Workspace</h5>
+            <div class="uif-text-sm uif-text-muted">Edit the template, review the patch, and version the result from one workspace.</div>
+            <div class="uif-text-sm uif-text-muted uif-mt-2"><strong>Path:</strong> <?php echo htmlspecialchars($templatePath); ?></div>
         </div>
-        <div class="d-flex gap-2 flex-wrap">
-            <button type="button" class="btn btn-outline-secondary btn-sm" id="theme-open-versions-top">
-                <i class="bi bi-clock-history me-1"></i>Versions
+        <div class="uif-flex uif-gap-2 uif-flex-wrap">
+            <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="theme-open-versions-top">
+                <span class="rad-me-1" data-uif-icon="history" aria-hidden="true"></span>Versions
             </button>
-            <a href="<?php echo $duplicateUrl; ?>" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-files me-1"></i>Duplicate
+            <a href="<?php echo $duplicateUrl; ?>" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                <span class="rad-me-1" data-uif-icon="copy" aria-hidden="true"></span>Duplicate
             </a>
         </div>
     </div>
 </div>
 
-<div class="card theme-workspace-card mb-3">
-    <div class="card-body">
+<div class="uif-card theme-workspace-card uif-mb-3">
+    <div class="uif-card-body">
         <div class="theme-stepbar">
             <div class="theme-step is-active" id="theme-step-context">
                 <div class="theme-step-label">1</div>
@@ -335,62 +335,62 @@ $availableTemplates = $detail['available_templates'] ?? [];
 
 <div class="theme-workspace-grid">
     <div class="theme-workspace-main">
-        <ul class="nav nav-tabs mb-3" id="theme-workspace-tabs" role="tablist">
-            <li class="nav-item" role="presentation">
-                <button class="nav-link active" type="button" id="theme-tab-editor" data-theme-tab="editor" aria-selected="true">
-                    <i class="bi bi-code-square me-1"></i>Code Editor
+        <ul class="rad-navigation rad-tab-list uif-mb-3" id="theme-workspace-tabs" role="tablist">
+            <li class="rad-nav-item" role="presentation">
+                <button class="rad-nav-link active" type="button" id="theme-tab-editor" data-theme-tab="editor" aria-selected="true">
+                    <span class="rad-me-1" data-uif-icon="code-block" aria-hidden="true"></span>Code Editor
                 </button>
             </li>
 <?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" type="button" id="theme-tab-patch" data-theme-tab="patch" aria-selected="false">
-                    <i class="bi bi-file-diff me-1"></i>Patch Review
-                    <span class="badge bg-secondary ms-1 d-none" id="theme-tab-patch-badge">Ready</span>
+            <li class="rad-nav-item" role="presentation">
+                <button class="rad-nav-link" type="button" id="theme-tab-patch" data-theme-tab="patch" aria-selected="false">
+                    <span class="rad-me-1" data-uif-icon="file-diff" aria-hidden="true"></span>Patch Review
+                    <span class="uif-badge rad-bg-secondary rad-ms-1 uif-hidden" id="theme-tab-patch-badge">Ready</span>
                 </button>
             </li>
 <?php } ?>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" type="button" id="theme-tab-versions" data-theme-tab="versions" aria-selected="false">
-                    <i class="bi bi-clock-history me-1"></i>Version History
+            <li class="rad-nav-item" role="presentation">
+                <button class="rad-nav-link" type="button" id="theme-tab-versions" data-theme-tab="versions" aria-selected="false">
+                    <span class="rad-me-1" data-uif-icon="history" aria-hidden="true"></span>Version History
                 </button>
             </li>
         </ul>
 
         <div class="theme-tab-pane active" id="theme-pane-editor">
             <div id="theme-code-fullscreen">
-                <div class="card theme-workspace-card">
-                    <div class="card-header d-flex justify-content-between align-items-center gap-2">
-                        <span class="fw-semibold"><?php echo htmlspecialchars($templateFile); ?></span>
+                <div class="uif-card theme-workspace-card">
+                    <div class="rad-card-header uif-flex uif-justify-between uif-items-center uif-gap-2">
+                        <span class="rad-fw-semibold"><?php echo htmlspecialchars($templateFile); ?></span>
                         <div class="theme-editor-toolbar">
                             <div class="theme-editor-toolbar-group theme-editor-toolbar-group--grow">
-                                <div class="btn-group btn-group-sm" role="group" aria-label="Theme editor toolbar">
-                                    <button class="btn btn-outline-secondary" onclick="themePerformUndo()" title="Undo"><i class="bi bi-arrow-counterclockwise"></i></button>
-                                    <button class="btn btn-outline-secondary" onclick="themePerformRedo()" title="Redo"><i class="bi bi-arrow-clockwise"></i></button>
-                                    <button class="btn btn-outline-secondary" onclick="themeToggleComment()" title="Toggle Comment"><i class="bi bi-slash-square"></i></button>
-                                    <button class="btn btn-outline-secondary" onclick="themeFormatCode()" title="Format Code"><i class="bi bi-code-square"></i></button>
-                                    <button class="btn btn-outline-secondary" onclick="themeGoToLine()" title="Go to Line"><i class="bi bi-arrow-up-square"></i></button>
-                                    <button class="btn btn-outline-secondary" onclick="themeToggleWrap()" title="Toggle Line Wrap"><i class="bi bi-text-wrap"></i></button>
-                                    <button class="btn btn-outline-secondary" onclick="themeFindReplace()" title="Find and Replace"><i class="bi bi-search"></i></button>
+                                <div class="rad-btn-group rad-btn-group-sm" role="group" aria-label="Theme editor toolbar">
+                                    <button class="uif-btn uif-btn-outline-neutral" onclick="themePerformUndo()" title="Undo"><span data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span></button>
+                                    <button class="uif-btn uif-btn-outline-neutral" onclick="themePerformRedo()" title="Redo"><span data-uif-icon="refresh" aria-hidden="true"></span></button>
+                                    <button class="uif-btn uif-btn-outline-neutral" onclick="themeToggleComment()" title="Toggle Comment"><span data-uif-icon="ban" aria-hidden="true"></span></button>
+                                    <button class="uif-btn uif-btn-outline-neutral" onclick="themeFormatCode()" title="Format Code"><span data-uif-icon="code-block" aria-hidden="true"></span></button>
+                                    <button class="uif-btn uif-btn-outline-neutral" onclick="themeGoToLine()" title="Go to Line"><span data-uif-icon="upload" aria-hidden="true"></span></button>
+                                    <button class="uif-btn uif-btn-outline-neutral" onclick="themeToggleWrap()" title="Toggle Line Wrap"><span data-uif-icon="textarea" aria-hidden="true"></span></button>
+                                    <button class="uif-btn uif-btn-outline-neutral" onclick="themeFindReplace()" title="Find and Replace"><span data-uif-icon="search" aria-hidden="true"></span></button>
                                 </div>
-                                <small class="text-muted text-nowrap theme-inline-status" id="theme-save-status">All changes saved.</small>
+                                <small class="uif-text-muted rad-text-nowrap theme-inline-status" id="theme-save-status">All changes saved.</small>
                             </div>
                             <div class="theme-inline-divider"></div>
                             <div class="theme-editor-toolbar-group">
-                                <button type="button" class="btn btn-sm btn-warning" id="theme-version-btn">
-                                    <i class="bi bi-save"></i> Save & Version
+                                <button type="button" class="uif-btn uif-btn-sm uif-btn-warning" id="theme-version-btn">
+                                    <span data-uif-icon="save" aria-hidden="true"></span> Save & Version
                                 </button>
                                 <div class="theme-toolbar-secondary">
-                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="theme-open-versions-editor" title="Version History">
-                                        <i class="bi bi-clock-history"></i>
+                                    <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-neutral" id="theme-open-versions-editor" title="Version History">
+                                        <span data-uif-icon="history" aria-hidden="true"></span>
                                     </button>
-                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="theme-fullscreen-btn" onclick="themeToggleFullscreen()" title="Full screen mode">
-                                        <i class="bi bi-arrows-angle-expand" id="theme-fullscreen-icon"></i>
+                                    <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-neutral" id="theme-fullscreen-btn" onclick="themeToggleFullscreen()" title="Full screen mode">
+                                        <span data-uif-icon="maximize" id="theme-fullscreen-icon" aria-hidden="true"></span>
                                     </button>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="card-body px-0 py-0">
+                    <div class="uif-card-body rad-px-0 rad-py-0">
                         <div id="theme_code_editor" style="height: 760px; width: 100%;"></div>
                     </div>
                 </div>
@@ -399,25 +399,25 @@ $availableTemplates = $detail['available_templates'] ?? [];
 
 <?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
         <div class="theme-tab-pane" id="theme-pane-patch">
-            <div class="card theme-workspace-card">
-                <div class="card-header d-flex justify-content-between align-items-center gap-2">
+            <div class="uif-card theme-workspace-card">
+                <div class="rad-card-header uif-flex uif-justify-between uif-items-center uif-gap-2">
                     <div>
                         <strong>Agent Patch Preview</strong>
-                        <div class="small text-muted" id="theme-agent-diff-summary">No patch generated yet.</div>
+                        <div class="uif-text-sm uif-text-muted" id="theme-agent-diff-summary">No patch generated yet.</div>
                     </div>
-                    <div class="d-flex gap-2">
-                        <button type="button" class="btn btn-outline-secondary" id="theme-agent-diff-discard">
-                            <i class="bi bi-x-lg"></i> Discard
+                    <div class="uif-flex uif-gap-2">
+                        <button type="button" class="uif-btn uif-btn-outline-neutral" id="theme-agent-diff-discard">
+                            <span data-uif-icon="close" aria-hidden="true"></span> Discard
                         </button>
-                        <button type="button" class="btn btn-primary" id="theme-agent-apply">
-                            <i class="bi bi-check-lg"></i> <span id="theme-agent-apply-label">Apply + Version</span>
+                        <button type="button" class="uif-btn rad-btn-primary" id="theme-agent-apply">
+                            <span data-uif-icon="check" aria-hidden="true"></span> <span id="theme-agent-apply-label">Apply + Version</span>
                         </button>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div class="small text-muted mb-2" id="theme-agent-diff-meta">Generate a patch to review it here while keeping the template editor unchanged.</div>
-                    <div class="small mb-3" id="theme-agent-diff-warnings">
-                        <div class="alert alert-light border mb-0 small">Patch review opens in this tab. Nothing is written back until you explicitly apply.</div>
+                <div class="uif-card-body">
+                    <div class="uif-text-sm uif-text-muted uif-mb-2" id="theme-agent-diff-meta">Generate a patch to review it here while keeping the template editor unchanged.</div>
+                    <div class="uif-text-sm uif-mb-3" id="theme-agent-diff-warnings">
+                        <div class="uif-alert rad-alert-light uif-border rad-mb-0 uif-text-sm">Patch review opens in this tab. Nothing is written back until you explicitly apply.</div>
                     </div>
                     <div id="theme-agent-diff-editor" style="height: 520px; width: 100%; border: 1px solid #dee2e6; border-radius: 0.5rem;"></div>
                 </div>
@@ -426,13 +426,13 @@ $availableTemplates = $detail['available_templates'] ?? [];
 
 <?php } ?>
         <div class="theme-tab-pane" id="theme-pane-versions">
-            <div class="card theme-workspace-card">
-                <div class="card-body">
-                    <h5 class="card-title mb-3">Version History</h5>
-                    <div id="theme-versions-empty" class="alert alert-secondary mb-0<?php echo empty($versions) ? '' : ' d-none'; ?>">No saved versions yet.</div>
-                    <div id="theme-versions-table-wrap"<?php echo empty($versions) ? ' class="d-none"' : ''; ?>>
-                        <div class="table-responsive">
-                            <table class="table table-sm align-middle mb-0 theme-version-table">
+            <div class="uif-card theme-workspace-card">
+                <div class="uif-card-body">
+                    <h5 class="uif-card-title uif-mb-3">Version History</h5>
+                    <div id="theme-versions-empty" class="uif-alert rad-alert-secondary rad-mb-0<?php echo empty($versions) ? '' : ' uif-hidden'; ?>">No saved versions yet.</div>
+                    <div id="theme-versions-table-wrap"<?php echo empty($versions) ? ' class="uif-hidden"' : ''; ?>>
+                        <div class="uif-table-scroll">
+                            <table class="uif-table rad-table-sm rad-align-middle rad-mb-0 theme-version-table">
                                 <thead>
                                     <tr>
                                         <th>Version</th>
@@ -440,28 +440,28 @@ $availableTemplates = $detail['available_templates'] ?? [];
                                         <th>User</th>
                                         <th>Size</th>
                                         <th>Note</th>
-                                        <th class="text-end">Actions</th>
+                                        <th class="uif-text-right">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody id="theme-versions-body">
                                     <?php foreach ($versions as $version) { ?>
                                         <tr data-version-id="<?php echo htmlspecialchars($version['id']); ?>">
-                                            <td class="fw-semibold theme-version-nowrap"><?php echo htmlspecialchars($version['id']); ?></td>
+                                            <td class="rad-fw-semibold theme-version-nowrap"><?php echo htmlspecialchars($version['id']); ?></td>
                                             <td class="theme-version-nowrap"><?php echo isset($version['timestamp']) ? \Core\Sys\TimeHelper::formatUtc($version['timestamp'], $timezone) : '—'; ?></td>
                                             <td class="theme-version-nowrap"><?php echo htmlspecialchars($version['user'] ?? 'RAD Admin'); ?></td>
                                             <td class="theme-version-nowrap"><?php echo htmlspecialchars($version['size_human'] ?? '—'); ?></td>
                                             <td><?php echo htmlspecialchars($version['note'] ?? ''); ?></td>
-                                            <td class="text-end theme-version-nowrap">
+                                            <td class="uif-text-right theme-version-nowrap">
                                                 <span class="theme-version-actions">
-                                                    <a href="<?php echo $radAdminUrl; ?>/theme/downloadversion/<?php echo urlencode($templateName); ?>/<?php echo urlencode($version['id']); ?>" class="btn btn-outline-primary btn-sm" title="Download Version">
-                                                        <i class="bi bi-download"></i>
+                                                    <a href="<?php echo $radAdminUrl; ?>/theme/downloadversion/<?php echo urlencode($templateName); ?>/<?php echo urlencode($version['id']); ?>" class="uif-btn uif-btn-outline-primary uif-btn-sm" title="Download Version">
+                                                        <span data-uif-icon="download" aria-hidden="true"></span>
                                                     </a>
-                                                    <a href="<?php echo $radAdminUrl; ?>/theme/diffversion/<?php echo urlencode($templateName); ?>/<?php echo urlencode($version['id']); ?>" class="btn btn-outline-info btn-sm" title="Compare Version">
-                                                        <i class="bi bi-arrow-left-right"></i>
+                                                    <a href="<?php echo $radAdminUrl; ?>/theme/diffversion/<?php echo urlencode($templateName); ?>/<?php echo urlencode($version['id']); ?>" class="uif-btn uif-btn-outline-info uif-btn-sm" title="Compare Version">
+                                                        <span data-uif-icon="arrow-left-right" aria-hidden="true"></span>
                                                     </a>
-                                                    <form action="<?php echo $radAdminUrl; ?>/theme/restoreversion/<?php echo urlencode($templateName); ?>/<?php echo urlencode($version['id']); ?>" method="post" class="d-inline">
-                                                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Restore Version" onclick="return confirm('Restore this version?');">
-                                                            <i class="bi bi-arrow-counterclockwise"></i>
+                                                    <form action="<?php echo $radAdminUrl; ?>/theme/restoreversion/<?php echo urlencode($templateName); ?>/<?php echo urlencode($version['id']); ?>" method="post" class="rad-d-inline">
+                                                        <button type="submit" class="uif-btn uif-btn-outline-danger uif-btn-sm" title="Restore Version" onclick="return confirm('Restore this version?');">
+                                                            <span data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span>
                                                         </button>
                                                     </form>
                                                 </span>
@@ -480,103 +480,103 @@ $availableTemplates = $detail['available_templates'] ?? [];
     <div class="theme-workspace-aside">
         <div class="theme-workspace-sidebar">
 <?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
-            <div class="card mb-3">
-                <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="uif-card uif-mb-3">
+                <div class="rad-card-header uif-flex uif-justify-between uif-items-center">
                     <div>
                         <strong>Agent Workspace</strong>
-                        <div class="small text-muted">Prompt, plan, patch, apply</div>
+                        <div class="uif-text-sm uif-text-muted">Prompt, plan, patch, apply</div>
                     </div>
-                    <span class="badge bg-light text-dark border">THEME</span>
+                    <span class="uif-badge uif-bg-surface rad-text-dark uif-border">THEME</span>
                 </div>
-                <div class="card-body d-flex flex-column gap-3">
-                    <div class="small text-muted">Describe the UI/template change, review the plan, then generate a patch for this template only.</div>
+                <div class="uif-card-body uif-flex uif-flex-col uif-gap-3">
+                    <div class="uif-text-sm uif-text-muted">Describe the UI/template change, review the plan, then generate a patch for this template only.</div>
                     <div>
-                        <label for="theme-agent-task" class="form-label">Task</label>
-                        <textarea class="form-control" id="theme-agent-task" rows="4" placeholder="Describe what you want changed in this template..."></textarea>
-                        <div class="form-text">Mention layout, responsiveness, sections, or shared usage concerns if relevant.</div>
+                        <label for="theme-agent-task" class="uif-label">Task</label>
+                        <textarea class="uif-input" id="theme-agent-task" rows="4" placeholder="Describe what you want changed in this template..."></textarea>
+                        <div class="rad-field-help">Mention layout, responsiveness, sections, or shared usage concerns if relevant.</div>
                     </div>
                     <div>
-                        <label for="theme-agent-scope" class="form-label">Scope</label>
-                        <select class="form-select" id="theme-agent-scope">
+                        <label for="theme-agent-scope" class="uif-label">Scope</label>
+                        <select class="uif-input" id="theme-agent-scope">
                             <option value="template_only">Current template only</option>
                             <option value="template_related">Current template + related templates</option>
                             <option value="template_usage">Template + consuming microservicelets</option>
                         </select>
                     </div>
                     <div>
-                        <label for="theme-agent-related-template-select" class="form-label">Related Templates</label>
-                        <div class="input-group input-group-sm">
-                            <select class="form-select" id="theme-agent-related-template-select">
+                        <label for="theme-agent-related-template-select" class="uif-label">Related Templates</label>
+                        <div class="uif-input-group rad-input-group-sm">
+                            <select class="uif-input" id="theme-agent-related-template-select">
                                 <option value="">Attach another template for context…</option>
                                 <?php foreach ($availableTemplates as $availableTemplate) { ?>
                                     <option value="<?php echo htmlspecialchars($availableTemplate); ?>"><?php echo htmlspecialchars($availableTemplate); ?></option>
                                 <?php } ?>
                             </select>
-                            <button type="button" class="btn btn-outline-secondary" id="theme-agent-related-template-add">Add</button>
+                            <button type="button" class="uif-btn uif-btn-outline-neutral" id="theme-agent-related-template-add">Add</button>
                         </div>
-                        <div class="form-text">Attached templates are read for context only. Patch apply still updates the current template file only.</div>
-                        <div class="mt-2 d-flex flex-wrap gap-2" id="theme-agent-related-templates"></div>
+                        <div class="rad-field-help">Attached templates are read for context only. Patch apply still updates the current template file only.</div>
+                        <div class="uif-mt-2 uif-flex uif-flex-wrap uif-gap-2" id="theme-agent-related-templates"></div>
                     </div>
                     <div class="theme-agent-action-row">
-                        <button type="button" class="btn btn-outline-secondary" id="theme-agent-refresh"><i class="bi bi-arrow-repeat"></i> Refresh</button>
-                        <button type="button" class="btn btn-primary" id="theme-agent-plan"><i class="bi bi-magic"></i> Plan</button>
-                        <button type="button" class="btn btn-success" id="theme-agent-patch"><i class="bi bi-file-earmark-code"></i> Patch</button>
+                        <button type="button" class="uif-btn uif-btn-outline-neutral" id="theme-agent-refresh"><span data-uif-icon="repeat" aria-hidden="true"></span> Refresh</button>
+                        <button type="button" class="uif-btn rad-btn-primary" id="theme-agent-plan"><span data-uif-icon="wand" aria-hidden="true"></span> Plan</button>
+                        <button type="button" class="uif-btn uif-btn-success" id="theme-agent-patch"><span data-uif-icon="file-code" aria-hidden="true"></span> Patch</button>
                     </div>
-                    <div id="theme-agent-progress" class="theme-agent-progress border rounded p-3 bg-light">
-                        <div class="d-flex align-items-center gap-2 mb-1">
-                            <div id="theme-agent-progress-spinner" class="spinner-border spinner-border-sm text-primary d-none" role="status" aria-hidden="true"></div>
-                            <strong class="small text-uppercase text-muted">Processing</strong>
+                    <div id="theme-agent-progress" class="theme-agent-progress uif-border uif-rounded uif-p-3 uif-bg-surface">
+                        <div class="uif-flex uif-items-center uif-gap-2 uif-mb-1">
+                            <div id="theme-agent-progress-spinner" class="uif-spinner rad-spinner-sm uif-text-primary uif-hidden" role="status" aria-hidden="true"></div>
+                            <strong class="uif-text-sm rad-text-uppercase uif-text-muted">Processing</strong>
                         </div>
-                        <div id="theme-agent-status" class="small text-muted">Context not loaded yet.</div>
-                        <div id="theme-agent-progress-detail" class="small text-muted mt-1">Idle.</div>
+                        <div id="theme-agent-status" class="uif-text-sm uif-text-muted">Context not loaded yet.</div>
+                        <div id="theme-agent-progress-detail" class="uif-text-sm uif-text-muted uif-mt-1">Idle.</div>
                     </div>
                 </div>
             </div>
 
-            <div class="card mb-3">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <strong class="small text-uppercase text-muted">Workspace Context</strong>
-                        <span class="small text-muted" id="theme-agent-context-meta">Loading…</span>
+            <div class="uif-card uif-mb-3">
+                <div class="uif-card-body">
+                    <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                        <strong class="uif-text-sm rad-text-uppercase uif-text-muted">Workspace Context</strong>
+                        <span class="uif-text-sm uif-text-muted" id="theme-agent-context-meta">Loading…</span>
                     </div>
-                    <div class="small mb-2" id="theme-agent-context-summary">Preparing theme workspace context…</div>
-                    <div class="mb-2" id="theme-agent-context-tags"></div>
+                    <div class="uif-text-sm uif-mb-2" id="theme-agent-context-summary">Preparing theme workspace context…</div>
+                    <div class="uif-mb-2" id="theme-agent-context-tags"></div>
                     <div class="theme-agent-scroll">
-                        <ul class="list-group list-group-flush small" id="theme-agent-context-list"></ul>
+                        <ul class="rad-list-group rad-list-group-flush uif-text-sm" id="theme-agent-context-list"></ul>
                     </div>
                 </div>
             </div>
 
-            <div class="card mb-3">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <strong class="small text-uppercase text-muted">Implementation Plan</strong>
-                        <span class="small text-muted" id="theme-agent-plan-meta">No plan yet</span>
+            <div class="uif-card uif-mb-3">
+                <div class="uif-card-body">
+                    <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                        <strong class="uif-text-sm rad-text-uppercase uif-text-muted">Implementation Plan</strong>
+                        <span class="uif-text-sm uif-text-muted" id="theme-agent-plan-meta">No plan yet</span>
                     </div>
-                    <div class="small mb-2" id="theme-agent-plan-summary">Generate a plan to review the template scope, risks, and usage before changing markup.</div>
+                    <div class="uif-text-sm uif-mb-2" id="theme-agent-plan-summary">Generate a plan to review the template scope, risks, and usage before changing markup.</div>
                     <div class="theme-agent-scroll">
-                        <ol class="small mb-3 ps-3" id="theme-agent-plan-steps"><li>Agent planning is idle.</li></ol>
-                        <div class="small mb-2"><strong>Risks</strong></div>
-                        <ul class="small ps-3 mb-0" id="theme-agent-plan-risks"><li>No plan generated yet.</li></ul>
+                        <ol class="uif-text-sm uif-mb-3 rad-ps-3" id="theme-agent-plan-steps"><li>Agent planning is idle.</li></ol>
+                        <div class="uif-text-sm uif-mb-2"><strong>Risks</strong></div>
+                        <ul class="uif-text-sm rad-ps-3 rad-mb-0" id="theme-agent-plan-risks"><li>No plan generated yet.</li></ul>
                     </div>
                 </div>
             </div>
 
 <?php } ?>
-            <div class="card mb-3">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <strong class="small text-uppercase text-muted">Recent History</strong>
-                        <span class="small text-muted"><?php echo count($history); ?> entries</span>
+            <div class="uif-card uif-mb-3">
+                <div class="uif-card-body">
+                    <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
+                        <strong class="uif-text-sm rad-text-uppercase uif-text-muted">Recent History</strong>
+                        <span class="uif-text-sm uif-text-muted"><?php echo count($history); ?> entries</span>
                     </div>
                     <?php if (empty($history)) { ?>
-                        <div class="small text-muted">No recent history entries.</div>
+                        <div class="uif-text-sm uif-text-muted">No recent history entries.</div>
                     <?php } else { ?>
                         <div class="theme-agent-scroll">
                             <?php foreach (array_slice($history, 0, 5) as $event) { ?>
-                                <div class="small mb-2 pb-2 border-bottom">
-                                    <div class="fw-semibold"><?php echo htmlspecialchars($event['action'] ?? 'Update'); ?></div>
-                                    <div class="text-muted"><?php echo isset($event['timestamp']) ? \Core\Sys\TimeHelper::formatUtc($event['timestamp'], $timezone) : '—'; ?></div>
+                                <div class="uif-text-sm uif-mb-2 rad-pb-2 rad-border-bottom">
+                                    <div class="rad-fw-semibold"><?php echo htmlspecialchars($event['action'] ?? 'Update'); ?></div>
+                                    <div class="uif-text-muted"><?php echo isset($event['timestamp']) ? \Core\Sys\TimeHelper::formatUtc($event['timestamp'], $timezone) : '—'; ?></div>
                                 </div>
                             <?php } ?>
                         </div>
@@ -587,27 +587,27 @@ $availableTemplates = $detail['available_templates'] ?? [];
     </div>
 </div>
 
-<div class="modal compact-modal fade" id="themeFindReplaceModal" tabindex="-1" style="z-index: 10000;">
-  <div class="modal-dialog compact-dialog">
-    <div class="modal-content compact-content">
-      <div class="modal-header compact-header">
-        <h5 class="modal-title compact-title">Find and Replace</h5>
-        <button type="button" class="btn-close compact-close" data-bs-dismiss="modal"></button>
+<dialog class="rad-dialog compact-modal fade" id="themeFindReplaceModal" style="z-index: 10000;" aria-labelledby="themeFindReplaceModalTitle">
+  <div class="rad-dialog-panel compact-dialog">
+    <div class="rad-dialog-content compact-content">
+      <div class="rad-dialog-header compact-header">
+        <h5 class="rad-dialog-title compact-title" id="themeFindReplaceModalTitle">Find and Replace</h5>
+        <button type="button" class="rad-close compact-close" data-rad-close aria-label="Close"><span data-uif-icon="close" aria-hidden="true"></span></button>
       </div>
-      <div class="modal-body compact-body">
-        <div class="mb-2 compact-group">
-            <label for="themeFindTerm" class="form-label compact-label">Find</label>
-            <input type="text" class="form-control compact-control" id="themeFindTerm">
+      <div class="uif-modal-body compact-body">
+        <div class="uif-mb-2 compact-group">
+            <label for="themeFindTerm" class="uif-label compact-label">Find</label>
+            <input type="text" class="uif-input compact-control" id="themeFindTerm">
         </div>
-        <div class="mb-2 compact-group">
-            <label for="themeReplaceTerm" class="form-label compact-label">Replace</label>
-            <input type="text" class="form-control compact-control" id="themeReplaceTerm">
+        <div class="uif-mb-2 compact-group">
+            <label for="themeReplaceTerm" class="uif-label compact-label">Replace</label>
+            <input type="text" class="uif-input compact-control" id="themeReplaceTerm">
         </div>
       </div>
-      <div class="modal-footer compact-footer">
-        <button type="button" class="btn btn-sm btn-secondary compact-btn" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-sm btn-primary compact-btn" onclick="themeFindReplaceApply()">Find and Replace</button>
+      <div class="rad-dialog-footer compact-footer">
+        <button type="button" class="uif-btn uif-btn-sm uif-btn-secondary compact-btn" data-rad-close>Close</button>
+        <button type="button" class="uif-btn uif-btn-sm rad-btn-primary compact-btn" onclick="themeFindReplaceApply()">Find and Replace</button>
       </div>
     </div>
   </div>
-</div>
+</dialog>

@@ -318,7 +318,7 @@
                 controllerAgentContextSummaryEl.textContent = 'Controller context could not be loaded.';
             }
             if (controllerAgentContextListEl) {
-                controllerAgentContextListEl.innerHTML = '<li class="list-group-item text-danger">Context load failed.</li>';
+                controllerAgentContextListEl.innerHTML = '<li class="rad-list-group-item uif-text-danger">Context load failed.</li>';
             }
             return null;
         })
@@ -431,12 +431,12 @@
         }
         if (controllerAgentContextListEl) {
             const items = [
-                '<li class="list-group-item"><strong>Controller</strong>: ' + escapeHtml(controller.name || 'n/a') + '</li>',
-                '<li class="list-group-item"><strong>Source File</strong>: ' + escapeHtml(controller.source_file || 'n/a') + '</li>',
-                '<li class="list-group-item"><strong>Class Name</strong>: ' + escapeHtml(controller.class_name || 'n/a') + '</li>',
-                '<li class="list-group-item"><strong>Microservicelet</strong>: ' + escapeHtml(microservice.name || 'n/a') + '</li>',
-                '<li class="list-group-item"><strong>Related Routes</strong>: ' + escapeHtml(routes.slice(0, 6).map(r => r.name).join(', ') || 'None') + '</li>',
-                '<li class="list-group-item"><strong>Data Models</strong>: ' + escapeHtml(dms.slice(0, 6).map(r => r.name).join(', ') || 'None') + '</li>'
+                '<li class="rad-list-group-item"><strong>Controller</strong>: ' + escapeHtml(controller.name || 'n/a') + '</li>',
+                '<li class="rad-list-group-item"><strong>Source File</strong>: ' + escapeHtml(controller.source_file || 'n/a') + '</li>',
+                '<li class="rad-list-group-item"><strong>Class Name</strong>: ' + escapeHtml(controller.class_name || 'n/a') + '</li>',
+                '<li class="rad-list-group-item"><strong>Microservicelet</strong>: ' + escapeHtml(microservice.name || 'n/a') + '</li>',
+                '<li class="rad-list-group-item"><strong>Related Routes</strong>: ' + escapeHtml(routes.slice(0, 6).map(r => r.name).join(', ') || 'None') + '</li>',
+                '<li class="rad-list-group-item"><strong>Data Models</strong>: ' + escapeHtml(dms.slice(0, 6).map(r => r.name).join(', ') || 'None') + '</li>'
             ];
             controllerAgentContextListEl.innerHTML = items.join('');
         }
@@ -465,7 +465,7 @@
         }
         if (controllerAgentPlanFilesEl) {
             controllerAgentPlanFilesEl.innerHTML = files.length
-                ? files.map(file => '<li><code>' + escapeHtml(file.path || 'n/a') + '</code>' + (file.reason ? ' <span class="text-muted">(' + escapeHtml(file.reason) + ')</span>' : '') + '</li>').join('')
+                ? files.map(file => '<li><code>' + escapeHtml(file.path || 'n/a') + '</code>' + (file.reason ? ' <span class="uif-text-muted">(' + escapeHtml(file.reason) + ')</span>' : '') + '</li>').join('')
                 : '<li>No files proposed yet.</li>';
         }
     }
@@ -563,8 +563,8 @@
         if (controllerAgentDiffWarningsEl) {
             const warnings = Array.isArray(proposal.warnings) ? proposal.warnings : [];
             controllerAgentDiffWarningsEl.innerHTML = warnings.length
-                ? '<div class="alert alert-warning mb-0 small"><strong>Advisories:</strong> ' + warnings.map(escapeHtml).join(' ') + '</div>'
-                : '<div class="alert alert-light border mb-0 small">Review the generated diff before applying it to the controller file.</div>';
+                ? '<div class="uif-alert uif-alert-warning rad-mb-0 uif-text-sm"><strong>Advisories:</strong> ' + warnings.map(escapeHtml).join(' ') + '</div>'
+                : '<div class="uif-alert rad-alert-light uif-border rad-mb-0 uif-text-sm">Review the generated diff before applying it to the controller file.</div>';
         }
         ensureControllerAgentDiffEditor();
         if (!controllerAgentDiffEditor) {
@@ -584,7 +584,7 @@
         });
         controllerAgentDiffEditor.layout();
         if (controllerTabPatchBadgeEl) {
-            controllerTabPatchBadgeEl.classList.remove('d-none');
+            controllerTabPatchBadgeEl.classList.remove('uif-hidden');
         }
         if (controllerTabPatchBadgeEl) {
             controllerTabPatchBadgeEl.textContent = 'Ready';
@@ -610,10 +610,10 @@
             controllerAgentDiffMetaEl.textContent = 'Generate a patch to review it here while keeping the code editor unchanged in the Code Editor tab.';
         }
         if (controllerAgentDiffWarningsEl) {
-            controllerAgentDiffWarningsEl.innerHTML = '<div class="alert alert-light border mb-0 small">Patch review opens in this tab. Nothing is written back into the editor until you explicitly apply.</div>';
+            controllerAgentDiffWarningsEl.innerHTML = '<div class="uif-alert rad-alert-light uif-border rad-mb-0 uif-text-sm">Patch review opens in this tab. Nothing is written back into the editor until you explicitly apply.</div>';
         }
         if (controllerTabPatchBadgeEl) {
-            controllerTabPatchBadgeEl.classList.add('d-none');
+            controllerTabPatchBadgeEl.classList.add('uif-hidden');
         }
         setControllerWorkflowState(controllerAgentContextCache ? 'context' : 'task');
         setControllerAgentStatus('Controller patch proposal discarded.', 'muted');
@@ -717,18 +717,18 @@
             return;
         }
         const toneMap = {
-            success: 'text-success',
-            danger: 'text-danger',
-            info: 'text-primary',
-            warning: 'text-warning'
+            success: 'uif-text-success',
+            danger: 'uif-text-danger',
+            info: 'uif-text-primary',
+            warning: 'uif-text-warning'
         };
-        controllerAgentStatusEl.className = 'small ' + (toneMap[tone] || 'text-muted');
+        controllerAgentStatusEl.className = 'uif-text-sm ' + (toneMap[tone] || 'uif-text-muted');
         controllerAgentStatusEl.textContent = message;
         if (controllerAgentProgressEl) {
             controllerAgentProgressEl.classList.toggle('is-busy', tone === 'info' || tone === 'warning');
         }
         if (controllerAgentProgressSpinnerEl) {
-            controllerAgentProgressSpinnerEl.classList.toggle('d-none', !(tone === 'info' || tone === 'warning'));
+            controllerAgentProgressSpinnerEl.classList.toggle('uif-hidden', !(tone === 'info' || tone === 'warning'));
         }
     }
 
@@ -831,10 +831,10 @@
             return;
         }
         if (controllerVersionsEmptyEl) {
-            controllerVersionsEmptyEl.classList.add('d-none');
+            controllerVersionsEmptyEl.classList.add('uif-hidden');
         }
         if (controllerVersionsTableWrapEl) {
-            controllerVersionsTableWrapEl.classList.remove('d-none');
+            controllerVersionsTableWrapEl.classList.remove('uif-hidden');
         }
         if (entry.id) {
             var existingRow = controllerVersionsBodyEl.querySelector('tr[data-version-id="' + entry.id.replace(/"/g, '\\"') + '"]');
@@ -845,12 +845,12 @@
         var row = document.createElement('tr');
         row.setAttribute('data-version-id', entry.id || '');
         row.innerHTML =
-            '<td class="fw-semibold">' + escapeHtml(entry.id || '') + '</td>' +
+            '<td class="rad-fw-semibold">' + escapeHtml(entry.id || '') + '</td>' +
             '<td>' + escapeHtml(formatControllerVersionTimestamp(entry.timestamp)) + '</td>' +
             '<td>' + escapeHtml(entry.user || 'RAD Admin') + '</td>' +
             '<td>' + escapeHtml(entry.size_human || '—') + '</td>' +
             '<td>' + escapeHtml(entry.note || '') + '</td>' +
-            '<td class="text-end"><span class="badge bg-success-subtle text-success border">Latest</span></td>';
+            '<td class="uif-text-right"><span class="uif-badge rad-bg-success-subtle uif-text-success uif-border">Latest</span></td>';
         controllerVersionsBodyEl.insertBefore(row, controllerVersionsBodyEl.firstChild);
     }
 
@@ -878,7 +878,7 @@
             controllerFullscreenButton.setAttribute('title', active ? 'Exit full screen mode' : 'Full screen mode');
         }
         if (controllerFullscreenIcon) {
-            controllerFullscreenIcon.className = active ? 'bi bi-fullscreen-exit' : 'bi bi-arrows-angle-expand';
+            RadAdminUI.setIcon(controllerFullscreenIcon, active ? 'minimize' : 'maximize');
         }
         if (editorClass) {
             setTimeout(function() {
@@ -904,19 +904,19 @@
             controllerAgentDiffDiscardBtn.disabled = true;
         }
         if (controllerAgentRefreshBtn && mode === 'context') {
-            controllerAgentRefreshBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Refreshing…';
+            controllerAgentRefreshBtn.innerHTML = '<span class="uif-spinner rad-spinner-sm rad-me-1" role="status" aria-hidden="true"></span>Refreshing…';
         }
         if (controllerAgentPlanBtn && mode === 'plan') {
-            controllerAgentPlanBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Planning…';
+            controllerAgentPlanBtn.innerHTML = '<span class="uif-spinner rad-spinner-sm rad-me-1" role="status" aria-hidden="true"></span>Planning…';
         }
         if (controllerAgentPatchBtn && mode === 'patch') {
-            controllerAgentPatchBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Generating…';
+            controllerAgentPatchBtn.innerHTML = '<span class="uif-spinner rad-spinner-sm rad-me-1" role="status" aria-hidden="true"></span>Generating…';
         }
         if (controllerAgentApplyLabelEl && mode === 'apply') {
-            controllerAgentApplyLabelEl.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Applying…';
+            controllerAgentApplyLabelEl.innerHTML = '<span class="uif-spinner rad-spinner-sm rad-me-1" role="status" aria-hidden="true"></span>Applying…';
         }
         if (controllerAgentDiffDiscardBtn && mode === 'apply') {
-            controllerAgentDiffDiscardBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Locked';
+            controllerAgentDiffDiscardBtn.innerHTML = '<span class="uif-spinner rad-spinner-sm rad-me-1" role="status" aria-hidden="true"></span>Locked';
         }
     }
 
@@ -963,12 +963,12 @@
             return;
         }
         const toneMap = {
-            success: 'text-success',
-            danger: 'text-danger',
-            info: 'text-primary',
-            warning: 'text-warning'
+            success: 'uif-text-success',
+            danger: 'uif-text-danger',
+            info: 'uif-text-primary',
+            warning: 'uif-text-warning'
         };
-        controllerAiStatusEl.className = 'small ' + (toneMap[tone] || 'text-muted');
+        controllerAiStatusEl.className = 'uif-text-sm ' + (toneMap[tone] || 'uif-text-muted');
         controllerAiStatusEl.textContent = message;
     }
 
@@ -977,12 +977,12 @@
             return;
         }
         const toneMap = {
-            success: 'text-success',
-            danger: 'text-danger',
-            info: 'text-primary',
-            warning: 'text-warning'
+            success: 'uif-text-success',
+            danger: 'uif-text-danger',
+            info: 'uif-text-primary',
+            warning: 'uif-text-warning'
         };
-        controllerSaveStatusEl.className = 'small text-nowrap ' + (toneMap[tone] || 'text-muted');
+        controllerSaveStatusEl.className = 'uif-text-sm rad-text-nowrap ' + (toneMap[tone] || 'uif-text-muted');
         controllerSaveStatusEl.textContent = message;
     }
 

@@ -4,24 +4,24 @@
     // $numOfRecords = 0;
     if($numOfRecords > 0) {
 ?>
-    <div class="d-flex justify-content-between align-items-center pb-1 border-bottom">
-        <p class="pt-3">
+    <div class="uif-flex uif-justify-between uif-items-center rad-pb-1 rad-border-bottom">
+        <p class="rad-pt-3">
             <?php echo 'Total Number of Tenants' .': '.$numOfRecords; ?>
         </p>
-        <div class="btn-group">
-            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/tenant/add';?>" class="btn btn-outline-primary">
-                <i class="bi bi-person-plus me-2"></i>Add Tenant</a>
+        <div class="rad-btn-group">
+            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/tenant/add';?>" class="uif-btn uif-btn-outline-primary">
+                <span class="rad-me-2" data-uif-icon="user-plus" aria-hidden="true"></span>Add Tenant</a>
         </div>
     </div>
 
-    <div class="rad-table-tools input-group input-group-sm mt-3 mb-2 ms-auto">
-        <span class="input-group-text"><i class="bi bi-search"></i></span>
-        <input type="search" class="form-control" placeholder="Search tenants" data-uif-table-filter="#dataTable">
+    <div class="rad-table-tools uif-input-group rad-input-group-sm uif-mt-3 uif-mb-2 rad-ms-auto">
+        <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
+        <input type="search" class="uif-input" placeholder="Search tenants" data-uif-table-filter="#dataTable">
     </div>
 
     <!-- Tenant table -->
     <table 
-        class="table table-hover table-bordered table-sm mt-2" 
+        class="uif-table rad-table-hover rad-table-bordered rad-table-sm uif-mt-2"
         id="dataTable"
         data-uif="table"
     >
@@ -41,9 +41,9 @@
                     <td><?php print $tenant['uid'];?></td>
                     <td><?php print $tenant['s_name'];?></td>
                     <td>
-                        <div class="btn-group">
-                            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/tenant/edit/'.$tenant['uid'];?>" class="btn btn-outline-primary"><i class="bi bi-pencil-square"></i></a>
-                            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/tenant/archive/'.$tenant['uid'];?>" class="btn btn-outline-danger"><i class="bi bi-archive"></i></a>
+                        <div class="rad-btn-group">
+                            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/tenant/edit/'.$tenant['uid'];?>" class="uif-btn uif-btn-outline-primary"><span data-uif-icon="edit" aria-hidden="true"></span></a>
+                            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/tenant/archive/'.$tenant['uid'];?>" class="uif-btn uif-btn-outline-danger"><span data-uif-icon="archive" aria-hidden="true"></span></a>
                         </div>
                     </td>
                 </tr>
@@ -53,11 +53,11 @@
 <?php
     } else {
 ?>
-    <div class="text-center mb-5">
-        <i class="bi bi-exclamation-triangle-fill text-warning" style="font-size: 12rem;"></i>
-        <p class="lead">No tenant available. Please add tenant using the <strong>Add Tenant</strong> function.</p>
-        <a href="<?php print $this->runData['route']['rad_admin_url'].'/tenant/add';?>" class="btn btn-outline-primary">
-            <i class="bi bi-person-plus me-2"></i>Add Tenant</a>
+    <div class="uif-text-center rad-mb-5">
+        <span class="uif-text-warning" data-uif-icon="warning" style="font-size: 12rem;" aria-hidden="true"></span>
+        <p class="rad-lead">No tenant available. Please add tenant using the <strong>Add Tenant</strong> function.</p>
+        <a href="<?php print $this->runData['route']['rad_admin_url'].'/tenant/add';?>" class="uif-btn uif-btn-outline-primary">
+            <span class="rad-me-2" data-uif-icon="user-plus" aria-hidden="true"></span>Add Tenant</a>
     </div>
 <?php
     }

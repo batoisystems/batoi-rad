@@ -42,51 +42,51 @@ $systemColumns = $records['system_columns'] ?? [];
      data-can-delete="<?php echo $canDelete ? '1' : '0'; ?>"
      data-controller-uid="<?php echo htmlspecialchars($controller['uid']); ?>">
 
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <div class="uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2 uif-mb-3">
         <div>
-            <h2 class="h4 mb-0">Records · <?php echo htmlspecialchars($controller['s_name']); ?></h2>
-            <div class="text-muted small">
+            <h2 class="rad-h4 rad-mb-0">Records · <?php echo htmlspecialchars($controller['s_name']); ?></h2>
+            <div class="uif-text-muted uif-text-sm">
                 Table <code><?php echo htmlspecialchars($records['table'] ?? ''); ?></code> &middot;
                 Microservice <?php echo htmlspecialchars($microservice['s_name']); ?>
             </div>
         </div>
-        <div class="btn-group">
-            <a href="<?php echo htmlspecialchars($detailUrl); ?>" class="btn btn-outline-secondary">
-                <i class="bi bi-arrow-left-circle"></i> Controller Detail
+        <div class="rad-btn-group">
+            <a href="<?php echo htmlspecialchars($detailUrl); ?>" class="uif-btn uif-btn-outline-neutral">
+                <span data-uif-icon="arrow-left" aria-hidden="true"></span> Controller Detail
             </a>
-            <a href="<?php echo htmlspecialchars($schemaUrl); ?>" class="btn btn-outline-primary">
-                <i class="bi bi-diagram-3"></i> Manage Schema
+            <a href="<?php echo htmlspecialchars($schemaUrl); ?>" class="uif-btn uif-btn-outline-primary">
+                <span data-uif-icon="org-chart" aria-hidden="true"></span> Manage Schema
             </a>
         </div>
     </div>
 
     <?php if (!$tableExists) { ?>
-        <div class="alert alert-warning mb-4">
+        <div class="uif-alert uif-alert-warning uif-mb-4">
             <strong>Table missing.</strong> Create it via the Application Data Sync utility before managing records.
         </div>
     <?php } ?>
 
-    <div class="row g-3">
-        <div class="col-lg-8">
-            <div class="card h-100">
-                <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="uif-form-grid-12 rad-grid rad-g-3">
+        <div class="rad-col-lg-8">
+            <div class="uif-card rad-h-full">
+                <div class="rad-card-header uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2">
                     <div>
                         <strong>Records</strong>
-                        <div class="text-muted small">Page <?php echo $pagination['page']; ?> of <?php echo $pagination['pages']; ?> &middot; <?php echo $pagination['total']; ?> total</div>
+                        <div class="uif-text-muted uif-text-sm">Page <?php echo $pagination['page']; ?> of <?php echo $pagination['pages']; ?> &middot; <?php echo $pagination['total']; ?> total</div>
                     </div>
-                    <div class="d-flex gap-2">
-                        <button class="btn btn-sm btn-outline-secondary" id="records-refresh" <?php echo $tableExists ? '' : 'disabled'; ?>>
-                            <i class="bi bi-arrow-clockwise"></i> Refresh
+                    <div class="uif-flex uif-gap-2">
+                        <button class="uif-btn uif-btn-sm uif-btn-outline-neutral" id="records-refresh" <?php echo $tableExists ? '' : 'disabled'; ?>>
+                            <span data-uif-icon="refresh" aria-hidden="true"></span> Refresh
                         </button>
-                        <button class="btn btn-sm btn-primary" id="records-add" <?php echo $tableExists ? '' : 'disabled'; ?>>
-                            <i class="bi bi-plus-circle"></i> Add Record
+                        <button class="uif-btn uif-btn-sm rad-btn-primary" id="records-add" <?php echo $tableExists ? '' : 'disabled'; ?>>
+                            <span data-uif-icon="plus-circle" aria-hidden="true"></span> Add Record
                         </button>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0" id="records-table">
-                            <thead class="table-light">
+                <div class="uif-card-body">
+                    <div class="uif-table-scroll">
+                        <table class="uif-table rad-table-hover rad-align-middle rad-mb-0" id="records-table">
+                            <thead class="rad-table-head">
                                 <tr>
                                     <?php foreach ($recordColumns as $col) { ?>
                                         <th><?php echo htmlspecialchars($col); ?></th>
@@ -97,7 +97,7 @@ $systemColumns = $records['system_columns'] ?? [];
                             <tbody id="records-table-body">
                                 <?php if (empty($rows)) { ?>
                                     <tr>
-                                        <td colspan="<?php echo count($recordColumns) + 1; ?>" class="text-center text-muted py-4">
+                                        <td colspan="<?php echo count($recordColumns) + 1; ?>" class="uif-text-center uif-text-muted uif-py-4">
                                             <?php echo $tableExists ? 'No records yet.' : 'Table unavailable.'; ?>
                                         </td>
                                     </tr>
@@ -108,13 +108,13 @@ $systemColumns = $records['system_columns'] ?? [];
                                                 <td><?php echo isset($row[$col]) ? htmlspecialchars((string)$row[$col]) : ''; ?></td>
                                             <?php } ?>
                                             <td>
-                                                <div class="btn-group btn-group-sm" role="group">
-                                                    <button class="btn btn-outline-secondary records-edit" data-row='<?php echo htmlspecialchars(json_encode($row, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8'); ?>'>
-                                                        <i class="bi bi-pencil"></i>
+                                                <div class="rad-btn-group rad-btn-group-sm" role="group">
+                                                    <button class="uif-btn uif-btn-outline-neutral records-edit" data-row='<?php echo htmlspecialchars(json_encode($row, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8'); ?>'>
+                                                        <span data-uif-icon="pencil" aria-hidden="true"></span>
                                                     </button>
                                                     <?php if ($canDelete) { ?>
-                                                    <button class="btn btn-outline-danger records-delete" data-row-id="<?php echo (int)$row['id']; ?>">
-                                                        <i class="bi bi-trash"></i>
+                                                    <button class="uif-btn uif-btn-outline-danger records-delete" data-row-id="<?php echo (int)$row['id']; ?>">
+                                                        <span data-uif-icon="trash" aria-hidden="true"></span>
                                                     </button>
                                                     <?php } ?>
                                                 </div>
@@ -125,49 +125,49 @@ $systemColumns = $records['system_columns'] ?? [];
                             </tbody>
                         </table>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
-                        <div class="text-muted small" id="records-summary">
+                    <div class="uif-flex uif-justify-between uif-items-center uif-mt-3 uif-flex-wrap uif-gap-2">
+                        <div class="uif-text-muted uif-text-sm" id="records-summary">
                             Showing <?php echo min($pagination['limit'], max(0, $pagination['total'] - ($pagination['page'] - 1) * $pagination['limit'])); ?> of <?php echo $pagination['total']; ?> record(s)
                         </div>
-                        <div class="d-flex align-items-center gap-2">
-                            <label class="text-muted small mb-0" for="records-limit">Per page</label>
-                            <select class="form-select form-select-sm" id="records-limit" style="width:auto;">
+                        <div class="uif-flex uif-items-center uif-gap-2">
+                            <label class="uif-text-muted uif-text-sm rad-mb-0" for="records-limit">Per page</label>
+                            <select class="uif-input rad-form-select-sm" id="records-limit" style="width:auto;">
                                 <?php foreach ([10,25,50,100] as $option) { ?>
                                     <option value="<?php echo $option; ?>" <?php echo ($pagination['limit'] ?? 25) == $option ? 'selected' : ''; ?>><?php echo $option; ?></option>
                                 <?php } ?>
                             </select>
-                            <div class="btn-group btn-group-sm" role="group">
-                                <button class="btn btn-outline-secondary" id="records-prev"><i class="bi bi-chevron-left"></i></button>
-                                <button class="btn btn-outline-secondary disabled" id="records-page">Page <?php echo $pagination['page']; ?></button>
-                                <button class="btn btn-outline-secondary" id="records-next"><i class="bi bi-chevron-right"></i></button>
+                            <div class="rad-btn-group rad-btn-group-sm" role="group">
+                                <button class="uif-btn uif-btn-outline-neutral" id="records-prev"><span data-uif-icon="chevron-left" aria-hidden="true"></span></button>
+                                <button class="uif-btn uif-btn-outline-neutral disabled" id="records-page">Page <?php echo $pagination['page']; ?></button>
+                                <button class="uif-btn uif-btn-outline-neutral" id="records-next"><span data-uif-icon="chevron-right" aria-hidden="true"></span></button>
                             </div>
                         </div>
                     </div>
                 </div>
                 <?php if (!$canDelete) { ?>
-                    <div class="card-footer text-muted small">
+                    <div class="rad-card-footer uif-text-muted uif-text-sm">
                         Record deletion is limited to the primary entity user.
                     </div>
                 <?php } ?>
             </div>
         </div>
-        <div class="col-lg-4">
-            <div class="card mb-3">
-                <div class="card-header">
+        <div class="rad-col-lg-4">
+            <div class="uif-card uif-mb-3">
+                <div class="rad-card-header">
                     <strong>Column Reference</strong>
-                    <div class="text-muted small">System columns are read-only in the editor.</div>
+                    <div class="uif-text-muted uif-text-sm">System columns are read-only in the editor.</div>
                 </div>
-                <div class="card-body" style="max-height:360px;overflow:auto;">
+                <div class="uif-card-body" style="max-height:360px;overflow:auto;">
                     <?php if (empty($recordColumns)) { ?>
-                        <p class="text-muted mb-0">No columns detected. Define schema fields to start capturing data.</p>
+                        <p class="uif-text-muted rad-mb-0">No columns detected. Define schema fields to start capturing data.</p>
                     <?php } else { ?>
-                        <ul class="list-group list-group-flush">
+                        <ul class="rad-list-group rad-list-group-flush">
                             <?php foreach ($recordColumns as $col) { ?>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <li class="rad-list-group-item uif-flex uif-justify-between uif-items-center">
                                     <span>
                                         <code><?php echo htmlspecialchars($col); ?></code>
                                         <?php if (in_array(strtolower($col), array_map('strtolower', $systemColumns), true)) { ?>
-                                            <span class="badge bg-secondary ms-2">System</span>
+                                            <span class="uif-badge rad-bg-secondary rad-ms-2">System</span>
                                         <?php } ?>
                                     </span>
                                 </li>
@@ -176,42 +176,39 @@ $systemColumns = $records['system_columns'] ?? [];
                     <?php } ?>
                 </div>
             </div>
-            <div class="alert alert-info small">
+            <div class="uif-alert uif-alert-info uif-text-sm">
                 Fields are generated from the schema designer. Update field labels or help text there to improve authoring experience.
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal fade records-modal" id="recordsModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl">
-        <div class="modal-content">
+<dialog class="rad-dialog records-modal" id="recordsModal" aria-labelledby="recordsModalTitle">
+    <div class="rad-dialog-panel rad-dialog-xl">
+        <div class="rad-dialog-content">
             <form id="records-form">
-                <div class="modal-header">
-                    <h5 class="modal-title">Record</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="rad-dialog-header">
+                    <h5 class="rad-dialog-title" id="recordsModalTitle">Record</h5>
+                    <button type="button" class="rad-close" data-rad-close aria-label="Close"><span data-uif-icon="close" aria-hidden="true"></span></button>
                 </div>
-                <div class="modal-body">
+                <div class="uif-modal-body">
                     <input type="hidden" name="row_id" id="records-row-id">
                     <input type="hidden" name="controller_id" id="records-controller-id" value="<?php echo $controllerId; ?>">
-                    <div class="row g-3" id="records-form-fields"></div>
+                    <div class="uif-form-grid-12 rad-grid rad-g-3" id="records-form-fields"></div>
                 </div>
-                <div class="modal-footer">
-                    <small class="text-muted me-auto">Core system columns appear read-only and default to RAD-managed values.</small>
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save</button>
+                <div class="rad-dialog-footer">
+                    <small class="uif-text-muted rad-me-auto">Core system columns appear read-only and default to RAD-managed values.</small>
+                    <button type="button" class="uif-btn uif-btn-outline-neutral" data-rad-close>Cancel</button>
+                    <button type="submit" class="uif-btn rad-btn-primary">Save</button>
                 </div>
             </form>
         </div>
     </div>
-</div>
+</dialog>
 
 <style>
 .records-modal {
     z-index: 10650;
-}
-.modal-backdrop.records-modal-backdrop {
-    z-index: 10640 !important;
 }
 </style>
 
@@ -342,13 +339,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const ui = field.ui || {};
         const control = ui.control || 'text';
         const wrapper = document.createElement('div');
-        wrapper.className = 'col-md-6 mb-3';
+        wrapper.className = 'rad-col-md-6 uif-mb-3';
         const labelEl = document.createElement('label');
-        labelEl.className = 'form-label fw-semibold';
+        labelEl.className = 'uif-label rad-fw-semibold';
         labelEl.textContent = field.label || name;
         wrapper.appendChild(labelEl);
         const helpEl = document.createElement('div');
-        helpEl.className = 'form-text text-muted';
+        helpEl.className = 'rad-field-help uif-text-muted';
         if (field.help) {
             helpEl.textContent = field.help;
         }
@@ -362,7 +359,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const createBasicInput = (type = 'text') => {
             const input = document.createElement('input');
             input.type = type;
-            input.className = 'form-control';
+            input.className = 'uif-input';
             input.name = name;
             input.value = value == null ? '' : value;
             applyAttributes(input);
@@ -375,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function () {
             case 'rich_text': {
                 const textarea = document.createElement('textarea');
                 textarea.name = name;
-                textarea.className = 'form-control';
+                textarea.className = 'uif-input';
                 textarea.rows = control === 'rich_text' ? 6 : 3;
                 textarea.value = value == null ? '' : value;
                 controlNode = textarea;
@@ -387,7 +384,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     break;
                 }
                 const select = document.createElement('select');
-                select.className = 'form-select';
+                select.className = 'uif-input';
                 const multiple = !!ui.multiple;
                 select.name = multiple ? name + '[]' : name;
                 if (multiple) {
@@ -412,23 +409,23 @@ document.addEventListener('DOMContentLoaded', function () {
                         controlNode = createBasicInput('text');
                         break;
                     }
-                    wrapper.classList.add('col-12');
+                    wrapper.classList.add('uif-col-12');
                     const currentValues = parseArrayValue(value);
                     const list = document.createElement('div');
-                    list.className = 'd-flex flex-wrap gap-2';
+                    list.className = 'uif-flex uif-flex-wrap uif-gap-2';
                     options.forEach(opt => {
                         const label = document.createElement('label');
-                        label.className = 'form-check form-check-inline';
+                        label.className = 'rad-form-check rad-form-check-inline';
                         const input = document.createElement('input');
                         input.type = 'checkbox';
-                        input.className = 'form-check-input';
+                        input.className = 'rad-form-check-input';
                         input.name = name + '[]';
                         input.value = opt.value;
                         if (currentValues.includes(opt.value)) {
                             input.checked = true;
                         }
                         const span = document.createElement('span');
-                        span.className = 'form-check-label';
+                        span.className = 'rad-form-check-label';
                         span.textContent = opt.label;
                         label.appendChild(input);
                         label.appendChild(span);
@@ -437,15 +434,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     controlNode = list;
                 } else {
                     const checkbox = document.createElement('div');
-                    checkbox.className = 'form-check';
+                    checkbox.className = 'rad-form-check';
                     const input = document.createElement('input');
                     input.type = 'checkbox';
-                    input.className = 'form-check-input';
+                    input.className = 'rad-form-check-input';
                     input.name = name;
                     input.value = '1';
                     input.checked = value === '1' || value === 1 || value === true;
                     const span = document.createElement('span');
-                    span.className = 'form-check-label';
+                    span.className = 'rad-form-check-label';
                     span.textContent = 'Enabled';
                     checkbox.appendChild(input);
                     checkbox.appendChild(span);
@@ -458,23 +455,23 @@ document.addEventListener('DOMContentLoaded', function () {
                     controlNode = createBasicInput('text');
                     break;
                 }
-                wrapper.classList.add('col-12');
+                wrapper.classList.add('uif-col-12');
                 const current = value ?? '';
                 const list = document.createElement('div');
-                list.className = 'd-flex flex-wrap gap-2';
+                list.className = 'uif-flex uif-flex-wrap uif-gap-2';
                 options.forEach(opt => {
                     const label = document.createElement('label');
-                    label.className = 'form-check form-check-inline';
+                    label.className = 'rad-form-check rad-form-check-inline';
                     const input = document.createElement('input');
                     input.type = 'radio';
-                    input.className = 'form-check-input';
+                    input.className = 'rad-form-check-input';
                     input.name = name;
                     input.value = opt.value;
                     if (opt.value === current) {
                         input.checked = true;
                     }
                     const span = document.createElement('span');
-                    span.className = 'form-check-label';
+                    span.className = 'rad-form-check-label';
                     span.textContent = opt.label;
                     label.appendChild(input);
                     label.appendChild(span);
@@ -491,25 +488,25 @@ document.addEventListener('DOMContentLoaded', function () {
                 break;
             }
             case 'date-range': {
-                wrapper.classList.add('col-12');
+                wrapper.classList.add('uif-col-12');
                 const container = document.createElement('div');
-                container.className = 'row g-2';
+                container.className = 'rad-grid rad-g-2';
                 const hidden = document.createElement('input');
                 hidden.type = 'hidden';
                 hidden.name = name;
                 hidden.value = value || '';
                 const [startVal, endVal] = (value || '').split('|');
                 const startCol = document.createElement('div');
-                startCol.className = 'col-md-6';
+                startCol.className = 'rad-col-md-6';
                 const endCol = document.createElement('div');
-                endCol.className = 'col-md-6';
+                endCol.className = 'rad-col-md-6';
                 const startInput = document.createElement('input');
                 startInput.type = 'date';
-                startInput.className = 'form-control';
+                startInput.className = 'uif-input';
                 startInput.value = startVal || '';
                 const endInput = document.createElement('input');
                 endInput.type = 'date';
-                endInput.className = 'form-control';
+                endInput.className = 'uif-input';
                 endInput.value = endVal || '';
                 const syncRange = () => {
                     hidden.value = [startInput.value || '', endInput.value || ''].join('|');
@@ -525,9 +522,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 break;
             }
             case 'credit-card': {
-                wrapper.classList.add('col-12');
+                wrapper.classList.add('uif-col-12');
                 const container = document.createElement('div');
-                container.className = 'row g-2';
+                container.className = 'rad-grid rad-g-2';
                 let cardData = {};
                 if (value) {
                     try {
@@ -538,16 +535,16 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
                 const numberInput = document.createElement('input');
                 numberInput.type = 'text';
-                numberInput.className = 'form-control';
+                numberInput.className = 'uif-input';
                 numberInput.placeholder = 'Card Number';
                 numberInput.value = cardData.number || '';
                 const expiryInput = document.createElement('input');
                 expiryInput.type = 'month';
-                expiryInput.className = 'form-control';
+                expiryInput.className = 'uif-input';
                 expiryInput.value = cardData.expiry || '';
                 const cvvInput = document.createElement('input');
                 cvvInput.type = 'text';
-                cvvInput.className = 'form-control';
+                cvvInput.className = 'uif-input';
                 cvvInput.placeholder = 'CVV';
                 cvvInput.value = cardData.cvv || '';
                 const hidden = document.createElement('input');
@@ -565,13 +562,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 cvvInput.addEventListener('input', syncCard);
                 syncCard();
                 const col1 = document.createElement('div');
-                col1.className = 'col-md-6';
+                col1.className = 'rad-col-md-6';
                 col1.appendChild(numberInput);
                 const col2 = document.createElement('div');
-                col2.className = 'col-md-3';
+                col2.className = 'rad-col-md-3';
                 col2.appendChild(expiryInput);
                 const col3 = document.createElement('div');
-                col3.className = 'col-md-3';
+                col3.className = 'rad-col-md-3';
                 col3.appendChild(cvvInput);
                 container.appendChild(col1);
                 container.appendChild(col2);
@@ -601,7 +598,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     wrapper.appendChild(dataList);
                 } else if (definition.source) {
                     const sourceNote = document.createElement('div');
-                    sourceNote.className = 'form-text text-muted';
+                    sourceNote.className = 'rad-field-help uif-text-muted';
                     sourceNote.textContent = `Source: ${definition.source}`;
                     wrapper.appendChild(sourceNote);
                 }
@@ -622,7 +619,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (field.readonly) {
             wrapper.querySelectorAll('input,select,textarea').forEach(el => {
                 el.disabled = true;
-                el.classList.add('bg-light');
+                el.classList.add('uif-bg-surface');
             });
         }
         return wrapper;
@@ -717,7 +714,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function openModal(row) {
         if (!modal) {
-            alert('Bootstrap modal library is unavailable, cannot open the record editor.');
+            alert('The record editor dialog could not open.');
             return;
         }
         document.getElementById('records-row-id').value = row ? row.id : '';
@@ -725,7 +722,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const customFields = collectCustomFields();
         if (customFields.length === 0) {
             const emptyNotice = document.createElement('p');
-            emptyNotice.className = 'text-muted';
+            emptyNotice.className = 'uif-text-muted';
             emptyNotice.textContent = 'No custom fields detected for this Data Model. Add schema fields to begin capturing data.';
             formFields.appendChild(emptyNotice);
         } else {
@@ -774,7 +771,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!rows || rows.length === 0) {
             const td = document.createElement('td');
             td.colSpan = (config.recordColumns.length || 1) + 1;
-            td.className = 'text-center text-muted py-4';
+            td.className = 'uif-text-center uif-text-muted uif-py-4';
             td.textContent = 'No records to display.';
             const tr = document.createElement('tr');
             tr.appendChild(td);
@@ -791,16 +788,16 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             const actionsTd = document.createElement('td');
             const group = document.createElement('div');
-            group.className = 'btn-group btn-group-sm';
+            group.className = 'rad-btn-group rad-btn-group-sm';
             const editBtn = document.createElement('button');
-            editBtn.className = 'btn btn-outline-secondary records-edit';
-            editBtn.innerHTML = '<i class="bi bi-pencil"></i>';
+            editBtn.className = 'uif-btn uif-btn-outline-neutral records-edit';
+            editBtn.innerHTML = '<span data-uif-icon="pencil" aria-hidden="true"></span>';
             editBtn.dataset.row = JSON.stringify(row);
             group.appendChild(editBtn);
             if (config.canDeleteRecords) {
                 const delBtn = document.createElement('button');
-                delBtn.className = 'btn btn-outline-danger records-delete';
-                delBtn.innerHTML = '<i class="bi bi-trash"></i>';
+                delBtn.className = 'uif-btn uif-btn-outline-danger records-delete';
+                delBtn.innerHTML = '<span data-uif-icon="trash" aria-hidden="true"></span>';
                 delBtn.dataset.rowId = row.id;
                 group.appendChild(delBtn);
             }
@@ -880,15 +877,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (modal && modalEl) {
-        modalEl.addEventListener('shown.bs.modal', () => {
-            document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-                backdrop.classList.add('records-modal-backdrop');
-            });
+
         });
-        modalEl.addEventListener('hidden.bs.modal', () => {
-            document.querySelectorAll('.modal-backdrop.records-modal-backdrop').forEach(backdrop => {
-                backdrop.classList.remove('records-modal-backdrop');
-            });
+
         });
     }
     if (addBtn) {

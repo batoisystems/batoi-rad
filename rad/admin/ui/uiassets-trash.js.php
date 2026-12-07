@@ -16,9 +16,9 @@ function showTrashFeedback(message, tone = 'info') {
         return;
     }
     feedbackContainer.innerHTML = `
-        <div class="alert alert-${tone} alert-dismissible fade show" role="alert">
+        <div class="uif-alert rad-alert-${tone} rad-alert-dismissible fade show" role="alert">
             ${message}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <button type="button" class="rad-close" data-rad-close aria-label="Close"><span data-uif-icon="close" aria-hidden="true"></span></button>
         </div>
     `;
 }
@@ -42,13 +42,13 @@ function renderArchivedTable() {
         return;
     }
     if (!archivedRows.length) {
-        emptyState.classList.remove('d-none');
-        tableWrapper.classList.add('d-none');
+        emptyState.classList.remove('uif-hidden');
+        tableWrapper.classList.add('uif-hidden');
         tableBody.innerHTML = '';
         return;
     }
-    emptyState.classList.add('d-none');
-    tableWrapper.classList.remove('d-none');
+    emptyState.classList.add('uif-hidden');
+    tableWrapper.classList.remove('uif-hidden');
     const formatter = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
     tableBody.innerHTML = archivedRows.map(row => {
         const archivedDate = row.archived_at ? formatter.format(new Date(row.archived_at * 1000)) : '';
@@ -58,12 +58,12 @@ function renderArchivedTable() {
                 <td><code>${escapeHtml(row.original || '')}</code></td>
                 <td>${escapeHtml(row.size_readable || '')}</td>
                 <td>${archivedDate}</td>
-                <td class="text-nowrap">
-                    <button class="btn btn-sm btn-outline-success trash-action" data-action="restore" data-id="${escapeHtml(row.id)}">
-                        <i class="bi bi-arrow-counterclockwise me-1"></i>Restore
+                <td class="rad-text-nowrap">
+                    <button class="uif-btn uif-btn-sm uif-btn-outline-success trash-action" data-action="restore" data-id="${escapeHtml(row.id)}">
+                        <span class="rad-me-1" data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span>Restore
                     </button>
-                    <button class="btn btn-sm btn-outline-danger trash-action" data-action="delete" data-id="${escapeHtml(row.id)}">
-                        <i class="bi bi-trash me-1"></i>Delete
+                    <button class="uif-btn uif-btn-sm uif-btn-outline-danger trash-action" data-action="delete" data-id="${escapeHtml(row.id)}">
+                        <span class="rad-me-1" data-uif-icon="trash" aria-hidden="true"></span>Delete
                     </button>
                 </td>
             </tr>

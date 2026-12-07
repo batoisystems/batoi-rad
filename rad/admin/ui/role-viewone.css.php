@@ -3,7 +3,7 @@
     border: 1px solid #eef2f7;
     border-radius: 0.75rem;
 }
-.role-detail-card .display-6 {
+.role-detail-card .rad-display-6 {
     font-size: 2rem;
 }
 .copy-uid {

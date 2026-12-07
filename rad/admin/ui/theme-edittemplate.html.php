@@ -10,46 +10,46 @@ $tplPath = $this->runData['config']['dir']['theme'] . '/' . $this->runData['data
 ?>
 
 <?php if (!empty($this->runData['config']['sys']['ai_code_assist_enabled'])) { ?>
-<div class="alert alert-light border d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-    <div class="d-flex align-items-center gap-2">
-        <span class="text-primary"><i class="bi bi-stars"></i></span>
+<div class="uif-alert rad-alert-light uif-border uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2 uif-mb-3">
+    <div class="uif-flex uif-items-center uif-gap-2">
+        <span class="uif-text-primary"><span data-uif-icon="spark" aria-hidden="true"></span></span>
         <div>
             <strong>AI Assist</strong>
-            <div class="small text-muted">Place the cursor inside the editor and press <kbd>Shift</kbd> + <kbd>Space</kbd> for inline help.</div>
+            <div class="uif-text-sm uif-text-muted">Place the cursor inside the editor and press <kbd>Shift</kbd> + <kbd>Space</kbd> for inline help.</div>
         </div>
     </div>
-    <div class="d-flex align-items-center gap-2">
-        <button type="button" class="btn btn-outline-primary btn-sm" id="theme-ai-btn">
-            <i class="bi bi-stars me-1"></i>Ask AI
+    <div class="uif-flex uif-items-center uif-gap-2">
+        <button type="button" class="uif-btn uif-btn-outline-primary uif-btn-sm" id="theme-ai-btn">
+            <span class="rad-me-1" data-uif-icon="spark" aria-hidden="true"></span>Ask AI
         </button>
-        <small class="text-muted" id="theme-ai-status">Ready.</small>
+        <small class="uif-text-muted" id="theme-ai-status">Ready.</small>
     </div>
 </div>
 
 <?php } ?>
-<div class="row">
-    <div class="col-md-12">
+<div class="uif-form-grid-12 rad-grid">
+    <div class="rad-col-md-12">
         <!-- Load Tab Content -->
-        <div class="card">
-            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <div><strong><i class='bi bi-file-earmark-text'></i> <?php echo $tplName; ?></strong></div>
-                <div class="d-flex flex-wrap align-items-center gap-3">
-                    <small class="text-muted" id="theme-save-status">All changes saved.</small>
-                    <button type="button" class="btn btn-sm btn-warning" id="theme-version-btn">
-                        <i class="bi bi-save"></i> Save & Version
+        <div class="uif-card">
+            <div class="rad-card-header uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-2">
+                <div><strong><span data-uif-icon='file-text' aria-hidden="true"></span> <?php echo $tplName; ?></strong></div>
+                <div class="uif-flex uif-flex-wrap uif-items-center uif-gap-3">
+                    <small class="uif-text-muted" id="theme-save-status">All changes saved.</small>
+                    <button type="button" class="uif-btn uif-btn-sm uif-btn-warning" id="theme-version-btn">
+                        <span data-uif-icon="save" aria-hidden="true"></span> Save & Version
                     </button>
-                    <div id="toolbar" class="btn-group btn-group-sm" role="group" aria-label="Tooltip">
-                        <button class="btn btn-outline-secondary" onclick="performUndo()" title="Undo"><i class="bi bi-arrow-counterclockwise"></i></button>
-                        <button class="btn btn-outline-secondary" onclick="performRedo()" title="Redo"><i class="bi bi-arrow-clockwise"></i></button>
-                        <button class="btn btn-outline-secondary" onclick="toggleComment()" title="Toggle Comment"><i class="bi bi-dash-square"></i></button>
-                        <button class="btn btn-outline-secondary" onclick="formatCode()" title="Format Code"><i class="bi bi-code-square"></i></button>
-                        <button class="btn btn-outline-secondary" onclick="goToLine()" title="Go to Line"><i class="bi bi-arrow-up-square"></i></button>
-                        <button class="btn btn-outline-secondary" onclick="toggleLineWrap()" title="Toggle Line Wrap"><i class="bi bi-text-wrap"></i></button>
-                        <button class="btn btn-outline-secondary" onclick="findAndReplace();" title="Find and Replace" data-bs-toggle="modal" data-bs-target="#findReplaceModal"><i class="bi bi-search"></i><i class="bi bi-arrow-counterclockwise"></i></button>
+                    <div id="toolbar" class="rad-btn-group rad-btn-group-sm" role="group" aria-label="Tooltip">
+                        <button class="uif-btn uif-btn-outline-neutral" onclick="performUndo()" title="Undo"><span data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span></button>
+                        <button class="uif-btn uif-btn-outline-neutral" onclick="performRedo()" title="Redo"><span data-uif-icon="refresh" aria-hidden="true"></span></button>
+                        <button class="uif-btn uif-btn-outline-neutral" onclick="toggleComment()" title="Toggle Comment"><span data-uif-icon="minus" aria-hidden="true"></span></button>
+                        <button class="uif-btn uif-btn-outline-neutral" onclick="formatCode()" title="Format Code"><span data-uif-icon="code-block" aria-hidden="true"></span></button>
+                        <button class="uif-btn uif-btn-outline-neutral" onclick="goToLine()" title="Go to Line"><span data-uif-icon="upload" aria-hidden="true"></span></button>
+                        <button class="uif-btn uif-btn-outline-neutral" onclick="toggleLineWrap()" title="Toggle Line Wrap"><span data-uif-icon="textarea" aria-hidden="true"></span></button>
+                        <button class="uif-btn uif-btn-outline-neutral" onclick="findAndReplace();" title="Find and Replace" data-rad-open data-rad-target="#findReplaceModal"><span data-uif-icon="search" aria-hidden="true"></span><span data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span></button>
                     </div>
                 </div>
             </div>
-            <div class="card-body px-0 py-0">
+            <div class="uif-card-body rad-px-0 rad-py-0">
                 <div id="code_tpl" style="height: 600px; width: 100%;"></div>
             </div>
         </div>
@@ -57,30 +57,30 @@ $tplPath = $this->runData['config']['dir']['theme'] . '/' . $this->runData['data
 </div>
 
 
-<!-- Bootstrap Modal -->
-<div class="modal compact-modal fade" id="findReplaceModal" tabindex="-1" style="z-index: 10000;">
-  <div class="modal-dialog compact-dialog">
-    <div class="modal-content compact-content">
-      <div class="modal-header compact-header">
-        <h5 class="modal-title compact-title">Find and Replace</h5>
-        <button type="button" class="btn-close compact-close" data-bs-dismiss="modal"></button>
+
+<dialog class="rad-dialog compact-modal fade" id="findReplaceModal" style="z-index: 10000;" aria-labelledby="findReplaceModalTitle">
+  <div class="rad-dialog-panel compact-dialog">
+    <div class="rad-dialog-content compact-content">
+      <div class="rad-dialog-header compact-header">
+        <h5 class="rad-dialog-title compact-title" id="findReplaceModalTitle">Find and Replace</h5>
+        <button type="button" class="rad-close compact-close" data-rad-close aria-label="Close"><span data-uif-icon="close" aria-hidden="true"></span></button>
       </div>
-      <div class="modal-body compact-body">
+      <div class="uif-modal-body compact-body">
         <form id="findReplaceForm">
-          <div class="mb-2 compact-group">
-            <label for="findTerm" class="form-label compact-label">Find</label>
-            <input type="text" class="form-control compact-control" id="findTerm">
+          <div class="uif-mb-2 compact-group">
+            <label for="findTerm" class="uif-label compact-label">Find</label>
+            <input type="text" class="uif-input compact-control" id="findTerm">
           </div>
-          <div class="mb-2 compact-group">
-            <label for="replaceTerm" class="form-label compact-label">Replace</label>
-            <input type="text" class="form-control compact-control" id="replaceTerm">
+          <div class="uif-mb-2 compact-group">
+            <label for="replaceTerm" class="uif-label compact-label">Replace</label>
+            <input type="text" class="uif-input compact-control" id="replaceTerm">
           </div>
         </form>
       </div>
-      <div class="modal-footer compact-footer">
-        <button type="button" class="btn btn-sm btn-secondary compact-btn" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-sm btn-primary compact-btn" onclick="findAndReplace()">Find and Replace</button>
+      <div class="rad-dialog-footer compact-footer">
+        <button type="button" class="uif-btn uif-btn-sm uif-btn-secondary compact-btn" data-rad-close>Close</button>
+        <button type="button" class="uif-btn uif-btn-sm rad-btn-primary compact-btn" onclick="findAndReplace()">Find and Replace</button>
       </div>
     </div>
   </div>
-</div>
+</dialog>

@@ -76,11 +76,7 @@ if ($radAdminUrl !== '') {
         $radAssetsUrl = $baseUrl . '/rad-admin/assets';
         $this->runData['route']['rad_assets_url'] = $radAssetsUrl;
     }
-    echo '<link href="'.$radAssetsUrl.'/bootstrap/bootstrap-5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">';
-    echo '<link href="'.$radAssetsUrl.'/rad-admin.css" rel="stylesheet">';
     echo \RadAdmin\RadAdminAssets::renderUifHead($this->runData);
-    echo \RadAdmin\RadAdminAssets::renderMonacoLoaderConfig($this->runData);
-    echo '<link rel="stylesheet" href="'.$radAssetsUrl.'/bootstrap/bootstrap-icons-1.10.5/font/bootstrap-icons.min.css">';
 
     $cssFile = $this->runData['config']['dir']['admin'].'/ui/'.$this->runData['route']['pathparts'][1].'-'.$this->runData['route']['pathparts'][2].'.css.php';
     if(file_exists($cssFile)){
@@ -91,8 +87,8 @@ if ($radAdminUrl !== '') {
         .rad-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:1rem;margin:0;width:100%;min-height:calc(100vh - 180px);align-items:start;}
         .rad-sidebar{width:240px;background:#f8f9fa;border-right:1px solid #dee2e6;padding:1.5rem 1rem;transition:width .2s ease,padding .2s ease;position:relative;z-index:800;pointer-events:auto;}
         .rad-sidebar h6{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;margin-top:1.25rem;color:#6c757d;}
-        .rad-sidebar .nav-link{color:#495057;border-radius:.375rem;font-size:.9rem;}
-        .rad-sidebar .nav-link.active{background:#0d6efd;color:#fff;}
+        .rad-sidebar .rad-nav-link{color:#495057;border-radius:.375rem;font-size:.9rem;}
+        .rad-sidebar .rad-nav-link.active{background:#0d6efd;color:#fff;}
         .rad-sidebar nav{max-height:calc(100vh - 180px);overflow-y:auto;padding-right:.25rem;}
         .rad-sidebar h6.active-section{color:#0d6efd;}
         .rad-layout main{min-width:0;position:relative;z-index:0;}
@@ -106,8 +102,8 @@ if ($radAdminUrl !== '') {
         .top-avatar{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid #00a3b7;border-radius:50%;font-weight:600;color:#2f2f2f;background:#fff;}
         .batoi-intel-dropdown{width:min(360px,calc(100vw - 2rem));padding:1rem;border:1px solid #e9ecef;border-radius:.85rem;}
         .batoi-intel-dropdown textarea{resize:vertical;min-height:92px;}
-        .batoi-intel-dropdown .form-text{font-size:.75rem;}
-        .batoi-intel-dropdown .btn{white-space:nowrap;}
+        .batoi-intel-dropdown .rad-field-help{font-size:.75rem;}
+        .batoi-intel-dropdown .uif-btn{white-space:nowrap;}
         .rad-sidebar{z-index:800;}
         @media (max-width:991px){
             .rad-layout{display:block;}
@@ -131,73 +127,73 @@ if ($radAdminUrl !== '') {
 <?php
 $navSections = [
     'Dashboard' => [
-        ['label' => 'Home', 'icon' => 'bi bi-house-door', 'path' => '/home/view'],
-        ['label' => 'All RAD Admin', 'icon' => 'bi bi-grid-3x3-gap', 'path' => '/all/view'],
+        ['label' => 'Home', 'icon' => 'home', 'path' => '/home/view'],
+        ['label' => 'All RAD Admin', 'icon' => 'grid', 'path' => '/all/view'],
     ],
     'Build & Code' => [
-        ['label' => 'Microservicelets', 'icon' => 'bi bi-boxes', 'path' => '/microservice'],
-        ['label' => 'Routes', 'icon' => 'bi bi-signpost-split', 'path' => '/route/viewall'],
-        ['label' => 'Business Classes', 'icon' => 'bi bi-cpu', 'path' => '/controller/viewall'],
-        ['label' => 'Data Models', 'icon' => 'bi bi-table', 'path' => '/appdata'],
-        ['label' => 'Content Blocks', 'icon' => 'bi bi-file-text', 'path' => '/content'],
-        ['label' => 'API Endpoints', 'icon' => 'bi bi-plug', 'path' => '/apiendpoint'],
-        ['label' => 'Navigation', 'icon' => 'bi bi-diagram-3', 'path' => '/nav'],
-        ['label' => 'Data Explorer', 'icon' => 'bi bi-folder-symlink', 'path' => '/dataexplorer'],
-        ['label' => 'Theme Templates', 'icon' => 'bi bi-snow2', 'path' => '/theme'],
-        ['label' => 'Theme Assets', 'icon' => 'bi bi-front', 'path' => '/uiassets'],
-        ['label' => 'UI Templates', 'icon' => 'bi bi-files', 'path' => '/uitpl/view'],
-        ['label' => 'Libraries', 'icon' => 'bi bi-puzzle', 'path' => '/vendor'],
-        ['label' => 'AI Code Studio', 'icon' => 'bi bi-terminal', 'path' => '/codex/view'],
-        ['label' => 'Batoi Intelligence', 'icon' => 'bi bi-stars', 'path' => '/aiassist'],
+        ['label' => 'Microservicelets', 'icon' => 'box', 'path' => '/microservice'],
+        ['label' => 'Routes', 'icon' => 'workflow-branch', 'path' => '/route/viewall'],
+        ['label' => 'Business Classes', 'icon' => 'cpu', 'path' => '/controller/viewall'],
+        ['label' => 'Data Models', 'icon' => 'table', 'path' => '/appdata'],
+        ['label' => 'Content Blocks', 'icon' => 'file-text', 'path' => '/content'],
+        ['label' => 'API Endpoints', 'icon' => 'plug-zap', 'path' => '/apiendpoint'],
+        ['label' => 'Navigation', 'icon' => 'org-chart', 'path' => '/nav'],
+        ['label' => 'Data Explorer', 'icon' => 'folder-shared', 'path' => '/dataexplorer'],
+        ['label' => 'Theme Templates', 'icon' => 'theme', 'path' => '/theme'],
+        ['label' => 'Theme Assets', 'icon' => 'square-stack', 'path' => '/uiassets'],
+        ['label' => 'UI Templates', 'icon' => 'copy', 'path' => '/uitpl/view'],
+        ['label' => 'Libraries', 'icon' => 'puzzle', 'path' => '/vendor'],
+        ['label' => 'AI Code Studio', 'icon' => 'terminal', 'path' => '/codex/view'],
+        ['label' => 'Batoi Intelligence', 'icon' => 'spark', 'path' => '/aiassist'],
     ],
     'Workspace & SaaS' => [
-        ['label' => 'Workspaces', 'icon' => 'bi bi-buildings', 'path' => '/space'],
-        ['label' => 'Memberships', 'icon' => 'bi bi-people-fill', 'path' => '/membership'],
-        ['label' => 'Permission Bindings', 'icon' => 'bi bi-key', 'path' => '/permissionbindings'],
+        ['label' => 'Workspaces', 'icon' => 'building', 'path' => '/space'],
+        ['label' => 'Memberships', 'icon' => 'users', 'path' => '/membership'],
+        ['label' => 'Permission Bindings', 'icon' => 'key', 'path' => '/permissionbindings'],
     ],
     'IAM & Security' => [
-        ['label' => 'Users', 'icon' => 'bi bi-person-lines-fill', 'path' => '/user'],
-        ['label' => 'Roles', 'icon' => 'bi bi-shield-lock', 'path' => '/role'],
-        ['label' => 'Privilege Matrix', 'icon' => 'bi bi-grid-3x3-gap', 'path' => '/iam/privilegematrix'],
-        ['label' => 'System MFA', 'icon' => 'bi bi-shield-lock', 'path' => '/mfa/dashboard'],
-        ['label' => 'SSO Provider', 'icon' => 'bi bi-link-45deg', 'path' => '/sso/view'],
-        ['label' => 'SSO Server Clients', 'icon' => 'bi bi-diagram-2', 'path' => '/ssoclient/view'],
+        ['label' => 'Users', 'icon' => 'user', 'path' => '/user'],
+        ['label' => 'Roles', 'icon' => 'shield-lock', 'path' => '/role'],
+        ['label' => 'Privilege Matrix', 'icon' => 'grid', 'path' => '/iam/privilegematrix'],
+        ['label' => 'System MFA', 'icon' => 'shield-lock', 'path' => '/mfa/dashboard'],
+        ['label' => 'SSO Provider', 'icon' => 'link', 'path' => '/sso/view'],
+        ['label' => 'SSO Server Clients', 'icon' => 'workflow', 'path' => '/ssoclient/view'],
     ],
     'Observability' => [
-        ['label' => 'Telemetry', 'icon' => 'bi bi-broadcast', 'path' => '/telemetry/view'],
-        ['label' => 'Access Log', 'icon' => 'bi bi-file-earmark-bar-graph', 'path' => '/accesslog'],
-        ['label' => 'Errors Analytics', 'icon' => 'bi bi-binoculars', 'path' => '/errorlog'],
-        ['label' => 'SQL Analytics', 'icon' => 'bi bi-database-exclamation', 'path' => '/sqllog'],
-        ['label' => 'Notifications', 'icon' => 'bi bi-bell', 'path' => '/notifications/view'],
-        ['label' => 'Activity Feed', 'icon' => 'bi bi-clock-history', 'path' => '/activity/view'],
-        ['label' => 'Forgot Password Log', 'icon' => 'bi bi-unlock', 'path' => '/governance/forgotpasswordlog'],
-        ['label' => 'Find code', 'icon' => 'bi bi-search', 'path' => '/observability/findcode'],
+        ['label' => 'Telemetry', 'icon' => 'broadcast', 'path' => '/telemetry/view'],
+        ['label' => 'Access Log', 'icon' => 'chart-column', 'path' => '/accesslog'],
+        ['label' => 'Errors Analytics', 'icon' => 'search', 'path' => '/errorlog'],
+        ['label' => 'SQL Analytics', 'icon' => 'database-zap', 'path' => '/sqllog'],
+        ['label' => 'Notifications', 'icon' => 'bell', 'path' => '/notifications/view'],
+        ['label' => 'Activity Feed', 'icon' => 'history', 'path' => '/activity/view'],
+        ['label' => 'Forgot Password Log', 'icon' => 'unlock', 'path' => '/governance/forgotpasswordlog'],
+        ['label' => 'Find code', 'icon' => 'search', 'path' => '/observability/findcode'],
     ],
     'Governance' => [
-        ['label' => 'System Health', 'icon' => 'bi bi-heart-pulse', 'path' => '/governance/health'],
-        ['label' => 'Stray Routes', 'icon' => 'bi bi-exclamation-triangle', 'path' => '/governance/strayroutes'],
-        ['label' => 'Version Explorer', 'icon' => 'bi bi-clock-history', 'path' => '/version'],
-        ['label' => 'DevSecOps Report', 'icon' => 'bi bi-shield-check', 'path' => '/devsecops'],
-        ['label' => 'Static Code Analysis', 'icon' => 'bi bi-search', 'path' => '/sca'],
-        ['label' => 'Changelog', 'icon' => 'bi bi-journal-arrow-down', 'path' => '/governance/changelog'],
-        ['label' => 'Code Insights', 'icon' => 'bi bi-graph-up', 'path' => '/governance/insights'],
+        ['label' => 'System Health', 'icon' => 'heart-pulse', 'path' => '/governance/health'],
+        ['label' => 'Stray Routes', 'icon' => 'warning', 'path' => '/governance/strayroutes'],
+        ['label' => 'Version Explorer', 'icon' => 'history', 'path' => '/version'],
+        ['label' => 'DevSecOps Report', 'icon' => 'shield-check', 'path' => '/devsecops'],
+        ['label' => 'Static Code Analysis', 'icon' => 'search', 'path' => '/sca'],
+        ['label' => 'Changelog', 'icon' => 'document-import', 'path' => '/governance/changelog'],
+        ['label' => 'Code Insights', 'icon' => 'trend-up', 'path' => '/governance/insights'],
     ],
     'Deployment & Upgrades' => [
-        ['label' => 'Test Plans', 'icon' => 'bi bi-clipboard-check', 'path' => '/testplan/view'],
-        ['label' => 'Upgrades', 'icon' => 'bi bi-arrow-repeat', 'path' => '/upgrade'],
-        ['label' => 'Queue', 'icon' => 'bi bi-clock-history', 'path' => '/queue/overview'],
+        ['label' => 'Test Plans', 'icon' => 'clipboard-check', 'path' => '/testplan/view'],
+        ['label' => 'Upgrades', 'icon' => 'repeat', 'path' => '/upgrade'],
+        ['label' => 'Queue', 'icon' => 'history', 'path' => '/queue/overview'],
     ],
     'Docs & Guides' => [
-        ['label' => 'Technical Docs', 'icon' => 'bi bi-journal-richtext', 'path' => '/techdocs'],
-        ['label' => 'RAD Dev Guide', 'icon' => 'bi bi-journal-code', 'path' => '/devguide/view'],
+        ['label' => 'Technical Docs', 'icon' => 'rich-text', 'path' => '/techdocs'],
+        ['label' => 'RAD Dev Guide', 'icon' => 'book-open', 'path' => '/devguide/view'],
     ],
     'Settings' => [
-        ['label' => 'IP Access Control', 'icon' => 'bi bi-shield-lock', 'path' => '/ipaccess/view'],
-        ['label' => 'Config Parameters', 'icon' => 'bi bi-gear', 'path' => '/config'],
-        ['label' => 'Notification Settings', 'icon' => 'bi bi-sliders', 'path' => '/notifications/settings'],
-        ['label' => 'Dot Phrases', 'icon' => 'bi bi-three-dots', 'path' => '/dotphrase'],
-        ['label' => 'AI Settings', 'icon' => 'bi bi-gear', 'path' => '/aiconfig/view'],
-        ['label' => 'RAD Admin Privileges', 'icon' => 'bi bi-shield-check', 'path' => '/privilege/view'],
+        ['label' => 'IP Access Control', 'icon' => 'shield-lock', 'path' => '/ipaccess/view'],
+        ['label' => 'Config Parameters', 'icon' => 'settings', 'path' => '/config'],
+        ['label' => 'Notification Settings', 'icon' => 'sliders', 'path' => '/notifications/settings'],
+        ['label' => 'Dot Phrases', 'icon' => 'more-horizontal', 'path' => '/dotphrase'],
+        ['label' => 'AI Settings', 'icon' => 'settings', 'path' => '/aiconfig/view'],
+        ['label' => 'RAD Admin Privileges', 'icon' => 'shield-check', 'path' => '/privilege/view'],
     ],
 ];
 $currentEntityId = (int)($this->runData['entity']['id'] ?? ($this->runData['entity']['entity_id'] ?? 0));
@@ -257,123 +253,120 @@ $recentNotifications = $this->runData['nav']['notifications_recent'] ?? [];
 $batoiIntelUrl = $this->runData['route']['rad_admin_url'] . '/aiassist';
 ?>
     <a class="rad-skip-link" href="#rad-main-content">Skip to main content</a>
-    <div class="d-flex flex-column min-vh-100">
-        <div class="container-fluid px-0 flex-grow-1">
-            <header class="py-2 border-bottom bg-white">
-                <div class="container-fluid d-flex justify-content-between align-items-center">
-                    <div class="d-flex align-items-center gap-3">
-                        <button class="btn btn-outline-secondary btn-sm d-none d-lg-inline-flex" id="sidebarToggle" type="button" title="Toggle navigation" aria-label="Toggle navigation">
-                            <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+    <div class="uif-flex uif-flex-col rad-min-vh-100">
+        <div class="rad-container-wide rad-px-0 rad-flex-grow-1">
+            <header class="uif-py-2 rad-border-bottom uif-bg-elevated">
+                <div class="rad-container-wide uif-flex uif-justify-between uif-items-center">
+                    <div class="uif-flex uif-items-center uif-gap-3">
+                        <button class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-hidden rad-d-lg-inline-flex" id="sidebarToggle" type="button" title="Toggle navigation" aria-label="Toggle navigation">
+                            <span data-uif-icon="sidebar" aria-hidden="true"></span>
                         </button>
                         <img src="<?php print $this->runData['route']['rad_assets_url'];?>/img/batoi-rad-framework-logo.svg" alt="Batoi RAD Framework" height="32">
                         <strong>RAD Admin</strong>
                     </div>
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="d-none d-lg-flex align-items-center gap-2">
+                    <div class="uif-flex uif-items-center uif-gap-3">
+                        <div class="uif-hidden rad-d-lg-flex uif-items-center uif-gap-2">
                             <a href="<?php print $this->runData['config']['sys']['base_url'];?>/rad-admin/home/view" class="top-icon" title="Home Dashboard" aria-label="Home Dashboard">
-                                <i class="bi bi-house" aria-hidden="true"></i>
+                                <span data-uif-icon="home" aria-hidden="true"></span>
                             </a>
                             <a href="<?php print $this->runData['config']['sys']['base_url'];?>/rad-admin/all/view" class="top-icon" title="All RAD Admin" aria-label="All RAD Admin">
-                                <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+                                <span data-uif-icon="grid" aria-hidden="true"></span>
                             </a>
-                            <?php if ($aiToolsEnabled) { ?><div class="dropdown">
-                                <a href="#" class="top-icon" id="batoiIntelDropdownToggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" title="Batoi Intelligence">
-                                    <i class="bi bi-stars"></i>
-                                </a>
-                                <div class="dropdown-menu dropdown-menu-end shadow-sm batoi-intel-dropdown" aria-labelledby="batoiIntelDropdownToggle">
-                                    <div class="fw-semibold mb-1">Batoi Intelligence</div>
-                                    <div class="small text-muted mb-3">Open the dedicated assistant with the current page context and an optional prompt.</div>
-                                    <div class="mb-2">
-                                        <label for="batoiIntelPromptNav" class="form-label small fw-semibold mb-1">Prompt</label>
-                                        <textarea class="form-control form-control-sm" id="batoiIntelPromptNav" placeholder="Ask Batoi Intelligence..."></textarea>
-                                        <div class="form-text">The current page title and URL will be passed into the dedicated workspace.</div>
+                            <?php if ($aiToolsEnabled) { ?><details class="rad-menu rad-prompt-menu">
+                                <summary class="top-icon" id="batoiIntelDropdownToggle" aria-label="Batoi Intelligence">
+                                    <span data-uif-icon="spark" aria-hidden="true"></span>
+                                </summary>
+                                <div class="uif-menu-surface rad-menu-end uif-shadow-sm batoi-intel-dropdown" aria-labelledby="batoiIntelDropdownToggle">
+                                    <div class="rad-fw-semibold uif-mb-1">Batoi Intelligence</div>
+                                    <div class="uif-text-sm uif-text-muted uif-mb-3">Open the dedicated assistant with the current page context and an optional prompt.</div>
+                                    <div class="uif-mb-2">
+                                        <label for="batoiIntelPromptNav" class="uif-label uif-text-sm rad-fw-semibold uif-mb-1">Prompt</label>
+                                        <textarea class="uif-input rad-form-control-sm" id="batoiIntelPromptNav" placeholder="Ask Batoi Intelligence..."></textarea>
+                                        <div class="rad-field-help">The current page title and URL will be passed into the dedicated workspace.</div>
                                     </div>
-                                    <div class="d-flex gap-2">
-                                        <button type="button" class="btn btn-primary btn-sm flex-grow-1" id="batoiIntelOpenBtn" data-open-url="<?php echo htmlspecialchars($batoiIntelUrl, ENT_QUOTES, 'UTF-8'); ?>">
-                                            <i class="bi bi-arrow-up-right-square me-1"></i>Open Batoi Intelligence
+                                    <div class="uif-flex uif-gap-2">
+                                        <button type="button" class="uif-btn rad-btn-primary uif-btn-sm rad-flex-grow-1" id="batoiIntelOpenBtn" data-open-url="<?php echo htmlspecialchars($batoiIntelUrl, ENT_QUOTES, 'UTF-8'); ?>">
+                                            <span class="rad-me-1" data-uif-icon="external-link" aria-hidden="true"></span>Open Batoi Intelligence
                                         </button>
-                                        <a href="<?php echo htmlspecialchars($batoiIntelUrl, ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-outline-secondary btn-sm" aria-label="Open Batoi Intelligence workspace">
-                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                        <a href="<?php echo htmlspecialchars($batoiIntelUrl, ENT_QUOTES, 'UTF-8'); ?>" class="uif-btn uif-btn-outline-neutral uif-btn-sm" aria-label="Open Batoi Intelligence workspace">
+                                            <span data-uif-icon="external-link" aria-hidden="true"></span>
                                         </a>
                                     </div>
                                 </div>
-                            </div><?php } ?>
+                            </details><?php } ?>
                             <a href="https://www.batoi.com/support/docs/rad-framework" class="top-icon" title="Help" aria-label="Help (opens in a new tab)" target="_blank" rel="noopener noreferrer">
-                                <i class="bi bi-question-circle" aria-hidden="true"></i>
+                                <span data-uif-icon="circle-help" aria-hidden="true"></span>
                             </a>
-                            <a href="<?php print $this->runData['route']['rad_admin_url'];?>/notifications/view" class="top-icon position-relative" title="Notifications" aria-label="Notifications<?php echo $notificationBadge > 0 ? ': ' . $notificationBadge . ' unread' : ''; ?>">
-                                <i class="bi bi-bell" aria-hidden="true"></i>
+                            <a href="<?php print $this->runData['route']['rad_admin_url'];?>/notifications/view" class="top-icon rad-position-relative" title="Notifications" aria-label="Notifications<?php echo $notificationBadge > 0 ? ': ' . $notificationBadge . ' unread' : ''; ?>">
+                                <span data-uif-icon="bell" aria-hidden="true"></span>
                                 <?php if ($notificationBadge > 0) { ?>
-                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger text-white"><?php echo $notificationBadge > 99 ? '99+' : $notificationBadge; ?></span>
+                                    <span class="rad-position-absolute uif-top-0 rad-start-100 rad-translate-middle uif-badge rad-rounded-pill rad-bg-danger uif-text-white"><?php echo $notificationBadge > 99 ? '99+' : $notificationBadge; ?></span>
                                 <?php } ?>
                             </a>
                         </div>
-                        <div class="dropdown text-end d-lg-none">
-                            <a href="#" class="d-block link-body-emphasis text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Open navigation menu">
-                                <i class="bi bi-list" style="font-size:1.5rem;"></i>
-                            </a>
-                            <ul class="dropdown-menu text-small shadow">
-                                <li><a class="dropdown-item small" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/home/view"><i class="bi bi-house-door menu-icon"></i> Home</a></li>
-                                <li><a class="dropdown-item small" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/all/view"><i class="bi bi-grid-3x3-gap menu-icon"></i> All RAD Admin</a></li>
-                                <li><hr class="dropdown-divider"></li>
+                        <div class="rad-menu uif-text-right rad-d-lg-none" data-uif="dropdown">
+                            <button type="button" class="rad-d-block rad-link-body-emphasis rad-text-decoration-none rad-menu-trigger" data-uif-role="trigger" aria-expanded="false" aria-label="Open navigation menu">
+                                <span data-uif-icon="list" style="font-size:1.5rem;" aria-hidden="true"></span>
+                            </button>
+                            <ul class="uif-menu-surface text-small rad-shadow" data-uif-role="panel" hidden>
                                 <?php foreach ($navSections as $group => $items) { ?>
-                                    <li><h6 class="dropdown-header text-uppercase small"><?php echo $group; ?></h6></li>
+                                    <li><h6 class="uif-menu-label rad-text-uppercase uif-text-sm"><?php echo $group; ?></h6></li>
                                     <?php foreach ($items as $item) { ?>
-                                <li><a class="dropdown-item small" href="<?php echo $this->runData['route']['rad_admin_url'] . $item['path']; ?>"><?php echo $item['label']; ?></a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php echo $this->runData['route']['rad_admin_url'] . $item['path']; ?>"><span class="menu-icon" data-uif-icon="<?php echo htmlspecialchars($item['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></span><?php echo $item['label']; ?></a></li>
                                     <?php } ?>
-                                    <li><hr class="dropdown-divider"></li>
+                                    <li><hr class="uif-menu-separator"></li>
                                 <?php } ?>
-                                <?php if ($aiToolsEnabled) { ?><li><a class="dropdown-item small" href="<?php echo htmlspecialchars($batoiIntelUrl, ENT_QUOTES, 'UTF-8'); ?>"><i class="bi bi-stars menu-icon"></i> Batoi Intelligence</a></li>
-                                <li><hr class="dropdown-divider"></li><?php } ?>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/overview';?>"><i class="bi bi-person-circle menu-icon"></i> My Account</a></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/sessions';?>"><i class="bi bi-clock-history menu-icon"></i> Sessions</a></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/preferences';?>"><i class="bi bi-sliders menu-icon"></i> Preferences</a></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/notifications';?>"><i class="bi bi-bell menu-icon"></i> Notification Preferences</a></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/changepwd';?>"><i class="bi bi-key menu-icon"></i> Change Password</a></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/mfa';?>"><i class="bi bi-shield-lock menu-icon"></i> MFA Settings</a></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['config']['sys']['base_url'].'/login/logout';?>"><i class="bi bi-box-arrow-right menu-icon"></i> Logout</a></li>
+                                <?php if ($aiToolsEnabled) { ?><li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php echo htmlspecialchars($batoiIntelUrl, ENT_QUOTES, 'UTF-8'); ?>"><span class="menu-icon" data-uif-icon="spark" aria-hidden="true"></span> Batoi Intelligence</a></li>
+                                <li><hr class="uif-menu-separator"></li><?php } ?>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/overview';?>"><span class="menu-icon" data-uif-icon="user-round" aria-hidden="true"></span> My Account</a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/sessions';?>"><span class="menu-icon" data-uif-icon="history" aria-hidden="true"></span> Sessions</a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/preferences';?>"><span class="menu-icon" data-uif-icon="sliders" aria-hidden="true"></span> Preferences</a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/notifications';?>"><span class="menu-icon" data-uif-icon="bell" aria-hidden="true"></span> Notification Preferences</a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/changepwd';?>"><span class="menu-icon" data-uif-icon="key" aria-hidden="true"></span> Change Password</a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/mfa';?>"><span class="menu-icon" data-uif-icon="shield-lock" aria-hidden="true"></span> MFA Settings</a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['config']['sys']['base_url'].'/login/logout';?>"><span class="menu-icon" data-uif-icon="log-out" aria-hidden="true"></span> Logout</a></li>
                             </ul>
                         </div>
-                        <div class="dropdown text-end d-none d-lg-block">
-                            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Open account menu for <?php echo htmlspecialchars($userName, ENT_QUOTES, 'UTF-8'); ?>">
+                        <div class="rad-menu uif-text-right uif-hidden rad-d-lg-block" data-uif="dropdown">
+                            <button type="button" class="uif-flex uif-items-center rad-text-decoration-none rad-menu-trigger" data-uif-role="trigger" aria-expanded="false" aria-label="Open account menu for <?php echo htmlspecialchars($userName, ENT_QUOTES, 'UTF-8'); ?>">
                                 <span class="top-avatar"><?php echo $userInitial; ?></span>
-                            </a>
-                            <ul class="dropdown-menu text-small shadow">
-                                <li class="dropdown-item small text-center fw-semibold"><?php print $this->runData['entity']['fullname'] ?? 'User';?></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/overview';?>"><i class="bi bi-person-circle menu-icon"></i> My Account</a></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/sessions';?>"><i class="bi bi-clock-history menu-icon"></i> Sessions</a></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/preferences';?>"><i class="bi bi-sliders menu-icon"></i> Preferences</a></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/notifications';?>"><i class="bi bi-bell menu-icon"></i> Notification Preferences</a></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/changepwd';?>"><i class="bi bi-key menu-icon"></i> Change Password</a></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/mfa';?>"><i class="bi bi-shield-lock menu-icon"></i> MFA Settings</a></li>
-                                <li><a class="dropdown-item small" href="<?php print $this->runData['config']['sys']['base_url'].'/login/logout';?>"><i class="bi bi-box-arrow-right menu-icon"></i> Logout</a></li>
+                            </button>
+                            <ul class="uif-menu-surface text-small rad-shadow" data-uif-role="panel" hidden>
+                                <li class="uif-menu-item uif-text-sm uif-text-center rad-fw-semibold"><?php print $this->runData['entity']['fullname'] ?? 'User';?></li>
+                                <li><hr class="uif-menu-separator"></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/overview';?>"><span class="menu-icon" data-uif-icon="user-round" aria-hidden="true"></span> My Account</a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/sessions';?>"><span class="menu-icon" data-uif-icon="history" aria-hidden="true"></span> Sessions</a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/preferences';?>"><span class="menu-icon" data-uif-icon="sliders" aria-hidden="true"></span> Preferences</a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/notifications';?>"><span class="menu-icon" data-uif-icon="bell" aria-hidden="true"></span> Notification Preferences</a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/changepwd';?>"><span class="menu-icon" data-uif-icon="key" aria-hidden="true"></span> Change Password</a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['route']['rad_admin_url'].'/profile/mfa';?>"><span class="menu-icon" data-uif-icon="shield-lock" aria-hidden="true"></span> MFA Settings</a></li>
+                                <li><a class="uif-menu-item uif-text-sm" data-uif-role="item" href="<?php print $this->runData['config']['sys']['base_url'].'/login/logout';?>"><span class="menu-icon" data-uif-icon="log-out" aria-hidden="true"></span> Logout</a></li>
                             </ul>
                         </div>
                     </div>
                 </div>
             </header>
-            <div class="container-fluid rad-layout">
-                <aside class="rad-sidebar d-none d-lg-block">
+            <div class="rad-container-wide rad-layout">
+                <aside class="rad-sidebar uif-hidden rad-d-lg-block">
                     <?php foreach ($navSections as $group => $items) { ?>
                         <h6 class="<?php echo !empty($activeSections[$group]) ? 'active-section' : ''; ?>"><?php echo $group; ?></h6>
-                        <nav class="nav flex-column flex-grow-1" aria-label="<?php echo htmlspecialchars($group, ENT_QUOTES, 'UTF-8'); ?>">
+                        <nav class="rad-navigation uif-flex-col rad-flex-grow-1" aria-label="<?php echo htmlspecialchars($group, ENT_QUOTES, 'UTF-8'); ?>">
                             <?php foreach ($items as $item) {
                                 $isActive = ($item['path'] === $activeMatch);
                             ?>
-                                <a class="nav-link <?php echo $isActive ? 'active' : ''; ?>" href="<?php echo $this->runData['route']['rad_admin_url'] . $item['path']; ?>"<?php echo $isActive ? ' aria-current="page"' : ''; ?>>
-                                    <i class="<?php echo $item['icon']; ?> me-2"></i><?php echo $item['label']; ?>
+                                <a class="rad-nav-link <?php echo $isActive ? 'active' : ''; ?>" href="<?php echo $this->runData['route']['rad_admin_url'] . $item['path']; ?>"<?php echo $isActive ? ' aria-current="page"' : ''; ?>>
+                                    <span data-uif-icon="<?php echo htmlspecialchars($item['icon'], ENT_QUOTES, 'UTF-8'); ?>" class="rad-me-2" aria-hidden="true"></span><?php echo $item['label']; ?>
                                 </a>
                             <?php } ?>
                         </nav>
                     <?php } ?>
                 </aside>
-                <main class="flex-grow-1 px-3 py-4" id="rad-main-content" tabindex="-1">
-                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <main class="rad-flex-grow-1 uif-px-3 uif-py-4" id="rad-main-content" tabindex="-1">
+                    <div class="uif-flex uif-justify-between uif-items-center uif-mb-3 uif-flex-wrap uif-gap-2">
                         <div>
-                            <nav aria-label="breadcrumb" class="mb-1">
-                                <ol class="breadcrumb mb-0 small">
-                                    <li class="breadcrumb-item"><a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/home/view">Home</a></li>
+                            <nav aria-label="breadcrumb" class="uif-mb-1">
+                                <ol class="rad-breadcrumb rad-mb-0 uif-text-sm">
+                                    <li class="rad-breadcrumb-item"><a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/home/view">Home</a></li>
                                     <?php
                                     $crumbs = $this->runData['route']['breadcrumb'] ?? [];
                                     if (!empty($crumbs)) {
@@ -382,28 +375,28 @@ $batoiIntelUrl = $this->runData['route']['rad_admin_url'] . '/aiassist';
                                                 continue;
                                             }
                                             if ($url) {
-                                                echo '<li class="breadcrumb-item"><a href="'.htmlspecialchars($url).'">'.htmlspecialchars($label).'</a></li>';
+                                                echo '<li class="rad-breadcrumb-item"><a href="'.htmlspecialchars($url).'">'.htmlspecialchars($label).'</a></li>';
                                             } else {
-                                                echo '<li class="breadcrumb-item active" aria-current="page">'.htmlspecialchars($label).'</li>';
+                                                echo '<li class="rad-breadcrumb-item active" aria-current="page">'.htmlspecialchars($label).'</li>';
                                             }
                                         }
                                     } else {
                                         $h1 = $this->runData['route']['h1'] ?? '';
                                         if ($h1) {
-                                            echo '<li class="breadcrumb-item active" aria-current="page">'.htmlspecialchars($h1).'</li>';
+                                            echo '<li class="rad-breadcrumb-item active" aria-current="page">'.htmlspecialchars($h1).'</li>';
                                         }
                                     }
                                     ?>
                                 </ol>
                             </nav>
-                            <h1 class="h4 mb-0"><?php echo htmlspecialchars($this->runData['route']['h1'] ?? ''); ?></h1>
+                            <h1 class="rad-h4 rad-mb-0"><?php echo htmlspecialchars($this->runData['route']['h1'] ?? ''); ?></h1>
                             <?php if (!empty($this->runData['route']['subheading'])) { ?>
-                                <div class="text-muted small"><?php echo htmlspecialchars($this->runData['route']['subheading']); ?></div>
+                                <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($this->runData['route']['subheading']); ?></div>
                             <?php } ?>
                         </div>
-                        <div class="d-flex gap-2">
+                        <div class="uif-flex uif-gap-2">
                             <?php if (!empty($this->runData['route']['primary_action'])) { ?>
-                                <a class="btn btn-primary btn-sm" href="<?php echo htmlspecialchars($this->runData['route']['primary_action']['href']); ?>">
+                                <a class="uif-btn rad-btn-primary uif-btn-sm" href="<?php echo htmlspecialchars($this->runData['route']['primary_action']['href']); ?>">
                                     <?php echo htmlspecialchars($this->runData['route']['primary_action']['label']); ?>
                                 </a>
                             <?php } ?>
@@ -411,30 +404,30 @@ $batoiIntelUrl = $this->runData['route']['rad_admin_url'] . '/aiassist';
                     </div>
 
                     <?php if ( isset($this->runData['route']['alert']) && ($this->runData['route']['alert'] != '') ): ?>
-                        <div class="alert alert-<?php echo $this->runData['route']['alert'];?> d-flex align-items-start py-2 px-3 mb-3" role="status" aria-live="polite">
-                            <div class="icon me-2 pt-1">
+                        <div class="uif-alert rad-alert-<?php echo $this->runData['route']['alert'];?> uif-flex uif-items-start uif-py-2 uif-px-3 uif-mb-3" role="status" aria-live="polite">
+                            <div class="icon rad-me-2 rad-pt-1">
                                 <?php
                                 switch ($this->runData['route']['alert']) {
                                     case 'success':
-                                        echo '<i class="bi bi-check-circle-fill" aria-hidden="true"></i>';
+                                        echo '<span data-uif-icon="check-circle" aria-hidden="true"></span>';
                                         break;
                                     case 'warning':
-                                        echo '<i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>';
+                                        echo '<span data-uif-icon="warning" aria-hidden="true"></span>';
                                         break;
                                     case 'danger':
-                                        echo '<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>';
+                                        echo '<span data-uif-icon="circle-alert" aria-hidden="true"></span>';
                                         break;
                                     default:
-                                        echo '<i class="bi bi-info-circle-fill" aria-hidden="true"></i>';
+                                        echo '<span data-uif-icon="info" aria-hidden="true"></span>';
                                         break;
                                 }
                                 ?>
                             </div>
-                            <div class="message flex-grow-1">
+                            <div class="message rad-flex-grow-1">
                                 <?php if (!empty($this->runData['route']['alert_title'])) { ?>
-                                    <div class="fw-semibold mb-1"><?php echo htmlspecialchars($this->runData['route']['alert_title']); ?></div>
+                                    <div class="rad-fw-semibold uif-mb-1"><?php echo htmlspecialchars($this->runData['route']['alert_title']); ?></div>
                                 <?php } ?>
-                                <div class="small mb-0"><?php echo htmlspecialchars($this->runData['route']['alert_message'] ?? ''); ?></div>
+                                <div class="uif-text-sm rad-mb-0"><?php echo htmlspecialchars($this->runData['route']['alert_message'] ?? ''); ?></div>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -456,19 +449,19 @@ $batoiIntelUrl = $this->runData['route']['rad_admin_url'] . '/aiassist';
                         unset($payload['checkpoint_stats']);
                         $debugJson = json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
                         ?>
-                        <div class="card border-warning mb-4">
-                            <div class="card-header bg-warning-subtle d-flex justify-content-between align-items-center">
+                        <div class="uif-card rad-border-warning uif-mb-4">
+                            <div class="rad-card-header rad-bg-warning-subtle uif-flex uif-justify-between uif-items-center">
                                 <div>
-                                    <span class="fw-semibold">Debug (dev_debug_flag=Y)</span>
-                                    <span class="text-muted small ms-2"><?php echo htmlspecialchars($debugBlock['generated_at'] ?? ''); ?></span>
+                                    <span class="rad-fw-semibold">Debug (dev_debug_flag=Y)</span>
+                                    <span class="uif-text-muted uif-text-sm rad-ms-2"><?php echo htmlspecialchars($debugBlock['generated_at'] ?? ''); ?></span>
                                 </div>
-                                <span class="badge bg-warning text-dark">debug_block=1</span>
+                                <span class="uif-badge rad-bg-warning rad-text-dark">debug_block=1</span>
                             </div>
-                            <div class="card-body">
-                                <div class="text-muted small mb-2">Request: <?php echo htmlspecialchars($debugBlock['request_uri'] ?? ''); ?></div>
+                            <div class="uif-card-body">
+                                <div class="uif-text-muted uif-text-sm uif-mb-2">Request: <?php echo htmlspecialchars($debugBlock['request_uri'] ?? ''); ?></div>
                                 <?php if (!empty($stats)): ?>
-                                    <div class="table-responsive mb-3">
-                                        <table class="table table-sm table-striped">
+                                    <div class="uif-table-scroll uif-mb-3">
+                                        <table class="uif-table rad-table-sm rad-table-striped">
                                             <thead>
                                                 <tr>
                                                     <th>Checkpoint</th>
@@ -488,7 +481,7 @@ $batoiIntelUrl = $this->runData['route']['rad_admin_url'] . '/aiassist';
                                         </table>
                                     </div>
                                 <?php endif; ?>
-                                <pre class="mb-0 small bg-light p-3 border rounded"><?php echo htmlspecialchars($debugJson ?? '', ENT_QUOTES, 'UTF-8'); ?></pre>
+                                <pre class="rad-mb-0 uif-text-sm uif-bg-surface uif-p-3 uif-border uif-rounded"><?php echo htmlspecialchars($debugJson ?? '', ENT_QUOTES, 'UTF-8'); ?></pre>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -496,35 +489,28 @@ $batoiIntelUrl = $this->runData['route']['rad_admin_url'] . '/aiassist';
             </div>
         </div>
 
-        <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 mb-4 px-3 border-top">
-            <div class="col-md-4 d-flex align-items-center">
-                <a href="/" class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1" aria-label="Batoi RAD home">
+        <footer class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-py-3 uif-mb-4 uif-px-3 rad-border-top">
+            <div class="rad-col-md-4 uif-flex uif-items-center">
+                <a href="/" class="uif-mb-3 rad-me-2 rad-mb-md-0 uif-text-muted rad-text-decoration-none rad-lh-1" aria-label="Batoi RAD home">
                     <img src="<?php print $this->runData['route']['rad_assets_url'];?>/img/batoi-rad-framework-logo.svg" height="24" alt="">
                 </a>
-                <span class="mb-3 mb-md-0 text-body-secondary small">&copy; <?php echo date('Y');?> <a class="text-primary text-decoration-none" href="https://www.batoi.com/framework/" target="_blank">Batoi</a></span>
+                <span class="uif-mb-3 rad-mb-md-0 uif-text-muted uif-text-sm">&copy; <?php echo date('Y');?> <a class="uif-text-primary rad-text-decoration-none" href="https://www.batoi.com/framework/" target="_blank">Batoi</a></span>
             </div>
-            <div class="text-muted small ms-auto me-3 flex-grow-1 text-end">
+            <div class="uif-text-muted uif-text-sm rad-ms-auto rad-me-3 rad-flex-grow-1 uif-text-right">
                 <?php
                 $clientIp = $this->runData['route']['client_ip'] ?? '';
                 $clientLabel = $clientIp !== '' ? htmlspecialchars($clientIp, ENT_QUOTES, 'UTF-8') : 'Unavailable';
                 ?>
                 You are accessing from trusted IP <?php echo $clientLabel; ?>
             </div>
-            <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
-                <li class="ms-3"><a class="text-primary" href="https://linkedin.com/company/batoi" target="_blank" rel="noopener noreferrer" aria-label="Batoi on LinkedIn (opens in a new tab)"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
-                <li class="ms-3"><a class="text-dark" href="https://twitter.com/batoisystems" target="_blank" rel="noopener noreferrer" aria-label="Batoi on X (opens in a new tab)"><i class="bi bi-twitter-x" aria-hidden="true"></i></a></li>
-                <li class="ms-3"><a class="text-danger" href="https://mastodon.social/@batoisystems" target="_blank" rel="noopener noreferrer" aria-label="Batoi on Mastodon (opens in a new tab)"><i class="bi bi-mastodon" aria-hidden="true"></i></a></li>
+            <ul class="rad-navigation rad-col-md-4 rad-justify-content-end rad-list-unstyled uif-flex">
+                <li class="rad-ms-3"><a class="uif-text-primary" href="https://linkedin.com/company/batoi" target="_blank" rel="noopener noreferrer" aria-label="Batoi on LinkedIn (opens in a new tab)"><span data-uif-icon="external-link" aria-hidden="true"></span> LinkedIn</a></li>
+                <li class="rad-ms-3"><a class="rad-text-dark" href="https://twitter.com/batoisystems" target="_blank" rel="noopener noreferrer" aria-label="Batoi on X (opens in a new tab)"><span data-uif-icon="external-link" aria-hidden="true"></span> X</a></li>
+                <li class="rad-ms-3"><a class="uif-text-danger" href="https://mastodon.social/@batoisystems" target="_blank" rel="noopener noreferrer" aria-label="Batoi on Mastodon (opens in a new tab)"><span data-uif-icon="external-link" aria-hidden="true"></span> Mastodon</a></li>
             </ul>
         </footer>
     </div>
 
-    <script src="<?php echo htmlspecialchars($this->runData['route']['rad_assets_url'], ENT_QUOTES, 'UTF-8'); ?>/jquery/jquery-3.6.0.min.js"></script>
-    <?php
-    if (!\RadAdmin\RadAdminAssets::isUifEnabled($this->runData)) {
-        echo '<script src="'.$this->runData['route']['rad_assets_url'].'/bootstrap/bootstrap-5.3.0/dist/js/bootstrap.bundle.min.js"></script>';
-    }
-    echo \RadAdmin\RadAdminAssets::renderUifBody($this->runData);
-    ?>
     <script>
         (function () {
             const token = (window.__RAD_CSRF || '').trim();
@@ -633,18 +619,6 @@ $batoiIntelUrl = $this->runData['route']['rad_admin_url'] . '/aiassist';
                 }
                 url.searchParams.set('context_url', window.location.href);
                 window.location.href = url.toString();
-            });
-        })();
-    </script>
-    <script>
-        (function() {
-            document.addEventListener('show.bs.modal', function () {
-                document.body.classList.add('no-backdrop');
-            });
-            document.addEventListener('hidden.bs.modal', function () {
-                if (!document.querySelector('.modal.show')) {
-                    document.body.classList.remove('no-backdrop');
-                }
             });
         })();
     </script>

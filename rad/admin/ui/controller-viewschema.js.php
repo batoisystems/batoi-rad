@@ -82,9 +82,9 @@
     function toggleGroup(group, show) {
         if (!group) return;
         if (show) {
-            group.classList.remove('d-none');
+            group.classList.remove('uif-hidden');
         } else {
-            group.classList.add('d-none');
+            group.classList.add('uif-hidden');
         }
     }
 
@@ -348,8 +348,7 @@
             .catch(() => alert('Unable to reach schema service.'));
         });
     });
-    modalEl.addEventListener('shown.bs.modal', () => document.body.classList.add('schema-field-modal-open'));
-    modalEl.addEventListener('hidden.bs.modal', () => document.body.classList.remove('schema-field-modal-open'));
+
 
     if (typeInput) {
         typeInput.addEventListener('change', () => applyTypeConstraints());

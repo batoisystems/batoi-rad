@@ -22,24 +22,24 @@ function tpScopeLabelDetail($plan, $maps) {
 }
 ?>
 
-<div class="card mb-3">
-    <div class="card-body">
-        <h4 class="mb-1"><?php echo htmlspecialchars($plan['s_name'] ?? 'Test Plan'); ?></h4>
-        <div class="text-muted mb-2"><?php echo htmlspecialchars($plan['s_description'] ?? ''); ?></div>
-        <div class="small text-muted">Scope: <?php echo htmlspecialchars(tpScopeLabelDetail($plan, $maps)); ?></div>
+<div class="uif-card uif-mb-3">
+    <div class="uif-card-body">
+        <h4 class="uif-mb-1"><?php echo htmlspecialchars($plan['s_name'] ?? 'Test Plan'); ?></h4>
+        <div class="uif-text-muted uif-mb-2"><?php echo htmlspecialchars($plan['s_description'] ?? ''); ?></div>
+        <div class="uif-text-sm uif-text-muted">Scope: <?php echo htmlspecialchars(tpScopeLabelDetail($plan, $maps)); ?></div>
     </div>
 </div>
 
-<div class="row g-3">
-    <div class="col-lg-7">
-        <div class="card">
-            <div class="card-body">
-                <h5 class="card-title">Test Items</h5>
+<div class="uif-form-grid-12 rad-grid rad-g-3">
+    <div class="rad-col-lg-7">
+        <div class="uif-card">
+            <div class="uif-card-body">
+                <h5 class="uif-card-title">Test Items</h5>
                 <?php if (empty($items)) { ?>
-                    <div class="text-muted">No items defined.</div>
+                    <div class="uif-text-muted">No items defined.</div>
                 <?php } else { ?>
-                    <div class="table-responsive">
-                        <table class="table align-middle">
+                    <div class="uif-table-scroll">
+                        <table class="uif-table rad-align-middle">
                             <thead>
                                 <tr>
                                     <th>Name</th>
@@ -53,8 +53,8 @@ function tpScopeLabelDetail($plan, $maps) {
                                     <tr>
                                         <td><?php echo htmlspecialchars($item['s_name']); ?></td>
                                         <td><?php echo htmlspecialchars($item['s_type']); ?></td>
-                                        <td class="small text-muted"><?php echo htmlspecialchars($item['s_url'] ?? ''); ?></td>
-                                        <td class="small text-muted"><?php echo htmlspecialchars($item['s_expected'] ?? ''); ?></td>
+                                        <td class="uif-text-sm uif-text-muted"><?php echo htmlspecialchars($item['s_url'] ?? ''); ?></td>
+                                        <td class="uif-text-sm uif-text-muted"><?php echo htmlspecialchars($item['s_expected'] ?? ''); ?></td>
                                     </tr>
                                 <?php } ?>
                             </tbody>
@@ -64,15 +64,15 @@ function tpScopeLabelDetail($plan, $maps) {
             </div>
         </div>
     </div>
-    <div class="col-lg-5">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">Recent Runs</h5>
+    <div class="rad-col-lg-5">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <h5 class="uif-card-title">Recent Runs</h5>
                 <?php if (empty($runs)) { ?>
-                    <div class="text-muted">No runs yet.</div>
+                    <div class="uif-text-muted">No runs yet.</div>
                 <?php } else { ?>
-                    <div class="table-responsive">
-                        <table class="table align-middle">
+                    <div class="uif-table-scroll">
+                        <table class="uif-table rad-align-middle">
                             <thead>
                                 <tr>
                                     <th>Started</th>
@@ -85,7 +85,7 @@ function tpScopeLabelDetail($plan, $maps) {
                             <tbody>
                                 <?php foreach ($runs as $run) { ?>
                                     <tr>
-                                        <td class="small text-muted"><?php echo htmlspecialchars($run['createstamp']); ?></td>
+                                        <td class="uif-text-sm uif-text-muted"><?php echo htmlspecialchars($run['createstamp']); ?></td>
                                         <td><?php echo htmlspecialchars($run['s_status']); ?></td>
                                         <td><?php echo (int)($run['passed_count'] ?? 0); ?></td>
                                         <td><?php echo (int)($run['failed_count'] ?? 0); ?></td>

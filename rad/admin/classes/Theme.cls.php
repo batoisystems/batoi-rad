@@ -1015,7 +1015,7 @@ class Theme{
         $steps = [
             'Inspect the current template markup and identify the smallest safe section to change.',
             'Review the microservicelets that use this template so layout changes do not break their expectations.',
-            'Draft the updated template markup and keep Bootstrap and existing theme conventions intact.',
+            'Draft the updated markup with Batoi UIF and preserve the existing theme contracts.',
             'Review the diff and create a version snapshot after approval.',
         ];
         $risks = [];
@@ -1082,7 +1082,7 @@ class Theme{
         $taskLower = strtolower($task);
         $isFullTemplateRequest = str_contains($taskLower, 'full template')
             || str_contains($taskLower, 'full html')
-            || str_contains($taskLower, 'bootstrap 5 template')
+            || str_contains($taskLower, 'uif template')
             || str_contains($taskLower, 'modern')
             || str_contains($taskLower, 'default.tpl.php');
         $primaryTemplateContext = $isFullTemplateRequest
@@ -1115,7 +1115,7 @@ class Theme{
         $prompt .= "- Return the full updated PHP/HTML template file only.\n";
         $prompt .= "- Do not include markdown fences or explanation.\n";
         $prompt .= "- Preserve existing PHP variables and output contracts unless the task explicitly requires changes.\n";
-        $prompt .= "- Keep the markup compatible with the existing RAD admin/theme Bootstrap conventions.\n";
+        $prompt .= "- Keep the markup compatible with the Batoi UIF and the existing RAD theme hooks.\n";
         $prompt .= "- Restrict the proposed change to the current template file.\n";
         if ($isFullTemplateRequest) {
             $prompt .= "- Generate a complete fresh template structure while preserving the required PHP declarations and output placeholders.\n";
@@ -1143,7 +1143,7 @@ class Theme{
                 'template' => $template,
                 'message' => $e->getMessage(),
             ]);
-            $proposedContent = $this->buildLocalBootstrapThemeTemplate($template, $currentContent, $task);
+            $proposedContent = $this->buildLocalUifThemeTemplate($template, $currentContent, $task);
         }
         if ($proposedContent === '') {
             throw new \RuntimeException('AI did not return template content.');
@@ -1160,7 +1160,7 @@ class Theme{
             $warnings[] = 'Related templates were included as context. The generated patch still modifies only the current template file.';
         }
         if ($fallbackUsed) {
-            $warnings[] = 'AI was unavailable for this request, so a local Bootstrap 5 starter template was generated instead.';
+            $warnings[] = 'AI was unavailable for this request, so a local Batoi UIF starter template was generated instead.';
         }
 
         return [
@@ -1174,11 +1174,11 @@ class Theme{
         ];
     }
 
-    private function buildLocalBootstrapThemeTemplate(string $template, string $currentContent, string $task): string {
+    private function buildLocalUifThemeTemplate(string $template, string $currentContent, string $task): string {
         $title = ucwords(str_replace(['_', '-'], ' ', $template));
-        $description = 'Modern Bootstrap 5 starter layout generated locally because the AI service was unavailable.';
+        $description = 'Modern Batoi UIF starter layout generated locally because the AI service was unavailable.';
         if (str_contains(strtolower($task), 'dashboard')) {
-            $description = 'Modern Bootstrap 5 dashboard starter generated locally because the AI service was unavailable.';
+            $description = 'Modern Batoi UIF dashboard starter generated locally because the AI service was unavailable.';
         }
 
         $hasPrepart = str_contains($currentContent, '$prepart');
@@ -1197,20 +1197,20 @@ class Theme{
             $segments[] = "<?php echo \$prepart ?? ''; ?>";
         }
         $segments[] = "";
-        $segments[] = "<div class=\"container-fluid py-4\">";
-        $segments[] = "    <div class=\"row g-4 align-items-start\">";
-        $segments[] = "        <div class=\"col-12\">";
-        $segments[] = "            <div class=\"card border-0 shadow-sm overflow-hidden\">";
-        $segments[] = "                <div class=\"card-body p-4 p-lg-5\">";
-        $segments[] = "                    <div class=\"d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3\">";
+        $segments[] = "<div class=\"uif-w-full uif-py-4\">";
+        $segments[] = "    <div class=\"uif-form-grid-12 uif-gap-4 uif-items-start\">";
+        $segments[] = "        <div class=\"uif-col-12\">";
+        $segments[] = "            <div class=\"uif-card uif-shadow-sm\">";
+        $segments[] = "                <div class=\"uif-card-body uif-p-4\">";
+        $segments[] = "                    <div class=\"uif-flex uif-flex-col uif-justify-between uif-gap-3\">";
         $segments[] = "                        <div>";
-        $segments[] = "                            <p class=\"text-uppercase small fw-semibold text-primary mb-2\">Theme Template</p>";
-        $segments[] = "                            <h1 class=\"h2 mb-2\">{$title}</h1>";
-        $segments[] = "                            <p class=\"text-muted mb-0\">{$description}</p>";
+        $segments[] = "                            <p class=\"uif-label uif-text-sm uif-text-primary uif-mb-2\">Theme Template</p>";
+        $segments[] = "                            <h1 class=\"uif-text-2xl uif-mb-2\">{$title}</h1>";
+        $segments[] = "                            <p class=\"uif-text-muted uif-m-0\">{$description}</p>";
         $segments[] = "                        </div>";
-        $segments[] = "                        <div class=\"d-flex flex-wrap gap-2\">";
-        $segments[] = "                            <button type=\"button\" class=\"btn btn-primary\">Primary Action</button>";
-        $segments[] = "                            <button type=\"button\" class=\"btn btn-outline-secondary\">Secondary</button>";
+        $segments[] = "                        <div class=\"uif-flex uif-flex-wrap uif-gap-2\">";
+        $segments[] = "                            <button type=\"button\" class=\"uif-btn\">Primary Action</button>";
+        $segments[] = "                            <button type=\"button\" class=\"uif-btn uif-btn-outline-neutral\">Secondary</button>";
         $segments[] = "                        </div>";
         $segments[] = "                    </div>";
         $segments[] = "                </div>";
@@ -1218,21 +1218,21 @@ class Theme{
         $segments[] = "        </div>";
         if ($hasPagepart) {
             $segments[] = "";
-            $segments[] = "        <div class=\"col-12\">";
+            $segments[] = "        <div class=\"uif-col-12\">";
             $segments[] = "            <?php echo \$pagepart ?? ''; ?>";
             $segments[] = "        </div>";
         }
         $segments[] = "";
-        $segments[] = "        <div class=\"col-lg-8\">";
-        $segments[] = "            <div class=\"card border-0 shadow-sm h-100\">";
-        $segments[] = "                <div class=\"card-header bg-white border-0 pt-4 px-4\">";
-        $segments[] = "                    <h2 class=\"h5 mb-1\">Main Content</h2>";
-        $segments[] = "                    <p class=\"text-muted small mb-0\">Replace this section with your primary template content.</p>";
+        $segments[] = "        <div class=\"uif-col-8\">";
+        $segments[] = "            <div class=\"uif-card uif-shadow-sm\">";
+        $segments[] = "                <div class=\"uif-card-head uif-bg-elevated\">";
+        $segments[] = "                    <h2 class=\"uif-text-lg uif-mb-1\">Main Content</h2>";
+        $segments[] = "                    <p class=\"uif-text-muted uif-text-sm uif-m-0\">Replace this section with your primary template content.</p>";
         $segments[] = "                </div>";
-        $segments[] = "                <div class=\"card-body px-4 pb-4\">";
-        $segments[] = "                    <div class=\"table-responsive\">";
-        $segments[] = "                        <table class=\"table table-striped align-middle mb-0\">";
-        $segments[] = "                            <thead class=\"table-light\">";
+        $segments[] = "                <div class=\"uif-card-body\">";
+        $segments[] = "                    <div class=\"uif-table-scroll\">";
+        $segments[] = "                        <table class=\"uif-table uif-m-0\">";
+        $segments[] = "                            <thead class=\"\">";
         $segments[] = "                                <tr>";
         $segments[] = "                                    <th scope=\"col\">Column 1</th>";
         $segments[] = "                                    <th scope=\"col\">Column 2</th>";
@@ -1254,21 +1254,21 @@ class Theme{
         $segments[] = "            </div>";
         $segments[] = "        </div>";
         $segments[] = "";
-        $segments[] = "        <div class=\"col-lg-4\">";
-        $segments[] = "            <div class=\"card border-0 shadow-sm mb-4\">";
-        $segments[] = "                <div class=\"card-body p-4\">";
-        $segments[] = "                    <h2 class=\"h6 mb-3\">Quick Summary</h2>";
-        $segments[] = "                    <ul class=\"list-unstyled small text-muted mb-0\">";
-        $segments[] = "                        <li class=\"mb-2\">Use this area for KPIs, metadata, or status.</li>";
-        $segments[] = "                        <li class=\"mb-2\">Keep cards compact and readable on desktop and mobile.</li>";
+        $segments[] = "        <div class=\"uif-col-4\">";
+        $segments[] = "            <div class=\"uif-card uif-shadow-sm uif-mb-4\">";
+        $segments[] = "                <div class=\"uif-card-body uif-p-4\">";
+        $segments[] = "                    <h2 class=\"uif-text-md uif-mb-3\">Quick Summary</h2>";
+        $segments[] = "                    <ul class=\"uif-text-sm uif-text-muted uif-m-0\">";
+        $segments[] = "                        <li class=\"uif-mb-2\">Use this area for KPIs, metadata, or status.</li>";
+        $segments[] = "                        <li class=\"uif-mb-2\">Keep cards compact and readable on desktop and mobile.</li>";
         $segments[] = "                        <li>Preserve existing PHP placeholders where needed.</li>";
         $segments[] = "                    </ul>";
         $segments[] = "                </div>";
         $segments[] = "            </div>";
-        $segments[] = "            <div class=\"card border-0 shadow-sm\">";
-        $segments[] = "                <div class=\"card-body p-4\">";
-        $segments[] = "                    <h2 class=\"h6 mb-3\">Next Steps</h2>";
-        $segments[] = "                    <p class=\"small text-muted mb-0\">Replace these starter blocks with your real page modules, charts, forms, or content sections.</p>";
+        $segments[] = "            <div class=\"uif-card uif-shadow-sm\">";
+        $segments[] = "                <div class=\"uif-card-body uif-p-4\">";
+        $segments[] = "                    <h2 class=\"uif-text-md uif-mb-3\">Next Steps</h2>";
+        $segments[] = "                    <p class=\"uif-text-sm uif-text-muted uif-m-0\">Replace these starter blocks with your real page modules, charts, forms, or content sections.</p>";
         $segments[] = "                </div>";
         $segments[] = "            </div>";
         $segments[] = "        </div>";
@@ -1475,7 +1475,7 @@ class Theme{
                 'Keep changes inside the current theme template file unless explicitly required otherwise.',
                 'Preserve template variables and PHP output contracts already used by consuming pages.',
                 'When markup changes are shared, consider all microservicelets listed in template usage.',
-                'Use existing Bootstrap/theme classes where possible instead of introducing unrelated patterns.',
+                'Use existing Batoi UIF components and theme styles where possible.',
             ],
         ];
     }
@@ -1503,9 +1503,9 @@ class Theme{
  * Template: {$name}
  */
 ?>
-<div class="container py-4">
-    <h2 class="mb-3">{$name}</h2>
-    <p class="text-muted">This is a newly created template. Replace this markup with your layout.</p>
+<div class="uif-p-4">
+    <h2 class="uif-mb-3">{$name}</h2>
+    <p class="uif-text-muted">This is a newly created template. Replace this markup with your layout.</p>
 </div>
 
 PHP;
@@ -1611,38 +1611,38 @@ PHP;
     }
 
     /**
-     * Find file bootstrap icons based on extension
+     * Select a UIF file icon based on its extension
      */
     private function getFileIcon($file_type) {
         switch($file_type) {
             case 'folder':
-                return '<i class="bi bi-folder"></i>';
+                return '<span data-uif-icon="folder" aria-hidden="true"></span>';
             case 'png':
             case 'jpg':
             case 'jpeg':
             case 'gif':
             case 'svg':
-                return '<i class="bi bi-image"></i>';
+                return '<span data-uif-icon="image" aria-hidden="true"></span>';
             case 'pdf':
-                return '<i class="bi bi-file-earmark-pdf"></i>';
+                return '<span data-uif-icon="file-pdf" aria-hidden="true"></span>';
             case 'doc':
             case 'docx':
-                return '<i class="bi bi-file-earmark-word"></i>';
+                return '<span data-uif-icon="document" aria-hidden="true"></span>';
             case 'xls':
             case 'xlsx':
-                return '<i class="bi bi-file-earmark-excel"></i>';
+                return '<span data-uif-icon="file-spreadsheet" aria-hidden="true"></span>';
             case 'ppt':
             case 'pptx':
-                return '<i class="bi bi-file-earmark-ppt"></i>';
+                return '<span data-uif-icon="presentation" aria-hidden="true"></span>';
             case 'zip':
             case 'rar':
             case 'tar':
             case 'gz':
-                return '<i class="bi bi-file-earmark-zip"></i>';
+                return '<span data-uif-icon="file-archive" aria-hidden="true"></span>';
             case 'txt':
-                return '<i class="bi bi-file-earmark-text"></i>';
+                return '<span data-uif-icon="file-text" aria-hidden="true"></span>';
             default:
-                return '<i class="bi bi-file-earmark"></i>';
+                return '<span data-uif-icon="file" aria-hidden="true"></span>';
         }
     }
 

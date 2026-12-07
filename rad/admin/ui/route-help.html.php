@@ -19,58 +19,58 @@ $editUrl = $radAdminUrl . '/route/helpedit/' . $routeUid . $branchQuery;
 ?>
 
 <?php if ($branchMissing && $branchCanManage) { ?>
-    <div class="alert alert-warning d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="uif-alert uif-alert-warning uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2">
         <div>
             <strong>Beta branch not initialized.</strong>
-            <div class="small text-muted">Create a beta branch to draft Help content without changing live documentation.</div>
+            <div class="uif-text-sm uif-text-muted">Create a beta branch to draft Help content without changing live documentation.</div>
         </div>
-        <a href="<?php echo $radAdminUrl; ?>/route/branchcreate/<?php echo urlencode($routeUid); ?>?return=helpedit" class="btn btn-outline-primary btn-sm">
-            <i class="bi bi-branch"></i> Create Beta Branch
+        <a href="<?php echo $radAdminUrl; ?>/route/branchcreate/<?php echo urlencode($routeUid); ?>?return=helpedit" class="uif-btn uif-btn-outline-primary uif-btn-sm">
+            <span data-uif-icon="branch" aria-hidden="true"></span> Create Beta Branch
         </a>
     </div>
 <?php } ?>
 
-<div class="card border-0 shadow-sm mb-3">
-    <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-3">
+    <div class="uif-card-body uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-3">
         <div>
-            <div class="text-muted small">Help content branch</div>
-            <div class="d-flex align-items-center gap-2">
-                <span class="badge <?php echo $branch === 'beta' ? 'bg-warning text-dark' : 'bg-success'; ?>">
+            <div class="uif-text-muted uif-text-sm">Help content branch</div>
+            <div class="uif-flex uif-items-center uif-gap-2">
+                <span class="uif-badge <?php echo $branch === 'beta' ? 'rad-bg-warning rad-text-dark' : 'rad-bg-success'; ?>">
                     <?php echo strtoupper($branch); ?>
                 </span>
                 <?php if (!empty($branchStatus['s_status'])) { ?>
-                    <span class="badge bg-light text-dark border">Status: <?php echo htmlspecialchars($branchStatus['s_status']); ?></span>
+                    <span class="uif-badge uif-bg-surface rad-text-dark uif-border">Status: <?php echo htmlspecialchars($branchStatus['s_status']); ?></span>
                 <?php } ?>
-                <span class="badge bg-light text-dark border"><?php echo $helpExists ? 'Help file present' : 'Help file missing'; ?></span>
+                <span class="uif-badge uif-bg-surface rad-text-dark uif-border"><?php echo $helpExists ? 'Help file present' : 'Help file missing'; ?></span>
             </div>
         </div>
-        <div class="d-flex flex-wrap gap-2">
-            <a href="<?php echo htmlspecialchars($detailUrl); ?>" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-arrow-left-circle me-1"></i>Route Detail
+        <div class="uif-flex uif-flex-wrap uif-gap-2">
+            <a href="<?php echo htmlspecialchars($detailUrl); ?>" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                <span class="rad-me-1" data-uif-icon="arrow-left" aria-hidden="true"></span>Route Detail
             </a>
-            <a href="<?php echo htmlspecialchars($editUrl); ?>" class="btn btn-primary btn-sm">
-                <i class="bi bi-pencil-square me-1"></i>Edit Help
+            <a href="<?php echo htmlspecialchars($editUrl); ?>" class="uif-btn rad-btn-primary uif-btn-sm">
+                <span class="rad-me-1" data-uif-icon="edit" aria-hidden="true"></span>Edit Help
             </a>
             <?php if ($branchCanManage) { ?>
                 <?php if ($branch === 'beta') { ?>
-                    <a href="<?php echo $radAdminUrl; ?>/route/help/<?php echo urlencode($routeUid); ?>?branch=live" class="btn btn-outline-secondary btn-sm">
-                        <i class="bi bi-box-arrow-up-right me-1"></i>Open Live
+                    <a href="<?php echo $radAdminUrl; ?>/route/help/<?php echo urlencode($routeUid); ?>?branch=live" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                        <span class="rad-me-1" data-uif-icon="external-link" aria-hidden="true"></span>Open Live
                     </a>
                     <?php if ($branchCanMerge) { ?>
-                        <a href="<?php echo $radAdminUrl; ?>/route/branchmerge/<?php echo urlencode($routeUid); ?>?return=help" class="btn btn-success btn-sm" onclick="return confirm('Merge beta into live?');">
-                            <i class="bi bi-arrow-left-right me-1"></i>Merge to Live
+                        <a href="<?php echo $radAdminUrl; ?>/route/branchmerge/<?php echo urlencode($routeUid); ?>?return=help" class="uif-btn uif-btn-success uif-btn-sm" onclick="return confirm('Merge beta into live?');">
+                            <span class="rad-me-1" data-uif-icon="arrow-left-right" aria-hidden="true"></span>Merge to Live
                         </a>
                     <?php } ?>
-                    <a href="<?php echo $radAdminUrl; ?>/route/branchdiscard/<?php echo urlencode($routeUid); ?>?return=help" class="btn btn-outline-danger btn-sm" onclick="return confirm('Discard beta branch?');">
-                        <i class="bi bi-trash me-1"></i>Discard Beta
+                    <a href="<?php echo $radAdminUrl; ?>/route/branchdiscard/<?php echo urlencode($routeUid); ?>?return=help" class="uif-btn uif-btn-outline-danger uif-btn-sm" onclick="return confirm('Discard beta branch?');">
+                        <span class="rad-me-1" data-uif-icon="trash" aria-hidden="true"></span>Discard Beta
                     </a>
                 <?php } elseif ($branchHasBeta) { ?>
-                    <a href="<?php echo $radAdminUrl; ?>/route/help/<?php echo urlencode($routeUid); ?>?branch=beta" class="btn btn-warning btn-sm">
-                        <i class="bi bi-box-arrow-up-right me-1"></i>Open Beta
+                    <a href="<?php echo $radAdminUrl; ?>/route/help/<?php echo urlencode($routeUid); ?>?branch=beta" class="uif-btn uif-btn-warning uif-btn-sm">
+                        <span class="rad-me-1" data-uif-icon="external-link" aria-hidden="true"></span>Open Beta
                     </a>
                 <?php } else { ?>
-                    <a href="<?php echo $radAdminUrl; ?>/route/branchcreate/<?php echo urlencode($routeUid); ?>?return=help" class="btn btn-outline-primary btn-sm">
-                        <i class="bi bi-branch me-1"></i>Create Beta Branch
+                    <a href="<?php echo $radAdminUrl; ?>/route/branchcreate/<?php echo urlencode($routeUid); ?>?return=help" class="uif-btn uif-btn-outline-primary uif-btn-sm">
+                        <span class="rad-me-1" data-uif-icon="branch" aria-hidden="true"></span>Create Beta Branch
                     </a>
                 <?php } ?>
             <?php } ?>
@@ -78,42 +78,42 @@ $editUrl = $radAdminUrl . '/route/helpedit/' . $routeUid . $branchQuery;
     </div>
 </div>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body d-flex justify-content-between align-items-start flex-wrap gap-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body uif-flex uif-justify-between uif-items-start uif-flex-wrap uif-gap-3">
         <div>
-            <div class="text-muted small text-uppercase mb-1">Route Help</div>
-            <h2 class="h4 mb-1"><?php echo htmlspecialchars($route['s_name'] ?? ''); ?></h2>
-            <div class="text-muted small">
+            <div class="uif-text-muted uif-text-sm rad-text-uppercase uif-mb-1">Route Help</div>
+            <h2 class="rad-h4 uif-mb-1"><?php echo htmlspecialchars($route['s_name'] ?? ''); ?></h2>
+            <div class="uif-text-muted uif-text-sm">
                 Microservicelet: <?php echo htmlspecialchars($ms['s_name'] ?? ''); ?>
             </div>
         </div>
-        <div class="text-end">
-            <div class="small text-muted">Help file</div>
+        <div class="uif-text-right">
+            <div class="uif-text-sm uif-text-muted">Help file</div>
             <code><?php echo htmlspecialchars($this->runData['data']['help_path'] ?? ''); ?></code>
         </div>
     </div>
 </div>
 
 <?php if (!$helpExists && trim($helpContent) === '') { ?>
-    <div class="card border-0 shadow-sm">
-        <div class="card-body text-center py-5">
-            <div class="display-6 mb-3 text-muted"><i class="bi bi-journal-text"></i></div>
-            <h3 class="h5">No Help Content Yet</h3>
-            <p class="text-muted mb-3">Create the route help markdown file and document what this route does, how it is accessed, and what it renders.</p>
-            <a href="<?php echo htmlspecialchars($editUrl); ?>" class="btn btn-primary">
-                <i class="bi bi-plus-circle me-1"></i>Create Help Content
+    <div class="uif-card rad-border-0 uif-shadow-sm">
+        <div class="uif-card-body uif-text-center rad-py-5">
+            <div class="rad-display-6 uif-mb-3 uif-text-muted"><span data-uif-icon="book-open" aria-hidden="true"></span></div>
+            <h3 class="rad-h5">No Help Content Yet</h3>
+            <p class="uif-text-muted uif-mb-3">Create the route help markdown file and document what this route does, how it is accessed, and what it renders.</p>
+            <a href="<?php echo htmlspecialchars($editUrl); ?>" class="uif-btn rad-btn-primary">
+                <span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span>Create Help Content
             </a>
         </div>
     </div>
 <?php } else { ?>
-    <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <div class="uif-card rad-border-0 uif-shadow-sm">
+        <div class="rad-card-header uif-bg-elevated uif-flex uif-justify-between uif-items-center">
             <strong>Rendered Help</strong>
-            <a href="<?php echo htmlspecialchars($editUrl); ?>" class="btn btn-outline-primary btn-sm">
-                <i class="bi bi-pencil-square me-1"></i>Edit Help
+            <a href="<?php echo htmlspecialchars($editUrl); ?>" class="uif-btn uif-btn-outline-primary uif-btn-sm">
+                <span class="rad-me-1" data-uif-icon="edit" aria-hidden="true"></span>Edit Help
             </a>
         </div>
-        <div class="card-body route-help-rendered">
+        <div class="uif-card-body route-help-rendered">
             <?php echo $helpHtml; ?>
         </div>
     </div>

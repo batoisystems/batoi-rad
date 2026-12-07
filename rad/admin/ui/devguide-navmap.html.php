@@ -27,50 +27,50 @@ $seed = $this->runData['data']['navmap_seed'] ?? [
 .nm-chip { border:1px solid #e3e8ef; border-radius:999px; font-size:.75rem; padding:.2rem .55rem; background:#f8fafc; }
 </style>
 
-<div class="alert alert-info d-flex align-items-start">
-    <div class="me-2"><i class="bi bi-menu-button-wide" aria-hidden="true"></i></div>
-    <div class="small">
+<div class="uif-alert uif-alert-info uif-flex uif-items-start">
+    <div class="rad-me-2"><span data-uif-icon="menu" aria-hidden="true"></span></div>
+    <div class="uif-text-sm">
         Maps navigation structures to authorization: navsets and menu items, role assignments, and role permission bindings to route or microservice objects.
     </div>
 </div>
 
-<div class="row g-3">
-    <div class="col-lg-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 mb-3">Filters</h2>
+<div class="uif-form-grid-12 rad-grid rad-g-3">
+    <div class="rad-col-lg-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <h2 class="rad-h6 uif-mb-3">Filters</h2>
 
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="nmSearch">Find node</label>
-                    <div class="input-group input-group-sm">
-                        <input id="nmSearch" type="search" class="form-control" placeholder="Search label, ID, UID, href" aria-label="Search node">
-                        <button class="btn btn-outline-secondary" id="nmFocus" type="button" aria-label="Focus matching node"><i class="bi bi-search"></i></button>
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="nmSearch">Find node</label>
+                    <div class="uif-input-group rad-input-group-sm">
+                        <input id="nmSearch" type="search" class="uif-input" placeholder="Search label, ID, UID, href" aria-label="Search node">
+                        <button class="uif-btn uif-btn-outline-neutral" id="nmFocus" type="button" aria-label="Focus matching node"><span data-uif-icon="search" aria-hidden="true"></span></button>
                     </div>
-                    <div id="nmSearchFeedback" class="small text-muted mt-1">Press Enter to focus.</div>
+                    <div id="nmSearchFeedback" class="uif-text-sm uif-text-muted uif-mt-1">Press Enter to focus.</div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label form-label-sm">Node types</label>
-                    <div class="d-flex flex-wrap gap-2">
-                        <div class="form-check form-check-inline"><input class="form-check-input nm-type" type="checkbox" value="navset" id="nmTypeNavset" checked><label class="form-check-label" for="nmTypeNavset">Navset</label></div>
-                        <div class="form-check form-check-inline"><input class="form-check-input nm-type" type="checkbox" value="navitem" id="nmTypeNavitem" checked><label class="form-check-label" for="nmTypeNavitem">Nav item</label></div>
-                        <div class="form-check form-check-inline"><input class="form-check-input nm-type" type="checkbox" value="role" id="nmTypeRole" checked><label class="form-check-label" for="nmTypeRole">Role</label></div>
-                        <div class="form-check form-check-inline"><input class="form-check-input nm-type" type="checkbox" value="object" id="nmTypeObject" checked><label class="form-check-label" for="nmTypeObject">Object</label></div>
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm">Node types</label>
+                    <div class="uif-flex uif-flex-wrap uif-gap-2">
+                        <div class="rad-form-check rad-form-check-inline"><input class="rad-form-check-input nm-type" type="checkbox" value="navset" id="nmTypeNavset" checked><label class="rad-form-check-label" for="nmTypeNavset">Navset</label></div>
+                        <div class="rad-form-check rad-form-check-inline"><input class="rad-form-check-input nm-type" type="checkbox" value="navitem" id="nmTypeNavitem" checked><label class="rad-form-check-label" for="nmTypeNavitem">Nav item</label></div>
+                        <div class="rad-form-check rad-form-check-inline"><input class="rad-form-check-input nm-type" type="checkbox" value="role" id="nmTypeRole" checked><label class="rad-form-check-label" for="nmTypeRole">Role</label></div>
+                        <div class="rad-form-check rad-form-check-inline"><input class="rad-form-check-input nm-type" type="checkbox" value="object" id="nmTypeObject" checked><label class="rad-form-check-label" for="nmTypeObject">Object</label></div>
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="nmObjectType">Object type</label>
-                    <select id="nmObjectType" class="form-select form-select-sm" aria-label="Filter object type">
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="nmObjectType">Object type</label>
+                    <select id="nmObjectType" class="uif-input rad-form-select-sm" aria-label="Filter object type">
                         <option value="all">All</option>
                         <option value="ms">Microservice objects</option>
                         <option value="route">Route objects</option>
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label form-label-sm" for="nmRelation">Edge relation</label>
-                    <select id="nmRelation" class="form-select form-select-sm" aria-label="Filter relation type">
+                <div class="uif-mb-3">
+                    <label class="uif-label form-label-sm" for="nmRelation">Edge relation</label>
+                    <select id="nmRelation" class="uif-input rad-form-select-sm" aria-label="Filter relation type">
                         <option value="all">All relations</option>
                         <option value="contains">contains</option>
                         <option value="parent_of">parent_of</option>
@@ -80,35 +80,36 @@ $seed = $this->runData['data']['navmap_seed'] ?? [
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="nmIsolated" aria-label="Show isolated nodes only">
-                        <label class="form-check-label" for="nmIsolated">Show isolated nodes only</label>
-                    </div>
+                <div class="uif-mb-3">
+                    <label class="uif-switch">
+                        <input role="switch" type="checkbox" id="nmIsolated" aria-label="Show isolated nodes only">
+                        <span class="uif-switch-track" aria-hidden="true"></span>
+                        <span class="uif-switch-label">Show isolated nodes only</span>
+                    </label>
                 </div>
 
-                <button class="btn btn-outline-secondary btn-sm w-100" id="nmRedraw"><i class="bi bi-arrow-clockwise"></i> Redraw</button>
+                <button class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" id="nmRedraw"><span data-uif-icon="refresh" aria-hidden="true"></span> Redraw</button>
                 <hr>
-                <h2 class="h6 mb-2">Saved Views</h2>
-                <div class="mb-2">
-                    <select class="form-select form-select-sm" id="nmPresetSelect" aria-label="Saved views"></select>
+                <h2 class="rad-h6 uif-mb-2">Saved Views</h2>
+                <div class="uif-mb-2">
+                    <select class="uif-input rad-form-select-sm" id="nmPresetSelect" aria-label="Saved views"></select>
                 </div>
-                <div class="input-group input-group-sm">
-                    <input type="text" class="form-control" id="nmPresetName" placeholder="Preset name" aria-label="Preset name">
-                    <button class="btn btn-outline-primary" id="nmPresetSave" type="button">Save</button>
+                <div class="uif-input-group rad-input-group-sm">
+                    <input type="text" class="uif-input" id="nmPresetName" placeholder="Preset name" aria-label="Preset name">
+                    <button class="uif-btn uif-btn-outline-primary" id="nmPresetSave" type="button">Save</button>
                 </div>
-                <div class="d-flex gap-2 mt-2">
-                    <button class="btn btn-outline-secondary btn-sm w-100" id="nmPresetLoad" type="button">Load</button>
-                    <button class="btn btn-outline-danger btn-sm w-100" id="nmPresetDelete" type="button">Delete</button>
+                <div class="uif-flex uif-gap-2 uif-mt-2">
+                    <button class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" id="nmPresetLoad" type="button">Load</button>
+                    <button class="uif-btn uif-btn-outline-danger uif-btn-sm uif-w-full" id="nmPresetDelete" type="button">Delete</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-6">
-        <div class="card h-100">
-            <div class="card-body">
-                <div class="d-flex gap-2 flex-wrap mb-2">
+    <div class="rad-col-lg-6">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-flex uif-gap-2 uif-flex-wrap uif-mb-2">
                     <span class="nm-chip">Navset: <span id="nmSumNavset"><?php echo (int)($seed['summary']['counts']['navset'] ?? 0); ?></span></span>
                     <span class="nm-chip">Nav item: <span id="nmSumNavitem"><?php echo (int)($seed['summary']['counts']['navitem'] ?? 0); ?></span></span>
                     <span class="nm-chip">Role: <span id="nmSumRole"><?php echo (int)($seed['summary']['counts']['role'] ?? 0); ?></span></span>
@@ -116,64 +117,64 @@ $seed = $this->runData['data']['navmap_seed'] ?? [
                 </div>
 
                 <?php if (!empty($seed['generated_at'])): ?>
-                    <div class="small text-muted mb-2">Generated: <?php echo htmlspecialchars((string)$seed['generated_at']); ?></div>
+                    <div class="uif-text-sm uif-text-muted uif-mb-2">Generated: <?php echo htmlspecialchars((string)$seed['generated_at']); ?></div>
                 <?php endif; ?>
 
-                <div class="d-flex justify-content-between align-items-center mb-2 gap-3 flex-wrap">
-                    <div class="text-muted small">Nodes: <span id="nmNodeCount"><?php echo count($seed['nodes'] ?? []); ?></span> • Edges: <span id="nmEdgeCount"><?php echo count($seed['edges'] ?? []); ?></span></div>
-                    <div class="text-muted small" id="nmPerfStatus"></div>
-                    <div class="d-flex gap-2 align-items-center">
-                        <div class="btn-group btn-group-sm" role="group" aria-label="Zoom controls">
-                            <button class="btn btn-outline-secondary" id="nmZoomIn" aria-label="Zoom in"><i class="bi bi-zoom-in"></i></button>
-                            <button class="btn btn-outline-secondary" id="nmZoomOut" aria-label="Zoom out"><i class="bi bi-zoom-out"></i></button>
-                            <button class="btn btn-outline-secondary" id="nmZoomReset" aria-label="Reset view"><i class="bi bi-aspect-ratio"></i></button>
+                <div class="uif-flex uif-justify-between uif-items-center uif-mb-2 uif-gap-3 uif-flex-wrap">
+                    <div class="uif-text-muted uif-text-sm">Nodes: <span id="nmNodeCount"><?php echo count($seed['nodes'] ?? []); ?></span> • Edges: <span id="nmEdgeCount"><?php echo count($seed['edges'] ?? []); ?></span></div>
+                    <div class="uif-text-muted uif-text-sm" id="nmPerfStatus"></div>
+                    <div class="uif-flex uif-gap-2 uif-items-center">
+                        <div class="rad-btn-group rad-btn-group-sm" role="group" aria-label="Zoom controls">
+                            <button class="uif-btn uif-btn-outline-neutral" id="nmZoomIn" aria-label="Zoom in"><span data-uif-icon="zoom-in" aria-hidden="true"></span></button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="nmZoomOut" aria-label="Zoom out"><span data-uif-icon="zoom-out" aria-hidden="true"></span></button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="nmZoomReset" aria-label="Reset view"><span data-uif-icon="columns" aria-hidden="true"></span></button>
                         </div>
-                        <div class="btn-group btn-group-sm" role="group" aria-label="Export controls">
-                            <button class="btn btn-outline-secondary" id="nmExportPng" aria-label="Export PNG"><i class="bi bi-download"></i> PNG</button>
-                            <button class="btn btn-outline-secondary" id="nmExportSvg" aria-label="Export SVG">SVG</button>
-                            <button class="btn btn-outline-secondary" id="nmExportJson" aria-label="Export JSON">JSON</button>
-                            <button class="btn btn-outline-secondary" id="nmExportCsv" aria-label="Export CSV">CSV</button>
+                        <div class="rad-btn-group rad-btn-group-sm" role="group" aria-label="Export controls">
+                            <button class="uif-btn uif-btn-outline-neutral" id="nmExportPng" aria-label="Export PNG"><span data-uif-icon="download" aria-hidden="true"></span> PNG</button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="nmExportSvg" aria-label="Export SVG">SVG</button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="nmExportJson" aria-label="Export JSON">JSON</button>
+                            <button class="uif-btn uif-btn-outline-neutral" id="nmExportCsv" aria-label="Export CSV">CSV</button>
                         </div>
                     </div>
                 </div>
 
-                <canvas id="nmCanvas" class="border rounded w-100 mb-3" style="min-height:540px;"></canvas>
+                <canvas id="nmCanvas" class="uif-border uif-rounded uif-w-full uif-mb-3" style="min-height:540px;"></canvas>
                 <details>
-                    <summary class="small text-muted">Raw data</summary>
-                    <pre class="small mb-0" style="max-height:220px; overflow:auto;"><?php echo htmlspecialchars(json_encode($seed, JSON_PRETTY_PRINT)); ?></pre>
+                    <summary class="uif-text-sm uif-text-muted">Raw data</summary>
+                    <pre class="uif-text-sm rad-mb-0" style="max-height:220px; overflow:auto;"><?php echo htmlspecialchars(json_encode($seed, JSON_PRETTY_PRINT)); ?></pre>
                 </details>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-3">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 mb-3">Details</h2>
-                <div id="nmMetaDefault" class="text-muted small">
+    <div class="rad-col-lg-3">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <h2 class="rad-h6 uif-mb-3">Details</h2>
+                <div id="nmMetaDefault" class="uif-text-muted uif-text-sm">
                     Select a node to inspect metadata and immediate relationships.
-                    <div class="mt-2">
-                        <span class="nm-dot nm-navset"></span><span class="text-muted">Navset</span><br>
-                        <span class="nm-dot nm-navitem"></span><span class="text-muted">Nav item</span><br>
-                        <span class="nm-dot nm-role"></span><span class="text-muted">Role</span><br>
-                        <span class="nm-dot nm-object"></span><span class="text-muted">Object (MS/Route)</span>
+                    <div class="uif-mt-2">
+                        <span class="nm-dot nm-navset"></span><span class="uif-text-muted">Navset</span><br>
+                        <span class="nm-dot nm-navitem"></span><span class="uif-text-muted">Nav item</span><br>
+                        <span class="nm-dot nm-role"></span><span class="uif-text-muted">Role</span><br>
+                        <span class="nm-dot nm-object"></span><span class="uif-text-muted">Object (MS/Route)</span>
                     </div>
                 </div>
-                <div id="nmMetaDetails" class="d-none">
-                    <div class="fw-semibold" id="nmMetaTitle"></div>
-                    <div class="text-muted small mb-2" id="nmMetaType"></div>
-                    <div class="mb-2"><span class="badge text-bg-light border" id="nmMetaTypeBadge">Type</span></div>
-                    <div class="small mb-1"><span class="text-muted">ID:</span> <code id="nmMetaId"></code></div>
-                    <div class="small mb-1 d-none" id="nmMetaUidRow"><span class="text-muted">UID:</span> <span id="nmMetaUid"></span></div>
-                    <div class="small mb-1 d-none" id="nmMetaHrefRow"><span class="text-muted">Href:</span> <code id="nmMetaHref"></code></div>
-                    <div class="small mb-1 d-none" id="nmMetaObjTypeRow"><span class="text-muted">Object Type:</span> <span id="nmMetaObjType"></span></div>
-                    <div class="small mb-1 d-none" id="nmMetaScopeRow"><span class="text-muted">Scope:</span> <span id="nmMetaScope"></span></div>
-                    <div class="small mb-1"><span class="text-muted">Degree:</span> <span id="nmMetaDegree"></span></div>
-                    <div class="small text-muted mt-2 mb-1">Relations</div>
-                    <div class="small mb-1" id="nmMetaRelations"><span class="text-muted">No related edges.</span></div>
-                    <div class="mt-3 d-none d-flex gap-2 flex-wrap" id="nmMetaActionRow">
-                        <a href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary d-none" id="nmMetaOpenDetail">Open details</a>
-                        <a href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary d-none" id="nmMetaOpenHref">Open href</a>
+                <div id="nmMetaDetails" class="uif-hidden">
+                    <div class="rad-fw-semibold" id="nmMetaTitle"></div>
+                    <div class="uif-text-muted uif-text-sm uif-mb-2" id="nmMetaType"></div>
+                    <div class="uif-mb-2"><span class="uif-badge rad-text-bg-light uif-border" id="nmMetaTypeBadge">Type</span></div>
+                    <div class="uif-text-sm uif-mb-1"><span class="uif-text-muted">ID:</span> <code id="nmMetaId"></code></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="nmMetaUidRow"><span class="uif-text-muted">UID:</span> <span id="nmMetaUid"></span></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="nmMetaHrefRow"><span class="uif-text-muted">Href:</span> <code id="nmMetaHref"></code></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="nmMetaObjTypeRow"><span class="uif-text-muted">Object Type:</span> <span id="nmMetaObjType"></span></div>
+                    <div class="uif-text-sm uif-mb-1 uif-hidden" id="nmMetaScopeRow"><span class="uif-text-muted">Scope:</span> <span id="nmMetaScope"></span></div>
+                    <div class="uif-text-sm uif-mb-1"><span class="uif-text-muted">Degree:</span> <span id="nmMetaDegree"></span></div>
+                    <div class="uif-text-sm uif-text-muted uif-mt-2 uif-mb-1">Relations</div>
+                    <div class="uif-text-sm uif-mb-1" id="nmMetaRelations"><span class="uif-text-muted">No related edges.</span></div>
+                    <div class="uif-mt-3 uif-hidden uif-flex uif-gap-2 uif-flex-wrap" id="nmMetaActionRow">
+                        <a href="#" target="_blank" rel="noopener" class="uif-btn uif-btn-sm uif-btn-outline-primary uif-hidden" id="nmMetaOpenDetail">Open details</a>
+                        <a href="#" target="_blank" rel="noopener" class="uif-btn uif-btn-sm uif-btn-outline-neutral uif-hidden" id="nmMetaOpenHref">Open href</a>
                     </div>
                 </div>
             </div>
@@ -655,24 +656,24 @@ document.addEventListener('DOMContentLoaded', function() {
         const txt = String(value || '').trim();
         if (txt) {
             el.textContent = txt;
-            row.classList.remove('d-none');
+            row.classList.remove('uif-hidden');
         } else {
-            row.classList.add('d-none');
+            row.classList.add('uif-hidden');
         }
     }
 
     function updateMeta() {
         const node = graph.nodeById[state.selectedId] || null;
         if (!node) {
-            metaDefault.classList.remove('d-none');
-            metaDetails.classList.add('d-none');
-            metaActionRow.classList.add('d-none');
+            metaDefault.classList.remove('uif-hidden');
+            metaDetails.classList.add('uif-hidden');
+            metaActionRow.classList.add('uif-hidden');
             syncUrlState();
             return;
         }
 
-        metaDefault.classList.add('d-none');
-        metaDetails.classList.remove('d-none');
+        metaDefault.classList.add('uif-hidden');
+        metaDetails.classList.remove('uif-hidden');
 
         metaTitle.textContent = String(node.label || node.id);
         metaType.textContent = String(node.type || '');
@@ -688,7 +689,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const relations = graph.edges.filter(e => e.from === node.id || e.to === node.id).slice(0, 10);
         if (!relations.length) {
-            metaRelations.innerHTML = '<span class="text-muted">No related edges.</span>';
+            metaRelations.innerHTML = '<span class="uif-text-muted">No related edges.</span>';
         } else {
             metaRelations.innerHTML = relations.map(e => {
                 const other = e.from === node.id ? e.to : e.from;
@@ -697,22 +698,22 @@ document.addEventListener('DOMContentLoaded', function() {
             }).join('');
         }
 
-        metaActionRow.classList.add('d-none');
-        metaOpenDetail.classList.add('d-none');
-        metaOpenHref.classList.add('d-none');
+        metaActionRow.classList.add('uif-hidden');
+        metaOpenDetail.classList.add('uif-hidden');
+        metaOpenHref.classList.add('uif-hidden');
 
         const detailPath = String(m.detail_path || '').trim();
         if (detailPath) {
             metaOpenDetail.href = `${radAdminUrl}${detailPath}`;
-            metaOpenDetail.classList.remove('d-none');
-            metaActionRow.classList.remove('d-none');
+            metaOpenDetail.classList.remove('uif-hidden');
+            metaActionRow.classList.remove('uif-hidden');
         }
 
         const href = String(m.href || '').trim();
         if (href) {
             metaOpenHref.href = href;
-            metaOpenHref.classList.remove('d-none');
-            metaActionRow.classList.remove('d-none');
+            metaOpenHref.classList.remove('uif-hidden');
+            metaActionRow.classList.remove('uif-hidden');
         }
 
         syncUrlState();

@@ -30,26 +30,26 @@ $bindingsUrl = $this->runData['route']['rad_admin_url'] . '/permissionbindings/v
 $toggleUrl = $this->runData['route']['rad_admin_url'] . '/route/' . ($route['livestatus'] == '1' ? 'archive' : 'activate') . '/' . $route['uid'];
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-    <a href="<?php echo htmlspecialchars($this->runData['route']['backlink']); ?>" class="btn btn-outline-secondary">
-        <i class="bi bi-arrow-left-circle"></i> Back to Microservicelet
+<div class="uif-flex uif-justify-between uif-items-center uif-mb-3 uif-flex-wrap uif-gap-2">
+    <a href="<?php echo htmlspecialchars($this->runData['route']['backlink']); ?>" class="uif-btn uif-btn-outline-neutral">
+        <span data-uif-icon="arrow-left" aria-hidden="true"></span> Back to Microservicelet
     </a>
-    <div class="btn-group" role="group" aria-label="Route actions">
-        <a href="<?php echo htmlspecialchars($codeUrl); ?>" class="btn btn-outline-secondary"><i class="bi bi-code"></i> Code</a>
-        <a href="<?php echo htmlspecialchars($helpUrl); ?>" class="btn btn-outline-dark"><i class="bi bi-journal-text"></i> Help</a>
-        <a href="<?php echo htmlspecialchars($editUrl); ?>" class="btn btn-outline-primary"><i class="bi bi-pencil-square"></i> Edit</a>
+    <div class="rad-btn-group" role="group" aria-label="Route actions">
+        <a href="<?php echo htmlspecialchars($codeUrl); ?>" class="uif-btn uif-btn-outline-neutral"><span data-uif-icon="code" aria-hidden="true"></span> Code</a>
+        <a href="<?php echo htmlspecialchars($helpUrl); ?>" class="uif-btn uif-btn-outline-neutral"><span data-uif-icon="book-open" aria-hidden="true"></span> Help</a>
+        <a href="<?php echo htmlspecialchars($editUrl); ?>" class="uif-btn uif-btn-outline-primary"><span data-uif-icon="edit" aria-hidden="true"></span> Edit</a>
         <?php if (!$permissionLocked): ?>
-            <a href="<?php echo htmlspecialchars($bindingsUrl); ?>" class="btn btn-outline-info"><i class="bi bi-key"></i> Permissions</a>
+            <a href="<?php echo htmlspecialchars($bindingsUrl); ?>" class="uif-btn uif-btn-outline-info"><span data-uif-icon="key" aria-hidden="true"></span> Permissions</a>
         <?php endif; ?>
-        <a href="<?php echo htmlspecialchars($toggleUrl); ?>" class="btn btn-outline-<?php echo $route['livestatus'] == '1' ? 'danger' : 'success'; ?>">
-            <i class="bi bi-<?php echo $route['livestatus'] == '1' ? 'archive' : 'check-circle'; ?>"></i>
+        <a href="<?php echo htmlspecialchars($toggleUrl); ?>" class="uif-btn btn-outline-<?php echo $route['livestatus'] == '1' ? 'danger' : 'success'; ?>">
+            <span data-uif-icon="<?php echo $route['livestatus'] == '1' ? 'archive' : 'check-circle'; ?>" aria-hidden="true"></span>
             <?php echo $route['livestatus'] == '1' ? 'Archive' : 'Activate'; ?>
         </a>
     </div>
 </div>
 
-<div class="card mb-3">
-    <div class="card-body">
+<div class="uif-card uif-mb-3">
+    <div class="uif-card-body">
         <?php
             $testHooks = $this->runData['data']['test_hooks'] ?? [];
             $this->runData['data']['test_hook_scope'] = 'route';
@@ -59,97 +59,97 @@ $toggleUrl = $this->runData['route']['rad_admin_url'] . '/route/' . ($route['liv
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <div class="d-flex justify-content-between flex-wrap gap-3">
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-justify-between uif-flex-wrap uif-gap-3">
             <div>
-                <h2 class="h4 mb-1"><?php echo htmlspecialchars($route['s_name']); ?></h2>
-                <p class="text-muted mb-2"><?php echo $route['s_description'] ? htmlspecialchars($route['s_description']) : 'No description provided.'; ?></p>
-                <div class="d-flex flex-wrap gap-2">
-                    <span class="badge bg-<?php echo $status['badge']; ?>"><?php echo $status['label']; ?></span>
-                    <span class="badge bg-light text-dark"><i class="bi bi-diagram-3 me-1"></i><?php echo htmlspecialchars($microservice['s_name']); ?> (ID: <?php echo (int)$microservice['id']; ?>, UID: <?php echo htmlspecialchars($microservice['uid']); ?>)</span>
-                    <span class="badge bg-light text-dark"><i class="bi bi-shield-lock me-1"></i><?php echo strtoupper($route['s_entity_scope']); ?> scope</span>
+                <h2 class="rad-h4 uif-mb-1"><?php echo htmlspecialchars($route['s_name']); ?></h2>
+                <p class="uif-text-muted uif-mb-2"><?php echo $route['s_description'] ? htmlspecialchars($route['s_description']) : 'No description provided.'; ?></p>
+                <div class="uif-flex uif-flex-wrap uif-gap-2">
+                    <span class="uif-badge rad-bg-<?php echo $status['badge']; ?>"><?php echo $status['label']; ?></span>
+                    <span class="uif-badge uif-bg-surface rad-text-dark"><span class="rad-me-1" data-uif-icon="org-chart" aria-hidden="true"></span><?php echo htmlspecialchars($microservice['s_name']); ?> (ID: <?php echo (int)$microservice['id']; ?>, UID: <?php echo htmlspecialchars($microservice['uid']); ?>)</span>
+                    <span class="uif-badge uif-bg-surface rad-text-dark"><span class="rad-me-1" data-uif-icon="shield-lock" aria-hidden="true"></span><?php echo strtoupper($route['s_entity_scope']); ?> scope</span>
                     <?php if ($permissionLocked): ?>
-                        <span class="badge bg-light text-dark">Public access</span>
+                        <span class="uif-badge uif-bg-surface rad-text-dark">Public access</span>
                     <?php elseif ($hasBindings): ?>
-                        <span class="badge bg-info text-dark">Route bindings active</span>
+                        <span class="uif-badge rad-bg-info rad-text-dark">Route bindings active</span>
                     <?php elseif ($inheritsBindings): ?>
-                        <span class="badge bg-primary text-white">Inherits microservice bindings</span>
+                        <span class="uif-badge rad-bg-primary uif-text-white">Inherits microservice bindings</span>
                     <?php else: ?>
-                        <span class="badge bg-warning text-dark">No bindings</span>
+                        <span class="uif-badge rad-bg-warning rad-text-dark">No bindings</span>
                     <?php endif; ?>
                     <?php if (empty($route['s_ms_id'])) { ?>
-                        <span class="badge bg-danger">Unbound to microservicelet</span>
+                        <span class="uif-badge rad-bg-danger">Unbound to microservicelet</span>
                     <?php } ?>
                 </div>
                 <?php if ($permissionLocked): ?>
-                    <div class="alert alert-warning mt-3 mb-0">
+                    <div class="uif-alert uif-alert-warning uif-mt-3 rad-mb-0">
                         This route belongs to a public microservicelet and remains accessible to everyone. Permission bindings are disabled.
                     </div>
                 <?php endif; ?>
             </div>
-            <div class="text-end">
-                <div class="small text-muted">Route UID</div>
+            <div class="uif-text-right">
+                <div class="uif-text-sm uif-text-muted">Route UID</div>
                 <code><?php echo htmlspecialchars($route['uid']); ?></code>
-                <div class="mt-2 small text-muted">Route ID</div>
-                <span class="fw-semibold"><?php echo $route['id']; ?></span>
+                <div class="uif-mt-2 uif-text-sm uif-text-muted">Route ID</div>
+                <span class="rad-fw-semibold"><?php echo $route['id']; ?></span>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-1">Created</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($createdBy); ?></div>
-                <div class="small text-muted"><?php echo htmlspecialchars($route['createstamp']); ?></div>
+<div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
+    <div class="rad-col-md-4">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-1">Created</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($createdBy); ?></div>
+                <div class="uif-text-sm uif-text-muted"><?php echo htmlspecialchars($route['createstamp']); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-1">Last updated</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($updatedBy); ?></div>
-                <div class="small text-muted"><?php echo htmlspecialchars($route['updatestamp']); ?></div>
+    <div class="rad-col-md-4">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-1">Last updated</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($updatedBy); ?></div>
+                <div class="uif-text-sm uif-text-muted"><?php echo htmlspecialchars($route['updatestamp']); ?></div>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <div class="text-muted text-uppercase small mb-1">Template</div>
-                <div class="fw-semibold"><?php echo htmlspecialchars($microservice['s_tpl_name']); ?></div>
-                <div class="small text-muted">Inherits from microservice</div>
+    <div class="rad-col-md-4">
+        <div class="uif-card rad-h-full">
+            <div class="uif-card-body">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-1">Template</div>
+                <div class="rad-fw-semibold"><?php echo htmlspecialchars($microservice['s_tpl_name']); ?></div>
+                <div class="uif-text-sm uif-text-muted">Inherits from microservice</div>
             </div>
         </div>
     </div>
 </div>
 
 <?php if (!$permissionLocked): ?>
-<div class="card mb-4">
-    <div class="card-header d-flex justify-content-between align-items-center">
+<div class="uif-card uif-mb-4">
+    <div class="rad-card-header uif-flex uif-justify-between uif-items-center">
         <strong>Permission Bindings</strong>
-        <div class="d-flex align-items-center gap-2">
-            <a href="<?php echo $this->runData['route']['rad_admin_url'] . '/permissionbindings/view?object_type=route&object_id=' . (int)$route['id']; ?>" class="btn btn-sm btn-outline-secondary">
-                <i class="bi bi-key"></i> Manage
+        <div class="uif-flex uif-items-center uif-gap-2">
+            <a href="<?php echo $this->runData['route']['rad_admin_url'] . '/permissionbindings/view?object_type=route&object_id=' . (int)$route['id']; ?>" class="uif-btn uif-btn-sm uif-btn-outline-neutral">
+                <span data-uif-icon="key" aria-hidden="true"></span> Manage
             </a>
-            <span class="badge bg-<?php echo $effectiveBindingSource === 'direct' ? 'info' : ($effectiveBindingSource === 'inherited' ? 'primary' : 'secondary'); ?>">
+            <span class="uif-badge rad-bg-<?php echo $effectiveBindingSource === 'direct' ? 'info' : ($effectiveBindingSource === 'inherited' ? 'primary' : 'secondary'); ?>">
                 Effective source: <?php echo htmlspecialchars($effectiveBindingSource); ?>
             </span>
         </div>
     </div>
-    <div class="card-body">
-        <div class="mb-3">
-            <div class="text-muted small mb-1">Platform roles</div>
+    <div class="uif-card-body">
+        <div class="uif-mb-3">
+            <div class="uif-text-muted uif-text-sm uif-mb-1">Platform roles</div>
             <?php if (empty($platformBindingRoles)) { ?>
-                <div class="text-muted small">No platform roles are bound.</div>
+                <div class="uif-text-muted uif-text-sm">No platform roles are bound.</div>
             <?php } else { ?>
-                <div class="d-flex flex-wrap gap-2">
+                <div class="uif-flex uif-flex-wrap uif-gap-2">
                     <?php foreach ($platformBindingRoles as $role) { ?>
-                        <span class="badge bg-primary">
+                        <span class="uif-badge rad-bg-primary">
                             <?php echo htmlspecialchars($role['role_name']); ?> (ID: <?php echo (int)$role['role_id']; ?>)
                         </span>
                     <?php } ?>
@@ -158,14 +158,14 @@ $toggleUrl = $this->runData['route']['rad_admin_url'] . '/route/' . ($route['liv
         </div>
 
         <?php if (strtolower((string)($microservice['s_scope'] ?? 'platform')) === 'workspace') { ?>
-            <div class="mb-2">
-                <div class="text-muted small mb-1">Workspace roles</div>
+            <div class="uif-mb-2">
+                <div class="uif-text-muted uif-text-sm uif-mb-1">Workspace roles</div>
                 <?php if (empty($workspaceBindingRoles)) { ?>
-                    <div class="text-muted small">No workspace roles are bound.</div>
+                    <div class="uif-text-muted uif-text-sm">No workspace roles are bound.</div>
                 <?php } else { ?>
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="uif-flex uif-flex-wrap uif-gap-2">
                         <?php foreach ($workspaceBindingRoles as $role) { ?>
-                            <span class="badge bg-success">
+                            <span class="uif-badge rad-bg-success">
                                 <?php echo htmlspecialchars($role['role_name']); ?> (ID: <?php echo (int)$role['role_id']; ?>)
                             </span>
                         <?php } ?>
@@ -174,7 +174,7 @@ $toggleUrl = $this->runData['route']['rad_admin_url'] . '/route/' . ($route['liv
             </div>
         <?php } ?>
 
-        <div class="small text-muted mt-3">
+        <div class="uif-text-sm uif-text-muted uif-mt-3">
             <?php if ($effectiveBindingSource === 'direct') { ?>
                 Effective access is using direct route bindings.
             <?php } elseif ($effectiveBindingSource === 'inherited') { ?>
@@ -187,89 +187,89 @@ $toggleUrl = $this->runData['route']['rad_admin_url'] . '/route/' . ($route['liv
 </div>
 <?php endif; ?>
 
-<div class="card mb-4">
-    <div class="card-header d-flex justify-content-between align-items-center">
+<div class="uif-card uif-mb-4">
+    <div class="rad-card-header uif-flex uif-justify-between uif-items-center">
         <strong>Help Content</strong>
-        <div class="d-flex gap-2">
-            <a href="<?php echo htmlspecialchars($helpUrl); ?>" class="btn btn-sm btn-outline-secondary">
-                <i class="bi bi-eye"></i> View Help
+        <div class="uif-flex uif-gap-2">
+            <a href="<?php echo htmlspecialchars($helpUrl); ?>" class="uif-btn uif-btn-sm uif-btn-outline-neutral">
+                <span data-uif-icon="eye" aria-hidden="true"></span> View Help
             </a>
-            <a href="<?php echo htmlspecialchars($helpEditUrl); ?>" class="btn btn-sm btn-outline-primary">
-                <i class="bi bi-pencil-square"></i> Edit Help
+            <a href="<?php echo htmlspecialchars($helpEditUrl); ?>" class="uif-btn uif-btn-sm uif-btn-outline-primary">
+                <span data-uif-icon="edit" aria-hidden="true"></span> Edit Help
             </a>
         </div>
     </div>
-    <div class="card-body">
-        <div class="row g-3">
-            <div class="col-md-4">
-                <div class="text-muted text-uppercase small mb-1">Status</div>
-                <div class="fw-semibold"><?php echo !empty($help['exists']) ? 'Available' : 'Not created'; ?></div>
-                <div class="small text-muted mt-2">
+    <div class="uif-card-body">
+        <div class="uif-form-grid-12 rad-grid rad-g-3">
+            <div class="rad-col-md-4">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-1">Status</div>
+                <div class="rad-fw-semibold"><?php echo !empty($help['exists']) ? 'Available' : 'Not created'; ?></div>
+                <div class="uif-text-sm uif-text-muted uif-mt-2">
                     <?php echo !empty($help['beta_exists']) ? 'Beta Help file available.' : 'No beta Help file detected.'; ?>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="text-muted text-uppercase small mb-1">Live File</div>
+            <div class="rad-col-md-4">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-1">Live File</div>
                 <code><?php echo htmlspecialchars($help['live_path'] ?? ''); ?></code>
             </div>
-            <div class="col-md-4">
-                <div class="text-muted text-uppercase small mb-1">Beta File</div>
+            <div class="rad-col-md-4">
+                <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-1">Beta File</div>
                 <code><?php echo htmlspecialchars($help['beta_path'] ?? ''); ?></code>
             </div>
         </div>
-        <div class="mt-3">
-            <div class="text-muted text-uppercase small mb-1">Excerpt</div>
-            <p class="mb-0 text-muted"><?php echo htmlspecialchars($help['excerpt'] ?? 'No help content created yet.'); ?></p>
+        <div class="uif-mt-3">
+            <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-1">Excerpt</div>
+            <p class="rad-mb-0 uif-text-muted"><?php echo htmlspecialchars($help['excerpt'] ?? 'No help content created yet.'); ?></p>
         </div>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-header">
+<div class="uif-card uif-mb-4">
+    <div class="rad-card-header">
         <strong>Route Metadata</strong>
     </div>
-    <div class="card-body">
-        <div class="row">
-            <div class="col-md-6">
-                <dl class="row mb-0">
-                    <dt class="col-sm-4 text-muted">Entity Scope</dt>
-                    <dd class="col-sm-8"><?php echo htmlspecialchars($route['s_entity_scope']); ?></dd>
-                    <dt class="col-sm-4 text-muted">Access Roles</dt>
-                    <dd class="col-sm-8 text-muted">Deprecated (use Permission Bindings)</dd>
-                    <dt class="col-sm-4 text-muted">Service Definition</dt>
-                    <dd class="col-sm-8"><code><?php echo $route['s_service_definition'] ? htmlspecialchars($route['s_service_definition']) : '{}'; ?></code></dd>
+    <div class="uif-card-body">
+        <div class="uif-form-grid-12 rad-grid">
+            <div class="rad-col-md-6">
+                <dl class="uif-form-grid-12 rad-grid rad-mb-0">
+                    <dt class="rad-col-sm-4 uif-text-muted">Entity Scope</dt>
+                    <dd class="rad-col-sm-8"><?php echo htmlspecialchars($route['s_entity_scope']); ?></dd>
+                    <dt class="rad-col-sm-4 uif-text-muted">Access Roles</dt>
+                    <dd class="rad-col-sm-8 uif-text-muted">Deprecated (use Permission Bindings)</dd>
+                    <dt class="rad-col-sm-4 uif-text-muted">Service Definition</dt>
+                    <dd class="rad-col-sm-8"><code><?php echo $route['s_service_definition'] ? htmlspecialchars($route['s_service_definition']) : '{}'; ?></code></dd>
                 </dl>
             </div>
-            <div class="col-md-6">
-                <dl class="row mb-0">
-                    <dt class="col-sm-4 text-muted">Microservicelet</dt>
-                    <dd class="col-sm-8">
+            <div class="rad-col-md-6">
+                <dl class="uif-form-grid-12 rad-grid rad-mb-0">
+                    <dt class="rad-col-sm-4 uif-text-muted">Microservicelet</dt>
+                    <dd class="rad-col-sm-8">
                         <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/microservice/detail/<?php echo $microservice['uid']; ?>">
                             <?php echo htmlspecialchars($microservice['s_name']); ?>
                         </a>
-                        <div class="text-muted small">ID: <?php echo (int)$microservice['id']; ?> · UID: <?php echo htmlspecialchars($microservice['uid']); ?></div>
+                        <div class="uif-text-muted uif-text-sm">ID: <?php echo (int)$microservice['id']; ?> · UID: <?php echo htmlspecialchars($microservice['uid']); ?></div>
                     </dd>
-                    <dt class="col-sm-4 text-muted">Livestatus</dt>
-                    <dd class="col-sm-8"><?php echo $status['label']; ?></dd>
-                    <dt class="col-sm-4 text-muted">Default Route</dt>
-                    <dd class="col-sm-8"><?php echo ($microservice['s_default_route_id'] == $route['id']) ? 'Yes' : 'No'; ?></dd>
+                    <dt class="rad-col-sm-4 uif-text-muted">Livestatus</dt>
+                    <dd class="rad-col-sm-8"><?php echo $status['label']; ?></dd>
+                    <dt class="rad-col-sm-4 uif-text-muted">Default Route</dt>
+                    <dd class="rad-col-sm-8"><?php echo ($microservice['s_default_route_id'] == $route['id']) ? 'Yes' : 'No'; ?></dd>
                 </dl>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-header d-flex justify-content-between align-items-center">
+<div class="uif-card uif-mb-4">
+    <div class="rad-card-header uif-flex uif-justify-between uif-items-center">
         <strong>Update History</strong>
-        <span class="text-muted small"><?php echo count($history); ?> entries</span>
+        <span class="uif-text-muted uif-text-sm"><?php echo count($history); ?> entries</span>
     </div>
-    <div class="card-body">
+    <div class="uif-card-body">
         <?php if (empty($history)) { ?>
-            <p class="mb-0 text-muted">No version history recorded for this route yet.</p>
+            <p class="rad-mb-0 uif-text-muted">No version history recorded for this route yet.</p>
         <?php } else { ?>
-            <div class="table-responsive">
-                <table class="table table-sm align-middle">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-sm rad-align-middle">
                     <thead>
                         <tr>
                             <th>Version</th>
@@ -284,21 +284,21 @@ $toggleUrl = $this->runData['route']['rad_admin_url'] . '/route/' . ($route['liv
                             <tr>
                                 <td>#<?php echo $entry['s_version_number'] ?? ($entry['id']); ?></td>
                                 <td><?php echo htmlspecialchars($entry['modifier_label']); ?></td>
-                                <td><span class="text-muted small"><?php echo htmlspecialchars($entry['s_modified_timestamp'] ?? ''); ?></span></td>
-                                <td class="text-end">
+                                <td><span class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($entry['s_modified_timestamp'] ?? ''); ?></span></td>
+                                <td class="uif-text-right">
                                     <?php if (!empty($entry['snapshot'])): ?>
-                                        <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#<?php echo $collapseId; ?>">
+                                        <button class="uif-btn uif-btn-sm uif-btn-outline-neutral" type="button" data-rad-toggle="disclosure" data-rad-target="#<?php echo $collapseId; ?>">
                                             View snapshot
                                         </button>
                                     <?php else: ?>
-                                        <span class="text-muted small">No snapshot</span>
+                                        <span class="uif-text-muted uif-text-sm">No snapshot</span>
                                     <?php endif; ?>
                                 </td>
                             </tr>
                             <?php if (!empty($entry['snapshot'])): ?>
-                                <tr class="collapse" id="<?php echo $collapseId; ?>">
+                                <tr class="rad-collapse" id="<?php echo $collapseId; ?>" hidden>
                                     <td colspan="4">
-                                        <pre class="bg-dark text-light rounded p-3 mb-0"><?php echo htmlspecialchars($entry['snapshot']); ?></pre>
+                                        <pre class="rad-bg-dark rad-text-light uif-rounded uif-p-3 rad-mb-0"><?php echo htmlspecialchars($entry['snapshot']); ?></pre>
                                     </td>
                                 </tr>
                             <?php endif; ?>

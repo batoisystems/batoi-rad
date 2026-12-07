@@ -4,29 +4,29 @@ $report = $this->runData['data']['ac_report'] ?? ['ms_no_bindings' => [], 'route
 $msList = $report['ms_no_bindings'] ?? [];
 $routeList = $report['routes_no_bindings'] ?? [];
 ?>
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body d-flex flex-column flex-lg-row align-items-lg-center gap-3">
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="uif-card-body uif-flex uif-flex-col rad-flex-lg-row rad-align-items-lg-center uif-gap-3">
         <div>
-            <p class="text-muted mb-0">Audit of private microservicelets and routes with zero permission bindings.</p>
+            <p class="uif-text-muted rad-mb-0">Audit of private microservicelets and routes with zero permission bindings.</p>
         </div>
-        <div class="ms-lg-auto d-flex gap-2 flex-wrap">
-            <a href="<?php echo $radAdminUrl; ?>/techdocs/view" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Back to Tech Docs</a>
-            <a href="<?php echo $radAdminUrl; ?>/techdocs/accesscontrol" class="btn btn-outline-info btn-sm"><i class="bi bi-shield-lock me-1"></i>Access Control</a>
+        <div class="rad-ms-lg-auto uif-flex uif-gap-2 uif-flex-wrap">
+            <a href="<?php echo $radAdminUrl; ?>/techdocs/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm"><span class="rad-me-1" data-uif-icon="arrow-left" aria-hidden="true"></span>Back to Tech Docs</a>
+            <a href="<?php echo $radAdminUrl; ?>/techdocs/accesscontrol" class="uif-btn uif-btn-outline-info uif-btn-sm"><span class="rad-me-1" data-uif-icon="shield-lock" aria-hidden="true"></span>Access Control</a>
         </div>
     </div>
 </div>
 
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-white">
-        <h3 class="h6 mb-0">Microservicelets without bindings</h3>
-        <p class="text-muted small mb-0">Private microservicelets that have no permission bindings. Add ms-level bindings to grant access.</p>
+<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-4">
+    <div class="rad-card-header uif-bg-elevated">
+        <h3 class="rad-h6 rad-mb-0">Microservicelets without bindings</h3>
+        <p class="uif-text-muted uif-text-sm rad-mb-0">Private microservicelets that have no permission bindings. Add ms-level bindings to grant access.</p>
     </div>
-    <div class="card-body">
+    <div class="uif-card-body">
         <?php if (empty($msList)) { ?>
-            <p class="text-success mb-0"><i class="bi bi-check-circle-fill me-2"></i>All private microservicelets have bindings.</p>
+            <p class="uif-text-success rad-mb-0"><span class="rad-me-2" data-uif-icon="check-circle" aria-hidden="true"></span>All private microservicelets have bindings.</p>
         <?php } else { ?>
-            <div class="table-responsive">
-                <table class="table table-sm table-bordered align-middle mb-0">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-sm rad-table-bordered rad-align-middle rad-mb-0">
                     <thead>
                         <tr>
                             <th scope="col">ID</th>
@@ -41,7 +41,7 @@ $routeList = $report['routes_no_bindings'] ?? [];
                                 <td><?php echo (int)$row['id']; ?></td>
                                 <td><?php echo htmlspecialchars($row['s_name'] ?? ''); ?></td>
                                 <td>0</td>
-                                <td><a class="btn btn-outline-primary btn-sm" href="<?php echo $radAdminUrl; ?>/permissionbindings/view?object_type=ms&object_id=<?php echo (int)$row['id']; ?>">Add Binding</a></td>
+                                <td><a class="uif-btn uif-btn-outline-primary uif-btn-sm" href="<?php echo $radAdminUrl; ?>/permissionbindings/view?object_type=ms&object_id=<?php echo (int)$row['id']; ?>">Add Binding</a></td>
                             </tr>
                         <?php } ?>
                     </tbody>
@@ -51,17 +51,17 @@ $routeList = $report['routes_no_bindings'] ?? [];
     </div>
 </div>
 
-<div class="card border-0 shadow-sm">
-    <div class="card-header bg-white">
-        <h3 class="h6 mb-0">Routes without bindings</h3>
-        <p class="text-muted small mb-0">Routes of private microservicelets that have no permission bindings. Add route-level bindings to grant access.</p>
+<div class="uif-card rad-border-0 uif-shadow-sm">
+    <div class="rad-card-header uif-bg-elevated">
+        <h3 class="rad-h6 rad-mb-0">Routes without bindings</h3>
+        <p class="uif-text-muted uif-text-sm rad-mb-0">Routes of private microservicelets that have no permission bindings. Add route-level bindings to grant access.</p>
     </div>
-    <div class="card-body">
+    <div class="uif-card-body">
         <?php if (empty($routeList)) { ?>
-            <p class="text-success mb-0"><i class="bi bi-check-circle-fill me-2"></i>All routes of private microservicelets have bindings.</p>
+            <p class="uif-text-success rad-mb-0"><span class="rad-me-2" data-uif-icon="check-circle" aria-hidden="true"></span>All routes of private microservicelets have bindings.</p>
         <?php } else { ?>
-            <div class="table-responsive">
-                <table class="table table-sm table-bordered align-middle mb-0">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-sm rad-table-bordered rad-align-middle rad-mb-0">
                     <thead>
                         <tr>
                             <th scope="col">Route ID</th>
@@ -78,7 +78,7 @@ $routeList = $report['routes_no_bindings'] ?? [];
                                 <td><?php echo htmlspecialchars($row['s_name'] ?? ''); ?></td>
                                 <td><?php echo htmlspecialchars($row['ms_name'] ?? ('MS #' . $row['s_ms_id'])); ?></td>
                                 <td>0</td>
-                                <td><a class="btn btn-outline-primary btn-sm" href="<?php echo $radAdminUrl; ?>/permissionbindings/view?object_type=route&object_id=<?php echo (int)$row['id']; ?>">Add Binding</a></td>
+                                <td><a class="uif-btn uif-btn-outline-primary uif-btn-sm" href="<?php echo $radAdminUrl; ?>/permissionbindings/view?object_type=route&object_id=<?php echo (int)$row['id']; ?>">Add Binding</a></td>
                             </tr>
                         <?php } ?>
                     </tbody>

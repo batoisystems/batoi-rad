@@ -27,13 +27,13 @@
         attachmentsEmpty.style.display = 'none';
         attachments.forEach((item, index) => {
             const wrapper = document.createElement('div');
-            wrapper.className = 'd-flex justify-content-between align-items-start border rounded p-2 mb-2';
+            wrapper.className = 'uif-flex uif-justify-between uif-items-start uif-border uif-rounded uif-p-2 uif-mb-2';
             const body = document.createElement('div');
-            body.innerHTML = `<strong>${item.label}</strong><br><small class="text-muted">${item.type}</small>`;
+            body.innerHTML = `<strong>${item.label}</strong><br><small class="uif-text-muted">${item.type}</small>`;
             const removeBtn = document.createElement('button');
             removeBtn.type = 'button';
-            removeBtn.className = 'btn btn-sm btn-outline-danger';
-            removeBtn.innerHTML = '<i class="bi bi-trash"></i>';
+            removeBtn.className = 'uif-btn uif-btn-sm uif-btn-outline-danger';
+            removeBtn.innerHTML = '<span data-uif-icon="trash" aria-hidden="true"></span>';
             removeBtn.addEventListener('click', () => {
                 attachments.splice(index, 1);
                 renderAttachments();
@@ -91,7 +91,7 @@
 
         setStatus('Contacting AI...', false);
         runButton.disabled = true;
-        runButton.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Working';
+        runButton.innerHTML = '<span class="uif-spinner rad-spinner-sm rad-me-1"></span>Working';
 
         fetch(chatUrl, {
             method: 'POST',
@@ -117,7 +117,7 @@
         })
         .finally(() => {
             runButton.disabled = false;
-            runButton.innerHTML = '<i class="bi bi-stars me-1"></i>Run Prompt';
+            runButton.innerHTML = '<span class="rad-me-1" data-uif-icon="spark" aria-hidden="true"></span>Run Prompt';
         });
     }
 

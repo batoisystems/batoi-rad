@@ -9,89 +9,89 @@ $apiNavActive = 'docs';
 include __DIR__ . '/apiendpoint-nav.partial.php';
 ?>
 
-<div class="card mb-4 border-0 shadow-sm">
-    <div class="card-body d-flex flex-column flex-lg-row justify-content-between gap-3">
+<div class="uif-card uif-mb-4 rad-border-0 uif-shadow-sm">
+    <div class="uif-card-body uif-flex uif-flex-col rad-flex-lg-row uif-justify-between uif-gap-3">
         <div>
-            <h4 class="mb-1">API Reference</h4>
-            <p class="mb-0 text-muted">Browse every routable microservicelet with example payloads and cURL commands. Use this as the contract for integrators.</p>
+            <h4 class="uif-mb-1">API Reference</h4>
+            <p class="rad-mb-0 uif-text-muted">Browse every routable microservicelet with example payloads and cURL commands. Use this as the contract for integrators.</p>
         </div>
-        <div class="d-flex flex-wrap gap-2">
-            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/services" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-collection me-1"></i>System Catalog
+        <div class="uif-flex uif-flex-wrap uif-gap-2">
+            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/services" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                <span class="rad-me-1" data-uif-icon="collection" aria-hidden="true"></span>System Catalog
             </a>
-            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/verify" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-activity me-1"></i>Verify Payload
+            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/verify" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
+                <span class="rad-me-1" data-uif-icon="activity" aria-hidden="true"></span>Verify Payload
             </a>
         </div>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <div class="uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-3">
             <div>
-                <h5 class="card-title mb-2">Gateway Endpoint</h5>
-                <p class="mb-0">All payloads must be posted to the gateway URL below in JSON format.</p>
+                <h5 class="uif-card-title uif-mb-2">Gateway Endpoint</h5>
+                <p class="rad-mb-0">All payloads must be posted to the gateway URL below in JSON format.</p>
             </div>
-            <div class="d-flex flex-wrap gap-2">
+            <div class="uif-flex uif-flex-wrap uif-gap-2">
                 <button type="button"
-                    class="btn btn-outline-secondary btn-sm copy-btn"
+                    class="uif-btn uif-btn-outline-neutral uif-btn-sm copy-btn"
                     data-copy="<?php echo htmlspecialchars($gatewayUrl, ENT_QUOTES); ?>">
-                    <i class="bi bi-clipboard"></i> Copy URL
+                    <span data-uif-icon="clipboard" aria-hidden="true"></span> Copy URL
                 </button>
-                <button type="button" class="btn btn-outline-secondary btn-sm" id="expand-all">
-                    <i class="bi bi-arrows-expand"></i> Expand All
+                <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="expand-all">
+                    <span data-uif-icon="maximize" aria-hidden="true"></span> Expand All
                 </button>
-                <button type="button" class="btn btn-outline-secondary btn-sm" id="collapse-all">
-                    <i class="bi bi-arrows-collapse"></i> Collapse All
+                <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" id="collapse-all">
+                    <span data-uif-icon="minimize" aria-hidden="true"></span> Collapse All
                 </button>
             </div>
         </div>
-        <pre class="mb-0 mt-3"><code><?php echo htmlspecialchars($gatewayUrl); ?></code></pre>
+        <pre class="rad-mb-0 uif-mt-3"><code><?php echo htmlspecialchars($gatewayUrl); ?></code></pre>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title mb-3">API Types</h5>
-        <p class="mb-3 text-muted">The gateway supports two flows. Pass <code>api_type</code> to choose the pipeline that should handle the payload.</p>
-        <div class="row g-3">
-            <div class="col-lg-6">
-                <h6 class="text-uppercase small text-muted">Application API</h6>
-                <p class="small text-muted">Targets microservice routes/controllers. Requires <code>ms</code>, <code>route</code>, and optional <code>params</code>. For DYN microservicelets, <code>route</code> should be the route name (URL pattern: <code>/{ms_name}/{route_name}/...</code>, workspace: <code>/{workspace_slug_prefix}/{space_name}/{ms_name}/{route_name}/...</code>).</p>
-                <pre class="mb-0"><code><?php echo htmlspecialchars($samplePayloads['application'] ?? '{}'); ?></code></pre>
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <h5 class="uif-card-title uif-mb-3">API Types</h5>
+        <p class="uif-mb-3 uif-text-muted">The gateway supports two flows. Pass <code>api_type</code> to choose the pipeline that should handle the payload.</p>
+        <div class="uif-form-grid-12 rad-grid rad-g-3">
+            <div class="rad-col-lg-6">
+                <h6 class="rad-text-uppercase uif-text-sm uif-text-muted">Application API</h6>
+                <p class="uif-text-sm uif-text-muted">Targets microservice routes/controllers. Requires <code>ms</code>, <code>route</code>, and optional <code>params</code>. For DYN microservicelets, <code>route</code> should be the route name (URL pattern: <code>/{ms_name}/{route_name}/...</code>, workspace: <code>/{workspace_slug_prefix}/{space_name}/{ms_name}/{route_name}/...</code>).</p>
+                <pre class="rad-mb-0"><code><?php echo htmlspecialchars($samplePayloads['application'] ?? '{}'); ?></code></pre>
             </div>
-            <div class="col-lg-6">
-                <h6 class="text-uppercase small text-muted">System API</h6>
-                <p class="small text-muted">Operates on whitelisted <code>s_</code> tables or configured service methods. Provide a <code>system</code> block describing the target.</p>
-                <pre class="mb-0"><code><?php echo htmlspecialchars($samplePayloads['system'] ?? '{}'); ?></code></pre>
+            <div class="rad-col-lg-6">
+                <h6 class="rad-text-uppercase uif-text-sm uif-text-muted">System API</h6>
+                <p class="uif-text-sm uif-text-muted">Operates on whitelisted <code>s_</code> tables or configured service methods. Provide a <code>system</code> block describing the target.</p>
+                <pre class="rad-mb-0"><code><?php echo htmlspecialchars($samplePayloads['system'] ?? '{}'); ?></code></pre>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title mb-3">System Target Catalog</h5>
-        <p class="text-muted">The System API pipeline only accepts the tables/services listed below. Use this list when composing payloads or registering named endpoints.</p>
-        <div class="row g-4">
-            <div class="col-lg-4">
-                <h6 class="text-uppercase small text-muted">Whitelisted Tables</h6>
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <h5 class="uif-card-title uif-mb-3">System Target Catalog</h5>
+        <p class="uif-text-muted">The System API pipeline only accepts the tables/services listed below. Use this list when composing payloads or registering named endpoints.</p>
+        <div class="uif-form-grid-12 rad-grid rad-g-4">
+            <div class="rad-col-lg-4">
+                <h6 class="rad-text-uppercase uif-text-sm uif-text-muted">Whitelisted Tables</h6>
                 <?php if (!empty($systemCatalog['tables'])) { ?>
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="uif-flex uif-flex-wrap uif-gap-2">
                         <?php foreach ($systemCatalog['tables'] as $table) { ?>
-                            <span class="badge text-bg-light"><?php echo htmlspecialchars($table); ?></span>
+                            <span class="uif-badge rad-text-bg-light"><?php echo htmlspecialchars($table); ?></span>
                         <?php } ?>
                     </div>
                 <?php } else { ?>
-                    <p class="text-muted mb-0">No tables are currently whitelisted.</p>
+                    <p class="uif-text-muted rad-mb-0">No tables are currently whitelisted.</p>
                 <?php } ?>
             </div>
-            <div class="col-lg-8">
-                <h6 class="text-uppercase small text-muted">Service Presets</h6>
+            <div class="rad-col-lg-8">
+                <h6 class="rad-text-uppercase uif-text-sm uif-text-muted">Service Presets</h6>
                 <?php if (!empty($systemCatalog['services'])) { ?>
-                    <div class="table-responsive">
-                        <table class="table table-sm align-middle mb-0">
+                    <div class="uif-table-scroll">
+                        <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
                             <thead>
                                 <tr>
                                     <th>Label</th>
@@ -110,7 +110,7 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                                             <?php if (!empty($service['args_hint'])) { ?>
                                                 <code><?php echo htmlspecialchars(implode(', ', $service['args_hint'])); ?></code>
                                             <?php } else { ?>
-                                                <span class="text-muted">—</span>
+                                                <span class="uif-text-muted">—</span>
                                             <?php } ?>
                                         </td>
                                     </tr>
@@ -119,7 +119,7 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                         </table>
                     </div>
                 <?php } else { ?>
-                    <p class="text-muted mb-0">No service presets are available.</p>
+                    <p class="uif-text-muted rad-mb-0">No service presets are available.</p>
                 <?php } ?>
             </div>
         </div>
@@ -127,12 +127,12 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
 </div>
 
 <?php if (!empty($namedEndpoints)) { ?>
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title mb-3">Named Endpoints</h5>
-        <p class="text-muted">Include the slug as <code>endpoint</code> in your payload (optionally with <code>api_type</code>) to execute these curated routines.</p>
-        <div class="table-responsive">
-            <table class="table table-sm table-striped mb-0 align-middle">
+<div class="uif-card uif-mb-4">
+    <div class="uif-card-body">
+        <h5 class="uif-card-title uif-mb-3">Named Endpoints</h5>
+        <p class="uif-text-muted">Include the slug as <code>endpoint</code> in your payload (optionally with <code>api_type</code>) to execute these curated routines.</p>
+        <div class="uif-table-scroll">
+            <table class="uif-table rad-table-sm rad-table-striped rad-mb-0 rad-align-middle">
                 <thead>
                     <tr>
                         <th>Name</th>
@@ -149,15 +149,15 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                             <td><code><?php echo htmlspecialchars($endpoint['s_slug']); ?></code></td>
                             <td><?php echo htmlspecialchars($endpoint['s_type']); ?></td>
                             <td><?php echo htmlspecialchars($endpoint['s_target']); ?></td>
-                            <td><small class="text-muted"><?php echo htmlspecialchars($endpoint['s_description'] ?? ''); ?></small></td>
+                            <td><small class="uif-text-muted"><?php echo htmlspecialchars($endpoint['s_description'] ?? ''); ?></small></td>
                         </tr>
                     <?php } ?>
                 </tbody>
             </table>
         </div>
-        <div class="mt-3">
-            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/endpoints" class="btn btn-outline-primary btn-sm">
-                <i class="bi bi-hdd-network me-1"></i>Manage Named Endpoints
+        <div class="uif-mt-3">
+            <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/endpoints" class="uif-btn uif-btn-outline-primary uif-btn-sm">
+                <span class="rad-me-1" data-uif-icon="server" aria-hidden="true"></span>Manage Named Endpoints
             </a>
         </div>
     </div>
@@ -165,16 +165,16 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
 <?php } ?>
 
 <?php if (!empty($apiAccounts)) { ?>
-    <div class="card mb-4">
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="card-title mb-0">API Accounts</h5>
-                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/api/add" class="btn btn-outline-primary btn-sm">
-                    <i class="bi bi-plus-square me-1"></i>Add API
+    <div class="uif-card uif-mb-4">
+        <div class="uif-card-body">
+            <div class="uif-flex uif-justify-between uif-items-center uif-mb-3">
+                <h5 class="uif-card-title rad-mb-0">API Accounts</h5>
+                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/api/add" class="uif-btn uif-btn-outline-primary uif-btn-sm">
+                    <span class="rad-me-1" data-uif-icon="plus-square" aria-hidden="true"></span>Add API
                 </a>
             </div>
-            <div class="table-responsive">
-                <table class="table table-striped table-hover table-sm mb-0">
+            <div class="uif-table-scroll">
+                <table class="uif-table rad-table-striped rad-table-hover rad-table-sm rad-mb-0">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -193,9 +193,9 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                                 <td>
                                     <code><?php echo htmlspecialchars($api['s_identity']); ?></code>
                                     <button type="button"
-                                        class="btn btn-outline-secondary btn-sm copy-btn ms-2"
+                                        class="uif-btn uif-btn-outline-neutral uif-btn-sm copy-btn rad-ms-2"
                                         data-copy="<?php echo htmlspecialchars($api['s_identity'], ENT_QUOTES); ?>">
-                                        <i class="bi bi-clipboard"></i>
+                                        <span data-uif-icon="clipboard" aria-hidden="true"></span>
                                     </button>
                                 </td>
                                 <td><?php echo htmlspecialchars($roleType); ?></td>
@@ -207,11 +207,11 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
         </div>
     </div>
 <?php } else { ?>
-    <div class="alert alert-info">No API accounts available. Create one to obtain API keys and secrets.</div>
+    <div class="uif-alert uif-alert-info">No API accounts available. Create one to obtain API keys and secrets.</div>
 <?php } ?>
 
 <?php if (empty($docs)) { ?>
-    <div class="alert alert-warning">No microservicelets or routes available for documentation.</div>
+    <div class="uif-alert uif-alert-warning">No microservicelets or routes available for documentation.</div>
 <?php } ?>
 
 <?php foreach ($docs as $doc) {
@@ -219,52 +219,52 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
     $routes = $doc['routes'];
     $msBodyId = 'ms-body-' . $ms['id'];
     ?>
-    <div class="card mb-4">
-        <div class="card-header d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div class="uif-card uif-mb-4">
+        <div class="rad-card-header uif-flex uif-justify-between uif-items-start uif-flex-wrap uif-gap-2">
             <div>
-                <h5 class="mb-1"><?php echo htmlspecialchars($ms['s_name']); ?></h5>
-                <div class="text-muted small">
+                <h5 class="uif-mb-1"><?php echo htmlspecialchars($ms['s_name']); ?></h5>
+                <div class="uif-text-muted uif-text-sm">
                     <?php echo strtoupper(htmlspecialchars($ms['s_type'])); ?> microservicelet
                     <?php if (!empty($ms['s_description'])) { ?>
                         · <?php echo htmlspecialchars($ms['s_description']); ?>
                     <?php } ?>
                 </div>
             </div>
-            <div class="text-end">
+            <div class="uif-text-right">
                 <?php $accessScope = (strtolower($ms['s_scope'] ?? '') === 'global') ? 'public' : 'private'; ?>
-                <span class="badge <?php echo $accessScope === 'public' ? 'bg-success' : 'bg-secondary'; ?>">
+                <span class="uif-badge <?php echo $accessScope === 'public' ? 'rad-bg-success' : 'rad-bg-secondary'; ?>">
                     <?php echo ucfirst($accessScope); ?>
                 </span>
-                <div class="small text-muted">Routes: <?php echo count($routes); ?></div>
+                <div class="uif-text-sm uif-text-muted">Routes: <?php echo count($routes); ?></div>
                 <button type="button"
-                    class="btn btn-link btn-sm p-0 ms-2 toggle-ms"
+                    class="uif-btn rad-btn-link uif-btn-sm uif-p-0 rad-ms-2 toggle-ms"
                     data-target="<?php echo $msBodyId; ?>">
                     <span class="toggle-label">Collapse</span>
                 </button>
             </div>
         </div>
-        <div class="card-body docs-ms-body" data-ms-body="<?php echo $msBodyId; ?>" data-collapsed="false">
+        <div class="uif-card-body docs-ms-body" data-ms-body="<?php echo $msBodyId; ?>" data-collapsed="false">
             <?php if (empty($routes)) { ?>
-                <p class="text-muted mb-0">No routes defined for this microservicelet.</p>
+                <p class="uif-text-muted rad-mb-0">No routes defined for this microservicelet.</p>
             <?php } else { ?>
                 <?php foreach ($routes as $index => $route) {
                     $sampleId = 'sample-' . $ms['id'] . '-' . $route['id'] . '-' . $index;
                     $curlId = 'curl-' . $ms['id'] . '-' . $route['id'] . '-' . $index;
                     $routeBodyId = 'route-body-' . $ms['id'] . '-' . $route['id'] . '-' . $index;
                     ?>
-                    <div class="border rounded-3 p-3 mb-3 docs-route">
-                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                    <div class="uif-border uif-rounded-lg uif-p-3 uif-mb-3 docs-route">
+                        <div class="uif-flex uif-justify-between uif-items-start uif-flex-wrap uif-gap-2">
                             <div>
-                                <h6 class="mb-1"><?php echo htmlspecialchars($route['name']); ?></h6>
+                                <h6 class="uif-mb-1"><?php echo htmlspecialchars($route['name']); ?></h6>
                                 <?php if (!empty($route['description'])) { ?>
-                                    <p class="text-muted small mb-2"><?php echo htmlspecialchars($route['description']); ?></p>
+                                    <p class="uif-text-muted uif-text-sm uif-mb-2"><?php echo htmlspecialchars($route['description']); ?></p>
                                 <?php } ?>
                             </div>
-                            <div class="text-end">
-                                <span class="badge bg-light text-dark">Route #<?php echo $route['id']; ?></span>
+                            <div class="uif-text-right">
+                                <span class="uif-badge uif-bg-surface rad-text-dark">Route #<?php echo $route['id']; ?></span>
                                 <div>
                                     <button type="button"
-                                        class="btn btn-link btn-sm p-0 toggle-route"
+                                        class="uif-btn rad-btn-link uif-btn-sm uif-p-0 toggle-route"
                                         data-target="<?php echo $routeBodyId; ?>">
                                         <span class="toggle-label">Collapse</span>
                                     </button>
@@ -272,15 +272,15 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                             </div>
                         </div>
 
-                        <div class="docs-route-body mt-3" data-route-body="<?php echo $routeBodyId; ?>" data-collapsed="false">
-                            <div class="mb-3">
-                                <div class="small text-uppercase text-muted fw-semibold mb-1">Route Path</div>
-                                <div class="d-flex align-items-center gap-2 flex-wrap">
-                                    <code class="mb-0"><?php echo htmlspecialchars($route['route_path']); ?></code>
+                        <div class="docs-route-body uif-mt-3" data-route-body="<?php echo $routeBodyId; ?>" data-collapsed="false">
+                            <div class="uif-mb-3">
+                                <div class="uif-text-sm rad-text-uppercase uif-text-muted rad-fw-semibold uif-mb-1">Route Path</div>
+                                <div class="uif-flex uif-items-center uif-gap-2 uif-flex-wrap">
+                                    <code class="rad-mb-0"><?php echo htmlspecialchars($route['route_path']); ?></code>
                                     <button type="button"
-                                        class="btn btn-outline-secondary btn-sm copy-btn"
+                                        class="uif-btn uif-btn-outline-neutral uif-btn-sm copy-btn"
                                         data-copy="<?php echo htmlspecialchars($route['route_path'], ENT_QUOTES); ?>">
-                                        <i class="bi bi-clipboard"></i> Copy
+                                        <span data-uif-icon="clipboard" aria-hidden="true"></span> Copy
                                     </button>
                                 </div>
                                 <?php if (strtoupper($ms['s_type'] ?? '') === 'DYN') { ?>
@@ -291,7 +291,7 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                                             ? '/' . ($prefix !== '' ? $prefix . '/' : '') . '{space_name}/' . ($ms['s_name'] ?? '{ms_name}') . '/{route_name}/...'
                                             : '/' . ($ms['s_name'] ?? '{ms_name}') . '/{route_name}/...';
                                     ?>
-                                    <div class="small text-muted mt-1">DYN URL pattern: <code><?php echo htmlspecialchars($pattern); ?></code></div>
+                                    <div class="uif-text-sm uif-text-muted uif-mt-1">DYN URL pattern: <code><?php echo htmlspecialchars($pattern); ?></code></div>
                                 <?php } ?>
                             </div>
 
@@ -301,26 +301,26 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                                 $hasMsBindings = !empty($permissionBindings['microservice']);
                             ?>
                             <?php if ($hasRouteBindings || $hasMsBindings) { ?>
-                                <div class="mb-3">
-                                    <div class="small text-uppercase text-muted fw-semibold mb-1">Permission Bindings</div>
+                                <div class="uif-mb-3">
+                                    <div class="uif-text-sm rad-text-uppercase uif-text-muted rad-fw-semibold uif-mb-1">Permission Bindings</div>
                                     <?php if ($hasRouteBindings) { ?>
-                                        <p class="small text-muted mb-1">Route specific</p>
-                                        <ul class="small ps-3 mb-2">
+                                        <p class="uif-text-sm uif-text-muted uif-mb-1">Route specific</p>
+                                        <ul class="uif-text-sm rad-ps-3 uif-mb-2">
                                             <?php foreach ($permissionBindings['route'] as $binding) { ?>
                                                 <li>
                                                     <?php echo htmlspecialchars($binding['role_name']); ?>
-                                                    <span class="text-muted">(<?php echo htmlspecialchars($binding['access_level']); ?>)</span>
+                                                    <span class="uif-text-muted">(<?php echo htmlspecialchars($binding['access_level']); ?>)</span>
                                                 </li>
                                             <?php } ?>
                                         </ul>
                                     <?php } ?>
                                     <?php if ($hasMsBindings) { ?>
-                                        <p class="small text-muted mb-1">Microservicelet defaults</p>
-                                        <ul class="small ps-3 mb-0">
+                                        <p class="uif-text-sm uif-text-muted uif-mb-1">Microservicelet defaults</p>
+                                        <ul class="uif-text-sm rad-ps-3 rad-mb-0">
                                             <?php foreach ($permissionBindings['microservice'] as $binding) { ?>
                                                 <li>
                                                     <?php echo htmlspecialchars($binding['role_name']); ?>
-                                                    <span class="text-muted">(<?php echo htmlspecialchars($binding['access_level']); ?>)</span>
+                                                    <span class="uif-text-muted">(<?php echo htmlspecialchars($binding['access_level']); ?>)</span>
                                                 </li>
                                             <?php } ?>
                                         </ul>
@@ -329,31 +329,31 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                             <?php } ?>
 
                             <?php if (!empty($route['definition'])) { ?>
-                                <div class="mb-3">
+                                <div class="uif-mb-3">
                                     <details>
-                                        <summary class="small text-uppercase text-muted fw-semibold mb-2">Service Definition</summary>
-                                        <pre class="mb-0"><code><?php echo htmlspecialchars(json_encode($route['definition'], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)); ?></code></pre>
+                                        <summary class="uif-text-sm rad-text-uppercase uif-text-muted rad-fw-semibold uif-mb-2">Service Definition</summary>
+                                        <pre class="rad-mb-0"><code><?php echo htmlspecialchars(json_encode($route['definition'], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)); ?></code></pre>
                                     </details>
                                 </div>
                             <?php } ?>
 
-                            <div class="mb-3">
-                                <div class="small text-uppercase text-muted fw-semibold mb-1">Sample Payload</div>
-                                <pre class="mb-2"><code id="<?php echo $sampleId; ?>"><?php echo htmlspecialchars($route['sample_payload']); ?></code></pre>
+                            <div class="uif-mb-3">
+                                <div class="uif-text-sm rad-text-uppercase uif-text-muted rad-fw-semibold uif-mb-1">Sample Payload</div>
+                                <pre class="uif-mb-2"><code id="<?php echo $sampleId; ?>"><?php echo htmlspecialchars($route['sample_payload']); ?></code></pre>
                                 <button type="button"
-                                    class="btn btn-outline-secondary btn-sm copy-btn"
+                                    class="uif-btn uif-btn-outline-neutral uif-btn-sm copy-btn"
                                     data-copy="<?php echo htmlspecialchars($route['sample_payload'], ENT_QUOTES); ?>">
-                                    <i class="bi bi-clipboard"></i> Copy JSON
+                                    <span data-uif-icon="clipboard" aria-hidden="true"></span> Copy JSON
                                 </button>
                             </div>
 
                             <div>
-                                <div class="small text-uppercase text-muted fw-semibold mb-1">cURL Example</div>
-                                <pre class="mb-2"><code id="<?php echo $curlId; ?>"><?php echo htmlspecialchars($route['curl_example']); ?></code></pre>
+                                <div class="uif-text-sm rad-text-uppercase uif-text-muted rad-fw-semibold uif-mb-1">cURL Example</div>
+                                <pre class="uif-mb-2"><code id="<?php echo $curlId; ?>"><?php echo htmlspecialchars($route['curl_example']); ?></code></pre>
                                 <button type="button"
-                                    class="btn btn-outline-secondary btn-sm copy-btn"
+                                    class="uif-btn uif-btn-outline-neutral uif-btn-sm copy-btn"
                                     data-copy="<?php echo htmlspecialchars($route['curl_example'], ENT_QUOTES); ?>">
-                                    <i class="bi bi-clipboard"></i> Copy cURL
+                                    <span data-uif-icon="clipboard" aria-hidden="true"></span> Copy cURL
                                 </button>
                             </div>
                         </div>
@@ -404,12 +404,12 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
         if (!btn.dataset.copyOriginal) {
             btn.dataset.copyOriginal = btn.innerHTML;
         }
-        btn.classList.remove('btn-outline-secondary');
-        btn.classList.add('btn-success');
-        btn.innerHTML = '<i class="bi bi-clipboard-check"></i> Copied';
+        btn.classList.remove('uif-btn-outline-neutral');
+        btn.classList.add('uif-btn-success');
+        btn.innerHTML = '<span data-uif-icon="clipboard-check" aria-hidden="true"></span> Copied';
         setTimeout(() => {
-            btn.classList.add('btn-outline-secondary');
-            btn.classList.remove('btn-success');
+            btn.classList.add('uif-btn-outline-neutral');
+            btn.classList.remove('uif-btn-success');
             btn.innerHTML = btn.dataset.copyOriginal;
         }, 2000);
     };
