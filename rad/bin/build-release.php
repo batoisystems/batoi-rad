@@ -51,14 +51,12 @@ foreach ($iterator as $file) {
             throw new RuntimeException('Symlink in RAD Admin asset input: ' . $relative);
         }
         $assets[$asset] = $source;
-        if (str_starts_with($relative, 'rad/admin/assets/')) {
-            continue;
-        }
+        continue;
     }
     $files[$relative] = $source;
 }
 
-if (!isset($assets['rad-admin.css'], $assets['uif/uif.iife.js'])) {
+if (!isset($assets['rad-admin.css'], $files['public_html/assets/uif/uif.iife.js'], $files['public_html/assets/uif/uif.css'])) {
     throw new RuntimeException('Missing required RAD Admin static assets.');
 }
 ksort($assets, SORT_STRING);
@@ -146,21 +144,16 @@ echo 'SHA-256 ' . $checksum . PHP_EOL;
 
 function adminAssetName(string $path): ?string
 {
-    $uif = 'public_html/assets/uif/';
-    if (str_starts_with($path, $uif)) {
-        $relative = 'uif/' . substr($path, strlen($uif));
-    } else {
-        $admin = 'rad/admin/assets/';
-        if (!str_starts_with($path, $admin)) {
-            return null;
-        }
-        $relative = substr($path, strlen($admin));
-        if ($relative !== 'rad-admin.css' && !preg_match(
-            '#\A(?:img/|jquery/|monaco/min/vs/|bootstrap/bootstrap-[^/]+/dist/|bootstrap/bootstrap-icons-[^/]+/font/)#',
-            $relative
-        )) {
-            return null;
-        }
+    $admin = 'rad/admin/assets/';
+    if (!str_starts_with($path, $admin)) {
+        return null;
+    }
+    $relative = substr($path, strlen($admin));
+    if ($relative !== 'rad-admin.css' && !preg_match(
+        '#\A(?:img/|jquery/|monaco/min/vs/|bootstrap/bootstrap-[^/]+/dist/|bootstrap/bootstrap-icons-[^/]+/font/)#',
+        $relative
+    )) {
+        return null;
     }
 
     return RadAdminController::isPublicAsset($relative) ? $relative : null;
@@ -178,7 +171,7 @@ function releaseExcluded(string $path, string $outputName): bool
         }
     }
     if (basename($path) === '.DS_Store' || in_array($path, [
-        '.env', '.gitignore', '.gitattributes', 'public_html/php_error.log',
+        '.env', '.git', '.gitignore', '.gitattributes', 'public_html/php_error.log',
     ], true)) {
         return true;
     }

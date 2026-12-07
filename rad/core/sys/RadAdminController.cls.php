@@ -105,6 +105,14 @@ class RadAdminController {
 
         $path = self::validAssetRevision($revision) && self::isPublicAsset($relative) && is_dir($base)
             ? (new SafePath($base))->existing($revision . '/' . $relative) : null;
+        $sharedUifPath = null;
+        if (!$static && str_starts_with($relative, 'uif/') && self::isPublicAsset($relative)) {
+            $uifBase = $root . '/public_html/assets/uif';
+            if (is_dir($uifBase)) {
+                $sharedUifPath = (new SafePath($uifBase))->existing(substr($relative, 4));
+                $path = $sharedUifPath ?? $path;
+            }
+        }
         $legacyBase = $root . '/rad/admin/assets';
         if ($path === null && !$static && is_dir($legacyBase)) {
             $path = (new SafePath($legacyBase))->existing($relative);
@@ -120,7 +128,8 @@ class RadAdminController {
             http_response_code(404);
             exit;
         }
-        $etag = '"' . hash('sha256', $revision . ':' . $relative . ':' . $stat['mtime'] . ':' . $stat['size']) . '"';
+        $digest = $sharedUifPath !== null ? hash_file('sha256', $path) : false;
+        $etag = '"' . ($digest ?: hash('sha256', $revision . ':' . $relative . ':' . $stat['mtime'] . ':' . $stat['size'])) . '"';
         header('Content-Type: ' . $type);
         header('X-Content-Type-Options: nosniff');
         header('Cache-Control: ' . ($static ? 'public, max-age=31536000, immutable' : 'public, max-age=3600'));

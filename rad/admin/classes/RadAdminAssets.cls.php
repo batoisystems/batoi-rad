@@ -19,13 +19,15 @@ class RadAdminAssets
             return '';
         }
 
-        $assetUrl = self::radAssetsUrl($runData);
-        if ($assetUrl === '') {
-            return '';
-        }
+        $baseUrl = rtrim((string)($runData['config']['sys']['base_url'] ?? ''), '/');
+        $uifUrl = $baseUrl . '/assets/uif/';
+        $manifestPath = ($runData['config']['dir']['www'] ?? '') . '/assets/uif/integrity.json';
+        $manifest = is_file($manifestPath) ? json_decode((string)file_get_contents($manifestPath), true) : [];
+        $css = self::sharedUifUrl($uifUrl, 'uif.css', $manifest['files']['uif.css']['sha256'] ?? '');
+        $script = self::sharedUifUrl($uifUrl, 'uif.iife.js', $manifest['files']['uif.iife.js']['sha256'] ?? '');
 
-        return '<link href="' . self::escape($assetUrl . '/uif/uif.css') . '" rel="stylesheet">' . "\n"
-            . '<script src="' . self::escape($assetUrl . '/uif/uif.iife.js') . '"></script>' . "\n"
+        return '<link href="' . self::escape($css) . '" rel="stylesheet">' . "\n"
+            . '<script src="' . self::escape($script) . '"></script>' . "\n"
             . self::renderAdminChartHelpers();
     }
 
@@ -58,14 +60,9 @@ class RadAdminAssets
         return '';
     }
 
-    public static function renderMonacoLoaderConfig(array $runData): string
+    private static function sharedUifUrl(string $base, string $file, string $digest): string
     {
-        $baseUrl = self::monacoBaseUrl($runData);
-        if ($baseUrl === '') {
-            return '';
-        }
-
-        return '<script>window.RAD_ADMIN_MONACO_BASE_URL = "' . self::escapeJs($baseUrl) . '";</script>' . "\n";
+        return $base . $file . (preg_match('/\A[a-f0-9]{64}\z/', $digest) ? '?v=' . $digest : '');
     }
 
     private static function radAssetsUrl(array $runData): string
@@ -387,10 +384,5 @@ HTML;
     private static function escape(string $value): string
     {
         return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-    }
-
-    private static function escapeJs(string $value): string
-    {
-        return str_replace(['\\', '"', "\n", "\r"], ['\\\\', '\\"', '\\n', '\\r'], $value);
     }
 }

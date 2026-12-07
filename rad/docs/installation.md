@@ -93,7 +93,7 @@ authorized users. Application AIF use has its own switch,
 
 ### Versioned Admin assets
 
-The standard ZIP places Admin browser assets under
+The standard ZIP places Admin-specific browser assets under
 `/assets/rad-admin/<sha256>/` in `public_html`. The asset URLs include a digest
 of their paths and contents. Apache can serve them directly using the packaged
 `.htaccess` rules. Enable `mod_rewrite` and `mod_headers` and allow the asset
@@ -107,5 +107,11 @@ installation's base path. Disable script execution, allow GET and HEAD, and set
 Keep earlier digest directories during a deployment overlap if their HTML is
 still being served.
 
+Admin and applications share the UIF distribution under `/assets/uif/`. Admin
+adds the file checksum to its UIF URLs so browsers fetch updated files after an
+upgrade. Admin loads Monaco on editor screens and jQuery on Error Log, UI Assets,
+and XML Reader screens.
+
 Source checkouts and legacy `/rad-admin/assets/` URLs use a PHP handler that
-serves assets before database and session initialization.
+serves assets before database and session initialization. Legacy UIF URLs serve
+the shared files.

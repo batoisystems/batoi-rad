@@ -1,3 +1,4 @@
+<script src="<?php echo htmlspecialchars($this->runData['route']['rad_assets_url'], ENT_QUOTES, 'UTF-8'); ?>/jquery/jquery-3.6.0.min.js"></script>
 <script>
 const searchInput = document.getElementById('asset-search');
 const feedbackContainer = document.getElementById('asset-feedback');

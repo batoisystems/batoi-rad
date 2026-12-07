@@ -13,6 +13,32 @@ stylesheets.
 | Release ZIP | 12 MiB |
 | Release-boundary PHP peak memory | 32 MiB |
 
+## Admin asset cleanup against v3.0.6
+
+Compared the signed v3.0.6 release and the cleanup build on the same local
+Apache HTTPS testsite. Chromium made 15 interleaved visits per page and build
+against the same synthetic database, with browser caching disabled and
+third-party requests blocked. Counts are same-origin resources at the load
+event. Transfer is the median for those resources and the HTML document.
+
+| Admin page | Resource requests, v3.0.6 → cleanup | Transfer, v3.0.6 → cleanup |
+| --- | ---: | ---: |
+| Sign-in | 5 → 5 | 820.3 → 820.3 KiB |
+| Dashboard | 8 → 7 | 1,144.6 → 1,056.5 KiB |
+| Settings | 9 → 8 | 1,176.4 → 1,088.3 KiB |
+| Users | 8 → 7 | 1,146.0 → 1,058.0 KiB |
+| Database list | 8 → 7 | 1,147.5 → 1,059.5 KiB |
+| Error Log | 8 → 8 | Varies with log size |
+
+All six pages made zero Monaco requests on both builds. The Developer theme
+editor loaded and displayed Monaco. Error Log, UI Assets, and XML Reader still
+loaded jQuery. Error Log reported the same existing `setActiveTab` error on
+both builds. The Bootstrap JavaScript fallback loaded with UIF disabled.
+
+The standard ZIP omits six duplicate UIF files and is about 480 KiB smaller. Admin
+uses the shared UIF assets, and the legacy Admin UIF URLs still serve those
+files. Bootstrap CSS still supplies the layout and form styles used by Admin.
+
 ## Admin asset delivery against v3.0.5
 
 Compared the signed v3.0.5 package with the versioned-asset candidate on the

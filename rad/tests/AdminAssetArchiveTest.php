@@ -10,6 +10,9 @@ $zip = new ZipArchive();
 if ($path === '' || $zip->open($path, ZipArchive::RDONLY) !== true) {
     throw new RuntimeException('Supply the standard RAD archive to verify its versioned Admin assets.');
 }
+if ($zip->locateName('.git') !== false) {
+    throw new RuntimeException('The standard archive contains Git worktree metadata.');
+}
 $revision = trim((string)$zip->getFromName(RadAdminController::ASSET_REVISION_FILE));
 if (!preg_match('/\A[a-f0-9]{64}\z/', $revision)) {
     throw new RuntimeException('The standard archive must declare an Admin asset revision.');
@@ -24,7 +27,7 @@ for ($index = 0; $index < $zip->numFiles; $index++) {
         continue;
     }
     $asset = substr($path, strlen($prefix));
-    if (!str_starts_with($path, $prefix) || !RadAdminController::isPublicAsset($asset)) {
+    if (!str_starts_with($path, $prefix) || !RadAdminController::isPublicAsset($asset) || str_starts_with($asset, 'uif/')) {
         throw new RuntimeException('Unexpected file in the public Admin asset tree: ' . $path);
     }
     $contents = $zip->getFromIndex($index);
@@ -45,13 +48,18 @@ foreach ($shipped as $name => $sha) {
 if (hash_final($digest) !== $revision || $zip->locateName($root . '.htaccess') === false) {
     throw new RuntimeException('The published Admin asset tree or web server rules are incomplete.');
 }
-foreach (['rad-admin.css', 'monaco/min/vs/loader.js', 'uif/uif.css', 'uif/uif.iife.js'] as $asset) {
+foreach (['rad-admin.css', 'monaco/min/vs/loader.js', 'jquery/jquery-3.6.0.min.js'] as $asset) {
     if (!isset($shipped[$asset])) {
         throw new RuntimeException('Missing required versioned Admin asset: ' . $asset);
     }
 }
-if ($shipped['uif/uif.iife.js'] !== ($manifest['files']['public_html/assets/uif/uif.iife.js'] ?? null)) {
-    throw new RuntimeException('The public and Admin UIF bundles differ.');
+foreach (['uif.css', 'uif.iife.js'] as $file) {
+    $path = 'public_html/assets/uif/' . $file;
+    $contents = $zip->getFromName($path);
+    if ($contents === false || hash('sha256', $contents) !== ($manifest['files'][$path] ?? null)
+        || $zip->locateName('rad/admin/assets/uif/' . $file) !== false) {
+        throw new RuntimeException('The shared UIF asset is incomplete or duplicated: ' . $file);
+    }
 }
 
 echo 'Verified ' . count($shipped) . " versioned Admin assets in the standard ZIP.\n";

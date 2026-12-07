@@ -3,6 +3,7 @@ $maxUploadSize = ini_get('upload_max_filesize');
 $maxUploadSizeBytes = intval($maxUploadSize) * 1024 * 1024; // Convert from M to Bytes
 $processXmlrUrl = $this->runData['route']['rad_admin_url'] . '/xmlreader/process';
 ?>
+<script src="<?php echo htmlspecialchars($this->runData['route']['rad_assets_url'], ENT_QUOTES, 'UTF-8'); ?>/jquery/jquery-3.6.0.min.js"></script>
 <script>
 const maxUploadSize = <?php echo $maxUploadSizeBytes; ?>; // Max upload size in bytes
 

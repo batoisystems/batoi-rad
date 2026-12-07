@@ -5,6 +5,11 @@ test('administrator session and mutation boundaries', async ({ page }) => {
   const password = process.env.RAD_TEST_ADMIN_PASSWORD;
   if (!password) throw new Error('RAD_TEST_ADMIN_PASSWORD is required');
 
+  const monacoRequests = [];
+  page.on('request', (request) => {
+    if (/\/monaco\//i.test(new URL(request.url()).pathname)) monacoRequests.push(request.url());
+  });
+
   await page.goto('/rad-admin');
   await expect(page.getByRole('heading', { name: 'Sign in to RAD Admin' })).toBeVisible();
   await page.getByLabel('Username').fill(username);
@@ -12,6 +17,7 @@ test('administrator session and mutation boundaries', async ({ page }) => {
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page).toHaveURL(/\/rad-admin\/home\/view/);
   await expect(page.locator('meta[name="rad-csrf"]')).toHaveCount(1);
+  await expect(page.locator('script[src*="/jquery/"]')).toHaveCount(0);
 
   await expect(page.locator('main#rad-main-content')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveCount(1);
@@ -73,4 +79,5 @@ test('administrator session and mutation boundaries', async ({ page }) => {
   await logout.click();
   await expect(page).toHaveURL(/\/login/);
   await expect(page.getByText(/Sign in/i).first()).toBeVisible();
+  expect(monacoRequests).toEqual([]);
 });

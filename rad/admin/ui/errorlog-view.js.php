@@ -4,6 +4,7 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
 $today = (new DateTime('now', new DateTimeZone($timezone)))->format('Y-m-d');
 $currentDate = $currentDate ?? ($this->runData['data']['selected_date'] ?? $today);
 ?>
+<script src="<?php echo htmlspecialchars($this->runData['route']['rad_assets_url'], ENT_QUOTES, 'UTF-8'); ?>/jquery/jquery-3.6.0.min.js"></script>
 <script>
 function fetchErrorLogs(date) {
     let formData = new FormData();
