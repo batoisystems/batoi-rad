@@ -58,8 +58,116 @@
         }
     }
 
+    function initPageFilters() {
+        document.querySelectorAll('[data-rad-filter]').forEach(root => {
+            const input = root.querySelector('[data-rad-filter-input]');
+            const status = root.querySelector('[data-rad-filter-status]');
+            const items = Array.from(root.querySelectorAll('[data-rad-filter-item]'), element => ({
+                element, text: element.dataset.radFilterItem.toLowerCase(),
+            }));
+            const groups = root.querySelectorAll('[data-rad-filter-group]');
+            let timer;
+            const apply = () => {
+                const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+                let matches = 0;
+                items.forEach(({ element, text }) => {
+                    element.hidden = !terms.every(term => text.includes(term));
+                    if (!element.hidden) matches++;
+                });
+                groups.forEach(group => {
+                    group.hidden = !group.querySelector('[data-rad-filter-item]:not([hidden])');
+                });
+                window.clearTimeout(timer);
+                timer = window.setTimeout(() => {
+                    status.textContent = matches ? matches + (matches === 1 ? ' result' : ' results') : 'No matching pages.';
+                }, 180);
+            };
+            input.addEventListener('input', apply);
+            apply();
+        });
+    }
+
+    function initSidebar() {
+        const toggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('rad-sidebar');
+        if (!toggle || !sidebar) return;
+        const sync = () => {
+            const collapsed = document.body.classList.contains('sidebar-collapsed');
+            toggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebar.inert = collapsed;
+        };
+        toggle.addEventListener('click', () => {
+            const collapsed = document.body.classList.toggle('sidebar-collapsed');
+            sync();
+            try {
+                localStorage.setItem('rad_admin.sidebar_collapsed', collapsed ? '1' : '0');
+            } catch (_) {
+                // The sidebar works when storage is unavailable.
+            }
+        });
+        sync();
+    }
+
+    function initTableScrolling() {
+        const containers = Array.from(document.querySelectorAll('main .uif-table-scroll'));
+        if (!('ResizeObserver' in window)) return;
+        const regions = new Map();
+        const observer = new ResizeObserver(records => {
+            for (const { target } of records) {
+                const region = regions.get(target);
+                const scrollable = region.wrapper.scrollWidth > region.wrapper.clientWidth + 1
+                    || region.wrapper.scrollHeight > region.wrapper.clientHeight + 1;
+                if (scrollable) {
+                    region.wrapper.tabIndex = 0;
+                    region.wrapper.setAttribute('role', 'region');
+                    region.wrapper.setAttribute('aria-label', region.name);
+                } else {
+                    region.wrapper.removeAttribute('tabindex');
+                    region.wrapper.removeAttribute('role');
+                    region.wrapper.removeAttribute('aria-label');
+                }
+            }
+        });
+        containers.forEach((wrapper, index) => {
+            if (wrapper.hasAttribute('aria-label') || wrapper.hasAttribute('aria-labelledby') || wrapper.hasAttribute('tabindex')) return;
+            const table = wrapper.querySelector('table');
+            if (!table) return;
+            const heading = wrapper.closest('.uif-card')?.querySelector('h2,h3,h4,h5')?.textContent?.trim();
+            const caption = table.caption?.textContent?.trim();
+            const context = caption || heading || (containers.length > 1 ? 'Table ' + (index + 1) : 'Table');
+            const region = { wrapper, name: context + ' (scrollable)' };
+            regions.set(wrapper, region);
+            regions.set(table, region);
+            observer.observe(wrapper);
+            observer.observe(table);
+        });
+    }
+
     function initialize() {
         uif.start();
+        initSidebar();
+        initPageFilters();
+        initTableScrolling();
+        const finder = document.getElementById('rad-page-finder');
+        if (finder) {
+            const search = finder.querySelector('[data-rad-filter-input]');
+            finder.addEventListener('keydown', event => {
+                if (event.key !== 'Escape' || event.isComposing) return;
+                event.preventDefault();
+                finder.close();
+            }, { capture: true });
+            finder.addEventListener('close', () => {
+                search.value = '';
+                search.dispatchEvent(new Event('input'));
+            });
+            document.addEventListener('keydown', event => {
+                if (event.defaultPrevented || event.repeat || event.altKey || event.shiftKey
+                    || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k'
+                    || event.target.closest?.('input, textarea, select, [contenteditable], .monaco-editor')) return;
+                event.preventDefault();
+                getDialog(finder).show();
+            });
+        }
         document.querySelectorAll('[data-uif="dropdown"]').forEach(menu => {
             const trigger = menu.querySelector('[data-uif-role="trigger"]');
             const panel = menu.querySelector('[data-uif-role="panel"]');

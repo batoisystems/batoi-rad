@@ -431,7 +431,7 @@ class Vendor {
 
     private function locateVendor(string $reference): array {
         if ($reference === '') {
-            throw new RuntimeException('Vendor reference missing.');
+            throw new RuntimeException('Library not found.', 404);
         }
         $criteria = ctype_digit($reference) ? ['id' => $reference] : ['uid' => $reference];
         $criteria['s_service_type_id'] = self::SERVICE_TYPE_ID;
@@ -443,7 +443,7 @@ class Vendor {
             ], true);
         }
         if (count($rows) !== 1) {
-            throw new RuntimeException('Library not found.');
+            throw new RuntimeException('Library not found.', 404);
         }
         return $rows[0];
     }

@@ -55,7 +55,7 @@ $filters = $this->runData['data']['filters'] ?? ['q' => ''];
             <div class="rad-ms-lg-auto uif-w-full w-lg-auto">
                 <div class="uif-input-group rad-input-group-sm">
                     <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
-                    <input type="search" class="uif-input" placeholder="Search libraries" data-vendor-search value="<?php echo htmlspecialchars($filters['q']); ?>">
+                    <input type="search" class="uif-input" placeholder="Search libraries" aria-label="Search libraries" data-vendor-search value="<?php echo htmlspecialchars($filters['q']); ?>">
                 </div>
             </div>
         </div>

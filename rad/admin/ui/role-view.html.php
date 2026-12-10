@@ -95,11 +95,11 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
         <div class="uif-card-body">
             <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
                 <div class="rad-col-lg-4">
-                    <label class="uif-label">Search</label>
+                    <label for="role-filter-search" class="uif-label">Search</label>
                     <input type="text" class="uif-input" id="role-filter-search" name="q" placeholder="Title, scope, code, UID..." value="<?php echo htmlspecialchars($filters['q']); ?>">
                 </div>
                 <div class="rad-col-md-2 rad-col-lg-2">
-                    <label class="uif-label">Status</label>
+                    <label for="role-filter-status" class="uif-label">Status</label>
                     <select class="uif-input" id="role-filter-status" name="status">
                         <option value="">All</option>
                         <option value="1" <?php echo $filters['status'] === '1' ? 'selected' : ''; ?>>Active</option>
@@ -109,7 +109,7 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
                     </select>
                 </div>
                 <div class="rad-col-md-2 rad-col-lg-2">
-                    <label class="uif-label">SaaS</label>
+                    <label for="role-filter-saas" class="uif-label">SaaS</label>
                     <select class="uif-input" id="role-filter-saas" name="saas">
                         <option value="">All</option>
                         <option value="saas" <?php echo $filters['saas'] === 'saas' ? 'selected' : ''; ?>>SaaS</option>
@@ -117,7 +117,7 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
                     </select>
                 </div>
                 <div class="rad-col-md-2 rad-col-lg-2">
-                    <label class="uif-label">Scope</label>
+                    <label for="role-filter-scope" class="uif-label">Scope</label>
                     <select class="uif-input" id="role-filter-scope" name="scope">
                         <option value="">All</option>
                         <option value="global" <?php echo $filters['scope'] === 'global' ? 'selected' : ''; ?>>Global</option>
@@ -126,7 +126,7 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
                     </select>
                 </div>
                 <div class="rad-col-md-2 rad-col-lg-2">
-                    <label class="uif-label">Default Route</label>
+                    <label for="role-filter-route" class="uif-label">Default Route</label>
                     <select class="uif-input" id="role-filter-route" name="has_route">
                         <option value="">All</option>
                         <option value="yes" <?php echo $filters['has_route'] === 'yes' ? 'selected' : ''; ?>>Has Route</option>
@@ -146,8 +146,8 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
                     <?php endif; ?>
                 </div>
                 <div class="rad-col-md-2 rad-col-lg-2">
-                    <label class="uif-label">Per page</label>
-                    <select class="uif-input" name="per_page">
+                    <label for="role-filter-page-size" class="uif-label">Per page</label>
+                    <select class="uif-input" id="role-filter-page-size" name="per_page">
                         <?php foreach ([25, 50, 100, 200] as $size) { ?>
                             <option value="<?php echo $size; ?>" <?php echo (int)$filters['per_page'] === $size ? 'selected' : ''; ?>><?php echo $size; ?></option>
                         <?php } ?>

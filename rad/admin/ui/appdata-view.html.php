@@ -362,7 +362,7 @@ if (!function_exists('rad_appdata_badge')) {
         <div class="uif-flex uif-flex-wrap uif-gap-2">
             <div class="rad-table-tools uif-input-group rad-input-group-sm">
                 <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
-                <input type="search" class="uif-input" placeholder="Search table" data-uif-table-filter="#msTable">
+                <input type="search" class="uif-input" placeholder="Search table" aria-label="Search tables" data-uif-table-filter="#msTable">
             </div>
             <a href="<?php echo htmlspecialchars($this->runData['route']['rad_admin_url'] . '/appdata/add'); ?>" class="uif-btn uif-btn-sm uif-btn-outline-primary">
                 <span class="rad-me-1" data-uif-icon="plus" aria-hidden="true"></span>Table

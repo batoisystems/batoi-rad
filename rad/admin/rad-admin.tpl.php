@@ -79,7 +79,7 @@ if ($radAdminUrl !== '') {
     echo \RadAdmin\RadAdminAssets::renderUifHead($this->runData);
 
     $cssFile = $this->runData['config']['dir']['admin'].'/ui/'.$this->runData['route']['pathparts'][1].'-'.$this->runData['route']['pathparts'][2].'.css.php';
-    if(file_exists($cssFile)){
+    if (!$hasErrorStatus && file_exists($cssFile)) {
         include($cssFile);
     }
     ?>
@@ -258,13 +258,19 @@ $batoiIntelUrl = $this->runData['route']['rad_admin_url'] . '/aiassist';
             <header class="uif-py-2 rad-border-bottom uif-bg-elevated">
                 <div class="rad-container-wide uif-flex uif-justify-between uif-items-center">
                     <div class="uif-flex uif-items-center uif-gap-3">
-                        <button class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-hidden rad-d-lg-inline-flex" id="sidebarToggle" type="button" title="Toggle navigation" aria-label="Toggle navigation">
+                        <button class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-hidden rad-d-lg-inline-flex" id="sidebarToggle" type="button" aria-controls="rad-sidebar" aria-expanded="true" title="Toggle navigation" aria-label="Toggle navigation">
                             <span data-uif-icon="sidebar" aria-hidden="true"></span>
                         </button>
                         <img src="<?php print $this->runData['route']['rad_assets_url'];?>/img/batoi-rad-framework-logo.svg" alt="Batoi RAD Framework" height="32">
                         <strong>RAD Admin</strong>
                     </div>
                     <div class="uif-flex uif-items-center uif-gap-3">
+                        <a class="uif-btn uif-btn-outline-neutral rad-page-finder-trigger"
+                           href="<?php echo htmlspecialchars($radAdminUrl . '/all/view', ENT_QUOTES, 'UTF-8'); ?>"
+                           data-rad-open data-rad-target="rad-page-finder" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" aria-label="Find an Admin page">
+                            <span data-uif-icon="search" aria-hidden="true"></span>
+                            <span class="uif-hidden rad-d-lg-inline-flex" aria-hidden="true">Find an Admin page</span>
+                        </a>
                         <div class="uif-hidden rad-d-lg-flex uif-items-center uif-gap-2">
                             <a href="<?php print $this->runData['config']['sys']['base_url'];?>/rad-admin/home/view" class="top-icon" title="Home Dashboard" aria-label="Home Dashboard">
                                 <span data-uif-icon="home" aria-hidden="true"></span>
@@ -347,7 +353,7 @@ $batoiIntelUrl = $this->runData['route']['rad_admin_url'] . '/aiassist';
                 </div>
             </header>
             <div class="rad-container-wide rad-layout">
-                <aside class="rad-sidebar uif-hidden rad-d-lg-block">
+                <aside id="rad-sidebar" class="rad-sidebar uif-hidden rad-d-lg-block">
                     <?php foreach ($navSections as $group => $items) { ?>
                         <h6 class="<?php echo !empty($activeSections[$group]) ? 'active-section' : ''; ?>"><?php echo $group; ?></h6>
                         <nav class="rad-navigation uif-flex-col rad-flex-grow-1" aria-label="<?php echo htmlspecialchars($group, ENT_QUOTES, 'UTF-8'); ?>">
@@ -511,6 +517,35 @@ $batoiIntelUrl = $this->runData['route']['rad_admin_url'] . '/aiassist';
         </footer>
     </div>
 
+    <dialog id="rad-page-finder" class="rad-dialog rad-page-finder" aria-labelledby="rad-page-finder-title">
+        <div class="rad-dialog-header">
+            <h2 class="rad-dialog-title" id="rad-page-finder-title">Find an Admin page</h2>
+            <button class="rad-close" type="button" data-rad-close aria-label="Close">
+                <span data-uif-icon="close" aria-hidden="true"></span>
+            </button>
+        </div>
+        <div class="uif-modal-body" data-rad-filter>
+            <label class="uif-label" for="rad-page-search">Search pages</label>
+            <input type="search" class="uif-input" id="rad-page-search" data-rad-filter-input autofocus>
+            <p class="uif-text-sm uif-text-muted uif-mt-2" data-rad-filter-status role="status"></p>
+            <?php foreach ($navSections as $group => $items) { ?>
+                <div class="uif-mb-3" data-rad-filter-group>
+                    <h3 class="uif-label uif-mb-1"><?php echo htmlspecialchars($group, ENT_QUOTES, 'UTF-8'); ?></h3>
+                    <ul class="rad-list-unstyled uif-m-0" role="list">
+                        <?php foreach ($items as $item) { ?>
+                            <li data-rad-filter-item="<?php echo htmlspecialchars($item['label'] . ' ' . $item['path'] . ' ' . $group, ENT_QUOTES, 'UTF-8'); ?>">
+                                <a class="uif-menu-item" href="<?php echo htmlspecialchars($radAdminUrl . $item['path'], ENT_QUOTES, 'UTF-8'); ?>">
+                                    <span data-uif-icon="<?php echo htmlspecialchars($item['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></span>
+                                    <?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?>
+                                </a>
+                            </li>
+                        <?php } ?>
+                    </ul>
+                </div>
+            <?php } ?>
+        </div>
+    </dialog>
+
     <script>
         (function () {
             const token = (window.__RAD_CSRF || '').trim();
@@ -577,27 +612,10 @@ $batoiIntelUrl = $this->runData['route']['rad_admin_url'] . '/aiassist';
     </script>
     <?php
     $jsFile = $this->runData['config']['dir']['admin'].'/ui/'.$this->runData['route']['pathparts'][1].'-'.$this->runData['route']['pathparts'][2].'.js.php';
-    if(file_exists($jsFile)){
+    if (!$hasErrorStatus && file_exists($jsFile)) {
         include($jsFile);
     }
     ?>
-    <script>
-        (function() {
-            const toggle = document.getElementById('sidebarToggle');
-            if (!toggle) { return; }
-            const storageKey = 'rad_admin.sidebar_collapsed';
-            toggle.addEventListener('click', function () {
-                const isCollapsed = document.body.classList.toggle('sidebar-collapsed');
-                try {
-                    if (window.localStorage) {
-                        window.localStorage.setItem(storageKey, isCollapsed ? '1' : '0');
-                    }
-                } catch (e) {
-                    // Ignore storage errors; keep runtime toggle behavior.
-                }
-            });
-        })();
-    </script>
     <script>
         (function() {
             const openBtn = document.getElementById('batoiIntelOpenBtn');

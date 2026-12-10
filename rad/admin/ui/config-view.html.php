@@ -57,7 +57,7 @@ $statusMap = [
         <div class="uif-flex uif-flex-col rad-flex-md-row uif-items-start rad-align-items-md-center uif-justify-between uif-gap-3">
             <div>
                 <div class="rad-text-uppercase uif-text-muted uif-text-sm rad-fw-semibold uif-mb-1"><?php echo htmlspecialchars($activeMeta['badge']); ?></div>
-                <h1 class="rad-h4 uif-mb-2"><?php echo htmlspecialchars($activeMeta['title']); ?></h1>
+                <h2 class="rad-h4 uif-mb-2"><?php echo htmlspecialchars($activeMeta['title']); ?></h2>
                 <p class="rad-mb-0 uif-text-muted"><?php echo htmlspecialchars($activeMeta['subtitle']); ?></p>
             </div>
             <div class="uif-flex uif-flex-wrap uif-gap-2">
@@ -137,7 +137,7 @@ $statusMap = [
             <div class="rad-ms-lg-auto uif-w-full w-lg-auto">
                 <div class="uif-input-group rad-input-group-sm">
                     <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
-                    <input type="search" class="uif-input" placeholder="Search parameters" data-config-search>
+                    <input type="search" class="uif-input" placeholder="Search parameters" aria-label="Search parameters" data-config-search>
                 </div>
             </div>
         </div>

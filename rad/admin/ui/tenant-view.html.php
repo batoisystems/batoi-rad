@@ -1,4 +1,14 @@
 <?php
+if (empty($this->runData['data']['tenant_available'])) { ?>
+    <div class="uif-card">
+        <div class="uif-card-body">
+            <h2 class="uif-text-lg">Tenant management is unavailable</h2>
+            <p>This installation uses Workspaces to organize application access.</p>
+            <a class="uif-btn uif-btn-outline-primary" href="<?php echo htmlspecialchars($this->runData['route']['rad_admin_url'] . '/space/view', ENT_QUOTES, 'UTF-8'); ?>">Open Workspaces</a>
+        </div>
+    </div>
+    <?php return;
+}
     $numOfRecords = count($this->runData['data']['tenant']);
     // print '<pre>';print_r($this->runData['data']['tenant']);print '</pre>';die('here');
     // $numOfRecords = 0;

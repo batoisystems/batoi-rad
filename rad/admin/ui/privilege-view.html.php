@@ -45,6 +45,7 @@ function render_entity_badges(array $ids, array $nameMap): string {
         <h3 class="rad-h6 rad-mb-0">Roles & Access</h3>
     </div>
     <div class="uif-card-body">
+        <div class="uif-table-scroll">
         <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
             <thead class="uif-text-sm uif-text-muted">
                 <tr>
@@ -71,6 +72,7 @@ function render_entity_badges(array $ids, array $nameMap): string {
                 </tr>
             </tbody>
         </table>
+        </div>
     </div>
 </div>
 
@@ -86,7 +88,7 @@ function render_entity_badges(array $ids, array $nameMap): string {
                     <span>Developers (comma-separated IDs)</span>
                     <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-primary manage-entities" data-role="developers">Edit list</button>
                 </label>
-                <input type="text" name="developers" class="uif-input entity-input" value="<?php echo htmlspecialchars(implode(',', $config['developers'] ?? [])); ?>" data-role="developers">
+                <input type="text" name="developers" aria-label="Developers (comma-separated IDs)" class="uif-input entity-input" value="<?php echo htmlspecialchars(implode(',', $config['developers'] ?? [])); ?>" data-role="developers">
                 <div class="uif-mt-1 uif-flex uif-flex-wrap uif-gap-1 uif-items-center entity-chips" data-role-display="developers"><?php echo render_entity_badges($config['developers'] ?? [], $entityNames); ?></div>
             </div>
             <div class="rad-col-md-6">
@@ -94,7 +96,7 @@ function render_entity_badges(array $ids, array $nameMap): string {
                     <span>Analysts (comma-separated IDs)</span>
                     <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-primary manage-entities" data-role="analysts">Edit list</button>
                 </label>
-                <input type="text" name="analysts" class="uif-input entity-input" value="<?php echo htmlspecialchars(implode(',', $config['analysts'] ?? [])); ?>" data-role="analysts">
+                <input type="text" name="analysts" aria-label="Analysts (comma-separated IDs)" class="uif-input entity-input" value="<?php echo htmlspecialchars(implode(',', $config['analysts'] ?? [])); ?>" data-role="analysts">
                 <div class="uif-mt-1 uif-flex uif-flex-wrap uif-gap-1 uif-items-center entity-chips" data-role-display="analysts"><?php echo render_entity_badges($config['analysts'] ?? [], $entityNames); ?></div>
             </div>
             <div class="rad-col-md-6">
@@ -102,7 +104,7 @@ function render_entity_badges(array $ids, array $nameMap): string {
                     <span>Access Admin (comma-separated IDs)</span>
                     <button type="button" class="uif-btn uif-btn-sm uif-btn-outline-primary manage-entities" data-role="access_admin">Edit list</button>
                 </label>
-                <input type="text" name="access_admin" class="uif-input entity-input" value="<?php echo htmlspecialchars(implode(',', $config['access_admins'] ?? [])); ?>" data-role="access_admin">
+                <input type="text" name="access_admin" aria-label="Access administrators (comma-separated IDs)" class="uif-input entity-input" value="<?php echo htmlspecialchars(implode(',', $config['access_admins'] ?? [])); ?>" data-role="access_admin">
                 <div class="rad-field-help">Access Admins manage identity/governance but cannot see restricted microservicelets in RAD Admin.</div>
                 <div class="uif-mt-1 uif-flex uif-flex-wrap uif-gap-1 uif-items-center entity-chips" data-role-display="access_admin"><?php echo render_entity_badges($config['access_admins'] ?? [], $entityNames); ?></div>
             </div>
@@ -184,7 +186,7 @@ function render_entity_badges(array $ids, array $nameMap): string {
                                             <span class="uif-badge rad-bg-success">Yes</span>
                                         <?php } else { ?>
                                         <div class="rad-form-check rad-d-inline-block">
-                                            <input class="rad-form-check-input" type="checkbox" name="privilege_map[<?php echo htmlspecialchars($key); ?>][]" value="<?php echo $roleKey; ?>" <?php echo $checked ? 'checked' : ''; ?>>
+                                            <input class="rad-form-check-input" type="checkbox" aria-label="<?php echo htmlspecialchars($label . ' for ' . ucwords(str_replace('_', ' ', $roleKey)), ENT_QUOTES, 'UTF-8'); ?>" name="privilege_map[<?php echo htmlspecialchars($key); ?>][]" value="<?php echo $roleKey; ?>" <?php echo $checked ? 'checked' : ''; ?>>
                                         </div>
                                         <?php } ?>
                                     </td>

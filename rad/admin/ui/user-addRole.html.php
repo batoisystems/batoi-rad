@@ -10,7 +10,7 @@ $hasSaas = !empty($roles);
 ?>
 
 <div class="rad-container">
-    <h1><?php echo $this->runData['route']['h1']; ?></h1>
+    <h2><?php echo $this->runData['route']['h1']; ?></h2>
     <p class="uif-text-muted">Assign a primary platform role and optional SaaS workspace/MS roles (one SaaS role per workspace).</p>
 
     <?php if (!$hasNonSaas): ?>

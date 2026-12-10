@@ -322,7 +322,7 @@ if ($numberOfMesh > 0) {
 <?php } else { ?>
 <div class="rad-my-5 rad-py-5 uif-text-center">
     <img src="<?php echo $this->runData['route']['rad_assets_url']; ?>/img/no-ms.svg" alt="No microservice available." height="200">
-    <h1 class="rad-h4 uif-mt-3 uif-text-center">There is no Microservicelet available.</h1>
+    <h2 class="rad-h4 uif-mt-3 uif-text-center">There is no Microservicelet available.</h2>
     <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/microservice/add" class="uif-btn rad-btn-primary uif-mt-3"><span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span> Add Microservicelet</a>
 </div>
 <?php } ?>

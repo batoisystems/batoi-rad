@@ -200,7 +200,7 @@ if ($totalControllers > 0) {
 <?php } else { ?>
 <div class="rad-my-5 rad-py-5 uif-text-center">
     <img src="<?php echo $this->runData['route']['rad_assets_url']; ?>/img/no-controller.svg" alt="No controller created." height="200">
-    <h1 class="rad-h4 uif-mt-3 uif-text-center">There is no controller available.</h1>
+    <h2 class="rad-h4 uif-mt-3 uif-text-center">There is no controller available.</h2>
     <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/controller/add/<?php echo $microservice['uid']; ?>" class="uif-btn rad-btn-primary uif-mt-3"><span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span> Add Controller</a>
     <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/microservice/view" class="uif-btn uif-btn-outline-neutral uif-mt-3"><span data-uif-icon="arrow-left" aria-hidden="true"></span> Back to Microservicelets</a>
 </div>

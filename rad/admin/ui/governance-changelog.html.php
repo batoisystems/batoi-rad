@@ -27,7 +27,7 @@ function changelogQuery(array $filters, int $page, int $perPage): string {
 
 <div class="uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2 uif-mb-3">
     <div>
-        <h1 class="rad-h4 rad-mb-0">Changelog</h1>
+        <h2 class="rad-h4 rad-mb-0">Changelog</h2>
         <p class="uif-text-muted rad-mb-0">Recent changes captured via version history, including code-related objects.</p>
     </div>
     <div class="uif-flex uif-items-center uif-gap-2">

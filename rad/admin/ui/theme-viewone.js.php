@@ -172,8 +172,8 @@
             clearThemeAgentFeedbackIfIdle();
         });
     }
-    if (themeAgentScopeInput) {
-        themeAgentScopeInput.addEventListener('change', function() {
+    if (themeAgentScopeEl) {
+        themeAgentScopeEl.addEventListener('change', function() {
             clearThemeAgentFeedbackIfIdle();
         });
     }

@@ -73,6 +73,10 @@ if (!is_file($uifIntegrity)) {
     if (!is_array($manifest)) {
         $errors[] = 'UIF integrity manifest is invalid JSON.';
     } else {
+        $uifVersion = trim((string)file_get_contents($root . '/public_html/assets/uif/VERSION'));
+        if ($uifVersion !== ($manifest['version'] ?? null) || $uifVersion !== ($distributions['distributions']['batoi-uif']['version'] ?? null)) {
+            $errors[] = 'UIF version does not match the distribution manifest.';
+        }
         foreach (($manifest['files'] ?? []) as $file => $metadata) {
             $publicFile = $root . '/public_html/assets/uif/' . $file;
             if (!is_file($publicFile)) {
@@ -82,10 +86,6 @@ if (!is_file($uifIntegrity)) {
             $expectedHash = (string)($metadata['sha256'] ?? '');
             if ($expectedHash === '' || !hash_equals($expectedHash, hash_file('sha256', $publicFile))) {
                 $errors[] = 'UIF checksum mismatch: ' . $file;
-            }
-            $adminFile = $root . '/rad/admin/assets/uif/' . $file;
-            if (is_file($adminFile) && !hash_equals(hash_file('sha256', $publicFile), hash_file('sha256', $adminFile))) {
-                $errors[] = 'RAD Admin UIF copy differs: ' . $file;
             }
         }
     }

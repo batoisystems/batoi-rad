@@ -20,7 +20,7 @@ $fsBootstrap = $this->runData['data']['insights_bootstrap']['fs'] ?? null;
     <div class="uif-card-body">
         <div class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end">
             <div class="rad-col-md-9">
-                <label class="uif-label uif-text-sm uif-text-muted">Search insights (client-side)</label>
+                <label for="insightsSearch" class="uif-label uif-text-sm uif-text-muted">Search insights</label>
                 <input type="text" id="insightsSearch" class="uif-input rad-form-control-sm" placeholder="Filter by keyword across insights" value="<?php echo htmlspecialchars($filters['q']); ?>">
             </div>
             <div class="rad-col-md-3 rad-display-grid uif-gap-2">
@@ -46,7 +46,7 @@ $fsBootstrap = $this->runData['data']['insights_bootstrap']['fs'] ?? null;
                 </div>
             </div>
             <div class="uif-flex uif-items-center uif-gap-2">
-                <select class="uif-input rad-form-select-sm" id="insightsDays" style="max-width: 140px;">
+                <select class="uif-input rad-form-select-sm" id="insightsDays" aria-label="Insights date range" style="max-width: 140px;">
                     <option value="7" <?php echo $defaultDays === 7 ? 'selected' : ''; ?>>Last 7 days</option>
                     <option value="30" <?php echo $defaultDays === 30 ? 'selected' : ''; ?>>Last 30 days</option>
                     <option value="90" <?php echo $defaultDays === 90 ? 'selected' : ''; ?>>Last 90 days</option>
@@ -57,7 +57,7 @@ $fsBootstrap = $this->runData['data']['insights_bootstrap']['fs'] ?? null;
             </div>
         </div>
 
-        <div id="insightsStatus" class="uif-text-muted uif-text-sm uif-py-2">Loading...</div>
+        <div id="insightsStatus" role="status" class="uif-text-muted uif-text-sm uif-py-2">Loading...</div>
         <div id="insightsNotice" class="uif-alert uif-alert-warning uif-py-2 uif-px-3 uif-hidden uif-text-sm uif-mb-3"></div>
         <div id="insightsGrid" class="insights-grid uif-hidden">
             <div class="section-label">DB-backed version history</div>
@@ -134,10 +134,12 @@ $fsBootstrap = $this->runData['data']['insights_bootstrap']['fs'] ?? null;
 <style>
 .insights-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 1rem;
 }
 .insight-card {
+    overflow-wrap: anywhere;
+    min-inline-size: 0;
     border: 1px solid #e9ecef;
     border-radius: .5rem;
     padding: .75rem;
@@ -178,7 +180,7 @@ $fsBootstrap = $this->runData['data']['insights_bootstrap']['fs'] ?? null;
 }
 .insight-table {
     max-height: 260px;
-    overflow-y: auto;
+    overflow: auto;
 }
 .insight-timeline {
     min-height: 160px;

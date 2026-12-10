@@ -388,3 +388,36 @@ button.rad-nav-link { border: 0; background: transparent; cursor: pointer; }
     .rad-grid > .rad-col-xl-8 { grid-column: span 8; }
     .rad-mt-xl-0 { margin-block-start: 0; }
 }
+
+.rad-admin-task-grid { margin-block: 0; }
+.rad-admin-task {
+    display: flex;
+    align-items: start;
+    gap: var(--uif-space-3);
+    block-size: 100%;
+    padding: var(--uif-space-4);
+    color: var(--uif-text);
+    text-decoration: none;
+}
+.rad-admin-task > [data-uif-icon] {
+    flex: none;
+    color: var(--uif-color-primary);
+    font-size: var(--uif-text-xl);
+}
+.rad-admin-task-label {
+    display: block;
+    font-weight: 600;
+    margin-block-end: var(--uif-space-1);
+}
+.rad-admin-task:hover .rad-admin-task-label { text-decoration: underline; }
+.rad-page-finder-trigger { flex: none; }
+.rad-page-finder .uif-menu-item {
+    display: flex;
+    gap: var(--uif-space-2);
+    align-items: center;
+    text-decoration: none;
+}
+.rad-page-finder .uif-menu-item:hover { text-decoration: underline; }
+.rad-module-filter { max-inline-size: 27rem; }
+[data-rad-filter-status] { min-block-size: 1.5em; }
+.uif-table-scroll[tabindex="0"] { overscroll-behavior-inline: contain; }

@@ -42,7 +42,7 @@ $workspaceAuditLastRunDisplay = $workspaceAuditLastRun ? \Core\Sys\TimeHelper::f
             <div class="uif-card-body">
                 <div class="uif-mb-3">
                     <div class="uif-text-muted uif-text-sm">Log directory</div>
-                    <div class="rad-fw-semibold"><?php echo htmlspecialchars($logDir ?: 'Not configured'); ?></div>
+                    <div class="rad-fw-semibold rad-text-break"><?php echo htmlspecialchars($logDir ?: 'Not configured'); ?></div>
                 </div>
                 <div class="uif-form-grid-12 rad-grid rad-g-3">
                     <div class="uif-col-4">
@@ -102,12 +102,12 @@ $workspaceAuditLastRunDisplay = $workspaceAuditLastRun ? \Core\Sys\TimeHelper::f
                 <form method="post" action="<?php echo $radAdminUrl; ?>/governance/health" class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
                     <input type="hidden" name="action" value="ingest_activity">
                     <div class="uif-col-12 rad-col-md-6">
-                        <label class="uif-label">From</label>
-                        <input type="date" name="date_from" class="uif-input" value="<?php echo htmlspecialchars($dates[0] ?? $today); ?>">
+                        <label class="uif-label" for="health-date-from">From</label>
+                        <input type="date" id="health-date-from" name="date_from" class="uif-input" value="<?php echo htmlspecialchars($dates[0] ?? $today); ?>">
                     </div>
                     <div class="uif-col-12 rad-col-md-6">
-                        <label class="uif-label">To</label>
-                        <input type="date" name="date_to" class="uif-input" value="<?php echo htmlspecialchars($dates[0] ?? $today); ?>">
+                        <label class="uif-label" for="health-date-to">To</label>
+                        <input type="date" id="health-date-to" name="date_to" class="uif-input" value="<?php echo htmlspecialchars($dates[0] ?? $today); ?>">
                     </div>
                     <div class="uif-col-12">
                         <button type="submit" class="uif-btn rad-btn-primary"><span class="rad-me-1" data-uif-icon="repeat" aria-hidden="true"></span>Build Activity Index</button>

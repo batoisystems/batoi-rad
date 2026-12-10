@@ -1,0 +1,731 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:464714ed-0000-4000-8000-96507e12a51b",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "framework",
+      "name": "batoi-uif",
+      "version": "4.2.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-actions@4.2.0",
+      "name": "@batoi/uif-actions",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-ai@4.2.0",
+      "name": "@batoi/uif-ai",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-charts@4.2.0",
+      "name": "@batoi/uif-charts",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-components@4.2.0",
+      "name": "@batoi/uif-components",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+      "name": "@batoi/uif-core",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-css@4.2.0",
+      "name": "@batoi/uif-css",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-dashboard@4.2.0",
+      "name": "@batoi/uif-dashboard",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-desktop@4.2.0",
+      "name": "@batoi/uif-desktop",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+      "name": "@batoi/uif-dom",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-editor@4.2.0",
+      "name": "@batoi/uif-editor",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-effects@4.2.0",
+      "name": "@batoi/uif-effects",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-extension-kit@4.2.0",
+      "name": "@batoi/uif-extension-kit",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-forms@4.2.0",
+      "name": "@batoi/uif-forms",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-icons@4.2.0",
+      "name": "@batoi/uif-icons",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-mcp@4.2.0",
+      "name": "@batoi/uif-mcp",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-mobile@4.2.0",
+      "name": "@batoi/uif-mobile",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-net@4.2.0",
+      "name": "@batoi/uif-net",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-overlays@4.2.0",
+      "name": "@batoi/uif-overlays",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-profiles@4.2.0",
+      "name": "@batoi/uif-profiles",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "25"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-push@4.2.0",
+      "name": "@batoi/uif-push",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-pwa@4.2.0",
+      "name": "@batoi/uif-pwa",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-query@4.2.0",
+      "name": "@batoi/uif-query",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-rad-adapter@4.2.0",
+      "name": "@batoi/uif-rad-adapter",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-realtime@4.2.0",
+      "name": "@batoi/uif-realtime",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-router@4.2.0",
+      "name": "@batoi/uif-router",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-state@4.2.0",
+      "name": "@batoi/uif-state",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40batoi%2Fuif-table@4.2.0",
+      "name": "@batoi/uif-table",
+      "version": "4.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "batoi:runtimeDependencies",
+          "value": "2"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-actions@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-effects@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-ai@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-net@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-charts@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-net@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-components@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-effects@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-overlays@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-css@4.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-dashboard@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-charts@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-desktop@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-editor@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-net@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-effects@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-extension-kit@4.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-forms@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-net@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-icons@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-mcp@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-net@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-mobile@4.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-net@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-overlays@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-effects@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-profiles@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-actions@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-ai@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-charts@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-components@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-dashboard@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-desktop@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-editor@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-effects@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-extension-kit@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-forms@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-icons@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-mcp@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-mobile@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-net@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-overlays@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-push@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-pwa@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-query@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-rad-adapter@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-realtime@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-router@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-state@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-table@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-push@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-components@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-net@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-pwa@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-pwa@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-query@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-rad-adapter@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-net@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-realtime@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-net@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-router@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-net@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-state@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-core@4.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40batoi%2Fuif-table@4.2.0",
+      "dependsOn": [
+        "pkg:npm/%40batoi%2Fuif-dom@4.2.0",
+        "pkg:npm/%40batoi%2Fuif-net@4.2.0"
+      ]
+    }
+  ]
+}

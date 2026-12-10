@@ -17,12 +17,22 @@ class Tenant{
         }
         $this->runData['route']['h1'] = 'SaaS Tenants';
         $this->runData['route']['meta_title'] = 'SaaS Tenants';
-        // Get the list of tenants
-        $this->runData['data']['tenant'] = $this->runData['db']->select('s_tenant', ['livestatus' => '1'], true);
+        $this->runData['data']['tenant_available'] = $this->tenantAvailable();
+        $this->runData['data']['tenant'] = $this->runData['data']['tenant_available']
+            ? $this->runData['db']->select('s_tenant', ['livestatus' => '1'], true)
+            : [];
         return $this->runData;
     }
 
+    private function tenantAvailable(): bool {
+        return in_array('s_tenant', $this->runData['db']->getTables('s'), true);
+    }
+
     public function add() {
+        if (!$this->tenantAvailable()) {
+            header('Location: ' . $this->runData['route']['rad_admin_url'] . '/tenant/view', true, 302);
+            exit;
+        }
         // alert
         if(!$this->runData['route']['alert_from_request']) {
             $this->runData['route']['alert'] = 'info';

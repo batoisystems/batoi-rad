@@ -88,20 +88,6 @@ $selectedSystemServices = $this->runData['data']['selected_system_services'] ?? 
                         <small class="uif-text-muted">Restrict to one or more pre-approved service methods.</small>
                     </div>
 
-                    <!-- Spaces (for SaaS role only) -->
-                    <div class="uif-mb-3" id="spacesDiv">
-                        <label for="spaces" class="uif-label">Spaces</label>
-                        <select class="uif-input" id="spaces" name="spaces[]" multiple>
-                            <?php
-                            $spaces = $this->runData['db']->select('s_space', ['livestatus' => '1'], true);
-                            foreach ($spaces as $space) {
-                                echo '<option value="'.$space['id'].'">'.$space['s_name'].'</option>';
-                            }
-                            ?>
-                        </select>
-                        <small class="uif-text-muted">Select multiple spaces by holding Ctrl (Windows) or Cmd (Mac).</small>
-                    </div>
-
                     <!-- IP Addresses -->
                     <div class="uif-mb-3">
                         <label for="accessIps" class="uif-label">Allowed IPs</label>
@@ -120,9 +106,7 @@ $selectedSystemServices = $this->runData['data']['selected_system_services'] ?? 
                 <h6 class="uif-card-title">Usage Notes</h6>
                 <ul class="uif-text-sm rad-ps-3 rad-mb-0">
                     <li>Secrets are hashed and cannot be retrieved later—store them in your vault before leaving the page.</li>
-                    <li>SaaS keys can be scoped to Workspaces so each tenant gets its own permissions boundary.</li>
-                    <li>Use non-SaaS keys for internal tooling or platform automation.</li>
-                    <li>Restrict IPs whenever possible; this acts as an allow list in addition to the security key.</li>
+                    <li>Restrict source IPs and grant access only to the API types the integration needs.</li>
                 </ul>
             </div>
         </div>
@@ -131,7 +115,7 @@ $selectedSystemServices = $this->runData['data']['selected_system_services'] ?? 
 
 <script>
     // Toggle secret visibility
-    document.getElementById('toggleSecret').addEventListener('click', function() {
+    document.getElementById('toggleSecret')?.addEventListener('click', function() {
         const secretField = document.getElementById('secret');
         if (secretField.type === 'password') {
             secretField.type = 'text';
@@ -143,38 +127,18 @@ $selectedSystemServices = $this->runData['data']['selected_system_services'] ?? 
     });
 
     // Generate random secret
-    document.getElementById('generateSecret').addEventListener('click', function() {
-        const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_-+=<>?";
-        let secret = "";
-        for (let i = 0; i < 24; i++) {
-            const randomIndex = Math.floor(Math.random() * charset.length);
-            secret += charset[randomIndex];
-        }
-        document.getElementById('secret').value = secret;
+    document.getElementById('generateSecret')?.addEventListener('click', function() {
+        const bytes = crypto.getRandomValues(new Uint8Array(32));
+        document.getElementById('secret').value = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
     });
 
     // Copy secret to clipboard
-    document.getElementById('copySecret').addEventListener('click', function() {
+    document.getElementById('copySecret')?.addEventListener('click', function() {
         const secretField = document.getElementById('secret');
         secretField.select();
         document.execCommand('copy');
         alert('Secret copied to clipboard');
     });
-
-    // Show or hide the spaces selection based on role type
-    document.getElementById('roleType').addEventListener('change', function() {
-        const spacesDiv = document.getElementById('spacesDiv');
-        if (this.value === 'saas') {
-            spacesDiv.style.display = 'block';
-        } else {
-            spacesDiv.style.display = 'none';
-        }
-    });
-
-    // Initially hide the spaces selection if the default is not SaaS
-    if (document.getElementById('roleType').value !== 'saas') {
-        document.getElementById('spacesDiv').style.display = 'none';
-    }
 
     function refreshSystemOptions() {
         const systemChecked = document.getElementById('typeSystem').checked;
