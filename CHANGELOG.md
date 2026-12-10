@@ -4,6 +4,18 @@ All notable changes to Batoi RAD will be documented here.
 
 ## [Unreleased]
 
+## [3.0.9] - 2026-12-10
+
+- Improve RAD Admin form labels and validation, scoped API key filtering,
+  keyboard navigation, and queue analytics with accessible data tables.
+- Correct SSO and authenticator-only MFA setup and sign-in. Add a forward
+  migration that widens the configuration value column for structured SSO and
+  MFA settings.
+- Repair legacy Tenant editing and archiving. Verify workspace role assignment
+  and queue execution, version comparison, cancellation, and restoration.
+- Pass the local route budgets and the standard and headless package checks.
+  See the [RAD Admin review](rad/docs/admin-screen-review.md).
+
 ## [3.0.8] - 2026-12-10
 
 - Improve RAD Admin Lite navigation with task shortcuts and a keyboard-accessible,

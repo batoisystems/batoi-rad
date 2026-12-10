@@ -25,32 +25,32 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
     <div class="uif-card-body">
         <form method="get" action="<?php echo $radAdminUrl; ?>/governance/strayroutes" class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end">
             <div class="uif-col-12 rad-col-lg-4">
-                <label class="uif-label">Search</label>
-                <input type="text" class="uif-input" name="q" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>" placeholder="ms name, id, uid, file">
+                <label for="governance-strayroutes-q" class="uif-label">Search</label>
+                <input id="governance-strayroutes-q" type="text" class="uif-input" name="q" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>" placeholder="ms name, id, uid, file">
             </div>
             <div class="uif-col-12 rad-col-lg-3">
-                <label class="uif-label">Microservicelet</label>
-                <input type="text" class="uif-input" name="ms" value="<?php echo htmlspecialchars($filters['ms'] ?? ''); ?>" placeholder="ms name">
+                <label for="governance-strayroutes-ms" class="uif-label">Microservicelet</label>
+                <input id="governance-strayroutes-ms" type="text" class="uif-input" name="ms" value="<?php echo htmlspecialchars($filters['ms'] ?? ''); ?>" placeholder="ms name">
             </div>
             <div class="uif-col-6 rad-col-lg-2">
-                <label class="uif-label">Type</label>
-                <select name="type" class="uif-input">
+                <label for="governance-strayroutes-type" class="uif-label">Type</label>
+                <select id="governance-strayroutes-type" name="type" class="uif-input">
                     <option value="">All</option>
                     <option value="route" <?php echo ($filters['type'] === 'route') ? 'selected' : ''; ?>>Route</option>
                     <option value="controller" <?php echo ($filters['type'] === 'controller') ? 'selected' : ''; ?>>Controller</option>
                 </select>
             </div>
             <div class="uif-col-6 rad-col-lg-2">
-                <label class="uif-label">Status</label>
-                <select name="status" class="uif-input">
+                <label for="governance-strayroutes-status" class="uif-label">Status</label>
+                <select id="governance-strayroutes-status" name="status" class="uif-input">
                     <option value="">All</option>
                     <option value="file_only" <?php echo ($filters['status'] === 'file_only') ? 'selected' : ''; ?>>File only</option>
                     <option value="db_only" <?php echo ($filters['status'] === 'db_only') ? 'selected' : ''; ?>>DB only</option>
                 </select>
             </div>
             <div class="uif-col-6 rad-col-lg-1">
-                <label class="uif-label">Per page</label>
-                <select name="per_page" class="uif-input">
+                <label for="governance-strayroutes-per_page" class="uif-label">Per page</label>
+                <select id="governance-strayroutes-per_page" name="per_page" class="uif-input">
                     <?php foreach ([10,25,50,100,200] as $opt): ?>
                         <option value="<?php echo $opt; ?>" <?php echo ($pagination['per_page'] == $opt) ? 'selected' : ''; ?>><?php echo $opt; ?></option>
                     <?php endforeach; ?>

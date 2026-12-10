@@ -54,14 +54,14 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
             <input type="hidden" name="invite_ms_id" value="">
             <input type="hidden" name="invite_entity_id" value="">
             <div class="rad-col-lg-7 rad-position-relative" id="add-member-picker" data-search-endpoint="<?php echo $this->runData['route']['rad_admin_url']; ?>/membership/searchEntities">
-                <label class="uif-label">User</label>
-                <input type="text" name="invite_entity" class="uif-input" placeholder="Search existing users by name, email, or UID" autocomplete="off" required>
+                <label for="membership-view-invite_entity" class="uif-label">User</label>
+                <input id="membership-view-invite_entity" type="text" name="invite_entity" class="uif-input" placeholder="Search existing users by name, email, or UID" autocomplete="off" required>
                 <div class="rad-list-group rad-position-absolute uif-w-full uif-shadow-sm uif-hidden" data-add-member-results style="max-height:220px; overflow:auto; z-index:1020;"></div>
                 <div class="rad-field-help uif-text-danger uif-hidden" id="add-member-existing-warning">Membership already exists for this user in this workspace.</div>
             </div>
             <div class="rad-col-lg-5">
-                <label class="uif-label">Workspace Role</label>
-                <select name="invite_role_id" class="uif-input" required>
+                <label for="membership-quick-invite-role" class="uif-label">Workspace Role</label>
+                <select id="membership-quick-invite-role" name="invite_role_id" class="uif-input" required>
                     <option value="">Select workspace role</option>
                     <?php foreach ($workspaceRoles as $role) { ?>
                         <option value="<?php echo (int)$role['id']; ?>"><?php echo htmlspecialchars($role['s_role_name']); ?></option>
@@ -82,8 +82,8 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
     <div class="uif-card-body">
         <form class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end" method="get">
             <div class="rad-col-lg-3 rad-col-md-6">
-                <label class="uif-label">Workspace</label>
-                <select name="space_id" class="uif-input rad-form-select-sm">
+                <label for="membership-view-space_id" class="uif-label">Workspace</label>
+                <select id="membership-view-space_id" name="space_id" class="uif-input rad-form-select-sm">
                     <option value="">All workspaces</option>
                     <?php foreach ($spaces as $space) { ?>
                         <option value="<?php echo $space['id']; ?>" <?php echo (int)$filters['space_id'] === (int)$space['id'] ? 'selected' : ''; ?>>
@@ -93,8 +93,8 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                 </select>
             </div>
             <div class="rad-col-lg-2 rad-col-md-6">
-                <label class="uif-label">Status</label>
-                <select name="status" class="uif-input rad-form-select-sm">
+                <label for="membership-view-status" class="uif-label">Status</label>
+                <select id="membership-view-status" name="status" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <option value="1" <?php echo $filters['status'] === '1' ? 'selected' : ''; ?>>Active</option>
                     <option value="2" <?php echo $filters['status'] === '2' ? 'selected' : ''; ?>>Archived</option>
@@ -102,8 +102,8 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                 </select>
             </div>
             <div class="rad-col-lg-2 rad-col-md-6">
-                <label class="uif-label">Role</label>
-                <select name="role_id" class="uif-input rad-form-select-sm">
+                <label for="membership-view-role_id" class="uif-label">Role</label>
+                <select id="membership-view-role_id" name="role_id" class="uif-input rad-form-select-sm">
                     <option value="">All roles</option>
                     <?php foreach ($roles as $role) { ?>
                         <option value="<?php echo $role['id']; ?>" <?php echo (int)$filters['role_id'] === (int)$role['id'] ? 'selected' : ''; ?>>
@@ -113,16 +113,16 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                 </select>
             </div>
             <div class="rad-col-lg-2 rad-col-md-6">
-                <label class="uif-label">Scope</label>
-                <select name="scope_level" class="uif-input rad-form-select-sm">
+                <label for="membership-view-scope_level" class="uif-label">Scope</label>
+                <select id="membership-view-scope_level" name="scope_level" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <option value="workspace" <?php echo $filters['scope_level'] === 'workspace' ? 'selected' : ''; ?>>Workspace</option>
                     <option value="ms" <?php echo $filters['scope_level'] === 'ms' ? 'selected' : ''; ?>>Microservice</option>
                 </select>
             </div>
             <div class="rad-col-lg-3 rad-col-md-6">
-                <label class="uif-label">Microservicelet</label>
-                <select name="ms_id" class="uif-input rad-form-select-sm">
+                <label for="membership-view-ms_id" class="uif-label">Microservicelet</label>
+                <select id="membership-view-ms_id" name="ms_id" class="uif-input rad-form-select-sm">
                     <option value="">All microservicelets</option>
                     <?php foreach ($microservices as $ms) { ?>
                         <option value="<?php echo $ms['id']; ?>" <?php echo (int)$filters['ms_id'] === (int)$ms['id'] ? 'selected' : ''; ?>>
@@ -132,12 +132,12 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                 </select>
             </div>
             <div class="rad-col-lg-3 rad-col-md-6">
-                <label class="uif-label">Search</label>
-                <input type="text" name="search" value="<?php echo htmlspecialchars($filters['search']); ?>" class="uif-input rad-form-control-sm" placeholder="Name, membership #, entity #">
+                <label for="membership-view-search" class="uif-label">Search</label>
+                <input id="membership-view-search" type="text" name="search" value="<?php echo htmlspecialchars($filters['search']); ?>" class="uif-input rad-form-control-sm" placeholder="Name, membership #, entity #">
             </div>
             <div class="rad-col-lg-2 rad-col-md-6">
-                <label class="uif-label">Sort</label>
-                <select name="sort" class="uif-input rad-form-select-sm">
+                <label for="membership-view-sort" class="uif-label">Sort</label>
+                <select id="membership-view-sort" name="sort" class="uif-input rad-form-select-sm">
                     <option value="created_desc" <?php echo ($pagination['sort'] ?? '') === 'created_desc' ? 'selected' : ''; ?>>Newest</option>
                     <option value="created_asc" <?php echo ($pagination['sort'] ?? '') === 'created_asc' ? 'selected' : ''; ?>>Oldest</option>
                     <option value="entity_asc" <?php echo ($pagination['sort'] ?? '') === 'entity_asc' ? 'selected' : ''; ?>>Entity A→Z</option>
@@ -147,8 +147,8 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                 </select>
             </div>
             <div class="rad-col-lg-2 rad-col-md-6">
-                <label class="uif-label">Per page</label>
-                <select name="per_page" class="uif-input rad-form-select-sm">
+                <label for="membership-view-per_page" class="uif-label">Per page</label>
+                <select id="membership-view-per_page" name="per_page" class="uif-input rad-form-select-sm">
                     <?php foreach ([25, 50, 100, 200] as $option) { ?>
                         <option value="<?php echo $option; ?>" <?php echo (int)$pagination['per_page'] === $option ? 'selected' : ''; ?>>
                             <?php echo $option; ?>
@@ -301,7 +301,7 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
             <table class="uif-table rad-table-sm rad-table-hover rad-align-middle rad-mb-0" id="membership-table">
                 <thead>
                     <tr>
-                        <th style="width:35px;"><input type="checkbox" id="bulk-select-all"></th>
+                        <th style="width:35px;"><input type="checkbox" id="bulk-select-all" aria-label="Select all displayed memberships"></th>
                         <th>Membership</th>
                         <th>Entity</th>
                         <th>Workspace</th>
@@ -312,7 +312,7 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                 <tbody>
                 <?php foreach ($memberships as $membership) { ?>
                     <tr data-membership-id="<?php echo $membership['id']; ?>" data-entity-id="<?php echo (int)($membership['s_entity_id'] ?? 0); ?>" data-space-id="<?php echo (int)($membership['space_id'] ?? 0); ?>">
-                        <td><input type="checkbox" class="bulk-select" value="<?php echo $membership['id']; ?>"></td>
+                        <td><input type="checkbox" class="bulk-select" aria-label="Select membership <?php echo (int)$membership['id']; ?>" value="<?php echo $membership['id']; ?>"></td>
                         <td>
                             <div class="uif-flex uif-justify-between uif-items-start">
                                 <div>
@@ -446,10 +446,12 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                                     </select>
                                 </div>
                                 <div class="uif-col-6">
-                                    <input type="datetime-local" name="s_effective_from" class="uif-input rad-form-control-sm" value="<?php echo !empty($membership['s_effective_from']) ? htmlspecialchars(\Core\Sys\TimeHelper::formatUtc($membership['s_effective_from'], $timezone, 'Y-m-d\\TH:i')) : ''; ?>" <?php echo $isInactive ? 'disabled' : ''; ?>>
+                                    <label class="uif-label uif-text-sm" for="s_effective_from-<?php echo (int)$membership['id']; ?>">Effective from</label>
+                                    <input id="s_effective_from-<?php echo (int)$membership['id']; ?>" type="datetime-local" name="s_effective_from" class="uif-input rad-form-control-sm" value="<?php echo !empty($membership['s_effective_from']) ? htmlspecialchars(\Core\Sys\TimeHelper::formatUtc($membership['s_effective_from'], $timezone, 'Y-m-d\\TH:i')) : ''; ?>" <?php echo $isInactive ? 'disabled' : ''; ?>>
                                 </div>
                                 <div class="uif-col-6">
-                                    <input type="datetime-local" name="s_effective_to" class="uif-input rad-form-control-sm" value="<?php echo !empty($membership['s_effective_to']) ? htmlspecialchars(\Core\Sys\TimeHelper::formatUtc($membership['s_effective_to'], $timezone, 'Y-m-d\\TH:i')) : ''; ?>" <?php echo $isInactive ? 'disabled' : ''; ?>>
+                                    <label class="uif-label uif-text-sm" for="s_effective_to-<?php echo (int)$membership['id']; ?>">Effective to</label>
+                                    <input id="s_effective_to-<?php echo (int)$membership['id']; ?>" type="datetime-local" name="s_effective_to" class="uif-input rad-form-control-sm" value="<?php echo !empty($membership['s_effective_to']) ? htmlspecialchars(\Core\Sys\TimeHelper::formatUtc($membership['s_effective_to'], $timezone, 'Y-m-d\\TH:i')) : ''; ?>" <?php echo $isInactive ? 'disabled' : ''; ?>>
                                 </div>
                                 <div class="uif-col-12">
                                     <button type="submit" name="assign_membership_role" value="1" class="uif-btn uif-btn-sm rad-btn-primary uif-w-full" <?php echo $isInactive ? 'disabled' : ''; ?>>
@@ -510,8 +512,8 @@ if ($pages > 1) {
                 <div class="uif-modal-body">
                     <div class="uif-form-grid-12 rad-grid rad-g-3">
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Workspace</label>
-                            <select name="invite_space_id" class="uif-input" required>
+                            <label for="membership-view-invite_space_id" class="uif-label">Workspace</label>
+                            <select id="membership-view-invite_space_id" name="invite_space_id" class="uif-input" required>
                                 <option value="">Select workspace</option>
                                 <?php foreach ($spaces as $space) { ?>
                                     <option value="<?php echo $space['id']; ?>"><?php echo htmlspecialchars($space['s_name']); ?></option>
@@ -532,28 +534,28 @@ if ($pages > 1) {
                             </div>
                         </div>
                         <div class="rad-col-md-6 uif-hidden" id="invite-new-name">
-                            <label class="uif-label">New user name</label>
-                            <input type="text" name="invite_new_name" class="uif-input" placeholder="Full name">
+                            <label for="membership-view-invite_new_name" class="uif-label">New user name</label>
+                            <input id="membership-view-invite_new_name" type="text" name="invite_new_name" class="uif-input" placeholder="Full name">
                         </div>
                         <div class="rad-col-md-6 uif-hidden" id="invite-new-identity">
-                            <label class="uif-label">New user username / email</label>
-                            <input type="text" name="invite_new_identity" class="uif-input" placeholder="username or email">
+                            <label for="membership-view-invite_new_identity" class="uif-label">New user username / email</label>
+                            <input id="membership-view-invite_new_identity" type="text" name="invite_new_identity" class="uif-input" placeholder="username or email">
                         </div>
                         <div class="rad-col-md-6 uif-hidden" id="invite-new-email">
-                            <label class="uif-label">New user email (optional)</label>
-                            <input type="email" name="invite_new_email" class="uif-input" placeholder="email@example.com">
+                            <label for="membership-view-invite_new_email" class="uif-label">New user email (optional)</label>
+                            <input id="membership-view-invite_new_email" type="email" name="invite_new_email" class="uif-input" placeholder="email@example.com">
                         </div>
                         <div class="rad-col-md-6 uif-hidden" id="invite-new-password">
-                            <label class="uif-label">New user password</label>
-                            <input type="text" name="invite_new_password" class="uif-input" placeholder="Minimum 8 characters">
+                            <label for="membership-view-invite_new_password" class="uif-label">New user password</label>
+                            <input id="membership-view-invite_new_password" type="text" name="invite_new_password" class="uif-input" placeholder="Minimum 8 characters">
                             <div class="rad-form-check uif-mt-2">
                                 <input class="rad-form-check-input" type="checkbox" value="1" id="invite_new_autopass" name="invite_new_autopass">
                                 <label class="rad-form-check-label" for="invite_new_autopass">Auto-generate password</label>
                             </div>
                         </div>
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Role (optional)</label>
-                            <select name="invite_role_id" class="uif-input role-selector">
+                            <label for="membership-view-invite_role_id" class="uif-label">Role (optional)</label>
+                            <select id="membership-view-invite_role_id" name="invite_role_id" class="uif-input role-selector">
                                 <option value="">No role yet</option>
                                 <?php foreach ($roles as $role) { ?>
                                     <option value="<?php echo $role['id']; ?>" data-scope="<?php echo htmlspecialchars($role['s_scope']); ?>">
@@ -563,14 +565,14 @@ if ($pages > 1) {
                             </select>
                         </div>
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Scope</label>
-                            <select name="invite_scope_level" class="uif-input scope-selector" data-target="invite-ms-id">
+                            <label for="membership-view-invite_scope_level" class="uif-label">Scope</label>
+                            <select id="membership-view-invite_scope_level" name="invite_scope_level" class="uif-input scope-selector" data-target="invite-ms-id">
                                 <option value="workspace">Workspace</option>
                                 <option value="ms">Microservice</option>
                             </select>
                         </div>
                         <div class="rad-col-md-6 uif-hidden" id="invite-ms-wrapper">
-                            <label class="uif-label">Microservicelet</label>
+                            <label for="invite-ms-id" class="uif-label">Microservicelet</label>
                             <select name="invite_ms_id" class="uif-input ms-selector" id="invite-ms-id">
                                 <option value="">Microservicelet</option>
                                 <?php foreach ($microservices as $ms) { ?>
@@ -579,16 +581,16 @@ if ($pages > 1) {
                             </select>
                         </div>
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Effective from</label>
-                            <input type="datetime-local" name="invite_effective_from" class="uif-input">
+                            <label for="membership-view-invite_effective_from" class="uif-label">Effective from</label>
+                            <input id="membership-view-invite_effective_from" type="datetime-local" name="invite_effective_from" class="uif-input">
                         </div>
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Effective to</label>
-                            <input type="datetime-local" name="invite_effective_to" class="uif-input">
+                            <label for="membership-view-invite_effective_to" class="uif-label">Effective to</label>
+                            <input id="membership-view-invite_effective_to" type="datetime-local" name="invite_effective_to" class="uif-input">
                         </div>
                         <div class="uif-col-12">
-                            <label class="uif-label">Notes</label>
-                            <textarea name="invite_notes" class="uif-input" rows="2" placeholder="Optional notes for admins (not stored yet)." disabled></textarea>
+                            <label for="membership-view-invite_notes" class="uif-label">Notes</label>
+                            <textarea id="membership-view-invite_notes" name="invite_notes" class="uif-input" rows="2" placeholder="Optional notes for admins (not stored yet)." disabled></textarea>
                         </div>
                     </div>
                 </div>

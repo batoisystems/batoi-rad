@@ -75,17 +75,20 @@ if ($numOfApis > 0) {
     </div>
 
 
+    <section data-rad-table-scope aria-label="API key list">
     <div class="rad-table-tools uif-input-group rad-input-group-sm uif-mt-3 uif-mb-2 rad-ms-auto">
         <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
         <input type="search" class="uif-input" placeholder="Search API keys" aria-label="Search API keys" data-uif-table-filter="#apiTable">
     </div>
 
-    <!-- API table -->
+    <p class="uif-text-muted uif-text-sm" data-rad-table-status role="status"></p>
+    <div class="uif-table-scroll">
     <table 
         class="uif-table rad-table-hover rad-table-bordered rad-table-sm uif-mt-2"
         id="apiTable"
-        data-uif="table"
+        data-uif-mode="local" data-uif-empty-text="No matching API keys."
     >
+        <caption class="uif-sr-only">API keys</caption>
         <thead>
             <tr>
                 <th data-uif-sort="asc">ID</th>
@@ -119,14 +122,14 @@ if ($numOfApis > 0) {
                     </td>
                     <td>
                         <?php print $api['uid']; ?>
-                        <a href="#" class="copy-uid" data-uid="<?php print $api['uid']; ?>">
+                        <a href="#" class="copy-uid" aria-label="Copy UID for <?php echo htmlspecialchars($api['s_name'], ENT_QUOTES, 'UTF-8'); ?>" data-uid="<?php print $api['uid']; ?>">
                             <span data-uif-icon="clipboard" aria-hidden="true"></span>
                         </a>
                     </td>
                     <td><?php print $api['s_name']; ?></td>
                     <td>
                         <code><?php print $api['s_identity']; ?></code>
-                        <a href="#" class="copy-uid rad-ms-1" data-uid="<?php print $api['s_identity']; ?>">
+                        <a href="#" class="copy-uid rad-ms-1" aria-label="Copy identity for <?php echo htmlspecialchars($api['s_name'], ENT_QUOTES, 'UTF-8'); ?>" data-uid="<?php print $api['s_identity']; ?>">
                             <span data-uif-icon="clipboard" aria-hidden="true"></span>
                         </a>
                     </td>
@@ -143,14 +146,16 @@ if ($numOfApis > 0) {
                     <td>
                         <div class="rad-btn-group">
                             <!-- <a href="<?php print $this->runData['route']['rad_admin_url'] . '/api/viewone/' . $api['uid']; ?>" class="uif-btn uif-btn-outline-primary"><span data-uif-icon="eye" aria-hidden="true"></span></a> -->
-                            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/api/edit/' . $api['uid']; ?>" class="uif-btn uif-btn-outline-primary"><span data-uif-icon="edit" aria-hidden="true"></span></a>
-                            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/api/archive/' . $api['uid']; ?>" class="uif-btn uif-btn-outline-danger"><span data-uif-icon="archive" aria-hidden="true"></span></a>
+                            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/api/edit/' . $api['uid']; ?>" aria-label="Edit API key <?php echo htmlspecialchars($api['s_name'], ENT_QUOTES, 'UTF-8'); ?>" class="uif-btn uif-btn-outline-primary"><span data-uif-icon="edit" aria-hidden="true"></span></a>
+                            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/api/archive/' . $api['uid']; ?>" aria-label="Archive API key <?php echo htmlspecialchars($api['s_name'], ENT_QUOTES, 'UTF-8'); ?>" class="uif-btn uif-btn-outline-danger"><span data-uif-icon="archive" aria-hidden="true"></span></a>
                         </div>
                     </td>
                 </tr>
             <?php } ?>
         </tbody>
     </table>
+    </div>
+    </section>
 <?php
 } else {
 ?>

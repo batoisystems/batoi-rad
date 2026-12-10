@@ -8,12 +8,12 @@ $radUrl = $this->runData['route']['rad_admin_url'];
     <div class="uif-card-body">
         <form class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end" method="get">
             <div class="rad-col-md-4">
-                <label class="uif-label">Search</label>
-                <input type="text" name="search" class="uif-input" value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>" placeholder="Business class, data model, or microservice name">
+                <label for="controller-viewall-search" class="uif-label">Search</label>
+                <input id="controller-viewall-search" type="text" name="search" class="uif-input" value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>" placeholder="Business class, data model, or microservice name">
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label">Scope</label>
-                <select name="scope" class="uif-input">
+                <label for="controller-viewall-scope" class="uif-label">Scope</label>
+                <select id="controller-viewall-scope" name="scope" class="uif-input">
                     <option value="">All</option>
                     <option value="global" <?php echo (($filters['scope'] ?? '') === 'global') ? 'selected' : ''; ?>>Global</option>
                     <option value="platform" <?php echo (($filters['scope'] ?? '') === 'platform') ? 'selected' : ''; ?>>Platform</option>
@@ -21,8 +21,8 @@ $radUrl = $this->runData['route']['rad_admin_url'];
                 </select>
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Status</label>
-                <select name="livestatus" class="uif-input">
+                <label for="controller-viewall-livestatus" class="uif-label">Status</label>
+                <select id="controller-viewall-livestatus" name="livestatus" class="uif-input">
                     <option value="">All</option>
                     <option value="1" <?php echo (($filters['livestatus'] ?? '') === '1') ? 'selected' : ''; ?>>Active</option>
                     <option value="2" <?php echo (($filters['livestatus'] ?? '') === '2') ? 'selected' : ''; ?>>Archived</option>

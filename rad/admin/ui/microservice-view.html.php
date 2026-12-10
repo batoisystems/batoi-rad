@@ -91,12 +91,12 @@ if ($numberOfMesh > 0) {
     <div class="uif-card-body">
         <form class="uif-form-grid-12 rad-grid rad-g-3" method="get">
             <div class="rad-col-md-4">
-                <label class="uif-label uif-text-sm uif-text-muted">Search</label>
-                <input type="text" name="q" class="uif-input rad-form-control-sm" placeholder="Name, UID, description" value="<?php echo htmlspecialchars($filters['q']); ?>">
+                <label for="microservice-view-q" class="uif-label uif-text-sm uif-text-muted">Search</label>
+                <input id="microservice-view-q" type="text" name="q" class="uif-input rad-form-control-sm" placeholder="Name, UID, description" value="<?php echo htmlspecialchars($filters['q']); ?>">
             </div>
             <div class="rad-col-md-4">
-                <label class="uif-label uif-text-sm uif-text-muted">Scope</label>
-                <select name="scope" class="uif-input rad-form-select-sm">
+                <label for="microservice-view-scope" class="uif-label uif-text-sm uif-text-muted">Scope</label>
+                <select id="microservice-view-scope" name="scope" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <option value="global" <?php echo $filters['scope'] === 'global' ? 'selected' : ''; ?>>Global</option>
                     <option value="platform" <?php echo $filters['scope'] === 'platform' ? 'selected' : ''; ?>>Platform</option>
@@ -104,8 +104,8 @@ if ($numberOfMesh > 0) {
                 </select>
             </div>
             <div class="rad-col-md-4">
-                <label class="uif-label uif-text-sm uif-text-muted">Status</label>
-                <select name="status" class="uif-input rad-form-select-sm">
+                <label for="microservice-view-status" class="uif-label uif-text-sm uif-text-muted">Status</label>
+                <select id="microservice-view-status" name="status" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <option value="1" <?php echo $filters['status'] === '1' ? 'selected' : ''; ?>>Active</option>
                     <option value="2" <?php echo $filters['status'] === '2' ? 'selected' : ''; ?>>Archived</option>
@@ -165,11 +165,11 @@ if ($numberOfMesh > 0) {
     <div class="uif-card-body">
         <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
             <div class="rad-col-lg-4">
-                <label class="uif-label">Search</label>
+                <label for="ms-filter-search" class="uif-label">Search</label>
                 <input type="text" class="uif-input" id="ms-filter-search" placeholder="Name, ID, template, description...">
             </div>
             <div class="rad-col-md-2 rad-col-lg-2">
-                <label class="uif-label">Status</label>
+                <label for="ms-filter-status" class="uif-label">Status</label>
                 <select class="uif-input" id="ms-filter-status">
                     <option value="">All</option>
                     <option value="active">Active</option>
@@ -179,7 +179,7 @@ if ($numberOfMesh > 0) {
                 </select>
             </div>
             <div class="rad-col-md-2 rad-col-lg-2">
-                <label class="uif-label">Scope</label>
+                <label for="ms-filter-scope" class="uif-label">Scope</label>
                 <select class="uif-input" id="ms-filter-scope">
                     <option value="">All</option>
                     <option value="private">Private</option>
@@ -187,7 +187,7 @@ if ($numberOfMesh > 0) {
                 </select>
             </div>
             <div class="rad-col-md-2 rad-col-lg-2">
-                <label class="uif-label">SaaS</label>
+                <label for="ms-filter-saas" class="uif-label">SaaS</label>
                 <select class="uif-input" id="ms-filter-saas">
                     <option value="">All</option>
                     <option value="saas">Enabled</option>
@@ -195,7 +195,7 @@ if ($numberOfMesh > 0) {
                 </select>
             </div>
             <div class="rad-col-md-2 rad-col-lg-2">
-                <label class="uif-label">Permissions</label>
+                <label for="ms-filter-binding" class="uif-label">Permissions</label>
                 <select class="uif-input" id="ms-filter-binding">
                     <option value="">All</option>
                     <option value="bound">Bindings Active</option>

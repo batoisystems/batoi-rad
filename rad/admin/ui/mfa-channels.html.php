@@ -62,8 +62,8 @@ include __DIR__ . '/mfa-nav.partial.php';
                     $current = $deliveryPriority[$i] ?? array_keys($options)[$i];
                 ?>
                     <div class="rad-col-md-4">
-                        <label class="uif-label">Priority <?php echo $i + 1; ?></label>
-                        <select class="uif-input" name="delivery_priority[]">
+                        <label for="mfa-channels-delivery_priority" class="uif-label">Priority <?php echo $i + 1; ?></label>
+                        <select id="mfa-channels-delivery_priority" class="uif-input" name="delivery_priority[]">
                             <?php foreach ($options as $key => $label) { ?>
                                 <option value="<?php echo $key; ?>" <?php echo $current === $key ? 'selected' : ''; ?>>
                                     <?php echo $label; ?>

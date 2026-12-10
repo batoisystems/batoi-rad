@@ -85,11 +85,11 @@ $nextQuery = http_build_query(array_merge($queryBase, ['page' => min($totalPages
         <div class="uif-card-body">
             <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
                 <div class="rad-col-lg-4">
-                    <label class="uif-label">Search</label>
+                    <label for="user-filter-search" class="uif-label">Search</label>
                     <input type="text" class="uif-input" id="user-filter-search" name="q" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>" placeholder="Name, username, UID, email...">
                 </div>
                 <div class="rad-col-md-2 rad-col-lg-2">
-                    <label class="uif-label">Status</label>
+                    <label for="user-filter-status" class="uif-label">Status</label>
                     <select class="uif-input" id="user-filter-status" name="status">
                         <option value="">All</option>
                         <option value="1" <?php echo ($filters['status'] ?? '') === '1' ? 'selected' : ''; ?>>Active</option>
@@ -99,7 +99,7 @@ $nextQuery = http_build_query(array_merge($queryBase, ['page' => min($totalPages
                     </select>
                 </div>
                 <div class="rad-col-md-2 rad-col-lg-2">
-                    <label class="uif-label">MFA</label>
+                    <label for="user-filter-mfa" class="uif-label">MFA</label>
                     <select class="uif-input" id="user-filter-mfa" name="mfa">
                         <option value="">All</option>
                         <option value="enabled" <?php echo ($filters['mfa'] ?? '') === 'enabled' ? 'selected' : ''; ?>>Enabled</option>
@@ -107,7 +107,7 @@ $nextQuery = http_build_query(array_merge($queryBase, ['page' => min($totalPages
                     </select>
                 </div>
                 <div class="rad-col-md-2 rad-col-lg-2">
-                    <label class="uif-label">Agreement</label>
+                    <label for="user-filter-agreement" class="uif-label">Agreement</label>
                     <select class="uif-input" id="user-filter-agreement" name="agreement">
                         <option value="">All</option>
                         <option value="signed" <?php echo ($filters['agreement'] ?? '') === 'signed' ? 'selected' : ''; ?>>Signed</option>
@@ -115,7 +115,7 @@ $nextQuery = http_build_query(array_merge($queryBase, ['page' => min($totalPages
                     </select>
                 </div>
                 <div class="rad-col-md-2 rad-col-lg-2">
-                    <label class="uif-label">Per page</label>
+                    <label for="user-filter-per-page" class="uif-label">Per page</label>
                     <select class="uif-input" id="user-filter-per-page" name="per_page">
                         <?php foreach ([25, 50, 100, 200] as $size) { ?>
                             <option value="<?php echo $size; ?>" <?php echo $perPage === $size ? 'selected' : ''; ?>><?php echo $size; ?></option>

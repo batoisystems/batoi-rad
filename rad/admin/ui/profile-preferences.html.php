@@ -16,8 +16,8 @@ include $this->runData['config']['dir']['admin'] . '/ui/profile-nav.partial.php'
         <form method="post" action="<?php echo $radAdminUrl; ?>/profile/preferences" class="uif-form-grid-12 rad-grid rad-g-3">
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
             <div class="rad-col-md-4">
-                <label class="uif-label">Rows per page</label>
-                <select name="per_page" class="uif-input">
+                <label for="profile-preferences-per_page" class="uif-label">Rows per page</label>
+                <select id="profile-preferences-per_page" name="per_page" class="uif-input">
                     <?php foreach ([10, 25, 50, 100, 200] as $value) { ?>
                         <option value="<?php echo $value; ?>" <?php echo ((int)($prefs['per_page'] ?? 25) === $value) ? 'selected' : ''; ?>>
                             <?php echo $value; ?>
@@ -26,15 +26,15 @@ include $this->runData['config']['dir']['admin'] . '/ui/profile-nav.partial.php'
                 </select>
             </div>
             <div class="rad-col-md-4">
-                <label class="uif-label">Density</label>
-                <select name="density" class="uif-input">
+                <label for="profile-preferences-density" class="uif-label">Density</label>
+                <select id="profile-preferences-density" name="density" class="uif-input">
                     <option value="comfortable" <?php echo ($prefs['density'] ?? 'comfortable') === 'comfortable' ? 'selected' : ''; ?>>Comfortable</option>
                     <option value="compact" <?php echo ($prefs['density'] ?? 'comfortable') === 'compact' ? 'selected' : ''; ?>>Compact</option>
                 </select>
             </div>
             <div class="rad-col-md-4">
-                <label class="uif-label">Timezone (optional)</label>
-                <input type="text" name="timezone" class="uif-input" value="<?php echo htmlspecialchars($prefs['timezone'] ?? ''); ?>" placeholder="e.g. Asia/Kolkata">
+                <label for="profile-preferences-timezone" class="uif-label">Timezone (optional)</label>
+                <input id="profile-preferences-timezone" type="text" name="timezone" class="uif-input" value="<?php echo htmlspecialchars($prefs['timezone'] ?? ''); ?>" placeholder="e.g. Asia/Kolkata">
             </div>
             <div class="uif-col-12">
                 <div class="rad-form-check">

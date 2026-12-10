@@ -159,8 +159,8 @@ $baseAssignmentsUrl = $radAdminUrl . '/role/viewone/' . $uid;
                             </div>
                         <?php endif; ?>
                         <div class="uif-mb-3">
-                            <label class="uif-label">Replacement role (same scope)</label>
-                            <select name="replacement_role_id" class="uif-input" <?php echo empty($replacementRoles) ? 'disabled' : 'required'; ?>>
+                            <label for="role-viewone-replacement_role_id" class="uif-label">Replacement role (same scope)</label>
+                            <select id="role-viewone-replacement_role_id" name="replacement_role_id" class="uif-input" <?php echo empty($replacementRoles) ? 'disabled' : 'required'; ?>>
                                 <option value="">Select a replacement role</option>
                                 <?php foreach ($replacementRoles as $r): ?>
                                     <option value="<?php echo (int)($r['id'] ?? 0); ?>">
@@ -287,8 +287,8 @@ $baseAssignmentsUrl = $radAdminUrl . '/role/viewone/' . $uid;
         </div>
         <form class="uif-flex uif-items-center uif-gap-2" method="get" action="<?php echo $baseAssignmentsUrl; ?>">
             <input type="hidden" name="assignments_page" value="1">
-            <label class="uif-text-sm uif-text-muted">Per page</label>
-            <select name="assignments_per_page" class="uif-input rad-form-select-sm" onchange="this.form.submit()">
+            <label for="role-viewone-assignments_per_page" class="uif-text-sm uif-text-muted">Per page</label>
+            <select id="role-viewone-assignments_per_page" name="assignments_per_page" class="uif-input rad-form-select-sm" onchange="this.form.submit()">
                 <?php foreach ([10, 25, 50, 100, 200] as $option) { ?>
                     <option value="<?php echo $option; ?>" <?php echo $assignmentPerPage === $option ? 'selected' : ''; ?>>
                         <?php echo $option; ?>

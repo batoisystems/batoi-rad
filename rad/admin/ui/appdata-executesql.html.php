@@ -101,7 +101,7 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 50);
             </div>
         <?php } ?>
     <?php } else { ?>
-        <form action="<?php print $formSubmissionUrl; ?>" method="post" class="needs-validation" novalidate>
+        <form action="<?php print $formSubmissionUrl; ?>" method="post" class="needs-validation">
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token ?? '', ENT_QUOTES, 'UTF-8'); ?>">
             <div class="uif-field">
                 <label for="sql_query" class="font-weight-bold">SQL Query</label>

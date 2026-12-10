@@ -32,7 +32,7 @@ $count = is_array($classes) ? count($classes) : 0;
     <div class="appclass-layout">
         <div class="appclass-nav" id="appclassNav">
             <div class="uif-mb-2">
-                <input type="text" class="uif-input rad-form-control-sm" id="classFilter" placeholder="Filter classes…" />
+                <input aria-label="Search Developer guide" type="text" class="uif-input rad-form-control-sm" id="classFilter" placeholder="Filter classes…" />
             </div>
             <div class="rad-list-group rad-list-group-flush" id="classList">
                 <?php foreach ($classes as $idx => $class) { ?>

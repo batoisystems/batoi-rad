@@ -67,11 +67,11 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 25);
         <div class="uif-card-body">
             <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
                 <div class="rad-col-lg-4">
-                    <label class="uif-label">Search</label>
+                    <label for="content-filter-search" class="uif-label">Search</label>
                     <input type="text" class="uif-input" id="content-filter-search" name="q" placeholder="Title, slug, content..." value="<?php echo htmlspecialchars($filters['q']); ?>">
                 </div>
                 <div class="rad-col-md-2 rad-col-lg-2">
-                    <label class="uif-label">Status</label>
+                    <label for="content-filter-status" class="uif-label">Status</label>
                     <select class="uif-input" id="content-filter-status" name="status">
                         <option value="">All</option>
                         <option value="active" <?php echo $filters['status'] === 'active' ? 'selected' : ''; ?>>Active</option>
@@ -79,7 +79,7 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 25);
                     </select>
                 </div>
                 <div class="rad-col-md-2 rad-col-lg-2">
-                    <label class="uif-label">Type</label>
+                    <label for="content-filter-type" class="uif-label">Type</label>
                     <select class="uif-input" id="content-filter-type" name="type">
                         <option value="">All</option>
                         <option value="i" <?php echo $filters['type'] === 'i' ? 'selected' : ''; ?>>Static</option>
@@ -88,7 +88,7 @@ $perPagePref = (int)($this->runData['data']['per_page_pref'] ?? 25);
                     </select>
                 </div>
                 <div class="rad-col-md-2 rad-col-lg-2">
-                    <label class="uif-label">Rows per page</label>
+                    <label for="content-page-size" class="uif-label">Rows per page</label>
                     <select class="uif-input" id="content-page-size" data-pref="<?php echo $perPagePref; ?>">
                         <?php foreach ([10, 25, 50, 100, 200] as $size) { ?>
                             <option value="<?php echo $size; ?>" <?php echo $perPagePref === $size ? 'selected' : ''; ?>><?php echo $size; ?></option>

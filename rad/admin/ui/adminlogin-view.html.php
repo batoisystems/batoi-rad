@@ -21,7 +21,7 @@ $ssoClientLabel = trim((string)($runData['config']['auth']['sso_client']['label'
     <?php echo \RadAdmin\RadAdminAssets::renderUifHead($runData); ?>
 </head>
 <body class="uif-bg-surface">
-<div class="rad-container rad-py-5">
+<main class="rad-container rad-py-5">
     <div class="uif-form-grid-12 rad-grid uif-justify-center">
         <div class="rad-col-md-6 rad-col-lg-5">
             <div class="uif-card uif-shadow-sm">
@@ -31,7 +31,7 @@ $ssoClientLabel = trim((string)($runData['config']['auth']['sso_client']['label'
                         <h1 class="rad-h4 uif-mt-3 rad-mb-0">Sign in to RAD Admin</h1>
                     </div>
                     <?php if (!empty($runData['route']['alert'])) { ?>
-                        <div class="uif-alert rad-alert-<?php echo htmlspecialchars($runData['route']['alert']); ?>">
+                        <div class="uif-alert rad-alert-<?php echo htmlspecialchars($runData['route']['alert']); ?>" role="<?php echo $runData['route']['alert'] === 'danger' ? 'alert' : 'status'; ?>">
                             <?php echo htmlspecialchars($runData['route']['alert_message'] ?? ''); ?>
                         </div>
                     <?php } ?>
@@ -73,6 +73,6 @@ $ssoClientLabel = trim((string)($runData['config']['auth']['sso_client']['label'
             </div>
         </div>
     </div>
-</div>
+</main>
 </body>
 </html>

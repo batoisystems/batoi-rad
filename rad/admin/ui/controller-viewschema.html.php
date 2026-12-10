@@ -260,7 +260,7 @@ $branchDiscardUrl = $this->runData['route']['rad_admin_url'] . '/controller/sche
                     <input type="hidden" id="schema-field-id" name="field_id" value="">
                     <div class="uif-form-grid-12 rad-grid rad-g-3">
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Field Label</label>
+                            <label for="schema-field-label" class="uif-label">Field Label</label>
                             <input type="text" class="uif-input" id="schema-field-label" required>
                         </div>
                         <div class="rad-col-md-6">
@@ -272,7 +272,7 @@ $branchDiscardUrl = $this->runData['route']['rad_admin_url'] . '/controller/sche
                             <div class="rad-field-help">Stored as <code id="schema-field-name-preview">a_</code></div>
                         </div>
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Field Type</label>
+                            <label for="schema-field-type" class="uif-label">Field Type</label>
                             <select class="uif-input" id="schema-field-type" required>
                                 <?php foreach ($fieldTypes as $type): ?>
                                     <option value="<?php echo $type['id']; ?>"
@@ -283,40 +283,40 @@ $branchDiscardUrl = $this->runData['route']['rad_admin_url'] . '/controller/sche
                             </select>
                         </div>
                         <div class="rad-col-md-6 schema-length-group">
-                            <label class="uif-label">Length</label>
+                            <label for="schema-field-length" class="uif-label">Length</label>
                             <input type="number" min="1" class="uif-input" id="schema-field-length" placeholder="Optional">
                         </div>
                         <div class="rad-col-md-3 schema-precision-group">
-                            <label class="uif-label">Precision</label>
+                            <label for="schema-field-precision" class="uif-label">Precision</label>
                             <input type="number" min="1" class="uif-input" id="schema-field-precision" placeholder="Optional">
                         </div>
                         <div class="rad-col-md-3 schema-scale-group">
-                            <label class="uif-label">Scale</label>
+                            <label for="schema-field-scale" class="uif-label">Scale</label>
                             <input type="number" min="0" class="uif-input" id="schema-field-scale" placeholder="Optional">
                         </div>
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Help Text</label>
+                            <label for="schema-field-help" class="uif-label">Help Text</label>
                             <input type="text" class="uif-input" id="schema-field-help" placeholder="Shown on forms">
                         </div>
                         <div class="uif-col-12 schema-options-group uif-hidden">
-                            <label class="uif-label">Options</label>
+                            <label for="schema-field-options" class="uif-label">Options</label>
                             <textarea class="uif-input" id="schema-field-options" rows="3" placeholder="value|label per line"></textarea>
                             <div class="rad-field-help">Enter one option per line using <code>value|label</code>. Label is optional.</div>
                         </div>
                         <div class="rad-col-md-6 schema-fk-table-group uif-hidden">
-                            <label class="uif-label">Related Table</label>
+                            <label for="schema-field-fk-table" class="uif-label">Related Table</label>
                             <input type="text" class="uif-input" id="schema-field-fk-table" placeholder="e.g., a_users">
                         </div>
                         <div class="rad-col-md-6 schema-fk-column-group uif-hidden">
-                            <label class="uif-label">Related Column</label>
+                            <label for="schema-field-fk-column" class="uif-label">Related Column</label>
                             <input type="text" class="uif-input" id="schema-field-fk-column" placeholder="e.g., id">
                         </div>
                         <div class="uif-col-12 schema-source-group uif-hidden">
-                            <label class="uif-label">Data Source</label>
+                            <label for="schema-field-source" class="uif-label">Data Source</label>
                             <input type="text" class="uif-input" id="schema-field-source" placeholder="URL or list identifier for auto-suggest">
                         </div>
                         <div class="uif-col-12 schema-custom-sql-group uif-hidden">
-                            <label class="uif-label">Custom SQL Definition</label>
+                            <label for="schema-field-custom-sql" class="uif-label">Custom SQL Definition</label>
                             <textarea class="uif-input" id="schema-field-custom-sql" rows="2" placeholder="FULL SQL fragment for custom type"></textarea>
                             <div class="rad-field-help">Provide the full column definition when using a custom type.</div>
                         </div>

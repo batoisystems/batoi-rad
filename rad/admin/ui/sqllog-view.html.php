@@ -43,16 +43,16 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                        max="<?php echo htmlspecialchars($maxDate); ?>">
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Last N days</label>
-                <select class="uif-input" name="range_days">
+                <label for="sqllog-view-range_days" class="uif-label">Last N days</label>
+                <select id="sqllog-view-range_days" class="uif-input" name="range_days">
                     <?php foreach ([1, 3, 7, 14, 30] as $opt) { ?>
                         <option value="<?php echo $opt; ?>" <?php echo $rangeDays === $opt ? 'selected' : ''; ?>><?php echo $opt; ?></option>
                     <?php } ?>
                 </select>
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Hour</label>
-                <select class="uif-input" name="hour">
+                <label for="sqllog-view-hour" class="uif-label">Hour</label>
+                <select id="sqllog-view-hour" class="uif-input" name="hour">
                     <option value="">All</option>
                     <?php for ($h = 0; $h < 24; $h++) { ?>
                         <?php $label = sprintf('%02d:00', $h); ?>
@@ -61,8 +61,8 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                 </select>
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Type</label>
-                <select class="uif-input" name="type">
+                <label for="sqllog-view-type" class="uif-label">Type</label>
+                <select id="sqllog-view-type" class="uif-input" name="type">
                     <option value="">All</option>
                     <?php foreach (['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'REPLACE', 'ALTER', 'CREATE', 'DROP'] as $typeOpt) { ?>
                         <option value="<?php echo $typeOpt; ?>" <?php echo strtoupper($typeFilter) === $typeOpt ? 'selected' : ''; ?>><?php echo $typeOpt; ?></option>
@@ -70,8 +70,8 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                 </select>
             </div>
             <div class="rad-col-md-4">
-                <label class="uif-label">Search</label>
-                <input type="text" name="q" class="uif-input" placeholder="Query or parameters" value="<?php echo htmlspecialchars($searchQuery); ?>">
+                <label for="sqllog-view-q" class="uif-label">Search</label>
+                <input id="sqllog-view-q" type="text" name="q" class="uif-input" placeholder="Query or parameters" value="<?php echo htmlspecialchars($searchQuery); ?>">
             </div>
             <div class="rad-col-md-2 uif-flex uif-gap-2">
                 <button type="submit" class="uif-btn rad-btn-primary uif-w-full"><span class="rad-me-1" data-uif-icon="repeat" aria-hidden="true"></span>Load</button>
@@ -245,7 +245,7 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
         <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-mb-3">
             <h5 class="uif-card-title uif-mb-2">SQL Statement Details</h5>
             <div class="uif-flex uif-gap-2 uif-mb-2">
-                <input type="search" id="sql-log-search" class="uif-input" placeholder="Search query or table…">
+                <input aria-label="Search SQL log" type="search" id="sql-log-search" class="uif-input" placeholder="Search query or table…">
                 <select id="sql-page-size" class="uif-input" style="width: 120px;" data-pref="<?php echo $perPagePref; ?>">
                     <?php foreach ([25, 50, 100, 200] as $size) { ?>
                         <option value="<?php echo $size; ?>" <?php echo $perPagePref === $size ? 'selected' : ''; ?>><?php echo $size; ?> / page</option>

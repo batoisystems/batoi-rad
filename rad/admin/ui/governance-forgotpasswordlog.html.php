@@ -64,8 +64,8 @@ if (!function_exists('forgotpassword_query')) {
     <div class="uif-card-body">
         <form class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end" method="get" action="<?php echo $radAdminUrl; ?>/governance/forgotpasswordlog">
             <div class="rad-col-md-2">
-                <label class="uif-label uif-text-sm uif-text-muted">Status</label>
-                <select name="status" class="uif-input rad-form-select-sm">
+                <label for="governance-forgotpasswordlog-status" class="uif-label uif-text-sm uif-text-muted">Status</label>
+                <select id="governance-forgotpasswordlog-status" name="status" class="uif-input rad-form-select-sm">
                     <option value="">All statuses</option>
                     <?php foreach (['active' => 'Active','used' => 'Used','expired' => 'Expired','archived' => 'Archived','inactive' => 'Inactive','suspended' => 'Suspended'] as $value => $label) { ?>
                         <option value="<?php echo $value; ?>" <?php echo (($filters['status'] ?? '') === $value) ? 'selected' : ''; ?>>
@@ -75,24 +75,24 @@ if (!function_exists('forgotpassword_query')) {
                 </select>
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label uif-text-sm uif-text-muted">From</label>
-                <input type="date" name="date_from" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['date_from'] ?? ''); ?>">
+                <label for="governance-forgotpasswordlog-date_from" class="uif-label uif-text-sm uif-text-muted">From</label>
+                <input id="governance-forgotpasswordlog-date_from" type="date" name="date_from" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['date_from'] ?? ''); ?>">
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label uif-text-sm uif-text-muted">To</label>
-                <input type="date" name="date_to" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['date_to'] ?? ''); ?>">
+                <label for="governance-forgotpasswordlog-date_to" class="uif-label uif-text-sm uif-text-muted">To</label>
+                <input id="governance-forgotpasswordlog-date_to" type="date" name="date_to" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['date_to'] ?? ''); ?>">
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label uif-text-sm uif-text-muted">Search</label>
-                <input type="search" name="q" class="uif-input rad-form-control-sm" placeholder="Name, email, or token UID" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>">
+                <label for="governance-forgotpasswordlog-q" class="uif-label uif-text-sm uif-text-muted">Search</label>
+                <input id="governance-forgotpasswordlog-q" type="search" name="q" class="uif-input rad-form-control-sm" placeholder="Name, email, or token UID" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>">
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label uif-text-sm uif-text-muted">IP address</label>
-                <input type="text" name="ip" class="uif-input rad-form-control-sm" placeholder="e.g. 127.0.0.1" value="<?php echo htmlspecialchars($filters['ip'] ?? ''); ?>">
+                <label for="governance-forgotpasswordlog-ip" class="uif-label uif-text-sm uif-text-muted">IP address</label>
+                <input id="governance-forgotpasswordlog-ip" type="text" name="ip" class="uif-input rad-form-control-sm" placeholder="e.g. 127.0.0.1" value="<?php echo htmlspecialchars($filters['ip'] ?? ''); ?>">
             </div>
             <div class="rad-col-md-1">
-                <label class="uif-label uif-text-sm uif-text-muted">Per page</label>
-                <select name="per_page" class="uif-input rad-form-select-sm">
+                <label for="governance-forgotpasswordlog-per_page" class="uif-label uif-text-sm uif-text-muted">Per page</label>
+                <select id="governance-forgotpasswordlog-per_page" name="per_page" class="uif-input rad-form-select-sm">
                     <?php foreach ([10, 25, 50, 100] as $value) { ?>
                         <option value="<?php echo $value; ?>" <?php echo ((int)($pagination['per_page'] ?? 25) === $value) ? 'selected' : ''; ?>>
                             <?php echo $value; ?>

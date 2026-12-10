@@ -64,7 +64,7 @@ $selectedSystemServices = $this->runData['data']['selected_system_services'] ?? 
                     </div>
 
                     <div class="uif-mb-3" id="systemOptions" style="<?php echo in_array('system', $selectedApiTypes, true) ? '' : 'display:none;'; ?>">
-                        <label class="uif-label">System Tables</label>
+                        <label for="systemTables" class="uif-label">System Tables</label>
                         <select class="uif-input" name="system_tables[]" id="systemTables" multiple>
                             <?php foreach ($gatewayConfig['system_tables'] as $table) { ?>
                                 <option value="<?php echo htmlspecialchars($table); ?>" <?php echo in_array($table, $selectedSystemTables, true) ? 'selected' : ''; ?>>
@@ -74,7 +74,7 @@ $selectedSystemServices = $this->runData['data']['selected_system_services'] ?? 
                         </select>
                         <small class="uif-text-muted">Leave empty to allow the default configured tables.</small>
 
-                        <label class="uif-label uif-mt-3">System Services</label>
+                        <label for="systemServices" class="uif-label uif-mt-3">System Services</label>
                         <select class="uif-input" name="system_services[]" id="systemServices" multiple>
                             <?php foreach ($gatewayConfig['system_services'] as $service) {
                                 $key = $service['key'];

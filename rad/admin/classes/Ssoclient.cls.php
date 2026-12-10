@@ -89,24 +89,24 @@ class Ssoclient {
         if ($this->runData['request']->method === 'POST') {
             $csrf = $this->runData['request']->post['csrf_token'] ?? '';
             if (!$this->runData['request']->checkCSRFToken($csrf)) {
-                $this->runData['request']->setAlert('Invalid request. Please refresh and try again.', 'danger');
+                $this->setFormAlert('Invalid request. Please refresh and try again.', 'danger');
             } else {
                 $form = array_merge($form, $this->runData['request']->post);
                 $clients = $this->loadClients();
                 $clientId = trim((string)($form['client_id'] ?? ''));
                 if (!$this->isValidClientId($clientId)) {
-                    $this->runData['request']->setAlert('Client ID can use letters, numbers, dot, dash, and underscore only.', 'danger');
+                    $this->setFormAlert('Client ID can use letters, numbers, dot, dash, and underscore only.', 'danger');
                 } elseif (isset($clients[$clientId])) {
-                    $this->runData['request']->setAlert('Client ID already exists.', 'danger');
+                    $this->setFormAlert('Client ID already exists.', 'danger');
                 } else {
                     $build = $this->buildClientFromForm($form, null);
                     if (!empty($build['error'])) {
-                        $this->runData['request']->setAlert($build['error'], 'danger');
+                        $this->setFormAlert($build['error'], 'danger');
                     } else {
                         $clients[$clientId] = $build['client'];
                         $this->saveClients($clients);
                         $this->runData['data']['generated_client_secret'] = $build['plain_secret'];
-                        $this->runData['request']->setAlert('Client registered successfully. Save the generated secret now.', 'success');
+                        $this->setFormAlert('Client registered successfully. Save the generated secret now.', 'success');
                         $form = [
                             'client_id' => '',
                             'client_name' => '',
@@ -149,7 +149,7 @@ class Ssoclient {
         if ($this->runData['request']->method === 'POST') {
             $csrf = $this->runData['request']->post['csrf_token'] ?? '';
             if (!$this->runData['request']->checkCSRFToken($csrf)) {
-                $this->runData['request']->setAlert('Invalid request. Please refresh and try again.', 'danger');
+                $this->setFormAlert('Invalid request. Please refresh and try again.', 'danger');
             } else {
                 $action = trim((string)($this->runData['request']->post['action'] ?? 'save'));
                 if ($action === 'rotate_secret') {
@@ -158,20 +158,20 @@ class Ssoclient {
                     $clients[$clientId]['updated_at'] = date('Y-m-d H:i:s');
                     $this->saveClients($clients);
                     $this->runData['data']['generated_client_secret'] = $newSecret;
-                    $this->runData['request']->setAlert('Client secret rotated. Save the new secret now.', 'success');
+                    $this->setFormAlert('Client secret rotated. Save the new secret now.', 'success');
                     $client = $clients[$clientId];
                 } else {
                     $build = $this->buildClientFromForm($this->runData['request']->post, $client);
                     if (!empty($build['error'])) {
-                        $this->runData['request']->setAlert($build['error'], 'danger');
+                        $this->setFormAlert($build['error'], 'danger');
                     } else {
                         $clients[$clientId] = $build['client'];
                         $this->saveClients($clients);
                         if (!empty($build['plain_secret'])) {
                             $this->runData['data']['generated_client_secret'] = $build['plain_secret'];
-                            $this->runData['request']->setAlert('Client updated. Save the new secret now.', 'success');
+                            $this->setFormAlert('Client updated. Save the new secret now.', 'success');
                         } else {
-                            $this->runData['request']->setAlert('Client updated.', 'success');
+                            $this->setFormAlert('Client updated.', 'success');
                         }
                         $client = $clients[$clientId];
                     }
@@ -188,6 +188,12 @@ class Ssoclient {
             $clientId => '',
         ];
         return $this->runData;
+    }
+
+    private function setFormAlert(string $message, string $type): void
+    {
+        $this->runData['route']['alert'] = $type;
+        $this->runData['route']['alert_message'] = $message;
     }
 
     private function guard(): void {

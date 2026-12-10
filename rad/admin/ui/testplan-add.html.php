@@ -8,11 +8,11 @@ $scopeDefault = $defaults['s_scope'] ?? 'microservice';
         <h4 class="uif-mb-3">Add Test Plan</h4>
         <form method="post" class="uif-form-grid-12 rad-grid rad-g-3" id="tp-add-form">
             <div class="rad-col-md-6">
-                <label class="uif-label">Name</label>
+                <label for="tp-name" class="uif-label">Name</label>
                 <input type="text" name="s_name" class="uif-input" id="tp-name" required>
             </div>
             <div class="rad-col-md-6">
-                <label class="uif-label">Scope</label>
+                <label for="tp-scope" class="uif-label">Scope</label>
                 <select name="s_scope" class="uif-input" id="tp-scope">
                     <option value="microservice" <?php echo $scopeDefault === 'microservice' ? 'selected' : ''; ?>>Microservicelet</option>
                     <option value="route" <?php echo $scopeDefault === 'route' ? 'selected' : ''; ?>>Route</option>
@@ -20,11 +20,11 @@ $scopeDefault = $defaults['s_scope'] ?? 'microservice';
                 </select>
             </div>
             <div class="rad-col-md-12">
-                <label class="uif-label">Description</label>
-                <textarea name="s_description" class="uif-input" rows="2"></textarea>
+                <label for="testplan-add-s_description" class="uif-label">Description</label>
+                <textarea id="testplan-add-s_description" name="s_description" class="uif-input" rows="2"></textarea>
             </div>
             <div class="rad-col-md-6 scope-ms">
-                <label class="uif-label">Microservicelet</label>
+                <label for="tp-ms" class="uif-label">Microservicelet</label>
                 <select name="s_ms_id" class="uif-input" id="tp-ms">
                     <option value="">Select</option>
                     <?php foreach ($maps['ms'] as $id => $name) { ?>
@@ -35,7 +35,7 @@ $scopeDefault = $defaults['s_scope'] ?? 'microservice';
                 </select>
             </div>
             <div class="rad-col-md-6 scope-route uif-hidden">
-                <label class="uif-label">Route</label>
+                <label for="tp-route" class="uif-label">Route</label>
                 <select name="s_route_id" class="uif-input" id="tp-route">
                     <option value="">Select</option>
                     <?php foreach ($maps['route'] as $id => $name) { ?>
@@ -46,7 +46,7 @@ $scopeDefault = $defaults['s_scope'] ?? 'microservice';
                 </select>
             </div>
             <div class="rad-col-md-6 scope-api uif-hidden">
-                <label class="uif-label">API Endpoint</label>
+                <label for="tp-api" class="uif-label">API Endpoint</label>
                 <select name="s_apiendpoint_id" class="uif-input" id="tp-api">
                     <option value="">Select</option>
                     <?php foreach ($maps['api'] as $id => $name) { ?>
@@ -57,8 +57,8 @@ $scopeDefault = $defaults['s_scope'] ?? 'microservice';
                 </select>
             </div>
             <div class="rad-col-md-6">
-                <label class="uif-label">Auto?</label>
-                <select name="s_auto" class="uif-input">
+                <label for="testplan-add-s_auto" class="uif-label">Auto?</label>
+                <select id="testplan-add-s_auto" name="s_auto" class="uif-input">
                     <option value="N">Manual</option>
                     <option value="Y">Auto</option>
                 </select>

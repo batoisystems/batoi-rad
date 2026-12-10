@@ -75,7 +75,7 @@ $sourceStatus = !empty($runtime['file_exists']) ? 'Available on disk' : 'Missing
                 <div class="uif-alert uif-alert-info">
                     The internal controller key is locked on this page. Renaming it would require coordinated updates to Business Class files or Data Model tables.
                 </div>
-                <form action="<?php print $formSubmissionUrl; ?>" method="post" class="needs-validation" novalidate>
+                <form action="<?php print $formSubmissionUrl; ?>" method="post" class="needs-validation">
                     <input type="hidden" name="controller_id" value="<?php echo htmlspecialchars($controller['uid']); ?>">
                     <div class="uif-mb-3">
                         <label for="s_name" class="uif-label">Internal Key</label>

@@ -7,7 +7,7 @@ $types = $this->runData['data']['field_types'] ?? [];
 <?php } else { ?>
     <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
         <div class="uif-text-muted uif-text-sm"><?php echo count($types); ?> field types</div>
-        <input type="search" id="typesFilter" class="uif-input rad-form-control-sm" placeholder="Filter by name or description" style="max-width:280px;">
+        <input aria-label="Search Developer guide" type="search" id="typesFilter" class="uif-input rad-form-control-sm" placeholder="Filter by name or description" style="max-width:280px;">
     </div>
     <div class="uif-table-scroll">
         <table class="uif-table rad-table-sm rad-align-middle" id="typesTable">

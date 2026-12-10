@@ -38,7 +38,7 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                 <?php } ?>
             </div>
         </div>
-        <form method="post" action="<?php echo $radAdminUrl; ?>/queue/save">
+        <form method="post" action="<?php echo $radAdminUrl; ?>/queue/save" data-rad-validation>
             <?php if ($isBuiltin) { ?>
                 <div class="uif-alert uif-alert-info">
                     This is a built-in system job. Code is managed in core files and is read-only here.
@@ -46,32 +46,32 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
             <?php } ?>
             <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Job title</label>
-                    <input type="text" class="uif-input" name="s_queue_title" value="<?php echo htmlspecialchars($form['s_queue_title'] ?? ''); ?>" placeholder="Human-friendly job name" <?php echo $isBuiltin ? 'readonly' : ''; ?>>
+                    <label for="queue-job-edit-s_queue_title" class="uif-label">Job title</label>
+                    <input id="queue-job-edit-s_queue_title" type="text" class="uif-input" name="s_queue_title" required value="<?php echo htmlspecialchars($form['s_queue_title'] ?? ''); ?>" placeholder="Human-friendly job name" <?php echo $isBuiltin ? 'readonly' : ''; ?>>
                 </div>
                 <div class="rad-col-md-3">
-                    <label class="uif-label">Frequency</label>
-                    <select class="uif-input" name="s_execution_frequency" <?php echo $isBuiltin ? 'disabled' : ''; ?>>
+                    <label for="queue-job-edit-s_execution_frequency" class="uif-label">Frequency</label>
+                    <select id="queue-job-edit-s_execution_frequency" class="uif-input" name="s_execution_frequency" <?php echo $isBuiltin ? 'disabled' : ''; ?>>
                         <?php foreach ($frequencies as $freq): ?>
                             <option value="<?php echo htmlspecialchars($freq); ?>" <?php echo ($form['s_execution_frequency'] ?? '') === $freq ? 'selected' : ''; ?>><?php echo htmlspecialchars($freq); ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="rad-col-md-3">
-                    <label class="uif-label">Status</label>
-                    <select class="uif-input" name="livestatus" <?php echo $isBuiltin ? 'disabled' : ''; ?>>
+                    <label for="queue-job-edit-livestatus" class="uif-label">Status</label>
+                    <select id="queue-job-edit-livestatus" class="uif-input" name="livestatus" <?php echo $isBuiltin ? 'disabled' : ''; ?>>
                         <option value="1" <?php echo ($form['livestatus'] ?? '1') === '1' ? 'selected' : ''; ?>>Active</option>
                         <option value="0" <?php echo ($form['livestatus'] ?? '') === '0' ? 'selected' : ''; ?>>Inactive</option>
                     </select>
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Script name</label>
-                    <input type="text" class="uif-input" name="s_queue_script_name" value="<?php echo htmlspecialchars($scriptName); ?>" <?php echo $mode === 'edit' ? 'readonly' : ''; ?> placeholder="letters-numbers-dashes">
+                    <label for="queue-job-edit-s_queue_script_name" class="uif-label">Script name</label>
+                    <input id="queue-job-edit-s_queue_script_name" type="text" class="uif-input" name="s_queue_script_name" required value="<?php echo htmlspecialchars($scriptName); ?>" <?php echo $mode === 'edit' ? 'readonly' : ''; ?> placeholder="letters-numbers-dashes">
                     <div class="rad-field-help">Used for file name and queue runner.</div>
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Version note (optional)</label>
-                    <input type="text" class="uif-input" name="version_note" placeholder="What changed in this update?" <?php echo $isBuiltin ? 'readonly' : ''; ?>>
+                    <label for="queue-job-edit-version_note" class="uif-label">Version note (optional)</label>
+                    <input id="queue-job-edit-version_note" type="text" class="uif-input" name="version_note" placeholder="What changed in this update?" <?php echo $isBuiltin ? 'readonly' : ''; ?>>
                 </div>
             </div>
 
@@ -126,11 +126,11 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                                         <a href="<?php echo $radAdminUrl; ?>/queue/downloadversion/<?php echo urlencode($scriptName); ?>/<?php echo urlencode($entry['id']); ?>" class="uif-btn uif-btn-outline-primary uif-btn-sm">
                                             <span data-uif-icon="download" aria-hidden="true"></span>
                                         </a>
-                                        <a href="<?php echo $radAdminUrl; ?>/queue/diffversion/<?php echo urlencode($scriptName); ?>/<?php echo urlencode($entry['id']); ?>" class="uif-btn uif-btn-outline-info uif-btn-sm">
+                                        <a href="<?php echo $radAdminUrl; ?>/queue/diffversion/<?php echo urlencode($scriptName); ?>/<?php echo urlencode($entry['id']); ?>" class="uif-btn uif-btn-outline-info uif-btn-sm" aria-label="Compare version <?php echo htmlspecialchars($entry['id']); ?>">
                                             <span data-uif-icon="arrow-left-right" aria-hidden="true"></span>
                                         </a>
                                         <form action="<?php echo $radAdminUrl; ?>/queue/restoreversion/<?php echo urlencode($scriptName); ?>/<?php echo urlencode($entry['id']); ?>" method="post" class="rad-d-inline">
-                                            <button type="submit" class="uif-btn uif-btn-outline-danger uif-btn-sm" onclick="return confirm('Restore this version?');">
+                                            <button type="submit" class="uif-btn uif-btn-outline-danger uif-btn-sm" aria-label="Restore version <?php echo htmlspecialchars($entry['id']); ?>" onclick="return confirm('Restore this version?');">
                                                 <span data-uif-icon="rotate-counter-clockwise" aria-hidden="true"></span>
                                             </button>
                                         </form>

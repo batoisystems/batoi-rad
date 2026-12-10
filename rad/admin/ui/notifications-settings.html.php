@@ -26,8 +26,8 @@ $severity = $settings['notifications_min_severity'] ?? 'info';
                     </div>
 
                     <div class="uif-mb-4">
-                        <label class="uif-label rad-fw-semibold">Delivery mode</label>
-                        <select class="uif-input" name="notifications_mode">
+                        <label for="notifications-settings-notifications_mode" class="uif-label rad-fw-semibold">Delivery mode</label>
+                        <select id="notifications-settings-notifications_mode" class="uif-input" name="notifications_mode">
                             <?php foreach (($definitions['notifications_mode']['options'] ?? []) as $value => $label) { ?>
                                 <option value="<?php echo htmlspecialchars($value); ?>" <?php echo ($mode === $value) ? 'selected' : ''; ?>>
                                     <?php echo htmlspecialchars($label); ?>
@@ -37,8 +37,8 @@ $severity = $settings['notifications_min_severity'] ?? 'info';
                     </div>
 
                     <div class="uif-mb-4">
-                        <label class="uif-label rad-fw-semibold">Minimum severity</label>
-                        <select class="uif-input" name="notifications_min_severity">
+                        <label for="notifications-settings-notifications_min_severity" class="uif-label rad-fw-semibold">Minimum severity</label>
+                        <select id="notifications-settings-notifications_min_severity" class="uif-input" name="notifications_min_severity">
                             <?php foreach (($definitions['notifications_min_severity']['options'] ?? []) as $value => $label) { ?>
                                 <option value="<?php echo htmlspecialchars($value); ?>" <?php echo ($severity === $value) ? 'selected' : ''; ?>>
                                     <?php echo htmlspecialchars($label); ?>
@@ -86,8 +86,8 @@ $severity = $settings['notifications_min_severity'] ?? 'info';
                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
                     <input type="hidden" name="action" value="send_test">
                     <div class="uif-mb-2">
-                        <label class="uif-label uif-text-sm uif-text-muted">Message</label>
-                        <input type="text" name="test_message" class="uif-input rad-form-control-sm" value="Test notification">
+                        <label for="notifications-settings-test_message" class="uif-label uif-text-sm uif-text-muted">Message</label>
+                        <input id="notifications-settings-test_message" type="text" name="test_message" class="uif-input rad-form-control-sm" value="Test notification">
                     </div>
                     <button type="submit" class="uif-btn uif-btn-outline-primary uif-btn-sm">Send Test</button>
                 </form>

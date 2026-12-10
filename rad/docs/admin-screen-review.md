@@ -10,7 +10,7 @@ Reviewed 10 December 2026 against signed RAD 3.0.7 and an isolated candidate on 
 - **Responsive behavior.** Improved the Health, Insights and Privileges layouts on narrow screens.
 - **Developer source scan.** The scan skips generated Admin bundles and bundled UIF and prunes excluded directories before traversing them.
 
-## UIF adoption and next steps
+## UIF adoption and original implementation plan
 
 RAD uses the shared browser build of UIF 4.2.0 and checks its asset hashes during release builds. This phase uses UIF cards, icons, badges, menu styling, design tokens and the table enhancement. The searchable finder uses a native dialog and regular links. The package includes the official root artifacts used by RAD and applications. [UIF 4.2.0 release](https://github.com/batoisystems/batoi-uif/releases/tag/v4.2.0) · [UIF component registry](https://github.com/batoisystems/batoi-uif/blob/v4.2.0/docs/data-uif-registry.md)
 
@@ -47,7 +47,33 @@ Both builds passed all four [release budgets](performance.md) on local Apache HT
 
 UIF 4.2.0 adds 53,496 bytes to the cold public home response. The candidate remained 37,316 bytes below the 768 KiB public transfer budget. Local latency varied across runs, so the comparison is a release-budget check.
 
-Coverage includes all 199 screen templates below. Automated browser scans exercised safe GET routes and available record links on synthetic data at desktop and 390 px mobile widths. Counts include route aliases. External identity providers, mail/SMS delivery, deployment actions and workflows requiring records absent from the fixture need separate functional checks. Source review covers those templates. Browser checks inspect visible labels, headings, runtime errors and overflow. Screen-reader semantics and visual contrast need manual coverage.
+The initial review covered 199 screen templates. The current inventory includes the shared Tenant edit view. Automated browser scans exercised safe GET routes and available record links on synthetic data at desktop and 390 px mobile widths. Counts include route aliases. External identity providers, mail/SMS delivery, deployment actions and workflows requiring records absent from the fixture need separate functional checks. Source review covers those templates. Browser checks inspect visible labels, headings, runtime errors and overflow. Screen-reader semantics and visual contrast need manual coverage.
+
+### Implementation follow-up against signed RAD 3.0.8
+
+The candidate was installed in disposable Lite and Developer copies of the local Apache testsite. The canonical signed installation and its database were kept separate.
+
+| Workstream | Delivered and verified |
+| --- | --- |
+| Forms and lists | Connected visible field labels to their controls, added native invalid-field focus and a UIF error summary, and scoped API key filtering with announced counts and an empty state. Kept application data and queue history pagination server-side. |
+| SSO and MFA | Fixed structured configuration persistence with a forward migration. Verified SSO client registration and disable, an exact local callback, a PKCE exchange, signature verification against the server JWKS, full sign-in from a separate local RAD client, MFA policy saving, and fresh sign-in using an enrolled authenticator. |
+| Workspaces and Developer | Verified assigning a workspace role and the Lite editor boundary. Created, ran, compared, and restored a disposable queue job, including cancelling restoration. Exercised the legacy Tenant form and its record actions on an upgraded fixture. Both Developer guide data-type URLs now use the same template. |
+| UIF and accessibility | Added keyboard-operated queue history tabs, chart data tables, and readable status badges. Checked selected panel state, focus, names, and contrast in normal and forced-colors browser sessions. WebKit exposed the sign-in labels, error summary, tab panel, and chart data table in its accessibility tree. Monaco remains limited to editor views. |
+
+The migration widens the configuration value column so SSO client registrations and MFA policy can be saved on existing installations. Fresh packages use the same schema. The migration was applied to the disposable v3.0.8 database and verified before running the workflows.
+
+The seeded route scan covered 316 desktop and 95 mobile requests. It detected no unlabeled visible inputs, uncaught JavaScript errors, HTTP 500s, or document-wide horizontal overflow. Eleven representative screens passed the selected axe checks in both normal and forced colors. The standard and test-signed headless packages passed archive verification. The headless fixture installed twice, passed its readiness checks, and served its public routes.
+
+The standard browser suite and all four release route budgets passed on the local fixture.
+
+| Route | Browser p95 | PHP p95 |
+| --- | --- | --- |
+| Public home | 52.2 ms | 16 ms |
+| API authentication | 24.6 ms | 19 ms |
+| Lite dashboard | 76.7 ms | 28 ms |
+| Database records | 193.9 ms | 79 ms |
+
+VoiceOver started, but its local automation interface timed out before spoken output could be verified. The browser checks covered keyboard focus and the accessibility tree. Manual VoiceOver confirmation of speech and announcement timing remains open. SSO used RAD's local OIDC server and a disposable client. No external identity or notification account was used.
 
 ## Complete screen inventory
 
@@ -97,7 +123,7 @@ The middle columns list the exact template suffixes in `rad/admin/ui`. For examp
 | `ssoclient` | `add`, `edit`, `view` | – | Show validation and focused confirmation for client and redirect changes. |
 | `techdocs` | `view` | `accesscontrol`, `aclreport`, `dotphrases` | Improve in-page navigation and captions for generated documentation. |
 | `telemetry` | – | `list`, `view` | Explain time range and units. Pair charts with readable values. |
-| `tenant` | – | `add`, `view` | Link to Workspaces on fresh installs. Verify historical table and actions on an upgraded fixture. |
+| `tenant` | – | `add`, `edit`, `view` | Link to Workspaces on fresh installs. Preserve legacy definitions and verify tenant-only actions on upgraded installations. |
 | `testplan` | – | `add`, `report`, `view`, `viewone` | Clarify the relation between a plan, its runs and its report. |
 | `testrun` | – | `viewone` | Show status, timing and connection to the originating plan. |
 | `theme` | – | `add`, `diffversion`, `duplicate`, `edittemplate`, `view`, `viewone` | Fix detail initialization. Keep the editor route-specific and improve version navigation. |

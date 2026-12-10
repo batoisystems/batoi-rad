@@ -14,20 +14,20 @@ include __DIR__ . '/mfa-nav.partial.php';
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
             <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <div class="rad-col-md-4">
-                    <label class="uif-label">Trusted device TTL (days)</label>
-                    <input type="number" class="uif-input" name="trusted_device_ttl_days" value="<?php echo (int)($settings['trusted_device_ttl_days'] ?? 30); ?>" min="1">
+                    <label for="mfa-security-trusted_device_ttl_days" class="uif-label">Trusted device TTL (days)</label>
+                    <input id="mfa-security-trusted_device_ttl_days" type="number" class="uif-input" name="trusted_device_ttl_days" value="<?php echo (int)($settings['trusted_device_ttl_days'] ?? 30); ?>" min="1">
                 </div>
                 <div class="rad-col-md-4">
-                    <label class="uif-label">OTP TTL (seconds)</label>
-                    <input type="number" class="uif-input" name="otp_ttl_seconds" value="<?php echo (int)($settings['otp_ttl_seconds'] ?? 300); ?>" min="60">
+                    <label for="mfa-security-otp_ttl_seconds" class="uif-label">OTP TTL (seconds)</label>
+                    <input id="mfa-security-otp_ttl_seconds" type="number" class="uif-input" name="otp_ttl_seconds" value="<?php echo (int)($settings['otp_ttl_seconds'] ?? 300); ?>" min="60">
                 </div>
                 <div class="rad-col-md-4">
-                    <label class="uif-label">Max attempts</label>
-                    <input type="number" class="uif-input" name="rate_limit[max_attempts]" value="<?php echo (int)($rate['max_attempts'] ?? 5); ?>" min="1">
+                    <label for="mfa-security-rate_limit-max_attempts" class="uif-label">Max attempts</label>
+                    <input id="mfa-security-rate_limit-max_attempts" type="number" class="uif-input" name="rate_limit[max_attempts]" value="<?php echo (int)($rate['max_attempts'] ?? 5); ?>" min="1">
                 </div>
                 <div class="rad-col-md-4">
-                    <label class="uif-label">Lockout (minutes)</label>
-                    <input type="number" class="uif-input" name="rate_limit[lockout_minutes]" value="<?php echo (int)($rate['lockout_minutes'] ?? 15); ?>" min="1">
+                    <label for="mfa-security-rate_limit-lockout_minutes" class="uif-label">Lockout (minutes)</label>
+                    <input id="mfa-security-rate_limit-lockout_minutes" type="number" class="uif-input" name="rate_limit[lockout_minutes]" value="<?php echo (int)($rate['lockout_minutes'] ?? 15); ?>" min="1">
                 </div>
             </div>
             <div class="uif-mt-4">

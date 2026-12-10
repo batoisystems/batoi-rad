@@ -80,8 +80,8 @@ function changelogQuery(array $filters, int $page, int $perPage): string {
                 </div>
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label">Table</label>
-                <select name="table" class="uif-input rad-form-select-sm">
+                <label for="governance-changelog-table" class="uif-label">Table</label>
+                <select id="governance-changelog-table" name="table" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <?php foreach ($tables as $tbl): ?>
                         <option value="<?php echo htmlspecialchars($tbl); ?>" <?php echo ($filters['table'] ?? '') === $tbl ? 'selected' : ''; ?>>
@@ -91,8 +91,8 @@ function changelogQuery(array $filters, int $page, int $perPage): string {
                 </select>
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label">Actor</label>
-                <select name="actor" class="uif-input rad-form-select-sm">
+                <label for="governance-changelog-actor" class="uif-label">Actor</label>
+                <select id="governance-changelog-actor" name="actor" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <?php foreach ($actors as $actor): ?>
                         <?php if (!$actor) continue; ?>
@@ -103,16 +103,16 @@ function changelogQuery(array $filters, int $page, int $perPage): string {
                 </select>
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">From</label>
-                <input type="date" name="date_from" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['date_from'] ?? ''); ?>">
+                <label for="governance-changelog-date_from" class="uif-label">From</label>
+                <input id="governance-changelog-date_from" type="date" name="date_from" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['date_from'] ?? ''); ?>">
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">To</label>
-                <input type="date" name="date_to" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['date_to'] ?? ''); ?>">
+                <label for="governance-changelog-date_to" class="uif-label">To</label>
+                <input id="governance-changelog-date_to" type="date" name="date_to" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['date_to'] ?? ''); ?>">
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Type</label>
-                <select name="change_type" class="uif-input rad-form-select-sm">
+                <label for="governance-changelog-change_type" class="uif-label">Type</label>
+                <select id="governance-changelog-change_type" name="change_type" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <option value="db" <?php echo ($filters['change_type'] ?? '') === 'db' ? 'selected' : ''; ?>>DB changes (s_*)</option>
                     <option value="code" <?php echo ($filters['change_type'] ?? '') === 'code' ? 'selected' : ''; ?>>Code changes</option>
@@ -120,8 +120,8 @@ function changelogQuery(array $filters, int $page, int $perPage): string {
                 </select>
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Source</label>
-                <select name="code_source" class="uif-input rad-form-select-sm">
+                <label for="governance-changelog-code_source" class="uif-label">Source</label>
+                <select id="governance-changelog-code_source" name="code_source" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <option value="ms" <?php echo ($filters['code_source'] ?? '') === 'ms' ? 'selected' : ''; ?>>Microservicelets</option>
                     <option value="theme" <?php echo ($filters['code_source'] ?? '') === 'theme' ? 'selected' : ''; ?>>Themes</option>
@@ -129,15 +129,15 @@ function changelogQuery(array $filters, int $page, int $perPage): string {
                 </select>
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Search</label>
-                <input type="text" name="search" class="uif-input rad-form-control-sm" placeholder="table/id" value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>">
+                <label for="governance-changelog-search" class="uif-label">Search</label>
+                <input id="governance-changelog-search" type="text" name="search" class="uif-input rad-form-control-sm" placeholder="table/id" value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>">
             </div>
             <div class="rad-col-md-2">
                 <button type="submit" class="uif-btn rad-btn-primary uif-btn-sm uif-w-full uif-mt-4"><span class="rad-me-1" data-uif-icon="filter" aria-hidden="true"></span>Filter</button>
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Per page</label>
-                <select name="per_page" class="uif-input rad-form-select-sm">
+                <label for="governance-changelog-per_page" class="uif-label">Per page</label>
+                <select id="governance-changelog-per_page" name="per_page" class="uif-input rad-form-select-sm">
                     <?php foreach ([10, 25, 50, 100, 200] as $size) { ?>
                         <option value="<?php echo $size; ?>" <?php echo (int)$pagination['per_page'] === $size ? 'selected' : ''; ?>><?php echo $size; ?></option>
                     <?php } ?>

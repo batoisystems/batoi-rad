@@ -72,8 +72,8 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
                 <form action="<?php echo $radAdminUrl; ?>/vendor/install/<?php echo $vendor['uid']; ?>" method="post" enctype="multipart/form-data">
                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
                     <div class="uif-mb-3">
-                        <label class="uif-label">Upload ZIP package</label>
-                        <input type="file" name="package_archive" class="uif-input" accept=".zip">
+                        <label for="vendor-detail-package_archive" class="uif-label">Upload ZIP package</label>
+                        <input id="vendor-detail-package_archive" type="file" name="package_archive" class="uif-input" accept=".zip">
                         <small class="uif-text-muted">Optional. Leave blank to link an existing folder under <code>rad/vendor/<?php echo htmlspecialchars($vendor['s_handle']); ?></code>.</small>
                     </div>
                     <button class="uif-btn rad-btn-primary uif-w-full" type="submit"><span class="rad-me-1" data-uif-icon="cloud-download" aria-hidden="true"></span><?php echo $installed ? 'Apply Upgrade' : 'Install'; ?></button>

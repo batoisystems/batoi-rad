@@ -172,16 +172,16 @@ class Profile{
                 ], ['id' => $userId]);
                 $this->runData['data']['plain_backup'] = $codes;
                 $this->runData['data']['secret'] = $secret;
-                $this->runData['request']->setAlert('MFA secret regenerated. Verify to enable.', 'info');
+                $this->setFormAlert('MFA secret regenerated. Verify to enable.', 'info');
             } elseif ($action === 'verify') {
                 $code = trim($this->runData['request']->post['code'] ?? '');
                 $secret = $auth['mfa_secret'] ?? '';
                 if ($secret && $mfaService->totpVerify($secret, $code)) {
                     $auth['enable_mfa'] = 'Y';
                     $this->db->update('s_entity', ['s_enable_mfa' => $auth['enable_mfa']], ['id' => $userId]);
-                    $this->runData['request']->setAlert('MFA enabled.', 'success');
+                    $this->setFormAlert('MFA enabled.', 'success');
                 } else {
-                    $this->runData['request']->setAlert('Invalid code.', 'danger');
+                    $this->setFormAlert('Invalid code.', 'danger');
                 }
             } elseif ($action === 'disable') {
                 unset($auth['mfa_secret'], $auth['mfa_backup_codes']);
@@ -191,13 +191,13 @@ class Profile{
                     's_mfa_backup_codes' => null,
                     's_enable_mfa' => $auth['enable_mfa'],
                 ], ['id' => $userId]);
-                $this->runData['request']->setAlert('MFA disabled.', 'info');
+                $this->setFormAlert('MFA disabled.', 'info');
             } elseif ($action === 'regen-codes') {
                 $codes = $this->generateBackupCodes();
                 $auth['mfa_backup_codes'] = array_map(fn($c) => hash('sha256', $c), $codes);
                 $this->db->update('s_entity', ['s_mfa_backup_codes' => json_encode($auth['mfa_backup_codes'])], ['id' => $userId]);
                 $this->runData['data']['plain_backup'] = $codes;
-                $this->runData['request']->setAlert('Backup codes regenerated.', 'success');
+                $this->setFormAlert('Backup codes regenerated.', 'success');
             }
         }
         $this->runData['data']['mfa'] = [
@@ -207,6 +207,12 @@ class Profile{
         ];
         $this->runData['data']['otpauth'] = $this->buildOtpAuth($this->runData['config']['sys']['project_title'] ?? 'RAD', $user['s_identity'], $auth['mfa_secret'] ?? null);
         return $this->runData;
+    }
+
+    private function setFormAlert(string $message, string $type): void
+    {
+        $this->runData['route']['alert'] = $type;
+        $this->runData['route']['alert_message'] = $message;
     }
 
     public function overview() {

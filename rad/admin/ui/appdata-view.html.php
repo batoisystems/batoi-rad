@@ -133,12 +133,12 @@ if (!function_exists('rad_appdata_badge')) {
         <form class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end" method="get">
             <input type="hidden" name="quick" value="<?php echo htmlspecialchars($filters['quick']); ?>">
             <div class="rad-col-md-4">
-                <label class="uif-label">Search</label>
-                <input type="text" name="q" class="uif-input rad-form-control-sm" placeholder="Name, table, description" value="<?php echo htmlspecialchars($filters['q']); ?>">
+                <label for="appdata-view-q" class="uif-label">Search</label>
+                <input id="appdata-view-q" type="text" name="q" class="uif-input rad-form-control-sm" placeholder="Name, table, description" value="<?php echo htmlspecialchars($filters['q']); ?>">
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label">Status</label>
-                <select name="status" class="uif-input rad-form-select-sm">
+                <label for="appdata-view-status" class="uif-label">Status</label>
+                <select id="appdata-view-status" name="status" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <option value="1" <?php echo $filters['status'] === '1' ? 'selected' : ''; ?>>Active</option>
                     <option value="0" <?php echo $filters['status'] === '0' ? 'selected' : ''; ?>>Inactive</option>
@@ -147,8 +147,8 @@ if (!function_exists('rad_appdata_badge')) {
                 </select>
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label">Scope</label>
-                <select name="scope" class="uif-input rad-form-select-sm">
+                <label for="appdata-view-scope" class="uif-label">Scope</label>
+                <select id="appdata-view-scope" name="scope" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <option value="global" <?php echo $filters['scope'] === 'global' ? 'selected' : ''; ?>>Global</option>
                     <option value="platform" <?php echo $filters['scope'] === 'platform' ? 'selected' : ''; ?>>Platform</option>

@@ -3,7 +3,7 @@ $formSubmissionUrl = $this->runData['route']['url'];
 $msOptions = $this->runData['data']['content_ms'] ?? [];
 ?>
 
-<form id="addForm" name="addForm" action="<?php echo $formSubmissionUrl; ?>" method="post" class="needs-validation" novalidate>
+<form id="addForm" name="addForm" action="<?php echo $formSubmissionUrl; ?>" method="post" class="needs-validation">
     <div class="uif-card uif-mb-3">
         <div class="uif-card-body">
             <div class="uif-form-grid-12 rad-grid rad-g-3">

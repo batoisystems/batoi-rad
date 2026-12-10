@@ -93,7 +93,7 @@ $msOptions = $this->runData['data']['content_ms'] ?? [];
     </div>
 <?php } ?>
 
-<form id="editForm" name="editForm" action="<?php echo $formSubmissionUrl; ?>" method="post" class="needs-validation" novalidate>
+<form id="editForm" name="editForm" action="<?php echo $formSubmissionUrl; ?>" method="post" class="needs-validation">
     <input type="hidden" name="id" value="<?php echo (int)$content['id']; ?>">
     <div class="uif-card uif-mb-3">
         <div class="uif-card-body">

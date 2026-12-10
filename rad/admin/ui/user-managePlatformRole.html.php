@@ -99,8 +99,8 @@ $uid = htmlspecialchars($user['uid'] ?? '');
         <form method="post" action="<?php echo $radAdminUrl; ?>/user/managePlatformRole/<?php echo $uid; ?>" class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
             <input type="hidden" name="action" value="<?php echo $hasConflict ? 'keep_role' : 'set_role'; ?>">
             <div class="rad-col-md-8">
-                <label class="uif-label">Select Platform Role</label>
-                <select class="uif-input" name="role_id" required>
+                <label for="user-managePlatformRole-role_id" class="uif-label">Select Platform Role</label>
+                <select id="user-managePlatformRole-role_id" class="uif-input" name="role_id" required>
                     <option value="">Choose a role</option>
                     <?php foreach ($roleOptions as $role): ?>
                         <option value="<?php echo (int)$role['id']; ?>">

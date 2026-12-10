@@ -4,7 +4,7 @@
 $formSubmissionUrl = $this->runData['route']['url'];
 // print '<pre>';print_r($formSubmissionUrl);print '</pre>';
 ?>
-<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation" novalidate>
+<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation">
         <input type="hidden" name="config_id" value="<?php echo $this->runData['data']['config']['id']; ?>">
         <!-- Parameter Name - the field will be readonly if the s_config_origin is S -->
         <?php

@@ -21,8 +21,8 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
     <div class="uif-card-body">
         <form class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end" method="get" action="<?php echo $radAdminUrl; ?>/telemetry/list">
             <div class="rad-col-md-3">
-                <label class="uif-label">Severity</label>
-                <select name="severity" class="uif-input">
+                <label for="telemetry-list-severity" class="uif-label">Severity</label>
+                <select id="telemetry-list-severity" name="severity" class="uif-input">
                     <option value="">Any</option>
                     <?php foreach (['high','medium','low'] as $sev) { ?>
                         <option value="<?php echo $sev; ?>" <?php echo ($filters['severity'] ?? '') === $sev ? 'selected' : ''; ?>><?php echo ucfirst($sev); ?></option>
@@ -30,8 +30,8 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
                 </select>
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label">Component Type</label>
-                <select name="component_type" class="uif-input">
+                <label for="telemetry-list-component_type" class="uif-label">Component Type</label>
+                <select id="telemetry-list-component_type" name="component_type" class="uif-input">
                     <option value="">Any</option>
                     <?php foreach (['route','controller','job','vendor','custom','error'] as $type) { ?>
                         <option value="<?php echo $type; ?>" <?php echo ($filters['component_type'] ?? '') === $type ? 'selected' : ''; ?>><?php echo ucfirst($type); ?></option>
@@ -39,8 +39,8 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
                 </select>
             </div>
             <div class="rad-col-md-4">
-                <label class="uif-label">Search (message/component)</label>
-                <input type="search" name="q" class="uif-input" value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>">
+                <label for="telemetry-list-q" class="uif-label">Search (message/component)</label>
+                <input id="telemetry-list-q" type="search" name="q" class="uif-input" value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>">
             </div>
             <div class="rad-col-md-2 uif-text-right">
                 <button class="uif-btn rad-btn-primary" type="submit">Apply</button>

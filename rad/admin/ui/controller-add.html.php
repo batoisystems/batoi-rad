@@ -4,7 +4,7 @@
 $formSubmissionUrl = $this->runData['route']['url'];
 // print '<pre>';print_r($formSubmissionUrl);print '</pre>';
 ?>
-<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation" novalidate>
+<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation">
         
         <!-- Business Class / Data Model Name -->
         <div class="uif-field">

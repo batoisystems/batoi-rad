@@ -55,7 +55,7 @@ CREATE TABLE `s_config` (
   `updatedby` bigint(20) DEFAULT NULL,
   `updatestamp` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `s_config_handle` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `s_config_value` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `s_config_value` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `s_config_origin` enum('S','A') COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'S = Sys, A = App',
   `s_description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id`),

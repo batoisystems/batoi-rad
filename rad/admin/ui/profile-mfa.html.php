@@ -125,12 +125,12 @@ if (!empty($otpauth)) {
         <div class="uif-border uif-rounded uif-p-3 uif-mt-3">
             <div class="rad-fw-semibold uif-mb-2">Step 3 · Verify to enable</div>
             <?php if ($secret) { ?>
-                <form method="post" action="<?php echo $radAdminUrl; ?>/profile/mfa" class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end">
+                <form method="post" action="<?php echo $radAdminUrl; ?>/profile/mfa" class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end" data-rad-validation>
                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
                     <input type="hidden" name="action" value="verify">
                     <div class="rad-col-sm-6">
-                        <label class="uif-label">Enter 6-digit code</label>
-                        <input type="text" name="code" class="uif-input" required inputmode="numeric">
+                        <label for="profile-mfa-code" class="uif-label">Enter 6-digit code</label>
+                        <input id="profile-mfa-code" type="text" name="code" class="uif-input" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}">
                     </div>
                     <div class="rad-col-sm-3">
                         <button type="submit" class="uif-btn uif-btn-success uif-w-full">Verify & Enable</button>

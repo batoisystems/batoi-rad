@@ -53,7 +53,7 @@ $radUrl = $this->runData['route']['rad_admin_url'];
                             <form class="uif-flex uif-gap-2" method="get" action="<?php echo $radUrl; ?>/nav/view">
                                 <div class="uif-input-group rad-input-group-sm">
                                     <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
-                                    <input type="text" name="q" class="uif-input" placeholder="Search nav set" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>">
+                                    <input aria-label="Search Navigation sets" type="text" name="q" class="uif-input" placeholder="Search nav set" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>">
                                 </div>
                                 <?php if (!empty($filters['q'])) { ?>
                                     <a href="<?php echo $radUrl; ?>/nav/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Reset</a>
@@ -232,11 +232,11 @@ $radUrl = $this->runData['route']['rad_admin_url'];
                     <input type="hidden" name="navset_id" id="navset-id">
                     <div class="uif-form-grid-12 rad-grid rad-g-3">
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Display name</label>
+                            <label for="navset-name" class="uif-label">Display name</label>
                             <input type="text" class="uif-input" name="s_name" id="navset-name" required maxlength="255">
                         </div>
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Link to Microservicelet (optional)</label>
+                            <label for="navset-ms" class="uif-label">Link to Microservicelet (optional)</label>
                             <select class="uif-input" name="s_ms_id" id="navset-ms">
                                 <option value="0">None (global/standalone)</option>
                                 <?php foreach ($microservices as $ms) { ?>
@@ -246,7 +246,7 @@ $radUrl = $this->runData['route']['rad_admin_url'];
                             <div class="rad-field-help">Nav sets can stand alone or attach to a microservicelet.</div>
                         </div>
                         <div class="uif-col-12">
-                            <label class="uif-label">Description</label>
+                            <label for="navset-description" class="uif-label">Description</label>
                             <textarea class="uif-input" name="s_description" id="navset-description" rows="3"></textarea>
                             <div class="rad-field-help">Optional notes for this navigation set.</div>
                         </div>
@@ -289,11 +289,11 @@ $radUrl = $this->runData['route']['rad_admin_url'];
                     <input type="hidden" name="s_navset_id" id="navitem-navset-id" value="<?php echo $selectedNavsetId; ?>">
                     <div class="uif-form-grid-12 rad-grid rad-g-3">
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Label</label>
+                            <label for="navitem-name" class="uif-label">Label</label>
                             <input type="text" class="uif-input" name="s_name" id="navitem-name" required maxlength="255">
                         </div>
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Destination URL / Route</label>
+                            <label for="navitem-href" class="uif-label">Destination URL / Route</label>
                             <input type="text" class="uif-input" name="s_href" id="navitem-href" required maxlength="512">
                             <div class="rad-field-help">Supports absolute URLs or RAD routes. For SaaS, include the slug segment at runtime.</div>
                             <div class="rad-field-help uif-text-sm uif-text-muted">
@@ -301,11 +301,11 @@ $radUrl = $this->runData['route']['rad_admin_url'];
                             </div>
                         </div>
                         <div class="rad-col-md-4">
-                            <label class="uif-label">Icon</label>
+                            <label for="navitem-icon" class="uif-label">Icon</label>
                             <input type="text" class="uif-input" name="s_icon" id="navitem-icon" maxlength="120" placeholder="home">
                         </div>
                         <div class="rad-col-md-4">
-                            <label class="uif-label">Target</label>
+                            <label for="navitem-target" class="uif-label">Target</label>
                             <select class="uif-input" name="s_target" id="navitem-target">
                                 <option value="_self">Same tab</option>
                                 <option value="_blank">New tab</option>
@@ -314,7 +314,7 @@ $radUrl = $this->runData['route']['rad_admin_url'];
                             </select>
                         </div>
                         <div class="rad-col-md-4">
-                            <label class="uif-label">Device visibility</label>
+                            <label for="navitem-device" class="uif-label">Device visibility</label>
                             <select class="uif-input" name="s_device" id="navitem-device">
                                 <option value="all">All devices</option>
                                 <option value="desktop">Desktop</option>
@@ -322,7 +322,7 @@ $radUrl = $this->runData['route']['rad_admin_url'];
                             </select>
                         </div>
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Parent item</label>
+                            <label for="navitem-parent" class="uif-label">Parent item</label>
                             <select class="uif-input" name="s_parent_nav_id" id="navitem-parent">
                                 <option value="0">None</option>
                                 <?php foreach ($navitems as $item) { ?>
@@ -333,15 +333,15 @@ $radUrl = $this->runData['route']['rad_admin_url'];
                             </select>
                         </div>
                         <div class="rad-col-md-6">
-                            <label class="uif-label">Badge label</label>
+                            <label for="navitem-badge" class="uif-label">Badge label</label>
                             <input type="text" class="uif-input" name="s_badge" id="navitem-badge" maxlength="64" placeholder="New">
                         </div>
                         <div class="uif-col-12">
-                            <label class="uif-label">Link title</label>
+                            <label for="navitem-meta-title" class="uif-label">Link title</label>
                             <input type="text" class="uif-input" name="s_meta_title" id="navitem-meta-title" maxlength="255" placeholder="Tooltip or accessibility label">
                         </div>
                         <div class="uif-col-12">
-                            <label class="uif-label">Optional metadata (JSON)</label>
+                            <label for="navitem-meta" class="uif-label">Optional metadata (JSON)</label>
                             <input type="text" class="uif-input" name="s_meta" id="navitem-meta" maxlength="255" placeholder='{\"ga\":\"nav_home\",\"pill\":\"new\"}'>
                             <div class="rad-field-help">For theme/UI hooks or analytics. Leave blank if not needed.</div>
                         </div>

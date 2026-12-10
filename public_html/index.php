@@ -187,7 +187,17 @@ class IndexController {
         if ($controllerName === '\\Core\\Sys\\ApiController') {
             $routeController = new $controllerName($this->runData, $this->errorHandler);
         } else {
-            $routeController = new $controllerName($this->runData, $this->view, $this->errorHandler);
+            $controllerData = $this->runData;
+            if ($controllerName === '\\Core\\Sys\\LoginController'
+                || ($controllerName === '\\Core\\Sys\\RadAdminController' && ($this->route[1] ?? '') === 'sso')) {
+                $controllerData['config']['auth'] = $this->config['auth'] ?? [];
+            } elseif ($controllerName === '\\Core\\Sys\\RadAdminController' && ($this->route[1] ?? 'login') === 'login') {
+                $controllerData['config']['auth'] = [
+                    'sso_role' => $this->config['auth']['sso_role'] ?? 'disabled',
+                    'sso_client' => ['label' => $this->config['auth']['sso_client']['label'] ?? 'Sign in with Organization SSO'],
+                ];
+            }
+            $routeController = new $controllerName($controllerData, $this->view, $this->errorHandler);
         }
         $routeController->handle();
     }

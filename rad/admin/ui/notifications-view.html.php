@@ -48,12 +48,12 @@ if (!function_exists('rad_notifications_space_label')) {
         <form class="uif-form-grid-12 rad-grid rad-g-3 uif-mt-3" method="get">
             <input type="hidden" name="scope" value="<?php echo htmlspecialchars($filters['scope']); ?>">
             <div class="rad-col-md-4">
-                <label class="uif-label uif-text-sm uif-text-muted">Search</label>
-                <input type="search" name="q" class="uif-input rad-form-control-sm" placeholder="Search message or metadata" value="<?php echo htmlspecialchars($filters['q']); ?>">
+                <label for="notifications-view-q" class="uif-label uif-text-sm uif-text-muted">Search</label>
+                <input id="notifications-view-q" type="search" name="q" class="uif-input rad-form-control-sm" placeholder="Search message or metadata" value="<?php echo htmlspecialchars($filters['q']); ?>">
             </div>
             <div class="rad-col-md-4">
-                <label class="uif-label uif-text-sm uif-text-muted">Workspace</label>
-                <select name="space_id" class="uif-input rad-form-select-sm">
+                <label for="notifications-view-space_id" class="uif-label uif-text-sm uif-text-muted">Workspace</label>
+                <select id="notifications-view-space_id" name="space_id" class="uif-input rad-form-select-sm">
                     <option value="0">All Workspaces</option>
                     <?php foreach ($spaceOptions as $spaceId => $name) { ?>
                         <option value="<?php echo $spaceId; ?>" <?php echo ($filters['space_id'] == $spaceId) ? 'selected' : ''; ?>>
@@ -63,12 +63,12 @@ if (!function_exists('rad_notifications_space_label')) {
                 </select>
             </div>
             <div class="rad-col-md-4">
-                <label class="uif-label uif-text-sm uif-text-muted">Event type</label>
-                <input type="text" name="event_type" class="uif-input rad-form-control-sm" placeholder="e.g. membership_role_change" value="<?php echo htmlspecialchars($filters['event_type']); ?>">
+                <label for="notifications-view-event_type" class="uif-label uif-text-sm uif-text-muted">Event type</label>
+                <input id="notifications-view-event_type" type="text" name="event_type" class="uif-input rad-form-control-sm" placeholder="e.g. membership_role_change" value="<?php echo htmlspecialchars($filters['event_type']); ?>">
             </div>
             <div class="rad-col-md-4">
-                <label class="uif-label uif-text-sm uif-text-muted">Severity</label>
-                <select name="severity" class="uif-input rad-form-select-sm">
+                <label for="notifications-view-severity" class="uif-label uif-text-sm uif-text-muted">Severity</label>
+                <select id="notifications-view-severity" name="severity" class="uif-input rad-form-select-sm">
                     <option value="">All severities</option>
                     <option value="info" <?php echo $filters['severity'] === 'info' ? 'selected' : ''; ?>>Info</option>
                     <option value="warn" <?php echo $filters['severity'] === 'warn' ? 'selected' : ''; ?>>Warn</option>
@@ -82,8 +82,8 @@ if (!function_exists('rad_notifications_space_label')) {
                 <?php } ?>
             </div>
             <div class="rad-col-md-4">
-                <label class="uif-label uif-text-sm uif-text-muted">Per page</label>
-                <select name="per_page" class="uif-input rad-form-select-sm">
+                <label for="notifications-view-per_page" class="uif-label uif-text-sm uif-text-muted">Per page</label>
+                <select id="notifications-view-per_page" name="per_page" class="uif-input rad-form-select-sm">
                     <?php foreach ([10, 25, 50, 100, 200] as $value) { ?>
                         <option value="<?php echo $value; ?>" <?php echo $perPage === $value ? 'selected' : ''; ?>>
                             <?php echo $value; ?>
@@ -113,7 +113,7 @@ if (!function_exists('rad_notifications_space_label')) {
         <table class="uif-table rad-table-sm rad-align-middle rad-mb-0">
             <thead class="rad-table-head">
             <tr>
-                <th style="width:32px;"><input type="checkbox" class="rad-form-check-input" onclick="document.querySelectorAll('.notif-check').forEach(cb => cb.checked = this.checked);"></th>
+                <th style="width:32px;"><input type="checkbox" class="rad-form-check-input" aria-label="Select all displayed notifications" onclick="document.querySelectorAll('.notif-check').forEach(cb => cb.checked = this.checked);"></th>
                 <th>Message</th>
                 <th class="rad-text-nowrap">Scope</th>
                 <th class="rad-text-nowrap">Workspace</th>
@@ -136,7 +136,7 @@ if (!function_exists('rad_notifications_space_label')) {
             <?php foreach ($notifications as $row) { ?>
                 <tr class="<?php echo $row['is_read'] ? '' : 'rad-fw-semibold'; ?>">
                     <td>
-                        <input type="checkbox" class="rad-form-check-input notif-check" name="selected[]" value="<?php echo (int)$row['id']; ?>">
+                        <input type="checkbox" class="rad-form-check-input notif-check" name="selected[]" aria-label="Select notification <?php echo (int)$row['id']; ?>" value="<?php echo (int)$row['id']; ?>">
                     </td>
                     <td>
                         <div><?php echo htmlspecialchars($row['s_message'] ?? ''); ?></div>

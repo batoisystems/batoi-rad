@@ -68,12 +68,12 @@ $upgrades = $this->runData['data']['upgrades'] ?? [];
                                 <td><?php echo htmlspecialchars($upgrade['description']); ?></td>
                                 <td>
                                     <?php if ($upgrade['applied']) { ?>
-                                        <span class="uif-badge rad-bg-success rad-me-2">Applied</span>
+                                        <span class="uif-badge uif-badge-success rad-me-2">Applied</span>
                                     <?php } else { ?>
-                                        <span class="uif-badge rad-bg-warning rad-text-dark"><?php echo htmlspecialchars(ucfirst($upgrade['status'] ?? 'pending')); ?></span>
+                                        <span class="uif-badge uif-badge-warning"><?php echo htmlspecialchars(ucfirst($upgrade['status'] ?? 'pending')); ?></span>
                                     <?php } ?>
                                     <?php if (empty($upgrade['checksum_valid'])) { ?>
-                                        <span class="uif-badge rad-bg-danger rad-ms-1">Checksum changed</span>
+                                        <span class="uif-badge uif-badge-danger rad-ms-1">Checksum changed</span>
                                     <?php } ?>
                                 </td>
                                 <td><?php echo $upgrade['executed_at'] ? htmlspecialchars($upgrade['executed_at']) : '—'; ?></td>
@@ -87,7 +87,7 @@ $upgrades = $this->runData['data']['upgrades'] ?? [];
                                                 </button>
                                             </form>
                                         <?php } elseif ($upgrade['locked']) { ?>
-                                            <span class="uif-badge rad-bg-secondary rad-align-self-center">Locked</span>
+                                            <span class="uif-badge rad-align-self-center">Locked</span>
                                         <?php } ?>
                                         <?php if ($upgrade['applied'] && !empty($upgrade['has_rollback']) && $latestAppliedId === $upgrade['id']) { ?>
                                             <form method="post" class="rad-mb-0">
@@ -116,7 +116,7 @@ $upgrades = $this->runData['data']['upgrades'] ?? [];
             <h6 class="uif-card-title">Last Execution</h6>
             <p class="uif-mb-1">
                 <strong>Status:</strong>
-                <?php echo $lastRun['success'] ? '<span class="uif-badge rad-bg-success">Success</span>' : '<span class="uif-badge rad-bg-danger">Failed</span>'; ?>
+                <?php echo $lastRun['success'] ? '<span class="uif-badge uif-badge-success">Success</span>' : '<span class="uif-badge uif-badge-danger">Failed</span>'; ?>
             </p>
             <p class="uif-mb-2"><strong>Executed At:</strong> <?php echo htmlspecialchars($lastRun['executed_at']); ?></p>
             <?php if (!empty($lastRun['log_file'])) { ?>

@@ -24,8 +24,8 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
     <div class="uif-card-body">
         <form class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end" method="get">
             <div class="rad-col-md-3">
-                <label class="uif-label">Scope</label>
-                <select name="scope" class="uif-input rad-form-select-sm">
+                <label for="dotphrase-view-scope" class="uif-label">Scope</label>
+                <select id="dotphrase-view-scope" name="scope" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <?php foreach (['platform'=>'Platform','workspace'=>'Workspace'] as $k=>$label): ?>
                         <option value="<?php echo $k; ?>" <?php echo ($filters['scope'] ?? '') === $k ? 'selected' : ''; ?>><?php echo $label; ?></option>
@@ -33,8 +33,8 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
                 </select>
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label">Workspace</label>
-                <select name="space_id" class="uif-input rad-form-select-sm">
+                <label for="dotphrase-view-space_id" class="uif-label">Workspace</label>
+                <select id="dotphrase-view-space_id" name="space_id" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <?php foreach ($spaces as $space): ?>
                         <option value="<?php echo $space['id']; ?>" <?php echo ((string)($filters['space_id'] ?? '') === (string)$space['id']) ? 'selected' : ''; ?>>
@@ -44,16 +44,16 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
                 </select>
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Visibility</label>
-                <select name="is_public" class="uif-input rad-form-select-sm">
+                <label for="dotphrase-view-is_public" class="uif-label">Visibility</label>
+                <select id="dotphrase-view-is_public" name="is_public" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <option value="Y" <?php echo ($filters['is_public'] ?? '') === 'Y' ? 'selected' : ''; ?>>Public</option>
                     <option value="N" <?php echo ($filters['is_public'] ?? '') === 'N' ? 'selected' : ''; ?>>Private</option>
                 </select>
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label">Search</label>
-                <input type="text" name="search" class="uif-input rad-form-select-sm" value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>" placeholder="Phrase or content">
+                <label for="dotphrase-view-search" class="uif-label">Search</label>
+                <input id="dotphrase-view-search" type="text" name="search" class="uif-input rad-form-select-sm" value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>" placeholder="Phrase or content">
             </div>
             <div class="rad-col-md-2 rad-display-grid uif-gap-2">
                 <button type="submit" class="uif-btn rad-btn-primary uif-btn-sm uif-w-full"><span class="rad-me-1" data-uif-icon="filter" aria-hidden="true"></span>Filter</button>

@@ -97,7 +97,7 @@ $latestLabel = $stats['latest_name'] ? $stats['latest_name'] . ' · ' . \Core\Sy
                             <label class="uif-label uif-text-sm uif-text-muted uif-mb-1">Search by name or path</label>
                             <div class="uif-input-group rad-input-group-sm">
                                 <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
-                                <input type="text" name="q" class="uif-input" placeholder="Filter files/folders" value="<?php echo htmlspecialchars($filters['q']); ?>">
+                                <input aria-label="Search Files and folders" type="text" name="q" class="uif-input" placeholder="Filter files/folders" value="<?php echo htmlspecialchars($filters['q']); ?>">
                             </div>
                         </div>
                         <div class="rad-col-md-6 rad-col-lg-3 uif-flex uif-gap-2">

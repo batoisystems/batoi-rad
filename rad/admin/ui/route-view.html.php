@@ -132,11 +132,11 @@ if ($totalRoutes > 0) {
         <?php endif; ?>
         <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
             <div class="rad-col-lg-4">
-                <label class="uif-label">Search</label>
+                <label for="route-filter-search" class="uif-label">Search</label>
                 <input type="text" class="uif-input" id="route-filter-search" placeholder="Name, UID, description...">
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Status</label>
+                <label for="route-filter-status" class="uif-label">Status</label>
                 <select class="uif-input" id="route-filter-status">
                     <option value="">All</option>
                     <option value="active">Active</option>
@@ -146,7 +146,7 @@ if ($totalRoutes > 0) {
                 </select>
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Scope</label>
+                <label for="route-filter-scope" class="uif-label">Scope</label>
                 <select class="uif-input" id="route-filter-scope">
                     <option value="">All</option>
                     <option value="ua">User + API</option>
@@ -155,7 +155,7 @@ if ($totalRoutes > 0) {
                 </select>
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Permissions</label>
+                <label for="route-filter-binding" class="uif-label">Permissions</label>
                 <select class="uif-input" id="route-filter-binding">
                     <option value="">All</option>
                     <option value="public">Public access</option>

@@ -34,8 +34,8 @@ $keyFolderHint = (string)($form['server_key_folder_hint'] ?? '');
 
             <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <div class="rad-col-md-4">
-                    <label class="uif-label">Mode</label>
-                    <select class="uif-input" name="mode">
+                    <label for="sso-configassistant-mode" class="uif-label">Mode</label>
+                    <select id="sso-configassistant-mode" class="uif-input" name="mode">
                         <option value="disabled" <?php echo $mode === 'disabled' ? 'selected' : ''; ?>>Disabled</option>
                         <option value="server" <?php echo $mode === 'server' ? 'selected' : ''; ?>>SSO Server</option>
                         <option value="client" <?php echo $mode === 'client' ? 'selected' : ''; ?>>SSO Client</option>
@@ -53,20 +53,20 @@ $keyFolderHint = (string)($form['server_key_folder_hint'] ?? '');
                 </div>
                 <div class="uif-form-grid-12 rad-grid rad-g-3">
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Issuer URL</label>
-                        <input type="url" class="uif-input" name="server_issuer" value="<?php echo htmlspecialchars((string)($form['server_issuer'] ?? '')); ?>">
+                        <label for="sso-configassistant-server_issuer" class="uif-label">Issuer URL</label>
+                        <input id="sso-configassistant-server_issuer" type="url" class="uif-input" name="server_issuer" value="<?php echo htmlspecialchars((string)($form['server_issuer'] ?? '')); ?>">
                         <div class="rad-field-help">Usually your main domain, e.g. <code>https://batoi.com</code>.</div>
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Default client level</label>
-                        <select class="uif-input" name="server_default_client_level">
+                        <label for="sso-configassistant-server_default_client_level" class="uif-label">Default client level</label>
+                        <select id="sso-configassistant-server_default_client_level" class="uif-input" name="server_default_client_level">
                             <option value="verify_only" <?php echo (($form['server_default_client_level'] ?? 'verify_only') === 'verify_only') ? 'selected' : ''; ?>>verify_only</option>
                             <option value="full_integration" <?php echo (($form['server_default_client_level'] ?? '') === 'full_integration') ? 'selected' : ''; ?>>full_integration</option>
                         </select>
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Private key path</label>
-                        <input type="text" class="uif-input" name="server_private_key_path" value="<?php echo htmlspecialchars((string)($form['server_private_key_path'] ?? '')); ?>">
+                        <label for="sso-configassistant-server_private_key_path" class="uif-label">Private key path</label>
+                        <input id="sso-configassistant-server_private_key_path" type="text" class="uif-input" name="server_private_key_path" value="<?php echo htmlspecialchars((string)($form['server_private_key_path'] ?? '')); ?>">
                         <div class="rad-field-help">
                             Suggested path:
                             <?php if (!empty($privateCandidates)) { ?>
@@ -80,8 +80,8 @@ $keyFolderHint = (string)($form['server_key_folder_hint'] ?? '');
                         <?php } ?>
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Public key path</label>
-                        <input type="text" class="uif-input" name="server_public_key_path" value="<?php echo htmlspecialchars((string)($form['server_public_key_path'] ?? '')); ?>">
+                        <label for="sso-configassistant-server_public_key_path" class="uif-label">Public key path</label>
+                        <input id="sso-configassistant-server_public_key_path" type="text" class="uif-input" name="server_public_key_path" value="<?php echo htmlspecialchars((string)($form['server_public_key_path'] ?? '')); ?>">
                         <div class="rad-field-help">
                             Suggested path:
                             <?php if (!empty($publicCandidates)) { ?>
@@ -95,12 +95,12 @@ $keyFolderHint = (string)($form['server_key_folder_hint'] ?? '');
                         <?php } ?>
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Access token TTL (seconds)</label>
-                        <input type="number" min="60" class="uif-input" name="server_access_token_ttl" value="<?php echo htmlspecialchars((string)($form['server_access_token_ttl'] ?? '900')); ?>">
+                        <label for="sso-configassistant-server_access_token_ttl" class="uif-label">Access token TTL (seconds)</label>
+                        <input id="sso-configassistant-server_access_token_ttl" type="number" min="60" class="uif-input" name="server_access_token_ttl" value="<?php echo htmlspecialchars((string)($form['server_access_token_ttl'] ?? '900')); ?>">
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">ID token TTL (seconds)</label>
-                        <input type="number" min="60" class="uif-input" name="server_id_token_ttl" value="<?php echo htmlspecialchars((string)($form['server_id_token_ttl'] ?? '900')); ?>">
+                        <label for="sso-configassistant-server_id_token_ttl" class="uif-label">ID token TTL (seconds)</label>
+                        <input id="sso-configassistant-server_id_token_ttl" type="number" min="60" class="uif-input" name="server_id_token_ttl" value="<?php echo htmlspecialchars((string)($form['server_id_token_ttl'] ?? '900')); ?>">
                     </div>
                     <div class="uif-col-12">
                         <div class="rad-form-check">
@@ -123,52 +123,52 @@ $keyFolderHint = (string)($form['server_key_folder_hint'] ?? '');
                 <h3 class="rad-h6">Client settings</h3>
                 <div class="uif-form-grid-12 rad-grid rad-g-3">
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Login button label</label>
-                        <input type="text" class="uif-input" name="client_label" value="<?php echo htmlspecialchars((string)($form['client_label'] ?? '')); ?>">
+                        <label for="sso-configassistant-client_label" class="uif-label">Login button label</label>
+                        <input id="sso-configassistant-client_label" type="text" class="uif-input" name="client_label" value="<?php echo htmlspecialchars((string)($form['client_label'] ?? '')); ?>">
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Integration level</label>
-                        <select class="uif-input" name="client_integration_level">
+                        <label for="sso-configassistant-client_integration_level" class="uif-label">Integration level</label>
+                        <select id="sso-configassistant-client_integration_level" class="uif-input" name="client_integration_level">
                             <option value="verify_only" <?php echo (($form['client_integration_level'] ?? 'verify_only') === 'verify_only') ? 'selected' : ''; ?>>verify_only</option>
                             <option value="full_integration" <?php echo (($form['client_integration_level'] ?? '') === 'full_integration') ? 'selected' : ''; ?>>full_integration</option>
                         </select>
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Server base URL</label>
-                        <input type="url" class="uif-input" name="client_server_base_url" value="<?php echo htmlspecialchars((string)($form['client_server_base_url'] ?? '')); ?>">
+                        <label for="sso-configassistant-client_server_base_url" class="uif-label">Server base URL</label>
+                        <input id="sso-configassistant-client_server_base_url" type="url" class="uif-input" name="client_server_base_url" value="<?php echo htmlspecialchars((string)($form['client_server_base_url'] ?? '')); ?>">
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Server issuer</label>
-                        <input type="url" class="uif-input" name="client_server_issuer" value="<?php echo htmlspecialchars((string)($form['client_server_issuer'] ?? '')); ?>">
+                        <label for="sso-configassistant-client_server_issuer" class="uif-label">Server issuer</label>
+                        <input id="sso-configassistant-client_server_issuer" type="url" class="uif-input" name="client_server_issuer" value="<?php echo htmlspecialchars((string)($form['client_server_issuer'] ?? '')); ?>">
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Client ID</label>
-                        <input type="text" class="uif-input" name="client_client_id" value="<?php echo htmlspecialchars((string)($form['client_client_id'] ?? '')); ?>">
+                        <label for="sso-configassistant-client_client_id" class="uif-label">Client ID</label>
+                        <input id="sso-configassistant-client_client_id" type="text" class="uif-input" name="client_client_id" value="<?php echo htmlspecialchars((string)($form['client_client_id'] ?? '')); ?>">
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Client secret</label>
-                        <input type="text" class="uif-input" name="client_client_secret" value="<?php echo htmlspecialchars((string)($form['client_client_secret'] ?? '')); ?>">
+                        <label for="sso-configassistant-client_client_secret" class="uif-label">Client secret</label>
+                        <input id="sso-configassistant-client_client_secret" type="text" class="uif-input" name="client_client_secret" value="<?php echo htmlspecialchars((string)($form['client_client_secret'] ?? '')); ?>">
                     </div>
                     <div class="uif-col-12">
-                        <label class="uif-label">Scope</label>
-                        <input type="text" class="uif-input" name="client_scope" value="<?php echo htmlspecialchars((string)($form['client_scope'] ?? '')); ?>">
+                        <label for="sso-configassistant-client_scope" class="uif-label">Scope</label>
+                        <input id="sso-configassistant-client_scope" type="text" class="uif-input" name="client_scope" value="<?php echo htmlspecialchars((string)($form['client_scope'] ?? '')); ?>">
                         <div class="rad-field-help">Use <code>openid profile email</code> minimum. Add additional claims scope for full integration.</div>
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Authorize path</label>
-                        <input type="text" class="uif-input" name="client_authorize_path" value="<?php echo htmlspecialchars((string)($form['client_authorize_path'] ?? '/login/sso-server-authorize')); ?>">
+                        <label for="sso-configassistant-client_authorize_path" class="uif-label">Authorize path</label>
+                        <input id="sso-configassistant-client_authorize_path" type="text" class="uif-input" name="client_authorize_path" value="<?php echo htmlspecialchars((string)($form['client_authorize_path'] ?? '/login/sso-server-authorize')); ?>">
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Token path</label>
-                        <input type="text" class="uif-input" name="client_token_path" value="<?php echo htmlspecialchars((string)($form['client_token_path'] ?? '/login/sso-server-token')); ?>">
+                        <label for="sso-configassistant-client_token_path" class="uif-label">Token path</label>
+                        <input id="sso-configassistant-client_token_path" type="text" class="uif-input" name="client_token_path" value="<?php echo htmlspecialchars((string)($form['client_token_path'] ?? '/login/sso-server-token')); ?>">
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">Userinfo path</label>
-                        <input type="text" class="uif-input" name="client_userinfo_path" value="<?php echo htmlspecialchars((string)($form['client_userinfo_path'] ?? '/login/sso-server-userinfo')); ?>">
+                        <label for="sso-configassistant-client_userinfo_path" class="uif-label">Userinfo path</label>
+                        <input id="sso-configassistant-client_userinfo_path" type="text" class="uif-input" name="client_userinfo_path" value="<?php echo htmlspecialchars((string)($form['client_userinfo_path'] ?? '/login/sso-server-userinfo')); ?>">
                     </div>
                     <div class="rad-col-md-6">
-                        <label class="uif-label">JWKS path</label>
-                        <input type="text" class="uif-input" name="client_jwks_path" value="<?php echo htmlspecialchars((string)($form['client_jwks_path'] ?? '/login/sso-server-jwks')); ?>">
+                        <label for="sso-configassistant-client_jwks_path" class="uif-label">JWKS path</label>
+                        <input id="sso-configassistant-client_jwks_path" type="text" class="uif-input" name="client_jwks_path" value="<?php echo htmlspecialchars((string)($form['client_jwks_path'] ?? '/login/sso-server-jwks')); ?>">
                     </div>
                 </div>
             <?php } ?>

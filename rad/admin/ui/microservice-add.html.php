@@ -27,7 +27,7 @@ foreach($allTemplates as $template) {
 }
 ?>
 
-<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation" novalidate>
+<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation">
     <!-- Microservicelet Name -->
     <div class="uif-field">
         <label for="s_name">Name <span class="uif-text-danger">*</span></label>
@@ -156,12 +156,12 @@ foreach($allTemplates as $template) {
     document.getElementById('add-route').addEventListener('click', () => {
         const fields = `
             <div class="rad-flex-grow-1">
-                <label class="uif-label uif-text-sm uif-text-muted uif-mb-1">Route name</label>
-                <input type="text" name="route_name[]" class="uif-input" placeholder="default">
+                <label for="microservice-add-route_name" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Route name</label>
+                <input id="microservice-add-route_name" type="text" name="route_name[]" class="uif-input" placeholder="default">
             </div>
             <div class="rad-flex-grow-1">
-                <label class="uif-label uif-text-sm uif-text-muted uif-mb-1">Description</label>
-                <input type="text" name="route_description[]" class="uif-input" placeholder="Optional">
+                <label for="microservice-add-route_description" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Description</label>
+                <input id="microservice-add-route_description" type="text" name="route_description[]" class="uif-input" placeholder="Optional">
             </div>`;
         routeList.appendChild(makeRow(fields));
     });
@@ -169,12 +169,12 @@ foreach($allTemplates as $template) {
     document.getElementById('add-bl').addEventListener('click', () => {
         const fields = `
             <div class="rad-flex-grow-1">
-                <label class="uif-label uif-text-sm uif-text-muted uif-mb-1">Business Class name</label>
-                <input type="text" name="bl_name[]" class="uif-input" placeholder="billing">
+                <label for="microservice-add-bl_name" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Business Class name</label>
+                <input id="microservice-add-bl_name" type="text" name="bl_name[]" class="uif-input" placeholder="billing">
             </div>
             <div class="rad-flex-grow-1">
-                <label class="uif-label uif-text-sm uif-text-muted uif-mb-1">Description</label>
-                <input type="text" name="bl_description[]" class="uif-input" placeholder="Optional">
+                <label for="microservice-add-bl_description" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Description</label>
+                <input id="microservice-add-bl_description" type="text" name="bl_description[]" class="uif-input" placeholder="Optional">
             </div>`;
         blList.appendChild(makeRow(fields));
     });
@@ -182,12 +182,12 @@ foreach($allTemplates as $template) {
     document.getElementById('add-dm').addEventListener('click', () => {
         const fields = `
             <div class="rad-flex-grow-1">
-                <label class="uif-label uif-text-sm uif-text-muted uif-mb-1">Data Model name</label>
-                <input type="text" name="dm_name[]" class="uif-input" placeholder="invoice">
+                <label for="microservice-add-dm_name" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Data Model name</label>
+                <input id="microservice-add-dm_name" type="text" name="dm_name[]" class="uif-input" placeholder="invoice">
             </div>
             <div class="rad-flex-grow-1">
-                <label class="uif-label uif-text-sm uif-text-muted uif-mb-1">Description</label>
-                <input type="text" name="dm_description[]" class="uif-input" placeholder="Optional">
+                <label for="microservice-add-dm_description" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Description</label>
+                <input id="microservice-add-dm_description" type="text" name="dm_description[]" class="uif-input" placeholder="Optional">
             </div>`;
         dmList.appendChild(makeRow(fields));
     });

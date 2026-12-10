@@ -376,16 +376,16 @@ $ipRule = $this->runData['data']['ip_access_rule'] ?? ['enabled' => false, 'ips'
                                         <input type="hidden" name="class_file" value="<?php echo htmlspecialchars($candidate['file'], ENT_QUOTES); ?>">
                                         <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
                                             <div class="rad-col-md-4">
-                                                <label class="uif-label uif-text-sm uif-text-muted">Internal Key</label>
-                                                <input type="text" class="uif-input rad-form-control-sm" name="controller_name_map[<?php echo htmlspecialchars($candidate['file'], ENT_QUOTES); ?>]" value="<?php echo htmlspecialchars($candidate['controller_name'] ?? ''); ?>">
+                                                <label for="microservice-detail-controller_name_map-php-echo-htmlspecialchars-candidate-file-ENT_QUOTES" class="uif-label uif-text-sm uif-text-muted">Internal Key</label>
+                                                <input id="microservice-detail-controller_name_map-php-echo-htmlspecialchars-candidate-file-ENT_QUOTES" type="text" class="uif-input rad-form-control-sm" name="controller_name_map[<?php echo htmlspecialchars($candidate['file'], ENT_QUOTES); ?>]" value="<?php echo htmlspecialchars($candidate['controller_name'] ?? ''); ?>">
                                             </div>
                                             <div class="rad-col-md-4">
-                                                <label class="uif-label uif-text-sm uif-text-muted">Class Name</label>
-                                                <input type="text" class="uif-input rad-form-control-sm" name="class_name_map[<?php echo htmlspecialchars($candidate['file'], ENT_QUOTES); ?>]" value="<?php echo htmlspecialchars($candidate['source_name'] ?? ''); ?>">
+                                                <label for="microservice-detail-class_name_map-php-echo-htmlspecialchars-candidate-file-ENT_QUOTES" class="uif-label uif-text-sm uif-text-muted">Class Name</label>
+                                                <input id="microservice-detail-class_name_map-php-echo-htmlspecialchars-candidate-file-ENT_QUOTES" type="text" class="uif-input rad-form-control-sm" name="class_name_map[<?php echo htmlspecialchars($candidate['file'], ENT_QUOTES); ?>]" value="<?php echo htmlspecialchars($candidate['source_name'] ?? ''); ?>">
                                             </div>
                                             <div class="rad-col-md-4">
-                                                <label class="uif-label uif-text-sm uif-text-muted">Source File</label>
-                                                <input type="text" class="uif-input rad-form-control-sm" name="source_file_map[<?php echo htmlspecialchars($candidate['file'], ENT_QUOTES); ?>]" value="<?php echo htmlspecialchars($candidate['file'] ?? ''); ?>">
+                                                <label for="microservice-detail-source_file_map-php-echo-htmlspecialchars-candidate-file-ENT_QUOTES" class="uif-label uif-text-sm uif-text-muted">Source File</label>
+                                                <input id="microservice-detail-source_file_map-php-echo-htmlspecialchars-candidate-file-ENT_QUOTES" type="text" class="uif-input rad-form-control-sm" name="source_file_map[<?php echo htmlspecialchars($candidate['file'], ENT_QUOTES); ?>]" value="<?php echo htmlspecialchars($candidate['file'] ?? ''); ?>">
                                             </div>
                                         </div>
                                         <div class="uif-flex uif-justify-between uif-items-center uif-mt-2 uif-flex-wrap uif-gap-2">

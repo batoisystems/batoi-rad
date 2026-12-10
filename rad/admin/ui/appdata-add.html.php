@@ -12,7 +12,7 @@ $microservices = $this->runData['data']['microservices'] ?? [];
                 Scoped data models belong to a specific microservicelet. A backing <code>a_*</code> table will be created automatically.
             <?php endif; ?>
         </p>
-        <form action="<?php print $formSubmissionUrl;?>" method="post" class="uif-form-grid-12 rad-grid rad-g-3 needs-validation" novalidate>
+        <form action="<?php print $formSubmissionUrl;?>" method="post" class="uif-form-grid-12 rad-grid rad-g-3 needs-validation">
             <div class="rad-col-md-6">
                 <label for="s_name" class="uif-label">Data Model Name <span class="uif-text-danger">*</span></label>
                 <input type="text" class="uif-input" name="s_name" id="s_name" required autocomplete="off" placeholder="e.g., orders">
@@ -21,8 +21,8 @@ $microservices = $this->runData['data']['microservices'] ?? [];
             <?php $isGlobal = strtolower($this->runData['request']->get['scope'] ?? '') === 'global'; ?>
             <?php if (!$isGlobal): ?>
             <div class="rad-col-md-6">
-                <label class="uif-label">Microservicelet <span class="uif-text-danger">*</span></label>
-                <select class="uif-input" name="s_ms_id" required>
+                <label for="appdata-add-s_ms_id" class="uif-label">Microservicelet <span class="uif-text-danger">*</span></label>
+                <select id="appdata-add-s_ms_id" class="uif-input" name="s_ms_id" required>
                     <option value="">Select microservicelet</option>
                     <?php foreach ($microservices as $ms): ?>
                         <option value="<?php echo (int)$ms['id']; ?>">

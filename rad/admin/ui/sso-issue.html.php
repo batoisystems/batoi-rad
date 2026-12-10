@@ -29,26 +29,26 @@ $pref = function (string $key, string $default = '') use ($post) {
                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
 
                     <div class="uif-mb-3">
-                        <label class="uif-label">User email</label>
-                        <input type="email" class="uif-input" name="email" required value="<?php echo $pref('email'); ?>" placeholder="user@example.com">
+                        <label for="sso-issue-email" class="uif-label">User email</label>
+                        <input id="sso-issue-email" type="email" class="uif-input" name="email" required value="<?php echo $pref('email'); ?>" placeholder="user@example.com">
                         <div class="rad-field-help">Must match an existing system user identity (`s_entity.s_identity`).</div>
                     </div>
 
                     <div class="uif-mb-3">
-                        <label class="uif-label">Audience</label>
-                        <input type="text" class="uif-input" name="aud" placeholder="rad-admin" value="<?php echo $pref('aud', 'rad-admin'); ?>">
+                        <label for="sso-issue-aud" class="uif-label">Audience</label>
+                        <input id="sso-issue-aud" type="text" class="uif-input" name="aud" placeholder="rad-admin" value="<?php echo $pref('aud', 'rad-admin'); ?>">
                         <div class="rad-field-help">Security check value. Keep `rad-admin` unless your system is configured with a different expected audience.</div>
                     </div>
 
                     <div class="uif-mb-3">
-                        <label class="uif-label">Redirect URL (optional)</label>
-                        <input type="url" class="uif-input" name="redirect" placeholder="https://app.example.com/home" value="<?php echo $pref('redirect'); ?>">
+                        <label for="sso-issue-redirect" class="uif-label">Redirect URL (optional)</label>
+                        <input id="sso-issue-redirect" type="url" class="uif-input" name="redirect" placeholder="https://app.example.com/home" value="<?php echo $pref('redirect'); ?>">
                         <div class="rad-field-help">Where user lands after successful login. Leave empty to use default route resolution.</div>
                     </div>
 
                     <div class="uif-mb-3">
-                        <label class="uif-label">TTL (seconds)</label>
-                        <input type="number" class="uif-input" name="ttl" value="<?php echo $pref('ttl', '900'); ?>" min="60" step="60">
+                        <label for="sso-issue-ttl" class="uif-label">TTL (seconds)</label>
+                        <input id="sso-issue-ttl" type="number" class="uif-input" name="ttl" value="<?php echo $pref('ttl', '900'); ?>" min="60" step="60">
                         <div class="rad-field-help">How long token is valid. Recommended: 300-900 seconds for security.</div>
                     </div>
 

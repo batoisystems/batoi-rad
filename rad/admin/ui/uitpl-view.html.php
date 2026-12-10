@@ -57,7 +57,7 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                             <label class="uif-label uif-text-sm uif-text-muted uif-mb-1">Search by path</label>
                             <div class="uif-input-group rad-input-group-sm">
                                 <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
-                                <input type="text" class="uif-input" name="q" placeholder="Filter templates" value="<?php echo htmlspecialchars($filters['q']); ?>">
+                                <input aria-label="Search UI templates" type="text" class="uif-input" name="q" placeholder="Filter templates" value="<?php echo htmlspecialchars($filters['q']); ?>">
                             </div>
                         </div>
                         <div class="rad-col-md-6 rad-col-lg-3 uif-flex uif-gap-2">
