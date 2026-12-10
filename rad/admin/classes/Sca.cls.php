@@ -86,6 +86,8 @@ class Sca {
             $root . '/rad/vendor',
             $root . '/rad/log',
             $root . '/public_html/assets/vendor',
+            $root . '/public_html/assets/uif',
+            $root . '/public_html/assets/rad-admin',
         ];
         $maxFiles = 500;
         $files = $this->collectFiles($includePaths, $excludePaths, $maxFiles);
@@ -144,9 +146,12 @@ class Sca {
         $seen = 0;
         foreach ($include as $dir) {
             if (!is_dir($dir)) { continue; }
-            $iter = new \RecursiveIteratorIterator(
-                new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
+            $files = new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS);
+            $applicationFiles = new \RecursiveCallbackFilterIterator(
+                $files,
+                fn(\SplFileInfo $file): bool => !$this->isExcluded($file->getPathname(), $exclude)
             );
+            $iter = new \RecursiveIteratorIterator($applicationFiles);
             foreach ($iter as $file) {
                 if ($seen >= $maxFiles) {
                     return $list;
@@ -154,7 +159,6 @@ class Sca {
                 /** @var \SplFileInfo $file */
                 if (!$file->isFile()) { continue; }
                 $path = $file->getPathname();
-                if ($this->isExcluded($path, $exclude)) { continue; }
                 $ext = strtolower($file->getExtension());
                 if (!in_array($ext, ['php', 'js'], true)) { continue; }
                 $list[] = $path;
@@ -166,7 +170,7 @@ class Sca {
 
     private function isExcluded(string $path, array $excludePaths): bool {
         foreach ($excludePaths as $prefix) {
-            if (strpos($path, rtrim($prefix, '/') . '/') === 0) {
+            if ($path === $prefix || str_starts_with($path, $prefix . '/')) {
                 return true;
             }
         }

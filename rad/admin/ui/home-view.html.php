@@ -1,35 +1,40 @@
 <?php
-if (!empty($this->runData['data']['lite_dashboard'])) {
-    $links = [
-        'Application settings' => '/config/view',
-        'Application database' => '/appdata/view',
-        'Users' => '/user/view',
-        'Roles' => '/role/view',
-        'System health' => '/governance/health',
-        'Upgrade status' => '/upgrade/view',
-    ];
-    $adminUrl = $this->runData['route']['rad_admin_url'];
-    ?>
-    <div class="rad-list-group">
-        <?php foreach ($links as $label => $path) {
-            if (\RadAdmin\RadAdminCommunity::pathAllowed($path, $this->runData['config'], $this->runData['entity'])) { ?>
-                <a class="rad-list-group-item rad-list-group-item-action" href="<?php echo htmlspecialchars($adminUrl . $path, ENT_QUOTES, 'UTF-8'); ?>">
-                    <?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?>
-                </a>
-            <?php }
-        } ?>
-    </div>
-    <?php
-    return;
-}
+$adminUrl = $this->runData['route']['rad_admin_url'];
 $dashboard = $this->runData['data']['dashboard'] ?? null;
-if ($dashboard === null) {
-    ?>
-    <div class="uif-alert uif-alert-info">
-        Dashboard summaries will appear after the first scheduled refresh.
-        To refresh now, run <code>php rad/bin/queue.php --refresh-dashboard</code>.
-    </div>
-    <?php
+$liteDashboard = !empty($this->runData['data']['lite_dashboard']);
+if ($liteDashboard || $dashboard === null) {
+    $tasks = [
+        ['Application settings', 'Manage configuration parameters.', 'settings', '/config/view'],
+        ['Application database', 'Browse tables and records.', 'database', '/appdata/view'],
+        ['Users', 'Manage accounts and access.', 'users', '/user/view'],
+        ['Roles', 'Review roles and their permissions.', 'shield-lock', '/role/view'],
+        ['System health', 'Check the application runtime.', 'heart-pulse', '/governance/health'],
+        ['Upgrade status', 'Review available framework updates.', 'package', '/upgrade/view'],
+    ];
+    $tasks = array_filter($tasks, fn(array $task): bool => \RadAdmin\RadAdminCommunity::pathAllowed(
+        $task[3], $this->runData['config'], $this->runData['entity']
+    ));
+    if (!$liteDashboard) { ?>
+        <div class="uif-alert uif-alert-info uif-mb-4">
+            Dashboard summaries will appear after the first scheduled refresh.
+            To refresh now, run <code>php rad/bin/queue.php --refresh-dashboard</code>.
+        </div>
+    <?php }
+    if ($tasks) { ?>
+        <ul class="uif-grid-3 rad-list-unstyled uif-m-0 rad-admin-task-grid" role="list">
+            <?php foreach ($tasks as [$label, $description, $icon, $path]) { ?>
+                <li>
+                    <a class="uif-card rad-admin-task" href="<?php echo htmlspecialchars($adminUrl . $path, ENT_QUOTES, 'UTF-8'); ?>">
+                        <span data-uif-icon="<?php echo htmlspecialchars($icon, ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></span>
+                        <span>
+                            <span class="rad-admin-task-label"><?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?></span>
+                            <span class="uif-text-sm uif-text-muted"><?php echo htmlspecialchars($description, ENT_QUOTES, 'UTF-8'); ?></span>
+                        </span>
+                    </a>
+                </li>
+            <?php } ?>
+        </ul>
+    <?php }
     return;
 }
 $metrics = $dashboard['metrics']['counts'] ?? ['access' => 0, 'error' => 0, 'sql' => 0];
@@ -49,7 +54,7 @@ $deltaAccess = ($latestSeries && $prevSeries) ? ((int)$latestSeries['access'] - 
 $deltaError = ($latestSeries && $prevSeries) ? ((int)$latestSeries['error'] - (int)$prevSeries['error']) : null;
 $deltaSql = ($latestSeries && $prevSeries) ? ((int)$latestSeries['sql'] - (int)$prevSeries['sql']) : null;
 $logStatusLabel = (!empty($logHealth['log_dir_exists']) && !empty($logHealth['latest_day_found'])) ? 'Logs OK' : 'Logs missing';
-$logStatusClass = (!empty($logHealth['log_dir_exists']) && !empty($logHealth['latest_day_found'])) ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning';
+$logStatusClass = (!empty($logHealth['log_dir_exists']) && !empty($logHealth['latest_day_found'])) ? 'uif-badge-success' : 'uif-badge-warning';
 $sparkSeries = array_reverse($dailySeries);
 $sparkData = [
     'access' => array_map(fn($point) => ['label' => (string)($point['date'] ?? ''), 'value' => (int)($point['access'] ?? 0)], $sparkSeries),
@@ -66,7 +71,9 @@ $sparkOptions = [
 <div class="uif-card rad-border-0 uif-shadow-sm uif-mb-3">
     <div class="uif-card-body uif-flex uif-flex-wrap uif-items-center uif-justify-between uif-gap-2">
         <div class="uif-text-muted uif-text-sm">
-            Last updated <?php echo htmlspecialchars($generatedAt); ?>
+            <?php if ($generatedAt) { ?>
+                Last updated <time datetime="<?php echo htmlspecialchars($generatedAt, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($generatedAt, ENT_QUOTES, 'UTF-8'); ?></time>
+            <?php } ?>
             <?php if ($dashboard['stale']) { ?>
                 <span class="uif-badge rad-bg-warning-subtle uif-text-warning rad-ms-1">Refresh overdue</span>
             <?php } ?>
@@ -395,9 +402,9 @@ $sparkOptions = [
                                 <?php foreach ($topWorkspaces as $workspace) {
                                     $status = (int)($workspace['livestatus'] ?? 1);
                                     $statusMap = [
-                                        1 => ['label' => 'Active', 'class' => 'bg-success-subtle text-success'],
+                                        1 => ['label' => 'Active', 'class' => 'uif-badge-success'],
                                         2 => ['label' => 'Archived', 'class' => 'bg-secondary-subtle text-secondary'],
-                                        3 => ['label' => 'Suspended', 'class' => 'bg-warning-subtle text-warning'],
+                                        3 => ['label' => 'Suspended', 'class' => 'uif-badge-warning'],
                                         0 => ['label' => 'Inactive', 'class' => 'bg-light text-muted'],
                                     ];
                                     $badge = $statusMap[$status] ?? ['label' => 'Unknown', 'class' => 'bg-light text-muted'];

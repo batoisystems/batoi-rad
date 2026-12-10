@@ -15,27 +15,9 @@
     </div>
 </div>
 
-<div class="uif-card uif-mb-4">
-    <div class="uif-card-body uif-flex uif-flex-wrap uif-gap-2">
-        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
-            <span class="rad-me-1" data-uif-icon="plug-zap" aria-hidden="true"></span>Gateway Overview
-        </a>
-        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/api/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
-            <span class="rad-me-1" data-uif-icon="key" aria-hidden="true"></span>Manage API Keys
-        </a>
-        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/docs" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
-            <span class="rad-me-1" data-uif-icon="book-open" aria-hidden="true"></span>API Docs
-        </a>
-        <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/apiendpoint/verify" class="uif-btn uif-btn-outline-neutral uif-btn-sm">
-            <span class="rad-me-1" data-uif-icon="activity" aria-hidden="true"></span>Verify Payload
-        </a>
-    </div>
-</div>
-
 <?php
 $gatewayConfig = $this->runData['data']['api_gateway'] ?? ['default_api_types' => ['application'], 'system_tables' => [], 'system_services' => []];
 $authInfo = [
-    'spaces' => '',
     'access_ips' => $this->runData['data']['api']['s_access_ips'] ?? '',
 ];
 $selectedApiTypes = $this->runData['data']['selected_api_types'] ?? ($authInfo['api_types'] ?? $gatewayConfig['default_api_types']);
@@ -107,22 +89,6 @@ $selectedSystemServices = $this->runData['data']['selected_system_services'] ?? 
                     </div>
 
 
-                    <!-- Spaces (for SaaS role only) -->
-                    <div class="uif-mb-3" id="spacesDiv">
-                        <label for="spaces" class="uif-label">Spaces</label>
-                        <select class="uif-input" id="spaces" name="spaces[]" multiple>
-                            <?php
-                            $spaces = $this->runData['db']->select('s_space', ['livestatus' => '1'], true);
-                            $selectedSpaces = array_filter(array_map('trim', explode(',', $authInfo['spaces'] ?? '')));
-                            foreach ($spaces as $space) {
-                                $selected = in_array($space['id'], $selectedSpaces) ? 'selected' : '';
-                                echo '<option value="'.htmlspecialchars($space['id'], ENT_QUOTES, 'UTF-8').'" '.$selected.'>'.htmlspecialchars($space['s_name'], ENT_QUOTES, 'UTF-8').'</option>';
-                            }
-                            ?>
-                        </select>
-                        <small class="uif-text-muted">Only used when Role Type = SaaS.</small>
-                    </div>
-
                     <!-- IP Addresses -->
                     <div class="uif-mb-3">
                         <label for="accessIps" class="uif-label">Allowed IPs</label>
@@ -139,12 +105,9 @@ $selectedSystemServices = $this->runData['data']['selected_system_services'] ?? 
         <div class="uif-card rad-h-full">
             <div class="uif-card-body">
                 <h6 class="uif-card-title">Rotating Secrets</h6>
-                <p class="uif-text-sm uif-text-muted">Use this form whenever you want to rotate secrets or update workspace/IP restrictions. Remember to distribute the new secret to every integration and revoke the previous one from your secret store.</p>
+                <p class="uif-text-sm uif-text-muted">Use this form whenever you want to rotate secrets or update allowed IPs. Remember to distribute the new secret to every integration and revoke the previous one from your secret store.</p>
                 <h6 class="uif-card-title uif-mt-3">Scoped Access</h6>
-                <ul class="uif-text-sm rad-ps-3 rad-mb-0">
-                    <li>SaaS keys inherit workspace permissions from the spaces you select.</li>
-                    <li>Non-SaaS keys operate globally; use them for platform automation or internal tooling.</li>
-                </ul>
+                <p class="uif-text-sm uif-text-muted">Limit system keys to the tables and service methods the integration needs.</p>
             </div>
         </div>
     </div>
@@ -152,7 +115,7 @@ $selectedSystemServices = $this->runData['data']['selected_system_services'] ?? 
 
 <script>
     // Toggle secret visibility
-    document.getElementById('toggleSecret').addEventListener('click', function() {
+    document.getElementById('toggleSecret')?.addEventListener('click', function() {
         const secretField = document.getElementById('secret');
         if (secretField.type === 'password') {
             secretField.type = 'text';
@@ -164,38 +127,18 @@ $selectedSystemServices = $this->runData['data']['selected_system_services'] ?? 
     });
 
     // Generate random secret
-    document.getElementById('generateSecret').addEventListener('click', function() {
-        const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_-+=<>?";
-        let secret = "";
-        for (let i = 0; i < 24; i++) {
-            const randomIndex = Math.floor(Math.random() * charset.length);
-            secret += charset[randomIndex];
-        }
-        document.getElementById('secret').value = secret;
+    document.getElementById('generateSecret')?.addEventListener('click', function() {
+        const bytes = crypto.getRandomValues(new Uint8Array(32));
+        document.getElementById('secret').value = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
     });
 
     // Copy secret to clipboard
-    document.getElementById('copySecret').addEventListener('click', function() {
+    document.getElementById('copySecret')?.addEventListener('click', function() {
         const secretField = document.getElementById('secret');
         secretField.select();
         document.execCommand('copy');
         alert('Secret copied to clipboard');
     });
-
-    // Show or hide the spaces selection based on role type
-    document.getElementById('roleType').addEventListener('change', function() {
-        const spacesDiv = document.getElementById('spacesDiv');
-        if (this.value === 'saas') {
-            spacesDiv.style.display = 'block';
-        } else {
-            spacesDiv.style.display = 'none';
-        }
-    });
-
-    // Initially hide the spaces selection if the default is not SaaS
-    if (document.getElementById('roleType').value !== 'saas') {
-        document.getElementById('spacesDiv').style.display = 'none';
-    }
 
     // IP Validation
     function validateIPs() {

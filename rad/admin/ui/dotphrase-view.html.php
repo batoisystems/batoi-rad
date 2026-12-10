@@ -8,7 +8,7 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
 
 <div class="uif-flex uif-justify-between uif-items-center uif-flex-wrap uif-gap-2 uif-mb-3">
     <div>
-        <h1 class="rad-h4 uif-mb-1">Dot Phrases</h1>
+        <h2 class="rad-h4 uif-mb-1">Dot Phrases</h2>
         <p class="uif-text-muted rad-mb-0">Reusable snippets by scope; platform = non-SaaS, workspace = SaaS.</p>
     </div>
     <?php if ($canManage): ?>

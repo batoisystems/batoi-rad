@@ -1,13 +1,435 @@
+import * as _batoi_uif_components_application from '@batoi/uif-components/application';
+export { createUIF } from '@batoi/uif-components/application';
 import { ChartDatum as ChartDatum$1, ChartOptions as ChartOptions$1 } from '@batoi/uif-charts';
+import { AgentInteractionEnvelope as AgentInteractionEnvelope$1 } from '@batoi/uif-core';
 
-declare const uifAttributes: readonly ["data-uif", "data-uif-id", "data-uif-role", "data-uif-action", "data-uif-target", "data-uif-src", "data-uif-method", "data-uif-trigger", "data-uif-state", "data-uif-bind", "data-uif-model", "data-uif-value", "data-uif-route", "data-uif-mode", "data-uif-options", "data-uif-confirm", "data-uif-disabled", "data-uif-loading", "data-uif-success", "data-uif-error", "data-uif-swap", "data-uif-cache", "data-uif-validate", "data-uif-rule", "data-uif-event", "data-uif-on", "data-uif-refresh", "data-uif-persist", "data-uif-density", "data-uif-sidebar-key", "data-uif-density-key", "data-uif-toolbar", "data-uif-preview", "data-uif-animation", "data-uif-duration", "data-uif-delay", "data-uif-placement", "data-uif-container", "data-uif-html", "data-uif-backdrop", "data-uif-scroll", "data-uif-breakpoint", "data-uif-class", "data-uif-attribute", "data-uif-key"];
-declare const uifValues: readonly ["button", "modal", "drawer", "offcanvas", "dropdown", "tabs", "toast", "accordion", "tooltip", "popover", "table", "form", "editor", "ajax", "route", "shell", "nav", "chart", "animate", "realtime", "push", "mobile-shell", "ai-action", "tool-approval"];
-declare const uifActions: readonly ["open", "close", "toggle", "toggle-sidebar", "toggle-section", "submit", "load", "reload", "delete", "save", "reset", "clear", "select", "activate", "deactivate", "navigate", "swap", "append", "prepend", "remove", "toast", "set-density", "animate", "add-class", "remove-class", "toggle-class", "set-attribute", "remove-attribute", "set-value", "copy", "scroll-to", "focus", "emit", "subscribe", "connect", "disconnect", "approve", "reject"];
-declare const uifStates: readonly ["idle", "loading", "loaded", "error", "success", "active", "inactive", "open", "closed", "disabled", "selected", "expanded", "collapsed", "connected", "disconnected", "pending", "approved", "rejected"];
+type UIFErrorCategory = 'config' | 'security' | 'network' | 'limit' | 'state' | 'compatibility' | 'internal';
+interface UIFErrorDetail {
+    code: string;
+    category: UIFErrorCategory;
+    package: string;
+    component?: string;
+    phase?: string;
+    recoverable: boolean;
+    retryable?: boolean;
+    correlationId?: string;
+    cause?: unknown;
+}
+declare class UIFError extends Error implements UIFErrorDetail {
+    readonly code: string;
+    readonly category: UIFErrorCategory;
+    readonly package: string;
+    readonly component?: string;
+    readonly phase?: string;
+    readonly recoverable: boolean;
+    readonly retryable?: boolean;
+    readonly correlationId?: string;
+    constructor(message: string, detail: UIFErrorDetail);
+}
+interface UIFResourceLimits {
+    maxBytes?: number;
+    maxCharacters?: number;
+    maxItems?: number;
+    maxKeys?: number;
+    maxDepth?: number;
+}
+declare const defaultUIFResourceLimits: Readonly<Required<UIFResourceLimits>>;
+declare function isSafeObjectKey(key: string): boolean;
+declare function isSafePropertyPath(path: string): boolean;
+declare function assertSafePropertyPath(path: string): void;
+interface UIFObjectInspectionOptions {
+    maxDepth?: number;
+    maxKeys?: number;
+    maxIssues?: number;
+}
+declare function findUnsafeObjectPaths(value: unknown, options?: UIFObjectInspectionOptions): string[];
+declare function assertSafeObject(value: unknown, options?: UIFObjectInspectionOptions): void;
+interface UIFConfigurationIssue {
+    path: string;
+    code: 'invalid-json' | 'not-object' | 'unknown-key' | 'unsafe-key' | 'limit';
+    message: string;
+}
+interface UIFConfigurationResult<T extends Record<string, unknown>> {
+    value: T;
+    issues: UIFConfigurationIssue[];
+    valid: boolean;
+}
+interface UIFConfigurationOptions {
+    allowedKeys?: readonly string[];
+    allowUnknown?: boolean;
+    limits?: UIFResourceLimits;
+}
+type UIFJSONShape = 'any' | 'array' | 'object';
+interface UIFJSONParseOptions {
+    shape?: UIFJSONShape;
+    limits?: UIFResourceLimits;
+}
+interface UIFJSONIssue {
+    path: string;
+    code: 'invalid-json' | 'invalid-shape' | 'unsafe-key' | 'limit';
+    message: string;
+}
+interface UIFJSONResult<T = unknown> {
+    value: T | undefined;
+    issues: UIFJSONIssue[];
+    valid: boolean;
+}
+declare function parseUIFJSON<T = unknown>(input: string, options?: UIFJSONParseOptions): UIFJSONResult<T>;
+declare function parseUIFConfiguration<T extends Record<string, unknown> = Record<string, unknown>>(input: string | unknown, options?: UIFConfigurationOptions): UIFConfigurationResult<T>;
+
+interface UIFResourceScope {
+    readonly signal: AbortSignal;
+    readonly destroyed: boolean;
+    add(dispose: () => void): () => void;
+    listen(target: EventTarget, type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): () => void;
+    timeout(callback: () => void, delay: number): number;
+    interval(callback: () => void, delay: number): number;
+    observe(observer: {
+        disconnect(): void;
+    }): void;
+    destroy(): void;
+}
+declare function createResourceScope(): UIFResourceScope;
+
+interface UIFController {
+    update?(reason: UIFUpdateReason): void | Promise<void>;
+    suspend?(): void;
+    resume?(): void;
+    destroy(): void;
+}
+type UIFUpdateReason = 'refresh' | 'attribute' | 'content' | 'rehydrate';
+interface UIFMountContext<Options extends Record<string, unknown>> {
+    element: HTMLElement;
+    root: Document | HTMLElement;
+    options: Readonly<Options>;
+    signal: AbortSignal;
+    resources: UIFResourceScope;
+    emit<T = unknown>(name: string, detail?: T): void;
+    error(message: string, detail: Omit<UIFErrorDetail, 'package' | 'component'>): UIFError;
+}
+interface UIFComponentDefinition<Options extends Record<string, unknown> = Record<string, unknown>, Controller extends UIFController = UIFController> {
+    name: string;
+    version?: number;
+    package?: string;
+    defaults?: Readonly<Partial<Options>>;
+    optionKeys?: readonly (keyof Options & string)[];
+    attributes?: readonly string[];
+    roles?: readonly string[];
+    actions?: readonly string[];
+    events?: readonly string[];
+    states?: readonly string[];
+    errors?: readonly string[];
+    semanticFallback?: string;
+    accessibility?: readonly string[];
+    security?: readonly string[];
+    limits?: UIFResourceLimits;
+    mount(context: UIFMountContext<Options>): Controller | (() => void) | void;
+}
+interface UIFComponentRegistry {
+    register(definition: UIFComponentDefinition): () => void;
+    get(name: string): UIFComponentDefinition | undefined;
+    definitions(): UIFComponentDefinition[];
+    refresh(root?: Document | HTMLElement, reason?: UIFUpdateReason): void;
+    suspend(root?: Document | HTMLElement): void;
+    resume(root?: Document | HTMLElement): void;
+    destroy(root?: Document | HTMLElement): void;
+}
+declare function createComponentRegistry(): UIFComponentRegistry;
+
+type UIFOptions = Record<string, unknown>;
+interface UIFApp {
+    root: Document | HTMLElement;
+    options: UIFOptions;
+    destroyed: boolean;
+    destroy(): void;
+    restart(options?: UIFOptions): UIFApp;
+}
+interface UIFPlugin {
+    name: string;
+    setup(app: UIFApp): void;
+}
+interface UIFComponent {
+    name: string;
+    init(el: HTMLElement): void;
+    destroy?(el: HTMLElement): void;
+}
+interface UIFLifecycleEvent<T = unknown> extends CustomEvent<T> {
+    type: 'uif:before-init' | 'uif:init' | 'uif:before-destroy' | 'uif:destroy' | 'uif:error';
+}
+declare function emit<T = unknown>(name: string, detail?: T, target?: EventTarget): void;
+declare function on(name: string, handler: EventListener, target?: EventTarget): () => void;
+declare function registerPlugin(plugin: UIFPlugin): void;
+declare function setDensity(density: 'compact' | 'default' | 'roomy', target?: HTMLElement): void;
+declare function setAccent(color: string, target?: HTMLElement): void;
+declare function init(root?: Document | HTMLElement, options?: UIFOptions): UIFApp;
+
+/** The facade alone preserves v2/diagnostic semicolon compatibility. */
+declare function parseOptions(el: HTMLElement): UIFOptions;
+
+type AgentEnvelopeKind = 'message' | 'notice' | 'stream-delta' | 'stream-complete' | 'tool-plan' | 'tool-review' | 'tool-progress' | 'tool-result' | 'receipt' | 'error';
+type AgentEnvelopeStatus = 'draft' | 'pending' | 'streaming' | 'waiting-approval' | 'approved' | 'rejected' | 'executing' | 'completed' | 'partial' | 'failed' | 'cancelled' | 'expired' | 'superseded';
+type AgentActorRole = 'user' | 'assistant' | 'system' | 'tool' | 'reviewer';
+type AgentRiskLevel = 'low' | 'medium' | 'high' | 'critical';
+interface AgentActor {
+    role: AgentActorRole;
+    label?: string;
+}
+interface AgentTextPart {
+    type: 'text';
+    text: string;
+}
+interface AgentSourcePart {
+    type: 'source';
+    id: string;
+    label: string;
+    url?: string;
+    retrievedAt?: string;
+    unavailable?: boolean;
+}
+interface AgentArtifactPart {
+    type: 'artifact';
+    id: string;
+    label: string;
+    mediaType?: string;
+    url?: string;
+    checksum?: string;
+}
+interface AgentDataPart {
+    type: 'data';
+    label?: string;
+    value: unknown;
+}
+type AgentContentPart = AgentTextPart | AgentSourcePart | AgentArtifactPart | AgentDataPart;
+interface AgentUsageDisclosure {
+    model?: string;
+    route?: string;
+    inputTokens?: number;
+    outputTokens?: number;
+    cost?: number;
+    currency?: string;
+    latencyMilliseconds?: number;
+    retention?: string;
+}
+interface AgentRiskDisclosure {
+    level: AgentRiskLevel;
+    reversible?: boolean;
+    summary?: string;
+    affectedResources?: string[];
+    externalRecipients?: string[];
+    dataClassification?: string;
+}
+interface AgentInteractionEnvelope {
+    version: 3;
+    kind: AgentEnvelopeKind;
+    id: string;
+    threadId?: string;
+    turnId?: string;
+    parentId?: string;
+    requestId?: string;
+    correlationId?: string;
+    auditRef?: string;
+    sequence?: number;
+    createdAt?: string;
+    expiresAt?: string;
+    status: AgentEnvelopeStatus;
+    actor?: AgentActor;
+    content: AgentContentPart[];
+    usage?: AgentUsageDisclosure;
+    risk?: AgentRiskDisclosure;
+    error?: {
+        code: string;
+        message: string;
+        retryable?: boolean;
+    };
+}
+interface AgentEnvelopeIssue {
+    path: string;
+    code: 'invalid' | 'unsupported' | 'unsafe' | 'limit' | 'truncated';
+    message: string;
+}
+interface AgentEnvelopeResult {
+    envelope: AgentInteractionEnvelope;
+    issues: AgentEnvelopeIssue[];
+    valid: boolean;
+}
+declare const agentEnvelopeKinds: readonly ("error" | "message" | "notice" | "stream-delta" | "stream-complete" | "tool-plan" | "tool-review" | "tool-progress" | "tool-result" | "receipt")[];
+declare const agentEnvelopeStatuses: readonly ("streaming" | "draft" | "pending" | "waiting-approval" | "approved" | "rejected" | "executing" | "completed" | "partial" | "failed" | "cancelled" | "expired" | "superseded")[];
+declare const agentContentPartTypes: readonly ["text", "source", "artifact", "data"];
+declare const agentEnvelopeContract: Readonly<{
+    name: "agent-interaction";
+    version: 3;
+    authority: "presentation-only";
+    kinds: readonly ("error" | "message" | "notice" | "stream-delta" | "stream-complete" | "tool-plan" | "tool-review" | "tool-progress" | "tool-result" | "receipt")[];
+    statuses: readonly ("streaming" | "draft" | "pending" | "waiting-approval" | "approved" | "rejected" | "executing" | "completed" | "partial" | "failed" | "cancelled" | "expired" | "superseded")[];
+    contentPartTypes: readonly ["text", "source", "artifact", "data"];
+    requiredFields: readonly string[];
+    privilegedExecution: false;
+}>;
+declare function validateAgentEnvelope(input: unknown, limits?: UIFResourceLimits): AgentEnvelopeResult;
+declare function parseAgentEnvelope(input: unknown, limits?: UIFResourceLimits): AgentInteractionEnvelope;
+
+declare const uifAttributes: readonly ["data-uif", "data-uif-id", "data-uif-role", "data-uif-action", "data-uif-target", "data-uif-src", "data-uif-method", "data-uif-trigger", "data-uif-state", "data-uif-bind", "data-uif-model", "data-uif-value", "data-uif-route", "data-uif-mode", "data-uif-options", "data-uif-confirm", "data-uif-disabled", "data-uif-loading", "data-uif-success", "data-uif-error", "data-uif-swap", "data-uif-cache", "data-uif-validate", "data-uif-rule", "data-uif-event", "data-uif-on", "data-uif-refresh", "data-uif-persist", "data-uif-density", "data-uif-sidebar-key", "data-uif-density-key", "data-uif-toolbar", "data-uif-preview", "data-uif-animation", "data-uif-duration", "data-uif-delay", "data-uif-placement", "data-uif-container", "data-uif-html", "data-uif-backdrop", "data-uif-scroll", "data-uif-breakpoint", "data-uif-class", "data-uif-attribute", "data-uif-key", "data-uif-envelope", "data-uif-interval", "data-uif-message", "data-uif-messages"];
+declare const uifValues: readonly ["button", "modal", "drawer", "offcanvas", "dropdown", "tabs", "toast", "accordion", "alert", "badge", "breadcrumb", "collapse", "tooltip", "popover", "progress", "spinner", "skeleton", "pagination", "command-menu", "navbar", "sidebar", "stepper", "wizard", "file-upload", "combobox", "carousel", "lightbox", "masonry", "card", "table", "form", "editor", "ajax", "route", "shell", "nav", "chart", "animate", "realtime", "push", "mobile-shell", "desktop-shell", "ai-action", "ai-thread", "ai-composer", "agent-tool", "tool-approval", "typed-text", "dashboard", "install-prompt"];
+declare const uifActions: readonly ["open", "close", "toggle", "toggle-sidebar", "toggle-section", "submit", "load", "reload", "delete", "save", "reset", "clear", "select", "activate", "deactivate", "navigate", "swap", "append", "prepend", "remove", "toast", "set-density", "animate", "add-class", "remove-class", "toggle-class", "set-attribute", "remove-attribute", "set-value", "copy", "scroll-to", "focus", "emit", "subscribe", "connect", "disconnect", "approve", "reject", "edit", "install", "next", "preview", "previous", "unsubscribe"];
+declare const uifStates: readonly ["idle", "loading", "loaded", "error", "success", "active", "inactive", "open", "closed", "disabled", "selected", "expanded", "collapsed", "connected", "disconnected", "pending", "approved", "rejected", "available", "busy", "completed", "connecting", "decision-pending", "dirty", "empty", "expired", "failed", "installed", "offline", "online", "saved", "saving", "submitting", "unavailable", "waiting-approval"];
+declare const uifEvents: readonly ["uif:before-init", "uif:init", "uif:before-destroy", "uif:destroy", "uif:error", "uif:runtime:mounted", "uif:runtime:error", "uif:runtime:diagnostic", "uif:diagnostic", "uif:agent:submit", "uif:agent:cancel", "uif:agent:error", "uif:agent:feedback", "uif:agent:retry", "uif:agent:copy", "uif:tool-approve", "uif:tool-reject", "uif:tool-expired", "uif:tool-invalid-review", "uif:tool-replay-blocked", "uif:accordion-toggle", "uif:action-diagnostic", "uif:ai-action", "uif:ai-error", "uif:ai-history-select", "uif:ai-stream-cancel", "uif:animation-end", "uif:animation-start", "uif:before-load", "uif:carousel-change", "uif:chart-drilldown", "uif:chart-drilldown-error", "uif:chart-error", "uif:chart-export", "uif:chart-refresh", "uif:chart-select", "uif:collapse-close", "uif:collapse-open", "uif:combobox-change", "uif:command-menu-close", "uif:command-menu-open", "uif:complete", "uif:connector-error", "uif:dashboard-error", "uif:desktop-change", "uif:desktop-error", "uif:drawer-close", "uif:drawer-open", "uif:dropdown-close", "uif:dropdown-open", "uif:editor-autosave", "uif:editor-autosave-error", "uif:editor-blur", "uif:editor-change", "uif:editor-command", "uif:editor-destroy", "uif:editor-diagnostics", "uif:editor-error", "uif:editor-focus", "uif:editor-init", "uif:editor-layout-change", "uif:editor-mode-change", "uif:editor-normalize", "uif:editor-preview", "uif:editor-reset", "uif:editor-upload-error", "uif:editor-validate", "uif:field-errors", "uif:file-select", "uif:form-dirty", "uif:form-error", "uif:form-submit", "uif:form-success", "uif:form-touched", "uif:lightbox-close", "uif:lightbox-open", "uif:load", "uif:modal-close", "uif:modal-open", "uif:notification", "uif:offcanvas-close", "uif:offcanvas-open", "uif:offline-error", "uif:offline-expired", "uif:offline-queued", "uif:offline-synced", "uif:pagination-change", "uif:popover-close", "uif:popover-open", "uif:presence", "uif:push-change", "uif:push-error", "uif:pwa-install", "uif:rad-before", "uif:rad-error", "uif:rad-success", "uif:realtime-error", "uif:realtime-message", "uif:realtime-state", "uif:rehydrate", "uif:request", "uif:response", "uif:route-before", "uif:route-error", "uif:route-success", "uif:router-error", "uif:segment-change", "uif:select", "uif:shell-density", "uif:table-before-load", "uif:table-bulk-action", "uif:table-error", "uif:table-filter", "uif:table-load", "uif:table-loaded", "uif:table-page", "uif:table-page-size", "uif:table-reset", "uif:table-row-action", "uif:table-select", "uif:table-selection", "uif:table-sort", "uif:table-state", "uif:tabs-change", "uif:toast", "uif:tool-confirmation-required", "uif:typed-text-complete", "uif:wizard-change"];
+declare const uifErrors: readonly ["UIF_COMPONENT_DESTROY", "UIF_COMPONENT_DUPLICATE", "UIF_COMPONENT_MOUNT", "UIF_COMPONENT_NAME", "UIF_INVALID_ACCENT", "UIF_LOCALE_CONFIG", "UIF_STORAGE_KEY", "UIF_STORAGE_PARTITION", "UIF_UNSAFE_OBJECT", "UIF_UNSAFE_PROPERTY_PATH"];
+interface UIFContractEntry<Name extends string = string> {
+    name: Name;
+    version: 3;
+    status: 'stable' | 'compatibility';
+}
+declare const uifContractRegistry: Readonly<{
+    attributes: readonly UIFContractEntry<"data-uif-options" | "data-uif" | "data-uif-id" | "data-uif-role" | "data-uif-action" | "data-uif-target" | "data-uif-src" | "data-uif-method" | "data-uif-trigger" | "data-uif-state" | "data-uif-bind" | "data-uif-model" | "data-uif-value" | "data-uif-route" | "data-uif-mode" | "data-uif-confirm" | "data-uif-disabled" | "data-uif-loading" | "data-uif-success" | "data-uif-error" | "data-uif-swap" | "data-uif-cache" | "data-uif-validate" | "data-uif-rule" | "data-uif-event" | "data-uif-on" | "data-uif-refresh" | "data-uif-persist" | "data-uif-density" | "data-uif-sidebar-key" | "data-uif-density-key" | "data-uif-toolbar" | "data-uif-preview" | "data-uif-animation" | "data-uif-duration" | "data-uif-delay" | "data-uif-placement" | "data-uif-container" | "data-uif-html" | "data-uif-backdrop" | "data-uif-scroll" | "data-uif-breakpoint" | "data-uif-class" | "data-uif-attribute" | "data-uif-key" | "data-uif-envelope" | "data-uif-interval" | "data-uif-message" | "data-uif-messages">[];
+    components: readonly UIFContractEntry<"button" | "modal" | "drawer" | "offcanvas" | "dropdown" | "tabs" | "toast" | "accordion" | "alert" | "badge" | "breadcrumb" | "collapse" | "tooltip" | "popover" | "progress" | "spinner" | "skeleton" | "pagination" | "command-menu" | "navbar" | "sidebar" | "stepper" | "wizard" | "file-upload" | "combobox" | "carousel" | "lightbox" | "masonry" | "card" | "table" | "form" | "editor" | "ajax" | "route" | "shell" | "nav" | "chart" | "animate" | "realtime" | "push" | "mobile-shell" | "desktop-shell" | "ai-action" | "ai-thread" | "ai-composer" | "agent-tool" | "tool-approval" | "typed-text" | "dashboard" | "install-prompt">[];
+    actions: readonly UIFContractEntry<"toast" | "animate" | "close" | "copy" | "focus" | "load" | "reset" | "select" | "submit" | "toggle" | "add-class" | "remove-class" | "toggle-class" | "set-attribute" | "remove-attribute" | "set-value" | "scroll-to" | "emit" | "open" | "reject" | "toggle-sidebar" | "toggle-section" | "next" | "previous" | "reload" | "delete" | "save" | "clear" | "activate" | "deactivate" | "navigate" | "swap" | "append" | "prepend" | "remove" | "set-density" | "subscribe" | "connect" | "disconnect" | "approve" | "edit" | "install" | "preview" | "unsubscribe">[];
+    states: readonly UIFContractEntry<"loading" | "error" | "success" | "online" | "offline" | "active" | "idle" | "open" | "pending" | "waiting-approval" | "approved" | "rejected" | "completed" | "failed" | "expired" | "loaded" | "empty" | "closed" | "disabled" | "expanded" | "collapsed" | "inactive" | "unavailable" | "selected" | "connected" | "disconnected" | "available" | "busy" | "connecting" | "decision-pending" | "dirty" | "installed" | "saved" | "saving" | "submitting">[];
+    events: readonly UIFContractEntry<"uif:action-diagnostic" | "uif:ai-error" | "uif:agent:error" | "uif:ai-stream-cancel" | "uif:agent:feedback" | "uif:agent:submit" | "uif:agent:cancel" | "uif:ai-history-select" | "uif:chart-error" | "uif:chart-drilldown" | "uif:chart-drilldown-error" | "uif:chart-refresh" | "uif:chart-select" | "uif:chart-export" | "uif:toast" | "uif:init" | "uif:destroy" | "uif:shell-density" | "uif:select" | "uif:combobox-change" | "uif:carousel-change" | "uif:lightbox-open" | "uif:before-init" | "uif:before-destroy" | "uif:error" | "uif:runtime:diagnostic" | "uif:runtime:mounted" | "uif:runtime:error" | "uif:diagnostic" | "uif:agent:retry" | "uif:agent:copy" | "uif:tool-approve" | "uif:tool-reject" | "uif:tool-expired" | "uif:tool-invalid-review" | "uif:tool-replay-blocked" | "uif:accordion-toggle" | "uif:ai-action" | "uif:animation-end" | "uif:animation-start" | "uif:before-load" | "uif:collapse-close" | "uif:collapse-open" | "uif:command-menu-close" | "uif:command-menu-open" | "uif:complete" | "uif:connector-error" | "uif:dashboard-error" | "uif:desktop-change" | "uif:desktop-error" | "uif:drawer-close" | "uif:drawer-open" | "uif:dropdown-close" | "uif:dropdown-open" | "uif:editor-autosave" | "uif:editor-autosave-error" | "uif:editor-blur" | "uif:editor-change" | "uif:editor-command" | "uif:editor-destroy" | "uif:editor-diagnostics" | "uif:editor-error" | "uif:editor-focus" | "uif:editor-init" | "uif:editor-layout-change" | "uif:editor-mode-change" | "uif:editor-normalize" | "uif:editor-preview" | "uif:editor-reset" | "uif:editor-upload-error" | "uif:editor-validate" | "uif:field-errors" | "uif:file-select" | "uif:form-dirty" | "uif:form-error" | "uif:form-submit" | "uif:form-success" | "uif:form-touched" | "uif:lightbox-close" | "uif:load" | "uif:modal-close" | "uif:modal-open" | "uif:notification" | "uif:offcanvas-close" | "uif:offcanvas-open" | "uif:offline-error" | "uif:offline-expired" | "uif:offline-queued" | "uif:offline-synced" | "uif:pagination-change" | "uif:popover-close" | "uif:popover-open" | "uif:presence" | "uif:push-change" | "uif:push-error" | "uif:pwa-install" | "uif:rad-before" | "uif:rad-error" | "uif:rad-success" | "uif:realtime-error" | "uif:realtime-message" | "uif:realtime-state" | "uif:rehydrate" | "uif:request" | "uif:response" | "uif:route-before" | "uif:route-error" | "uif:route-success" | "uif:router-error" | "uif:segment-change" | "uif:table-before-load" | "uif:table-bulk-action" | "uif:table-error" | "uif:table-filter" | "uif:table-load" | "uif:table-loaded" | "uif:table-page" | "uif:table-page-size" | "uif:table-reset" | "uif:table-row-action" | "uif:table-select" | "uif:table-selection" | "uif:table-sort" | "uif:table-state" | "uif:tabs-change" | "uif:tool-confirmation-required" | "uif:typed-text-complete" | "uif:wizard-change">[];
+    errors: readonly UIFContractEntry<"UIF_UNSAFE_PROPERTY_PATH" | "UIF_UNSAFE_OBJECT" | "UIF_INVALID_ACCENT" | "UIF_COMPONENT_DESTROY" | "UIF_COMPONENT_DUPLICATE" | "UIF_COMPONENT_MOUNT" | "UIF_COMPONENT_NAME" | "UIF_LOCALE_CONFIG" | "UIF_STORAGE_KEY" | "UIF_STORAGE_PARTITION">[];
+}>;
 type UIFAttribute = (typeof uifAttributes)[number];
 type UIFValue = (typeof uifValues)[number];
 type UIFAction = (typeof uifActions)[number];
 type UIFState = (typeof uifStates)[number];
+type UIFEvent = (typeof uifEvents)[number];
+type UIFErrorCode = (typeof uifErrors)[number];
+
+type UIFHydrationScope = 'root' | 'target' | 'refresh';
+interface UIFHydrationAdapter {
+    name: string;
+    scope: UIFHydrationScope;
+    hydrate(root: Document | HTMLElement): void | (() => void);
+}
+interface UIFHydrationLifecycle {
+    refresh(target?: Document | HTMLElement): void;
+    destroy(): void;
+}
+declare function createHydrationLifecycle(root: Document | HTMLElement, adapters: readonly UIFHydrationAdapter[]): UIFHydrationLifecycle;
+
+interface UIFStoragePartition {
+    applicationId: string;
+    principalId: string;
+    tenantId?: string;
+}
+declare function configureStoragePartition(partition: UIFStoragePartition | null): void;
+declare function getStoragePartition(): Readonly<UIFStoragePartition> | null;
+declare function getStoragePartitionPrefix(partition?: Readonly<UIFStoragePartition> | null): string | null;
+declare function partitionStorageKey(key: string, partition?: Readonly<UIFStoragePartition> | null): string;
+declare function clearStoragePartition(storage?: Storage, partition?: Readonly<UIFStoragePartition> | null): number;
+
+interface UIFLocaleOptions {
+    locales?: string | readonly string[];
+    timeZone?: string;
+    currency?: string;
+    messages?: Readonly<Record<string, string>>;
+}
+type UIFTextDirection = 'ltr' | 'rtl';
+interface UIFLocaleConfiguration {
+    locales: readonly string[];
+    timeZone?: string;
+    currency?: string;
+    messages: Readonly<Record<string, string>>;
+}
+declare function configureLocale(options: UIFLocaleOptions | null): void;
+declare function getLocaleConfiguration(): Readonly<UIFLocaleConfiguration>;
+declare function getLocaleDirection(locale?: string): UIFTextDirection;
+declare function applyLocale(target?: HTMLElement): void;
+declare function formatUIFNumber(value: number, options?: Intl.NumberFormatOptions): string;
+declare function formatUIFCurrency(value: number, currency?: string | undefined): string;
+declare function formatUIFDate(value: Date | number | string, options?: Intl.DateTimeFormatOptions): string;
+declare function translateUIFMessage(key: string, fallback?: string, values?: Readonly<Record<string, string | number>>): string;
+
+type UIFComponentContract = Omit<UIFComponentDefinition, 'mount' | 'defaults' | 'optionKeys' | 'limits'> & {
+    name: UIFValue;
+    version: 3;
+    package: string;
+    semanticFallback: string;
+};
+declare const uifComponentContracts: Readonly<{
+    button: Readonly<UIFComponentContract>;
+    modal: Readonly<UIFComponentContract>;
+    drawer: Readonly<UIFComponentContract>;
+    offcanvas: Readonly<UIFComponentContract>;
+    dropdown: Readonly<UIFComponentContract>;
+    tabs: Readonly<UIFComponentContract>;
+    toast: Readonly<UIFComponentContract>;
+    accordion: Readonly<UIFComponentContract>;
+    alert: Readonly<UIFComponentContract>;
+    badge: Readonly<UIFComponentContract>;
+    breadcrumb: Readonly<UIFComponentContract>;
+    collapse: Readonly<UIFComponentContract>;
+    tooltip: Readonly<UIFComponentContract>;
+    popover: Readonly<UIFComponentContract>;
+    progress: Readonly<UIFComponentContract>;
+    spinner: Readonly<UIFComponentContract>;
+    skeleton: Readonly<UIFComponentContract>;
+    pagination: Readonly<UIFComponentContract>;
+    'command-menu': Readonly<UIFComponentContract>;
+    navbar: Readonly<UIFComponentContract>;
+    sidebar: Readonly<UIFComponentContract>;
+    shell: Readonly<UIFComponentContract>;
+    stepper: Readonly<UIFComponentContract>;
+    wizard: Readonly<UIFComponentContract>;
+    'file-upload': Readonly<UIFComponentContract>;
+    combobox: Readonly<UIFComponentContract>;
+    carousel: Readonly<UIFComponentContract>;
+    lightbox: Readonly<UIFComponentContract>;
+    masonry: Readonly<UIFComponentContract>;
+    card: Readonly<UIFComponentContract>;
+    nav: Readonly<UIFComponentContract>;
+    table: Readonly<UIFComponentContract>;
+    form: Readonly<UIFComponentContract>;
+    editor: Readonly<UIFComponentContract>;
+    ajax: Readonly<UIFComponentContract>;
+    route: Readonly<UIFComponentContract>;
+    animate: Readonly<UIFComponentContract>;
+    'typed-text': Readonly<UIFComponentContract>;
+    chart: Readonly<UIFComponentContract>;
+    dashboard: Readonly<UIFComponentContract>;
+    'desktop-shell': Readonly<UIFComponentContract>;
+    realtime: Readonly<UIFComponentContract>;
+    push: Readonly<UIFComponentContract>;
+    'mobile-shell': Readonly<UIFComponentContract>;
+    'ai-action': Readonly<UIFComponentContract>;
+    'ai-thread': Readonly<UIFComponentContract>;
+    'ai-composer': Readonly<UIFComponentContract>;
+    'tool-approval': Readonly<UIFComponentContract>;
+    'agent-tool': Readonly<UIFComponentContract>;
+    'install-prompt': Readonly<UIFComponentContract>;
+}>;
+declare function getUIFComponentContract(name: string): Readonly<UIFComponentContract> | undefined;
+
+type UIFCompatibilityMode = 'v2' | 'diagnostic' | 'v3';
+interface UIFCompatibilityOptions {
+    mode?: UIFCompatibilityMode;
+}
+declare function configureCompatibility(options: UIFCompatibilityOptions | null): void;
+declare function getCompatibilityMode(): UIFCompatibilityMode;
+
+type UIFDiagnosticDurationBucket = '<1ms' | '1-15ms' | '16-50ms' | '51-250ms' | '251-1000ms' | '>1000ms';
+interface UIFDiagnostic {
+    version: 3;
+    package: string;
+    component?: string;
+    code: string;
+    phase?: string;
+    recoverable: boolean;
+    durationBucket?: UIFDiagnosticDurationBucket;
+    correlationRef?: string;
+    timestamp: string;
+}
+interface UIFDiagnosticInput extends Omit<UIFDiagnostic, 'version' | 'timestamp'> {
+    durationMilliseconds?: number;
+}
+interface UIFDiagnosticsOptions {
+    enabled?: boolean;
+    target?: EventTarget;
+    handle?: (diagnostic: Readonly<UIFDiagnostic>) => void;
+    redact?: (diagnostic: Readonly<UIFDiagnostic>) => Partial<UIFDiagnostic> | void;
+}
+declare function diagnosticDurationBucket(milliseconds: number): UIFDiagnosticDurationBucket;
+declare function configureDiagnostics(options: UIFDiagnosticsOptions | null): void;
+declare function reportDiagnostic(input: UIFDiagnosticInput): Readonly<UIFDiagnostic> | null;
 
 type MicroAppStorageMode = 'local-only' | 'local-first' | 'sync-optional' | 'connected' | 'shared';
 type MicroAppLocalStore = 'indexeddb' | 'localstorage' | 'memory' | 'none';
@@ -42,6 +464,7 @@ interface MicroAppPermissionsManifest {
     ai?: boolean;
     mcp?: boolean;
 }
+/** @deprecated Legacy UIF manifest. Use application configuration and UIF Net connectors. */
 interface MicroAppManifest {
     name: string;
     type: 'micro-app';
@@ -81,39 +504,129 @@ interface MicroAppConnectorWorkflow {
     permission: 'local' | 'allowed' | 'blocked';
     reason?: string;
 }
+/** @deprecated Use application configuration and UIF Net connectors. */
 declare function validateMicroAppManifest(input: unknown): MicroAppManifestResult;
+/** @deprecated Use application configuration and UIF Net connectors. */
 declare function parseMicroAppManifest(input: unknown): MicroAppManifest;
+/** @deprecated Use application configuration and UIF Net connectors. */
 declare function listMicroAppConnectorWorkflows(manifest: MicroAppManifest): MicroAppConnectorWorkflow[];
+/** @deprecated Use application configuration and UIF Net connectors. */
 declare function validateMicroAppConnectorWorkflows(manifest: MicroAppManifest): MicroAppManifestIssue[];
 
-type UIFOptions = Record<string, unknown>;
+interface UIFMigrationRule {
+    id: string;
+    introduced: string;
+    strictIn: 3;
+    surface: string;
+    legacy: string;
+    replacement: string;
+    diagnostic: string;
+}
+declare const uifMigrationRules: readonly [{
+    readonly id: "options-json";
+    readonly introduced: "2.4.0";
+    readonly strictIn: 3;
+    readonly surface: "data-uif-options";
+    readonly legacy: "Semicolon-delimited key:value options";
+    readonly replacement: "A bounded JSON object using the component option schema";
+    readonly diagnostic: "legacy-options";
+}, {
+    readonly id: "typed-text-json";
+    readonly introduced: "2.6.0";
+    readonly strictIn: 3;
+    readonly surface: "data-uif-strings";
+    readonly legacy: "Pipe-delimited phrase lists";
+    readonly replacement: "A bounded JSON string array";
+    readonly diagnostic: "legacy-typed-text-strings";
+}, {
+    readonly id: "cross-origin-capability";
+    readonly introduced: "2.6.0";
+    readonly strictIn: 3;
+    readonly surface: "Remote URL options";
+    readonly legacy: "Markup-only cross-origin allow flags";
+    readonly replacement: "An application-registered exact origin/path capability plus explicit element intent";
+    readonly diagnostic: "cross-origin-capability-required";
+}, {
+    readonly id: "partitioned-storage";
+    readonly introduced: "2.6.0";
+    readonly strictIn: 3;
+    readonly surface: "Persisted browser convenience data";
+    readonly legacy: "Unpartitioned global keys";
+    readonly replacement: "configureStoragePartition() before persistence and owner-scoped cleanup at sign-out";
+    readonly diagnostic: "storage-partition-recommended";
+}, {
+    readonly id: "agent-envelope-version";
+    readonly introduced: "2.4.0";
+    readonly strictIn: 3;
+    readonly surface: "AI and MCP decisions";
+    readonly legacy: "Unknown, incomplete, or unversioned decision envelopes";
+    readonly replacement: "A governed Agent Interaction Envelope with supported version, request ID, expiry, and audit reference";
+    readonly diagnostic: "agent-envelope-unavailable";
+}];
 
-interface UIFApp {
-    root: Document | HTMLElement;
-    options: UIFOptions;
-    destroyed: boolean;
+declare function startEssential(root?: Document | HTMLElement): {
+    register: (component: _batoi_uif_components_application.SelectedComponent) => () => void;
+    refresh(target?: Document | HTMLElement): void;
+    rehydrate(target?: Document | HTMLElement): void;
+    suspend(target?: Document | HTMLElement): void;
+    resume(target?: Document | HTMLElement): void;
     destroy(): void;
-    restart(options?: UIFOptions): UIFApp;
+};
+
+interface ComponentInstance$1 {
+    destroy(): void;
+    open?(): void;
+    close?(): void;
+    toggle?(): void;
+    [action: string]: unknown;
 }
-interface UIFPlugin {
+type ComponentInit = (el: HTMLElement) => ComponentInstance$1;
+
+interface SelectedComponent {
     name: string;
-    setup(app: UIFApp): void;
+    init: ComponentInit;
+    optionKeys?: readonly string[];
 }
-interface UIFComponent {
-    name: string;
-    init(el: HTMLElement): void;
-    destroy?(el: HTMLElement): void;
-}
-interface UIFLifecycleEvent<T = unknown> extends CustomEvent<T> {
-    type: 'uif:before-init' | 'uif:init' | 'uif:before-destroy' | 'uif:destroy' | 'uif:error';
-}
-declare function parseOptions(el: HTMLElement): UIFOptions;
-declare function emit<T = unknown>(name: string, detail?: T, target?: EventTarget): void;
-declare function on(name: string, handler: EventListener, target?: EventTarget): () => void;
-declare function registerPlugin(plugin: UIFPlugin): void;
-declare function setDensity(density: 'compact' | 'default' | 'roomy', target?: HTMLElement): void;
-declare function setAccent(color: string, target?: HTMLElement): void;
-declare function init(root?: Document | HTMLElement, options?: UIFOptions): UIFApp;
+
+/** Selected progressive web controls, without forms/data/network engines. */
+declare function startWeb(root?: Document | HTMLElement): {
+    register: (component: SelectedComponent) => () => void;
+    refresh(target?: Document | HTMLElement): void;
+    rehydrate(target?: Document | HTMLElement): void;
+    suspend(target?: Document | HTMLElement): void;
+    resume(target?: Document | HTMLElement): void;
+    destroy(): void;
+};
+
+/** Selected CRUD controls and root-scoped governed partial HTML updates. */
+declare function startRAD(root?: Document | HTMLElement): {
+    register: (component: SelectedComponent) => () => void;
+    refresh(target?: Document | HTMLElement): void;
+    rehydrate(target?: Document | HTMLElement): void;
+    suspend(target?: Document | HTMLElement): void;
+    resume(target?: Document | HTMLElement): void;
+    destroy(): void;
+};
+
+/** Browser/mobile-web shell. No service worker, push, queue or native OS code. */
+declare function startMobile(root?: Document | HTMLElement): {
+    register: (component: SelectedComponent) => () => void;
+    refresh(target?: Document | HTMLElement): void;
+    rehydrate(target?: Document | HTMLElement): void;
+    suspend(target?: Document | HTMLElement): void;
+    resume(target?: Document | HTMLElement): void;
+    destroy(): void;
+};
+
+/** Server-rendered browser workspace, not native desktop packaging. */
+declare function startDesktop(root?: Document | HTMLElement): {
+    register: (component: SelectedComponent) => () => void;
+    refresh(target?: Document | HTMLElement): void;
+    rehydrate(target?: Document | HTMLElement): void;
+    suspend(target?: Document | HTMLElement): void;
+    resume(target?: Document | HTMLElement): void;
+    destroy(): void;
+};
 
 interface ActionContext {
     source: HTMLElement;
@@ -185,6 +698,16 @@ interface SafeURLPolicy {
     allowHash?: boolean;
     sameOrigin?: boolean;
     protocols?: string[];
+    requireCapability?: boolean;
+}
+interface UIFURLCapability {
+    origin: string;
+    pathPrefix?: string;
+    contexts?: readonly SafeURLContext[];
+}
+interface UIFURLCapabilityPolicy {
+    enforce?: boolean;
+    capabilities?: readonly UIFURLCapability[];
 }
 declare function registerComponent(name: string, component: Omit<UIFDomComponent, 'name'>): void;
 declare function registerComponent(component: UIFDomComponent): void;
@@ -197,6 +720,9 @@ declare function setText(target: Element | null, value: unknown): void;
 declare function appendTextElement<K extends keyof HTMLElementTagNameMap>(parent: Element, tagName: K, text: unknown, className?: string): HTMLElementTagNameMap[K];
 declare function configureTrustedTypes(policy: UIFTrustedTypesPolicy | null): void;
 declare function getTrustedTypesPolicy(): UIFTrustedTypesPolicy | null;
+declare function configureURLCapabilities(policy: UIFURLCapabilityPolicy | null): void;
+declare function getURLCapabilityPolicy(): Readonly<Required<UIFURLCapabilityPolicy>>;
+declare function isURLCapabilityAllowed(url: URL, context: SafeURLContext): boolean;
 declare function isSafeURL(value: string, policy?: SafeURLPolicy): boolean;
 declare function sanitizeHTML(html: string, options?: SafeHTMLRenderOptions): DocumentFragment;
 declare function setSafeHTML(target: Element | null, html: string, options?: SafeHTMLRenderOptions): void;
@@ -292,6 +818,19 @@ interface AnimationController {
 }
 declare function initAnimation(el: HTMLElement): AnimationController;
 declare function initAnimationTriggers(root?: ParentNode): () => void;
+interface TypedTextOptions {
+    strings?: string[];
+    typeSpeed?: number;
+    deleteSpeed?: number;
+    pause?: number;
+    startDelay?: number;
+    loop?: boolean;
+}
+interface TypedTextController {
+    refresh(): void;
+    destroy(): void;
+}
+declare function initTypedText(el: HTMLElement, options?: TypedTextOptions): TypedTextController;
 declare function observeMotion(root?: HTMLElement): void;
 
 type MarkdownDiagnosticSeverity = 'info' | 'warning' | 'error';
@@ -532,6 +1071,8 @@ interface OverlayOptions {
 declare function getOverlayStack(): HTMLElement[];
 declare function openOverlay(el: HTMLElement, options?: OverlayOptions): Promise<void>;
 declare function closeOverlay(el?: HTMLElement | undefined): Promise<void>;
+/** Synchronous lifecycle cleanup, without returning focus to a removed subtree. */
+declare function destroyOverlay(el: HTMLElement): void;
 declare function toggleOverlay(el: HTMLElement, options?: OverlayOptions): Promise<void>;
 declare function positionOverlay(anchor: HTMLElement, panel: HTMLElement, options?: OverlayOptions): void;
 
@@ -593,6 +1134,10 @@ interface RepeatableController {
     refresh(): void;
     destroy(): void;
 }
+interface ScopedFormOptions {
+    root: Document | HTMLElement;
+    afterSwap?(target: HTMLElement): void;
+}
 type FormField = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 type AsyncRuleHandler = (field: FormField, form: HTMLFormElement, signal: AbortSignal) => Promise<string[]>;
 type FieldAdapter = (field: FormField) => string;
@@ -608,6 +1153,8 @@ declare function showErrorSummary(formEl: HTMLFormElement, errors: FormErrors): 
 declare function validateFormAsync(formEl: HTMLFormElement): Promise<FormErrors>;
 declare function initRepeatableGroup(root: HTMLElement): RepeatableController;
 declare function initForm(formEl: HTMLFormElement): FormController;
+/** Governed HTML form responses scoped to one selected application. */
+declare function initScopedForm(formEl: HTMLFormElement, options: ScopedFormOptions): FormController;
 declare const form: {
     name: string;
     init: typeof initForm;
@@ -3611,9 +4158,27 @@ declare const icons: {
     readonly batoi: {
         readonly body: "<path fill=\"currentColor\" stroke=\"none\" d=\"M10.1 12.2c-.1-2.1.5-4.8 1.7-8C6 4 1.5 8.2 1.5 14.1 1.5 19.6 6 24 11.5 24s10-4.4 10-9.9c0-2.5-.9-4.8-2.5-6.6-3.2.6-6.2 2.2-8.9 4.7z\"></path><path fill=\"currentColor\" stroke=\"none\" d=\"M11.4 9.2C12.2 5.6 14.1 2.7 17.4 0l5.3 4.4c-4.7.5-8.3 2.2-11.3 4.8z\"></path>";
     };
+    readonly facebook: {
+        readonly body: "<path fill=\"currentColor\" stroke=\"none\" d=\"M13.8 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.7-.1-1.4-.2-2.1-.2-2.2 0-3.8 1.4-3.8 3.9V10H8.5v3h2.6v8h2.7z\"></path>";
+    };
+    readonly github: {
+        readonly body: "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M8.5 19.5v-2.2c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5\"></path><path d=\"M15.5 19.5v-2.7c0-.8-.3-1.4-.8-1.8 2.6-.3 5.3-1.3 5.3-5.7 0-1.3-.5-2.3-1.2-3.2.1-.3.5-1.6-.1-3.1 0 0-1-.3-3.3 1.2a11.7 11.7 0 0 0-6 0C7.1 2.7 6.1 3 6.1 3c-.6 1.5-.2 2.8-.1 3.1a4.6 4.6 0 0 0-1.2 3.2c0 4.4 2.7 5.4 5.3 5.7-.4.3-.7.8-.8 1.4\"></path>";
+    };
+    readonly instagram: {
+        readonly body: "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><circle cx=\"17.4\" cy=\"6.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"></circle>";
+    };
+    readonly linkedin: {
+        readonly body: "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><circle cx=\"7.2\" cy=\"8\" r=\"1\" fill=\"currentColor\" stroke=\"none\"></circle><path d=\"M7.2 10.5v6.3M11 16.8v-6.3M11 13.2c.4-1.7 4.8-2.3 4.8 1.2v2.4\"></path>";
+    };
     readonly uif: {
         readonly body: "<path d=\"M18 16 L18 38 Q18 52 32 52 Q46 52 46 38 L46 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><rect x=\"46\" y=\"12\" width=\"12\" height=\"12\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"></rect>";
         readonly viewBox: "0 0 64 64";
+    };
+    readonly 'x-twitter': {
+        readonly body: "<path d=\"M4 4l16 16M20 4 9.2 14.8M4 20l6.1-6.1\"></path>";
+    };
+    readonly youtube: {
+        readonly body: "<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"4\"></rect><path d=\"m10 9 5 3-5 3V9z\" fill=\"currentColor\" stroke=\"none\"></path>";
     };
 };
 type IconName = keyof typeof icons;
@@ -3622,9 +4187,27 @@ declare const brandIcons: {
     readonly batoi: {
         readonly body: "<path fill=\"currentColor\" stroke=\"none\" d=\"M10.1 12.2c-.1-2.1.5-4.8 1.7-8C6 4 1.5 8.2 1.5 14.1 1.5 19.6 6 24 11.5 24s10-4.4 10-9.9c0-2.5-.9-4.8-2.5-6.6-3.2.6-6.2 2.2-8.9 4.7z\"></path><path fill=\"currentColor\" stroke=\"none\" d=\"M11.4 9.2C12.2 5.6 14.1 2.7 17.4 0l5.3 4.4c-4.7.5-8.3 2.2-11.3 4.8z\"></path>";
     };
+    readonly facebook: {
+        readonly body: "<path fill=\"currentColor\" stroke=\"none\" d=\"M13.8 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.7-.1-1.4-.2-2.1-.2-2.2 0-3.8 1.4-3.8 3.9V10H8.5v3h2.6v8h2.7z\"></path>";
+    };
+    readonly github: {
+        readonly body: "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M8.5 19.5v-2.2c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5\"></path><path d=\"M15.5 19.5v-2.7c0-.8-.3-1.4-.8-1.8 2.6-.3 5.3-1.3 5.3-5.7 0-1.3-.5-2.3-1.2-3.2.1-.3.5-1.6-.1-3.1 0 0-1-.3-3.3 1.2a11.7 11.7 0 0 0-6 0C7.1 2.7 6.1 3 6.1 3c-.6 1.5-.2 2.8-.1 3.1a4.6 4.6 0 0 0-1.2 3.2c0 4.4 2.7 5.4 5.3 5.7-.4.3-.7.8-.8 1.4\"></path>";
+    };
+    readonly instagram: {
+        readonly body: "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><circle cx=\"17.4\" cy=\"6.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"></circle>";
+    };
+    readonly linkedin: {
+        readonly body: "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><circle cx=\"7.2\" cy=\"8\" r=\"1\" fill=\"currentColor\" stroke=\"none\"></circle><path d=\"M7.2 10.5v6.3M11 16.8v-6.3M11 13.2c.4-1.7 4.8-2.3 4.8 1.2v2.4\"></path>";
+    };
     readonly uif: {
         readonly body: "<path d=\"M18 16 L18 38 Q18 52 32 52 Q46 52 46 38 L46 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><rect x=\"46\" y=\"12\" width=\"12\" height=\"12\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"></rect>";
         readonly viewBox: "0 0 64 64";
+    };
+    readonly 'x-twitter': {
+        readonly body: "<path d=\"M4 4l16 16M20 4 9.2 14.8M4 20l6.1-6.1\"></path>";
+    };
+    readonly youtube: {
+        readonly body: "<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"4\"></rect><path d=\"m10 9 5 3-5 3V9z\" fill=\"currentColor\" stroke=\"none\"></path>";
     };
 };
 
@@ -6654,9 +7237,27 @@ declare const iconSets: {
         readonly batoi: {
             readonly body: "<path fill=\"currentColor\" stroke=\"none\" d=\"M10.1 12.2c-.1-2.1.5-4.8 1.7-8C6 4 1.5 8.2 1.5 14.1 1.5 19.6 6 24 11.5 24s10-4.4 10-9.9c0-2.5-.9-4.8-2.5-6.6-3.2.6-6.2 2.2-8.9 4.7z\"></path><path fill=\"currentColor\" stroke=\"none\" d=\"M11.4 9.2C12.2 5.6 14.1 2.7 17.4 0l5.3 4.4c-4.7.5-8.3 2.2-11.3 4.8z\"></path>";
         };
+        readonly facebook: {
+            readonly body: "<path fill=\"currentColor\" stroke=\"none\" d=\"M13.8 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.7-.1-1.4-.2-2.1-.2-2.2 0-3.8 1.4-3.8 3.9V10H8.5v3h2.6v8h2.7z\"></path>";
+        };
+        readonly github: {
+            readonly body: "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M8.5 19.5v-2.2c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5\"></path><path d=\"M15.5 19.5v-2.7c0-.8-.3-1.4-.8-1.8 2.6-.3 5.3-1.3 5.3-5.7 0-1.3-.5-2.3-1.2-3.2.1-.3.5-1.6-.1-3.1 0 0-1-.3-3.3 1.2a11.7 11.7 0 0 0-6 0C7.1 2.7 6.1 3 6.1 3c-.6 1.5-.2 2.8-.1 3.1a4.6 4.6 0 0 0-1.2 3.2c0 4.4 2.7 5.4 5.3 5.7-.4.3-.7.8-.8 1.4\"></path>";
+        };
+        readonly instagram: {
+            readonly body: "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><circle cx=\"17.4\" cy=\"6.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"></circle>";
+        };
+        readonly linkedin: {
+            readonly body: "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><circle cx=\"7.2\" cy=\"8\" r=\"1\" fill=\"currentColor\" stroke=\"none\"></circle><path d=\"M7.2 10.5v6.3M11 16.8v-6.3M11 13.2c.4-1.7 4.8-2.3 4.8 1.2v2.4\"></path>";
+        };
         readonly uif: {
             readonly body: "<path d=\"M18 16 L18 38 Q18 52 32 52 Q46 52 46 38 L46 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><rect x=\"46\" y=\"12\" width=\"12\" height=\"12\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"></rect>";
             readonly viewBox: "0 0 64 64";
+        };
+        readonly 'x-twitter': {
+            readonly body: "<path d=\"M4 4l16 16M20 4 9.2 14.8M4 20l6.1-6.1\"></path>";
+        };
+        readonly youtube: {
+            readonly body: "<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"4\"></rect><path d=\"m10 9 5 3-5 3V9z\" fill=\"currentColor\" stroke=\"none\"></path>";
         };
     };
     readonly 'core-ui': {
@@ -9694,12 +10295,13 @@ interface IconMetadata {
     status: IconStatus;
     tags: string[];
 }
+type IconMetadataRegistry<Name extends string = string> = Readonly<Record<Name, IconMetadata>>;
 interface IconSearchOptions {
     category?: string;
     includeDeprecated?: boolean;
 }
 
-declare const iconMetadata: Record<"code" | "hr" | "input" | "link" | "map" | "menu" | "meter" | "search" | "select" | "table" | "textarea" | "video" | "circle" | "filter" | "image" | "stop" | "annotation" | "loading" | "close" | "copy" | "drag" | "error" | "pause" | "play" | "uif" | "chart" | "dashboard" | "tool-approval" | "warning" | "target" | "success" | "offline" | "billing" | "organization" | "home" | "prompt" | "role" | "grid" | "palette" | "id" | "regression" | "shift" | "keys" | "sparkline" | "timeline" | "heatmap" | "histogram" | "box-plot" | "control-chart" | "treemap" | "area-chart" | "bar-chart" | "donut-chart" | "gauge-chart" | "funnel-chart" | "line-chart" | "pie-chart" | "radar-chart" | "scatter-chart" | "bubble-chart" | "waterfall-chart" | "route" | "network" | "alert" | "list" | "info" | "badge" | "breadcrumb" | "skeleton" | "sidebar" | "stepper" | "wizard" | "card" | "message" | "cache" | "queue" | "approval" | "browser" | "workspace" | "version" | "desktop-app" | "sync" | "storage" | "checkbox" | "repeat" | "document" | "command" | "undo" | "redo" | "markdown" | "quote" | "code-block" | "indent" | "image-edit" | "columns" | "signal" | "file" | "key" | "anchor" | "draft" | "batoi" | "arrow-down" | "arrow-left" | "arrow-right" | "arrow-up" | "bot" | "check" | "check-circle" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-dot" | "external-link" | "hash" | "maximize" | "minus" | "moon" | "more-horizontal" | "more-vertical" | "plus" | "settings" | "spark" | "star" | "sun" | "terminal" | "theme" | "arrow-down-left" | "arrow-down-right" | "arrow-up-left" | "arrow-up-right" | "chevrons-down" | "chevrons-left" | "chevrons-right" | "chevrons-up" | "corner-down-left" | "corner-down-right" | "corner-up-left" | "corner-up-right" | "layout-dashboard" | "layout-list" | "layout-panel-left" | "layout-panel-top" | "panel-bottom" | "panel-left" | "panel-right" | "panel-top" | "play-circle" | "plus-circle" | "plus-square" | "power" | "rotate-clockwise" | "search-check" | "search-x" | "square-dot" | "square-stack" | "stop-circle" | "arrow-left-right" | "arrow-up-down" | "ban" | "check-check" | "circle-alert" | "circle-help" | "ellipsis" | "ellipsis-vertical" | "maximize2" | "minimize" | "minimize2" | "move" | "move-horizontal" | "move-vertical" | "panel-close" | "panel-open" | "pin" | "pin-off" | "rotate-counter-clockwise" | "scan" | "scan-line" | "toggle-left" | "toggle-right" | "checkbox-checked" | "checkbox-minus" | "field-required" | "input-error" | "input-password" | "input-search" | "radio-checked" | "radio-unchecked" | "validation-error" | "command-palette" | "density-comfortable" | "density-compact" | "empty-box" | "empty-search" | "empty-state" | "focus-mode" | "nav-back" | "nav-forward" | "quick-action" | "sidebar-collapse" | "sidebar-expand" | "shortcut" | "split-view" | "spotlight" | "state-error" | "state-success" | "state-warning" | "tour" | "app-launcher" | "app-shell" | "bottom-sheet" | "command-key" | "dock" | "floating-action" | "gesture" | "inspector" | "launcher" | "navigator" | "onboarding" | "resizer" | "shell-command" | "status-bar" | "touch-target" | "workspace-switcher" | "action-bar" | "context-panel" | "filter-chip" | "keyboard-shortcut" | "side-panel" | "top-bar" | "x-square" | "zoom-in" | "zoom-out" | "chart-candlestick" | "chart-column" | "chart-no-axes" | "chart-stacked" | "axis-x" | "axis-y" | "chart-combo" | "chart-network" | "chart-spline" | "chart-step" | "conversion-funnel" | "dial" | "forecast" | "horizontal-bar-chart" | "kpi" | "progress-ring" | "scorecard" | "stacked-area-chart" | "table-chart" | "trend-down" | "trend-up" | "ab-test" | "cohort" | "experiment" | "goal-chart" | "growth-loop" | "retention" | "segment" | "target-metric" | "activation" | "benchmark" | "churn" | "expansion-revenue" | "forecast-band" | "ltv" | "mrr" | "nps" | "revenue-chart" | "roi" | "session-chart" | "win-rate" | "adoption-chart" | "capacity-chart" | "cohort-grid" | "contribution-chart" | "dependency-chart" | "error-rate" | "latency" | "percentile" | "saturation" | "throughput-chart" | "vertical-bar-chart" | "anomaly-chart" | "baseline-chart" | "burndown-chart" | "burnup-chart" | "distribution-chart" | "gantt-chart" | "health-score" | "leaderboard-chart" | "map-chart" | "matrix-chart" | "pareto-chart" | "sankey-chart" | "bullet-chart" | "funnel-stage" | "metric-card" | "pivot-chart" | "variance-chart" | "bank" | "cart" | "cash" | "credit-card" | "receipt" | "badge-dollar" | "badge-percent" | "barcode" | "gift" | "invoice" | "landmark" | "shopping-bag" | "store" | "ticket" | "truck" | "vault" | "wallet" | "coins" | "coupon" | "dollar-sign" | "hand-coins" | "package-check" | "package-open" | "package-plus" | "package-x" | "percent" | "refund" | "scale" | "ship" | "shopping-cart-check" | "shopping-cart-plus" | "warehouse" | "billable" | "checkout" | "dispute" | "dunning" | "estimate" | "payment-failed" | "payment-link" | "payment-method" | "payout" | "price-tag" | "subscription" | "tax-receipt" | "usage" | "cart-abandoned" | "discount-code" | "fulfillment" | "inventory" | "inventory-alert" | "order-cancelled" | "order-check" | "order-pending" | "pos-terminal" | "procurement" | "purchase-order" | "return" | "shipment-track" | "shipping-label" | "account-payable" | "account-receivable" | "bill-pay" | "card-terminal" | "cash-register" | "chargeback" | "credit-note" | "debit-note" | "delivery-note" | "payment-scheduled" | "pricing-table" | "revenue-recognition" | "sales-order" | "vendor" | "billing-cycle" | "collection-case" | "contract-value" | "payment-gateway" | "remittance" | "revenue-ledger" | "sku" | "supplier" | "tax-id" | "till" | "trial" | "wholesale" | "at-sign" | "bell" | "mail" | "mic" | "paperclip" | "send" | "share" | "bell-off" | "megaphone" | "phone-call" | "broadcast" | "chat-check" | "chat-plus" | "chat-x" | "inbox-mail" | "mail-check" | "mail-open" | "mail-plus" | "mail-x" | "message-circle" | "message-square" | "mic-off" | "notification-dot" | "phone-forwarded" | "phone-incoming" | "phone-missed" | "phone-off" | "phone-outgoing" | "rss-feed" | "share-2" | "announcement" | "comment-check" | "comment-x" | "feedback" | "inbox-alert" | "mention" | "message-lock" | "thread" | "channel" | "channel-lock" | "channel-plus" | "collaboration" | "conversation" | "meeting" | "moderation" | "notification-check" | "notification-snooze" | "presence-away" | "presence-busy" | "presence-online" | "reaction" | "thread-resolved" | "call-muted" | "call-transfer" | "comment-thread" | "conversation-star" | "escalation-message" | "meeting-cancelled" | "meeting-check" | "mention-alert" | "notification-priority" | "presence-offline" | "support-inbox" | "survey" | "targeted-broadcast" | "transcript" | "voicemail" | "call-incoming" | "call-recording" | "chat-bot" | "chat-error" | "chat-resolved" | "contact-card" | "email-bounce" | "email-template" | "notification-digest" | "webhook-event" | "auto-reply" | "call-queue" | "campaign" | "chat-typing" | "email-opened" | "email-sent" | "inbox-priority" | "live-chat" | "message-draft" | "notification-muted" | "sms" | "support-agent" | "archive" | "camera" | "edit" | "folder" | "printer" | "save" | "align-center" | "align-left" | "align-right" | "book-open" | "bookmark" | "camera-off" | "clipboard" | "clipboard-check" | "clipboard-list" | "copy-check" | "file-check" | "file-code" | "file-down" | "file-minus" | "file-plus" | "file-text" | "file-up" | "file-x" | "folder-open" | "folder-plus" | "folder-sync" | "image-plus" | "pencil" | "scissors" | "sticky" | "clipboard-copy" | "clipboard-x" | "crop" | "eraser" | "file-archive" | "file-audio" | "file-image" | "file-json" | "file-lock" | "file-spreadsheet" | "file-video" | "folder-check" | "folder-down" | "folder-lock" | "folder-up" | "folder-x" | "newspaper" | "paintbrush" | "document-import" | "document-export" | "document-search" | "document-signature" | "file-csv" | "file-pdf" | "file-template" | "image-check" | "scan-document" | "template-plus" | "asset" | "asset-library" | "collection" | "content-calendar" | "empty-file" | "empty-folder" | "file-diff" | "file-history" | "knowledge-base" | "media-library" | "citation" | "glossary" | "publish" | "redact" | "review-changes" | "rich-text" | "translation" | "web-page" | "video-off" | "approval-document" | "content-block" | "document-merge" | "document-split" | "file-xml" | "folder-shared" | "image-crop" | "media-playlist" | "page-break" | "seo" | "snippet" | "style-guide" | "alt-text" | "content-approval" | "form-template" | "media-caption" | "version-compare" | "battery" | "bluetooth" | "cloud" | "cpu" | "database" | "desktop" | "laptop" | "phone" | "server" | "chip" | "cloud-download" | "cloud-upload" | "database-backup" | "database-zap" | "device-tablet" | "hard-drive" | "headphones" | "keyboard" | "monitor" | "plug-zap" | "server-cog" | "wifi-off" | "bluetooth-connected" | "cloud-check" | "cloud-x" | "database-check" | "database-lock" | "mouse" | "monitor-smartphone" | "router" | "router-wifi" | "smartphone" | "tablet" | "usb" | "barcode-scanner" | "battery-charging" | "battery-full" | "battery-low" | "nfc" | "printer-check" | "server-check" | "server-lock" | "signal-low" | "smartwatch" | "watch" | "wifi" | "app-window" | "mobile-camera" | "mobile-check" | "mobile-home" | "mobile-nav" | "mobile-rotate" | "mobile-scan" | "mobile-tab" | "mobile-vibrate" | "mobile-x" | "offline-sync" | "pwa-install" | "edge-device" | "kiosk" | "local-storage" | "platform-desktop" | "platform-mobile" | "platform-web" | "push-device" | "push-subscription" | "service-worker" | "biometric" | "camera-capture" | "geolocation" | "mobile-bottom-sheet" | "mobile-drawer" | "mobile-gesture" | "mobile-offline" | "mobile-permission" | "mobile-sheet" | "orientation-lock" | "passkey" | "sensor-alert" | "vibration-off" | "wearable" | "airplay" | "beacon" | "bluetooth-off" | "camera-switch" | "device-hub" | "display-check" | "firmware" | "gpu" | "iot-device" | "mobile-hotspot" | "printer-error" | "qr-scanner" | "audit" | "award" | "brain" | "briefcase" | "building" | "calculator" | "eye" | "eye-off" | "help" | "lock" | "policy" | "shield" | "accessibility" | "check-square" | "fingerprint" | "life-buoy" | "scale-balanced" | "shield-check" | "shield-lock" | "shield-x" | "user-check" | "user-cog" | "user-minus" | "user-plus" | "user-x" | "users-round" | "unlock" | "user" | "users" | "badge-alert" | "badge-check" | "certificate" | "key-round" | "lock-keyhole" | "lock-open" | "permission" | "scan-face" | "shield-alert" | "shield-user" | "user-round" | "user-round-check" | "users-plus" | "agent" | "agent-check" | "agent-x" | "ai-spark" | "audit-log" | "consent" | "model" | "prompt-lock" | "risk-score" | "tool-denied" | "api-key" | "credential" | "org-chart" | "secret" | "service-account" | "session" | "session-expired" | "tenant" | "token" | "workspace-lock" | "access-request" | "approval-policy" | "audit-trail" | "data-residency" | "governance" | "policy-lock" | "data-retention" | "scim" | "sso" | "trust-center" | "user-invite" | "user-provision" | "aria" | "assistive-mode" | "compliance-evidence" | "consent-record" | "incident-response" | "keyboard-access" | "permission-review" | "privacy" | "screen-reader" | "voice-access" | "access-expiry" | "audit-event" | "data-classification" | "device-policy" | "encryption-key" | "identity-provider" | "ip-allowlist" | "legal-hold" | "tls-certificate" | "zero-trust" | "x-circle" | "activity" | "calendar" | "clock" | "download" | "flag" | "inbox" | "layers" | "package" | "qr-code" | "refresh" | "rocket" | "sliders" | "tag" | "tool" | "trash" | "branch" | "bug" | "calendar-check" | "calendar-clock" | "calendar-days" | "calendar-plus" | "calendar-x" | "grab" | "history" | "kanban" | "list-check" | "list-filter" | "loader-circle" | "log-in" | "log-out" | "project" | "puzzle" | "reply-all" | "reply" | "sliders-horizontal" | "sliders-vertical" | "sort-asc" | "sort-desc" | "stamp" | "step" | "timer" | "wrench" | "upload" | "automation" | "backlog" | "dependency" | "git-branch" | "git-commit" | "git-merge" | "git-pull-request" | "milestone" | "route-turn" | "status-dot" | "task-check" | "task-clock" | "task-x" | "webhook" | "column-add" | "column-delete" | "data-join" | "data-split" | "data-transform" | "filter-check" | "filter-x" | "row-add" | "row-delete" | "table-export" | "table-import" | "table-search" | "table-settings" | "workflow-branch" | "approval-pending" | "approval-rejected" | "approval-request" | "escalation" | "handoff" | "queue-next" | "retry" | "rollback" | "runbook" | "sla" | "task-priority" | "ai-run" | "event-stream" | "html-partial" | "hydrate" | "job" | "job-failed" | "job-running" | "mcp-call" | "mcp-result" | "orchestration" | "partial-swap" | "polling" | "rehydrate" | "revalidate" | "sse" | "websocket" | "appointment" | "booking" | "checklist-clock" | "dispatch-board" | "incident-alert" | "maintenance" | "process-loop" | "recurrence" | "repair" | "rota" | "service-window" | "triage-queue" | "work-order" | "workflow" | "batch-job" | "blocked-task" | "calendar-sync" | "change-request" | "decision-node" | "event-trigger" | "form-approval" | "job-queue" | "manual-step" | "process-map" | "release" | "rule-engine" | "task-delegated" | "workflow-template" | "box" | "compass" | "globe" | "heart" | "location" | "flask" | "heart-pulse" | "magnet" | "presentation" | "school" | "sitemap" | "suitcase" | "train" | "wand" | "ambulance" | "bed" | "bus" | "car" | "clinic" | "dna" | "factory" | "flag-triangle" | "globe-lock" | "graduation-cap" | "leaf" | "library" | "map-pin-check" | "map-pin-plus" | "map-pin-x" | "microscope" | "plane" | "pill" | "recycle" | "stethoscope" | "syringe" | "traffic-light" | "wheelchair" | "wind-turbine" | "blood-drop" | "campus" | "cargo-ship" | "classroom" | "container" | "currency-dollar" | "currency-rupee" | "exam" | "first-aid" | "forklift" | "insurance" | "investment" | "lab-report" | "ledger" | "loan" | "medical-chart" | "parcel-location" | "patient" | "tax" | "vaccine" | "building-hospital" | "delivery-bike" | "drone" | "fleet-vehicle" | "geo-fence" | "map-route" | "route-off" | "route-plus" | "satellite" | "traffic-cone" | "agriculture" | "case-management" | "crm" | "energy" | "hospitality" | "legal" | "manufacturing" | "public-sector" | "quality-control" | "real-estate" | "recruiting" | "service-desk" | "support-case" | "ticket-queue" | "tourism" | "asset-maintenance" | "care-team" | "dispatch" | "facilities" | "field-service" | "fleet-route" | "patient-portal" | "repair-order" | "site-visit" | "triage" | "claims" | "construction" | "hotel-room" | "insurance-policy" | "lab" | "meter-reading" | "mining" | "pharmacy" | "radiology" | "restaurant" | "telemedicine" | "utility-pole" | "airport" | "branch-office" | "call-center" | "data-center" | "emergency-room" | "government-office" | "insurance-claim" | "inventory-site" | "logistics-hub" | "power-grid", IconMetadata>;
+declare const iconMetadata: IconMetadataRegistry<IconName>;
 declare function getIconMetadata(name: IconName | string): IconMetadata | undefined;
 declare function iconsByCategory(category: IconCategory | string): IconName[];
 declare function searchIcons(query?: string, options?: IconSearchOptions): IconName[];
@@ -9721,36 +10323,59 @@ interface ComponentInstance {
     toggle?(): void;
     [action: string]: unknown;
 }
+declare function destroyComponent(el: HTMLElement): void;
+declare function bindComponentActions(root?: Document | HTMLElement): () => void;
+
+declare function initModal(el: HTMLElement): ComponentInstance;
+
+declare function initDrawer(el: HTMLElement): ComponentInstance;
+
+declare function initDropdown(el: HTMLElement): ComponentInstance;
+
+declare function initTabs(el: HTMLElement): ComponentInstance;
+
+declare function initToast(el: HTMLElement): ComponentInstance;
+
+declare function initAccordion(el: HTMLElement): ComponentInstance;
+
+declare function initButton(el: HTMLElement): ComponentInstance;
+
+declare function initShell(el: HTMLElement): ComponentInstance;
+
+declare function initPassive(el: HTMLElement): ComponentInstance;
+
+declare function initDismissible(el: HTMLElement): ComponentInstance;
+
+declare function initCollapse(el: HTMLElement): ComponentInstance;
+
+declare function initTooltip(el: HTMLElement): ComponentInstance;
+
+declare function initPopover(el: HTMLElement): ComponentInstance;
+
+declare function initProgress(el: HTMLElement): ComponentInstance;
+
+declare function initPagination(el: HTMLElement): ComponentInstance;
+
+declare function initCommandMenu(el: HTMLElement): ComponentInstance;
+
+declare function initFileUpload(el: HTMLElement): ComponentInstance;
+
+declare function initCombobox(el: HTMLElement): ComponentInstance;
+
+declare function initCarousel(el: HTMLElement): ComponentInstance;
+
+declare function initLightbox(el: HTMLElement): ComponentInstance;
+
 interface ToastOptions {
     type?: string;
     duration?: number;
     placement?: string;
     dismissible?: boolean;
 }
-declare function initModal(el: HTMLElement): ComponentInstance;
-declare function initDrawer(el: HTMLElement): ComponentInstance;
-declare function initDropdown(el: HTMLElement): ComponentInstance;
-declare function initTabs(el: HTMLElement): ComponentInstance;
-declare function initToast(el: HTMLElement): ComponentInstance;
-declare function initAccordion(el: HTMLElement): ComponentInstance;
-declare function initButton(el: HTMLElement): ComponentInstance;
-declare function initShell(el: HTMLElement): ComponentInstance;
-declare function initPassive(el: HTMLElement): ComponentInstance;
-declare function initDismissible(el: HTMLElement): ComponentInstance;
-declare function initCollapse(el: HTMLElement): ComponentInstance;
-declare function initTooltip(el: HTMLElement): ComponentInstance;
-declare function initPopover(el: HTMLElement): ComponentInstance;
-declare function initProgress(el: HTMLElement): ComponentInstance;
-declare function initPagination(el: HTMLElement): ComponentInstance;
-declare function initCommandMenu(el: HTMLElement): ComponentInstance;
-declare function initFileUpload(el: HTMLElement): ComponentInstance;
-declare function initCombobox(el: HTMLElement): ComponentInstance;
-declare function initCarousel(el: HTMLElement): ComponentInstance;
-declare function initLightbox(el: HTMLElement): ComponentInstance;
-declare function initComponent(el: HTMLElement): void;
-declare function destroyComponent(el: HTMLElement): void;
-declare function initAll(root?: Document | HTMLElement): () => void;
 declare function showToast(message: string, options?: ToastOptions): HTMLElement;
+
+declare function initComponent(el: HTMLElement): void;
+declare function initAll(root?: Document | HTMLElement): () => void;
 declare const button: {
     name: string;
     init: typeof initButton;
@@ -10117,8 +10742,11 @@ declare function loadRemoteTable(table: HTMLTableElement, options?: TableOptions
 declare function goToPage(table: HTMLTableElement, page: number, options?: TableOptions): Promise<RemoteTableResponse | null>;
 declare function exportTable(table: HTMLTableElement, options?: TableOptions): unknown;
 declare function filterElements(targetSelector: string, query: string, mode?: 'contains' | 'startsWith' | 'token'): void;
+declare function bindDeclarativeFilters(root?: Document | HTMLElement): () => void;
 declare function initDeclarativeFilters(root?: Document | HTMLElement): void;
 declare function initTable(table: HTMLTableElement, options?: TableOptions): TableController;
+/** Associate external table controls only within the selected application root. */
+declare function initScopedTable(table: HTMLTableElement, root: Document | HTMLElement, options?: TableOptions): TableController;
 declare const dataTable: {
     name: string;
     init: (el: HTMLElement) => TableController;
@@ -10145,9 +10773,28 @@ interface RadResponse {
         [key: string]: unknown;
     }>;
 }
+interface ScopedRadOptions {
+    /** Remount only application-owned controls after governed server HTML changes. */
+    afterSwap?(target: HTMLElement): void;
+}
+declare const radEnvelopeContract: Readonly<{
+    name: "rad-partial";
+    versions: readonly [1, 2];
+    fields: readonly ["actions", "errors", "events", "focus", "html", "message", "ok", "redirect", "swap", "target", "version"];
+    actions: readonly ["focus", "redirect", "toast"];
+    swapModes: readonly ["after", "append", "before", "inner", "outer", "prepend"];
+    authority: "governed-server-html";
+    limits: Readonly<{
+        htmlCharacters: 1000000;
+        collectionItems: 100;
+        messageCharacters: 10000;
+    }>;
+}>;
 declare function swapContent(targetEl: HTMLElement, html: string, mode?: string): HTMLElement;
 declare function rehydrate(targetEl: HTMLElement): void;
 declare function loadPartial(sourceEl: HTMLElement): Promise<RadResponse | null>;
+/** Selected v4 binding. Server HTML remains trusted; selectors stay root-scoped. */
+declare function bindScopedRadActions(root: Document | HTMLElement, options?: ScopedRadOptions): () => void;
 declare function bindRadActions(root?: Document | HTMLElement): () => void;
 
 interface RouterOptions {
@@ -10167,6 +10814,8 @@ interface OfflineTaskOptions {
     idempotent: true;
     key?: string;
     maxAttempts?: number;
+    owner?: string;
+    ttlMilliseconds?: number;
 }
 interface ServiceWorkerOptions {
     scope?: string;
@@ -10187,7 +10836,8 @@ declare function createCacheStrategy(name: keyof typeof cacheStrategies): string
 declare function isCacheableRequest(request: Request): boolean;
 declare function isCacheableResponse(response: Response): boolean;
 declare function queueOfflineTask(task: () => Promise<void>, options: OfflineTaskOptions): void;
-declare function flushOfflineQueue(): Promise<void>;
+declare function flushOfflineQueue(owner?: string): Promise<void>;
+declare function clearOfflineQueue(owner?: string): number;
 declare function initOfflineQueue(): () => void;
 declare function onAppUpdate(handler: (registration: ServiceWorkerRegistration) => void): () => void;
 declare function initInstallPrompt(el: HTMLElement): () => void;
@@ -10195,7 +10845,14 @@ declare function initInstallPrompt(el: HTMLElement): () => void;
 type State = Record<string, unknown>;
 type Subscriber = (value: unknown) => void;
 type Computed = (state: State) => unknown;
-type SyncStatus = 'queued' | 'syncing' | 'synced' | 'failed';
+type SyncStatus = 'queued' | 'syncing' | 'synced' | 'failed' | 'conflict' | 'expired';
+interface SyncQueueOptions {
+    maxItems?: number;
+    maxAttempts?: number;
+    ttlMilliseconds?: number;
+    owner?: string;
+    now?: () => Date;
+}
 interface StoreOptions {
     immutable?: boolean;
     persist?: 'local' | 'session';
@@ -10211,10 +10868,20 @@ interface MicroAppStoreOptions extends StoreOptions {
 type ArtifactStoreOptions = MicroAppStoreOptions;
 interface LocalStoreOptions {
     namespace?: string;
-    driver?: 'localstorage' | 'memory';
+    driver?: 'indexeddb' | 'localstorage' | 'memory';
     maxBytes?: number;
     maxEntries?: number;
     version?: number;
+    databaseName?: string;
+    storeName?: string;
+    migrate?: (context: IndexedDBMigrationContext) => void;
+}
+interface IndexedDBMigrationContext {
+    database: IDBDatabase;
+    transaction: IDBTransaction;
+    store: IDBObjectStore;
+    oldVersion: number;
+    newVersion: number;
 }
 interface LocalStore {
     namespace: string;
@@ -10239,6 +10906,8 @@ interface SyncQueueItem<T = unknown> {
     createdAt: string;
     updatedAt: string;
     lastError?: string;
+    owner?: string;
+    expiresAt?: string;
 }
 interface SyncQueue<T = unknown> {
     enqueue(action: string, payload: T, id?: string): Promise<SyncQueueItem<T>>;
@@ -10246,6 +10915,8 @@ interface SyncQueue<T = unknown> {
     update(id: string, patch: Partial<Omit<SyncQueueItem<T>, 'id' | 'createdAt'>>): Promise<SyncQueueItem<T>>;
     remove(id: string): Promise<void>;
     clear(status?: SyncStatus): Promise<void>;
+    clearOwner(owner?: string): Promise<void>;
+    resolveConflict(id: string, payload: T): Promise<SyncQueueItem<T>>;
     exportJSON(space?: number): Promise<string>;
     importJSON(json: string): Promise<void>;
 }
@@ -10271,6 +10942,7 @@ declare function createAdvancedStore<T extends State>(initialState: T, options?:
     bind(root?: ParentNode): void;
     destroy(): void;
 };
+/** @deprecated Use createArtifactStore. */
 declare function createMicroAppStore<T extends State>(initialState: T, options?: MicroAppStoreOptions): {
     set(path: string, value: unknown): void;
     update(path: string, updater: (value: unknown) => unknown): void;
@@ -10307,8 +10979,9 @@ declare function createArtifactStore<T extends State>(initialState: T, options?:
     bind(root?: ParentNode): void;
     destroy(): void;
 };
+declare function createIndexedDBLocalStore(options?: LocalStoreOptions): LocalStore;
 declare function createLocalStore(options?: LocalStoreOptions): LocalStore;
-declare function createSyncQueue<T = unknown>(store: LocalStore, key?: string): SyncQueue<T>;
+declare function createSyncQueue<T = unknown>(store: LocalStore, key?: string, options?: SyncQueueOptions): SyncQueue<T>;
 
 interface FlintChartEncoding {
     field?: string;
@@ -10599,6 +11272,8 @@ interface MobileController {
     refresh(): void;
     destroy(): void;
 }
+/** Root-scoped connection hint only; it does not promise backend reachability. */
+declare function initNetworkStatus(el: HTMLElement): MobileController;
 declare function initMobileShell(el: HTMLElement): MobileController;
 declare function showOfflineBanner(message?: string): HTMLElement;
 declare function hideOfflineBanner(): void;
@@ -10613,6 +11288,39 @@ declare const mobileShell: {
 
 interface AIRenderOptions {
     maxCharacters?: number;
+    maxItems?: number;
+    showActions?: boolean;
+}
+interface AgentComposerOptions extends AIRenderOptions {
+    label?: string;
+    placeholder?: string;
+    submitLabel?: string;
+    stopLabel?: string;
+    templates?: string[];
+}
+interface AgentComposerController {
+    setBusy(busy: boolean): void;
+    destroy(): void;
+}
+interface AgentStreamController {
+    append(input: unknown): boolean;
+    complete(input?: unknown): void;
+    cancel(): void;
+    destroy(): void;
+}
+interface GovernedAgentTransportOptions {
+    src: string;
+    allowCrossOrigin?: boolean;
+    timeout?: number;
+    csrfToken?: string;
+    csrfHeader?: string;
+    credentials?: RequestCredentials;
+    key?: string;
+}
+interface GovernedAgentTransport {
+    send(input: unknown): Promise<AgentInteractionEnvelope$1>;
+    poll(requestId: string): Promise<AgentInteractionEnvelope$1>;
+    cancel(): void;
 }
 declare function renderAIAction(el: HTMLElement): void;
 declare function renderPromptPanel(el: HTMLElement, history?: string[], options?: AIRenderOptions): void;
@@ -10623,9 +11331,23 @@ declare function createStreamSurface(el: HTMLElement, options?: AIRenderOptions)
     cancel(): void;
 };
 declare function renderAIResultCard(el: HTMLElement, content: string, options?: AIRenderOptions): void;
+declare function renderAgentMessage(parent: HTMLElement, envelope: AgentInteractionEnvelope$1, options?: AIRenderOptions): HTMLElement;
+declare function renderAssistantThread(el: HTMLElement, input: unknown[], options?: AIRenderOptions): void;
+declare function renderAgentComposer(el: HTMLElement, options?: AgentComposerOptions): AgentComposerController;
+declare function createAgentStreamSurface(el: HTMLElement, options?: AIRenderOptions): AgentStreamController;
+declare function createGovernedAgentTransport(options: GovernedAgentTransportOptions): GovernedAgentTransport;
+declare function initAssistantThread(el: HTMLElement): void;
 declare const aiAction: {
     name: string;
     init: typeof renderAIAction;
+};
+declare const aiThread: {
+    name: string;
+    init: typeof initAssistantThread;
+};
+declare const aiComposer: {
+    name: string;
+    init: typeof renderAgentComposer;
 };
 
 interface ToolPolicyCheck {
@@ -10661,7 +11383,74 @@ interface ToolRenderOptions {
     maxCharacters?: number;
     maxItems?: number;
 }
-declare function renderToolApproval(el: HTMLElement): void;
+interface ToolDecisionController {
+    destroy(): void;
+}
+interface ToolPlanItem {
+    id: string;
+    tool: string;
+    summary: string;
+    dependsOn?: string[];
+    expectedOutput?: string;
+    approval?: 'none' | 'required' | 'separate';
+}
+interface ToolDiscoveryItem {
+    name: string;
+    title?: string;
+    description?: string;
+    risk?: 'low' | 'medium' | 'high' | 'critical';
+    available?: boolean;
+    approval?: 'none' | 'required' | 'separate';
+    scopes?: string[];
+}
+interface ToolPermissionScope {
+    name: string;
+    state: 'requested' | 'granted' | 'missing' | 'denied' | 'expiring';
+    detail?: string;
+    expiresAt?: string;
+}
+interface ToolExecutionReceipt {
+    id: string;
+    requestId?: string;
+    status: 'completed' | 'partial' | 'failed' | 'cancelled';
+    issuedAt?: string;
+    auditRef?: string;
+    verified?: boolean;
+    summary: string;
+    artifacts?: Array<{
+        label: string;
+        reference: string;
+        checksum?: string;
+    }>;
+}
+interface GovernedToolTransportOptions {
+    src: string;
+    allowCrossOrigin?: boolean;
+    timeout?: number;
+    csrfToken?: string;
+    csrfHeader?: string;
+    credentials?: RequestCredentials;
+    key?: string;
+}
+interface GovernedToolDecision {
+    requestId: string;
+    decision: 'approve' | 'reject';
+    envelopeId?: string;
+    reason?: string;
+}
+interface GovernedToolTransport {
+    submitDecision(decision: GovernedToolDecision): Promise<AgentInteractionEnvelope$1>;
+    poll(requestId: string): Promise<AgentInteractionEnvelope$1>;
+    cancel(): void;
+}
+declare function createGovernedToolTransport(options: GovernedToolTransportOptions): GovernedToolTransport;
+declare function renderToolPlan(el: HTMLElement, items: ToolPlanItem[], options?: ToolRenderOptions): void;
+declare function renderToolDiscovery(el: HTMLElement, tools: ToolDiscoveryItem[], options?: ToolRenderOptions): void;
+declare function renderToolPermissions(el: HTMLElement, scopes: ToolPermissionScope[], options?: ToolRenderOptions): void;
+declare function renderToolReceipt(el: HTMLElement, receipt: ToolExecutionReceipt, options?: ToolRenderOptions): void;
+declare function renderAgentToolEnvelope(el: HTMLElement, input: unknown, options?: ToolRenderOptions): AgentInteractionEnvelope$1 | null;
+declare function initAgentToolEnvelope(el: HTMLElement): ToolDecisionController | void;
+declare function renderToolApproval(el: HTMLElement): ToolDecisionController;
 declare function renderApprovalPolicy(el: HTMLElement, checks: ToolPolicyCheck[], options?: ToolRenderOptions): void;
 declare function renderToolProgress(el: HTMLElement, message: string): void;
 declare function renderToolTimeline(el: HTMLElement, steps: Array<{
@@ -10675,20 +11464,28 @@ declare function renderToolAuditTrail(el: HTMLElement, entries: Array<{
 }>, options?: ToolRenderOptions): void;
 declare function renderDiff(el: HTMLElement, before: string, after: string): void;
 declare function renderToolResult(el: HTMLElement, result: unknown, options?: ToolRenderOptions): void;
-declare function renderToolReviewFlow(el: HTMLElement, request: ToolReviewRequest, options?: ToolRenderOptions): void;
+declare function renderToolReviewFlow(el: HTMLElement, request: ToolReviewRequest, options?: ToolRenderOptions): ToolDecisionController;
 declare const toolApproval: {
     name: string;
     init: typeof renderToolApproval;
+};
+declare const agentTool: {
+    name: string;
+    init: typeof initAgentToolEnvelope;
 };
 
 interface BatoiUIFApp {
     root: Document | HTMLElement;
     destroyed: boolean;
     refresh(root?: Document | HTMLElement): void;
+    suspend(root?: Document | HTMLElement): void;
+    resume(root?: Document | HTMLElement): void;
     destroy(): void;
     restart(): BatoiUIFApp;
 }
+declare const runtimeRegistry: UIFComponentRegistry;
+declare function registerRuntimeComponent(definition: UIFComponentDefinition): () => void;
 declare function start(root?: Document | HTMLElement): BatoiUIFApp;
 declare function autoStart(root?: Document | HTMLElement): void;
 
-export { type AIRenderOptions, type ActionContext, type ActionDiagnostic, type ActionHandler, type AnimationController, type AnimationPreset, type AnimationStep, type ArtifactStoreOptions, type BatoiUIFApp, type ChartController, type ChartDatum, type ChartExportOptions, type ChartMargin, type ChartOptions, type ChartPaletteName, type ChartSelectionDetail, type ChartType, type ComponentInstance, type ConnectorBindingOptions, type ConnectorMode, type ConnectorType, type DashboardConfig, type DashboardController, type DashboardFilter, type DashboardFilterOperator, type DashboardRenderOptions, type DashboardWidget, type DashboardWidgetType, type DataConnector, type DesktopAiMode, type DesktopAppManifest, type DesktopCapability, type DesktopNavigationItem, type DesktopOfflineMode, type DesktopPlatform, type DesktopSettingsStore, type DesktopShellOptions, type DesktopShellStatus, type DesktopSyncQueueItem, type DesktopSyncState, type DesktopSyncStatus, type DesktopValidationResult, type DesktopWorkspaceMode, type DesktopWorkspaceSession, type DrilldownOptions, type EditorCodeBlockValue, type EditorCommand, type EditorCommandContext, type EditorCommandHandler, type EditorHookContext, type EditorHookHandler, type EditorHookName, type EditorImageValue, type EditorInstance, type EditorLayout, type EditorLinkValue, type EditorMode, type EditorOptions, type EditorPreviewMode, type EditorTableValue, type EffectOptions, type ExtensionManifestOptions, type ExtensionMessage, type ExtensionSurface, type FlintChartAdapterResult, type FlintChartEncoding, type FlintChartInput, type FlintChartSpec, type FormController, type FormErrors, type HTMLSwapMode, type HistogramBin, type HistogramOptions, type IconCategory, type IconDefinition, type IconMetadata, type IconName, type IconOptions, type IconRegistry, type IconSearchOptions, type IconStatus, type LocalStore, type LocalStoreOptions, type MarkdownBlockNode, type MarkdownDiagnostic, type MarkdownDiagnosticSeverity, type MarkdownDocument, type MarkdownInlineNode, type MarkdownListItem, type MarkdownListNode, type MarkdownParseOptions, type MarkdownRenderOptions, type MarkdownSourcePosition, type MicroAppConnectorManifest, type MicroAppConnectorMode, type MicroAppConnectorType, type MicroAppConnectorWorkflow, type MicroAppLocalStore, type MicroAppManifest, type MicroAppManifestIssue, type MicroAppManifestResult, type MicroAppPermissionsManifest, type MicroAppRealtimeManifest, type MicroAppRealtimeTransport, type MicroAppStorageManifest, type MicroAppStorageMode, type MicroAppStoreOptions, type MobileController, type MountIconsOptions, type NotificationItem, type OfflineTaskOptions, type OverlayOptions, type ParsedAction, type PresenceUser, type PushController, type QueryHandler, type QueryInput, type RadResponse, type RealtimeBindingOptions, type RealtimeController, type RealtimeHandler, type RealtimeMode, type RealtimeOptions, type RealtimeState, type RecordAdapterOptions, type RegressionPoint, type RegressionResult, type RemoteTableResponse, type RepeatableController, type RequestOptions, type RouterOptions, type SafeHTMLRenderOptions, type SafeURLContext, type SafeURLPolicy, type ServiceWorkerOptions, type StoreOptions, type SummaryStats, type SwapMode, type SyncQueue, type SyncQueueItem, type TableAdapterOptions, type TableController, type TableOptions, type ToolPolicyCheck, type ToolRenderOptions, type ToolReviewRequest, type TrustedHTMLRenderOptions, type UIFAction, type UIFApp, type UIFAttribute, type UIFComponent, type UIFDomComponent, type UIFLifecycleEvent, type UIFOptions, type UIFPlugin, UIFQuery, type UIFRequestError, type UIFState, type UIFTrustedTypesPolicy, type UIFValue, accordion, adaptFlintChart, adaptRecords, adaptTable, addNotification, adminSecurityIcons, aiAction, alert, animate, animateGroup, animationPresets, appendStreamingChunk, appendTextElement, applyDashboardFilters, applyPermissionNavigation, applyResponsiveColumns, autoInit, autoStart, badge, bindActions, bindChartExports, bindConnector, bindDesktopOfflineIndicator, bindDesktopSettings, bindRadActions, bindRealtime, brandIcons, breadcrumb, button, cacheStrategies, canUseDesktopAction, cancelAnimation, cancelRequest, card, carousel, chart, chartIcons, cleanEditorHtml, clearActionDiagnostics, clearErrors, closeOverlay, closest, collapse, collapseComponent, combobox, commandMenu, commerceIcons, communicationIcons, configureTrustedTypes, connect, contentIcons, coreUiIcons, correlation, createAdvancedStore, createArtifactStore, createCacheStrategy, createDashboardConfig, createDesktopManifest, createDesktopShell, createDesktopSyncStatus, createEditor, createExtensionManifest, createExtensionMessage, createLocalSettingsStore, createLocalStore, createMemorySettingsStore, createMicroAppStore, createStore, createStreamSurface, createSyncQueue, createWorkspaceSession, csvToObjects, cumulativeSum, dataTable, delegate, destroyChart, destroyComponent, detectDesktopPlatform, deviceIcons, disconnect, dispatchAction, dispatchActions, domainIcons, downloadChartPng, downloadChartSvg, drawer, dropdown, emit, escapeHtml, expand, exportChartData, exportChartPng, exportChartSvg, exportTable, fileUpload, filterElements, filterTable, flushOfflineQueue, form, formatEditor, fragment, get, getActionDiagnostics, getConnectionState, getEditorValue, getIconMetadata, getNotifications, getOverlayStack, getPresence, getPushSubscription, getTrustedTypesPolicy, goToPage, hasDesktopCapability, hasIcon, hide, hideOfflineBanner, histogramBins, htmlToMarkdown, icon, iconElement, iconMetadata, iconSets, icons, iconsByCategory, init, initAll, initAnimation, initAnimationTriggers, initChart, initComponent, initDashboard, initDeclarativeFilters, initDesktopShell, initEditor, initForm, initInstallPrompt, initMobileShell, initOfflineQueue, initPullToRefresh, initPush, initRealtime, initRepeatableGroup, initRouter, initSegmentedControl, initSheetModal, initSwipeAction, initTable, isCacheableRequest, isCacheableResponse, isExtensionRuntime, isInitialized, isSafeURL, lightbox, linearRegression, listMicroAppConnectorWorkflows, loadConnector, loadPartial, loadRemoteTable, markNotificationsRead, markdownDiagnostics, markdownToHtml, masonry, mobileShell, modal, mount, mountIcons, movingAverage, nav, navbar, observe, observeMotion, offcanvas, on, onAppUpdate, onNetworkChange, onOffline, onOnline, openOverlay, pagination, parseActionSpec, parseCSV, parseChartData, parseDesktopManifestElement, parseMarkdown, parseMarkdownInline, parseMicroAppManifest, parseOptions, percentChange, popover, positionOverlay, post, progress, publishBatched, publishLocal, push, qs, qsa, quantile, queryEditorCommand, queueOfflineTask, ready, realtime, refreshChart, registerAction, registerAsyncRule, registerComponent, registerEditorCommand, registerEditorHook, registerFieldAdapter, registerIcon, registerPlugin, registerPushServiceWorker, registerServiceWorker, registerValidationMessage, rehydrate, removePresence, renderAIAction, renderAIResultCard, renderApprovalPolicy, renderAssistantResponse, renderChart, renderDashboard, renderDashboardWidget, renderDesktopShell, renderDesktopSyncStatus, renderDiff, renderFlintChart, renderMarkdown, renderPromptPanel, renderToolApproval, renderToolAuditTrail, renderToolProgress, renderToolResult, renderToolReviewFlow, renderToolTimeline, renderWorkspaceIdentity, request, requestNotificationPermission, resolveActionTarget, resolveTarget, runEditorCommand, safeQuerySelector, sanitizeHTML, searchIcons, selectedRows, sequence, serialize, setAccent, setDensity, setDesktopStatus, setEditorPreviewLayout, setEditorValue, setSafeHTML, setTableState, setText, setTrustedHTML, setupInstallPrompt, shell, show, showErrorSummary, showErrors, showInAppNotification, showOfflineBanner, showToast, sidebar, skeleton, sortTable, spinner, stagger, start, stepper, submitForm, subscribe, subscribeToPush, summarizeDashboard, summarizeDesktopQueue, summaryStats, swapContent, swapTrustedHTML, table, tabs, timeline, toast, toggle, toggleOverlay, toolApproval, tooltip, transition, trigger, uif, uifActions, uifAttributes, uifStates, uifValues, unmount, unreadCount, unregisterAction, unregisterEditorCommand, unregisterServiceWorker, unsubscribeFromPush, updatePresence, upload, useRequestInterceptor, useResponseInterceptor, validateDesktopManifest, validateEditor, validateField, validateForm, validateFormAsync, validateMicroAppConnectorWorkflows, validateMicroAppManifest, wizard, workflowIcons, zScores };
+export { type AIRenderOptions, type ActionContext, type ActionDiagnostic, type ActionHandler, type AgentActor, type AgentActorRole, type AgentArtifactPart, type AgentComposerController, type AgentComposerOptions, type AgentContentPart, type AgentDataPart, type AgentEnvelopeIssue, type AgentEnvelopeKind, type AgentEnvelopeResult, type AgentEnvelopeStatus, type AgentInteractionEnvelope, type AgentRiskDisclosure, type AgentRiskLevel, type AgentSourcePart, type AgentStreamController, type AgentTextPart, type AgentUsageDisclosure, type AnimationController, type AnimationPreset, type AnimationStep, type ArtifactStoreOptions, type BatoiUIFApp, type ChartController, type ChartDatum, type ChartExportOptions, type ChartMargin, type ChartOptions, type ChartPaletteName, type ChartSelectionDetail, type ChartType, type ComponentInstance, type ConnectorBindingOptions, type ConnectorMode, type ConnectorType, type DashboardConfig, type DashboardController, type DashboardFilter, type DashboardFilterOperator, type DashboardRenderOptions, type DashboardWidget, type DashboardWidgetType, type DataConnector, type DesktopAiMode, type DesktopAppManifest, type DesktopCapability, type DesktopNavigationItem, type DesktopOfflineMode, type DesktopPlatform, type DesktopSettingsStore, type DesktopShellOptions, type DesktopShellStatus, type DesktopSyncQueueItem, type DesktopSyncState, type DesktopSyncStatus, type DesktopValidationResult, type DesktopWorkspaceMode, type DesktopWorkspaceSession, type DrilldownOptions, type EditorCodeBlockValue, type EditorCommand, type EditorCommandContext, type EditorCommandHandler, type EditorHookContext, type EditorHookHandler, type EditorHookName, type EditorImageValue, type EditorInstance, type EditorLayout, type EditorLinkValue, type EditorMode, type EditorOptions, type EditorPreviewMode, type EditorTableValue, type EffectOptions, type ExtensionManifestOptions, type ExtensionMessage, type ExtensionSurface, type FlintChartAdapterResult, type FlintChartEncoding, type FlintChartInput, type FlintChartSpec, type FormController, type FormErrors, type GovernedAgentTransport, type GovernedAgentTransportOptions, type GovernedToolDecision, type GovernedToolTransport, type GovernedToolTransportOptions, type HTMLSwapMode, type HistogramBin, type HistogramOptions, type IconCategory, type IconDefinition, type IconMetadata, type IconMetadataRegistry, type IconName, type IconOptions, type IconRegistry, type IconSearchOptions, type IconStatus, type IndexedDBMigrationContext, type LocalStore, type LocalStoreOptions, type MarkdownBlockNode, type MarkdownDiagnostic, type MarkdownDiagnosticSeverity, type MarkdownDocument, type MarkdownInlineNode, type MarkdownListItem, type MarkdownListNode, type MarkdownParseOptions, type MarkdownRenderOptions, type MarkdownSourcePosition, type MicroAppConnectorManifest, type MicroAppConnectorMode, type MicroAppConnectorType, type MicroAppConnectorWorkflow, type MicroAppLocalStore, type MicroAppManifest, type MicroAppManifestIssue, type MicroAppManifestResult, type MicroAppPermissionsManifest, type MicroAppRealtimeManifest, type MicroAppRealtimeTransport, type MicroAppStorageManifest, type MicroAppStorageMode, type MicroAppStoreOptions, type MobileController, type MountIconsOptions, type NotificationItem, type OfflineTaskOptions, type OverlayOptions, type ParsedAction, type PresenceUser, type PushController, type QueryHandler, type QueryInput, type RadResponse, type RealtimeBindingOptions, type RealtimeController, type RealtimeHandler, type RealtimeMode, type RealtimeOptions, type RealtimeState, type RecordAdapterOptions, type RegressionPoint, type RegressionResult, type RemoteTableResponse, type RepeatableController, type RequestOptions, type RouterOptions, type SafeHTMLRenderOptions, type SafeURLContext, type SafeURLPolicy, type ScopedFormOptions, type ScopedRadOptions, type ServiceWorkerOptions, type StoreOptions, type SummaryStats, type SwapMode, type SyncQueue, type SyncQueueItem, type SyncQueueOptions, type SyncStatus, type TableAdapterOptions, type TableController, type TableOptions, type ToolDecisionController, type ToolDiscoveryItem, type ToolExecutionReceipt, type ToolPermissionScope, type ToolPlanItem, type ToolPolicyCheck, type ToolRenderOptions, type ToolReviewRequest, type TrustedHTMLRenderOptions, type TypedTextController, type TypedTextOptions, type UIFAction, type UIFApp, type UIFAttribute, type UIFCompatibilityMode, type UIFCompatibilityOptions, type UIFComponent, type UIFComponentContract, type UIFComponentDefinition, type UIFComponentRegistry, type UIFConfigurationIssue, type UIFConfigurationOptions, type UIFConfigurationResult, type UIFContractEntry, type UIFController, type UIFDiagnostic, type UIFDiagnosticDurationBucket, type UIFDiagnosticInput, type UIFDiagnosticsOptions, type UIFDomComponent, UIFError, type UIFErrorCategory, type UIFErrorCode, type UIFErrorDetail, type UIFEvent, type UIFHydrationAdapter, type UIFHydrationLifecycle, type UIFHydrationScope, type UIFJSONIssue, type UIFJSONParseOptions, type UIFJSONResult, type UIFJSONShape, type UIFLifecycleEvent, type UIFLocaleOptions, type UIFMigrationRule, type UIFMountContext, type UIFObjectInspectionOptions, type UIFOptions, type UIFPlugin, UIFQuery, type UIFRequestError, type UIFResourceLimits, type UIFResourceScope, type UIFState, type UIFStoragePartition, type UIFTextDirection, type UIFTrustedTypesPolicy, type UIFURLCapability, type UIFURLCapabilityPolicy, type UIFUpdateReason, type UIFValue, accordion, adaptFlintChart, adaptRecords, adaptTable, addNotification, adminSecurityIcons, agentContentPartTypes, agentEnvelopeContract, agentEnvelopeKinds, agentEnvelopeStatuses, agentTool, aiAction, aiComposer, aiThread, alert, animate, animateGroup, animationPresets, appendStreamingChunk, appendTextElement, applyDashboardFilters, applyLocale, applyPermissionNavigation, applyResponsiveColumns, assertSafeObject, assertSafePropertyPath, autoInit, autoStart, badge, bindActions, bindChartExports, bindComponentActions, bindConnector, bindDeclarativeFilters, bindDesktopOfflineIndicator, bindDesktopSettings, bindRadActions, bindRealtime, bindScopedRadActions, brandIcons, breadcrumb, button, cacheStrategies, canUseDesktopAction, cancelAnimation, cancelRequest, card, carousel, chart, chartIcons, cleanEditorHtml, clearActionDiagnostics, clearErrors, clearOfflineQueue, clearStoragePartition, closeOverlay, closest, collapse, collapseComponent, combobox, commandMenu, commerceIcons, communicationIcons, configureCompatibility, configureDiagnostics, configureLocale, configureStoragePartition, configureTrustedTypes, configureURLCapabilities, connect, contentIcons, coreUiIcons, correlation, createAdvancedStore, createAgentStreamSurface, createArtifactStore, createCacheStrategy, createComponentRegistry, createDashboardConfig, createDesktopManifest, createDesktopShell, createDesktopSyncStatus, createEditor, createExtensionManifest, createExtensionMessage, createGovernedAgentTransport, createGovernedToolTransport, createHydrationLifecycle, createIndexedDBLocalStore, createLocalSettingsStore, createLocalStore, createMemorySettingsStore, createMicroAppStore, createResourceScope, createStore, createStreamSurface, createSyncQueue, createWorkspaceSession, csvToObjects, cumulativeSum, dataTable, defaultUIFResourceLimits, delegate, destroyChart, destroyComponent, destroyOverlay, detectDesktopPlatform, deviceIcons, diagnosticDurationBucket, disconnect, dispatchAction, dispatchActions, domainIcons, downloadChartPng, downloadChartSvg, drawer, dropdown, emit, escapeHtml, expand, exportChartData, exportChartPng, exportChartSvg, exportTable, fileUpload, filterElements, filterTable, findUnsafeObjectPaths, flushOfflineQueue, form, formatEditor, formatUIFCurrency, formatUIFDate, formatUIFNumber, fragment, get, getActionDiagnostics, getCompatibilityMode, getConnectionState, getEditorValue, getIconMetadata, getLocaleConfiguration, getLocaleDirection, getNotifications, getOverlayStack, getPresence, getPushSubscription, getStoragePartition, getStoragePartitionPrefix, getTrustedTypesPolicy, getUIFComponentContract, getURLCapabilityPolicy, goToPage, hasDesktopCapability, hasIcon, hide, hideOfflineBanner, histogramBins, htmlToMarkdown, icon, iconElement, iconMetadata, iconSets, icons, iconsByCategory, init, initAgentToolEnvelope, initAll, initAnimation, initAnimationTriggers, initAssistantThread, initChart, initComponent, initDashboard, initDeclarativeFilters, initDesktopShell, initEditor, initForm, initInstallPrompt, initMobileShell, initNetworkStatus, initOfflineQueue, initPullToRefresh, initPush, initRealtime, initRepeatableGroup, initRouter, initScopedForm, initScopedTable, initSegmentedControl, initSheetModal, initSwipeAction, initTable, initTypedText, isCacheableRequest, isCacheableResponse, isExtensionRuntime, isInitialized, isSafeObjectKey, isSafePropertyPath, isSafeURL, isURLCapabilityAllowed, lightbox, linearRegression, listMicroAppConnectorWorkflows, loadConnector, loadPartial, loadRemoteTable, markNotificationsRead, markdownDiagnostics, markdownToHtml, masonry, mobileShell, modal, mount, mountIcons, movingAverage, nav, navbar, observe, observeMotion, offcanvas, on, onAppUpdate, onNetworkChange, onOffline, onOnline, openOverlay, pagination, parseActionSpec, parseAgentEnvelope, parseCSV, parseChartData, parseDesktopManifestElement, parseMarkdown, parseMarkdownInline, parseMicroAppManifest, parseOptions, parseUIFConfiguration, parseUIFJSON, partitionStorageKey, percentChange, popover, positionOverlay, post, progress, publishBatched, publishLocal, push, qs, qsa, quantile, queryEditorCommand, queueOfflineTask, radEnvelopeContract, ready, realtime, refreshChart, registerAction, registerAsyncRule, registerComponent, registerEditorCommand, registerEditorHook, registerFieldAdapter, registerIcon, registerPlugin, registerPushServiceWorker, registerRuntimeComponent, registerServiceWorker, registerValidationMessage, rehydrate, removePresence, renderAIAction, renderAIResultCard, renderAgentComposer, renderAgentMessage, renderAgentToolEnvelope, renderApprovalPolicy, renderAssistantResponse, renderAssistantThread, renderChart, renderDashboard, renderDashboardWidget, renderDesktopShell, renderDesktopSyncStatus, renderDiff, renderFlintChart, renderMarkdown, renderPromptPanel, renderToolApproval, renderToolAuditTrail, renderToolDiscovery, renderToolPermissions, renderToolPlan, renderToolProgress, renderToolReceipt, renderToolResult, renderToolReviewFlow, renderToolTimeline, renderWorkspaceIdentity, reportDiagnostic, request, requestNotificationPermission, resolveActionTarget, resolveTarget, runEditorCommand, runtimeRegistry, safeQuerySelector, sanitizeHTML, searchIcons, selectedRows, sequence, serialize, setAccent, setDensity, setDesktopStatus, setEditorPreviewLayout, setEditorValue, setSafeHTML, setTableState, setText, setTrustedHTML, setupInstallPrompt, shell, show, showErrorSummary, showErrors, showInAppNotification, showOfflineBanner, showToast, sidebar, skeleton, sortTable, spinner, stagger, start, startDesktop, startEssential, startMobile, startRAD, startWeb, stepper, submitForm, subscribe, subscribeToPush, summarizeDashboard, summarizeDesktopQueue, summaryStats, swapContent, swapTrustedHTML, table, tabs, timeline, toast, toggle, toggleOverlay, toolApproval, tooltip, transition, translateUIFMessage, trigger, uif, uifActions, uifAttributes, uifComponentContracts, uifContractRegistry, uifErrors, uifEvents, uifMigrationRules, uifStates, uifValues, unmount, unreadCount, unregisterAction, unregisterEditorCommand, unregisterServiceWorker, unsubscribeFromPush, updatePresence, upload, useRequestInterceptor, useResponseInterceptor, validateAgentEnvelope, validateDesktopManifest, validateEditor, validateField, validateForm, validateFormAsync, validateMicroAppConnectorWorkflows, validateMicroAppManifest, wizard, workflowIcons, zScores };

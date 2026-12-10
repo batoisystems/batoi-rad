@@ -14,11 +14,10 @@
     "batoi-uif": {
       "type": "browser-bundle",
       "paths": [
-        "public_html/assets/uif",
-        "rad/admin/assets/uif"
+        "public_html/assets/uif"
       ],
-      "version": "2.1.2",
-      "source_commit": "3b9b224614833bb1cbb5921b1ea3f4a9a1c15fb5",
+      "version": "4.2.0",
+      "source_commit": "e798821e594d91d0044d7b4448406c9304bb8550",
       "license": "Apache-2.0",
       "integrity_manifest": "public_html/assets/uif/integrity.json"
     }

@@ -25,6 +25,32 @@ test('administrator session and mutation boundaries', async ({ page }) => {
 
   await expect(page.locator('main#rad-main-content')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveCount(1);
+
+  const finderTrigger = page.getByRole('link', { name: 'Find an Admin page' });
+  const finder = page.getByRole('dialog', { name: 'Find an Admin page' });
+  await finderTrigger.press('Enter');
+  const pageSearch = finder.getByRole('searchbox', { name: 'Search pages' });
+  await expect(pageSearch).toBeFocused();
+  await expect(finder.getByRole('link', { name: 'Config Parameters' })).toBeVisible();
+  await expect(finder.locator('a[href*="/aiassist"], a[href$="/theme"]')).toHaveCount(0);
+  await pageSearch.fill('definitely no matching admin page');
+  await expect(finder.getByRole('status')).toHaveText('No matching pages.');
+  await expect(finder.getByRole('link')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(finder).toBeHidden();
+  await expect(finderTrigger).toBeFocused();
+  await page.keyboard.press('Control+k');
+  await expect(pageSearch).toBeFocused();
+  await page.keyboard.press('Escape');
+
+  const navigationToggle = page.getByRole('button', { name: 'Toggle navigation' });
+  const sidebar = page.locator('#rad-sidebar');
+  await navigationToggle.click();
+  await expect(navigationToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(sidebar).toHaveAttribute('inert', '');
+  await navigationToggle.click();
+  await expect(navigationToggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(sidebar).not.toHaveAttribute('inert', '');
   const firstFocusableClass = await page.evaluate(() => {
     const focusable = Array.from(document.querySelectorAll('a[href], button, input, select, textarea, [tabindex]'));
     const first = focusable.find((element) => !element.hasAttribute('disabled') && element.getAttribute('tabindex') !== '-1');

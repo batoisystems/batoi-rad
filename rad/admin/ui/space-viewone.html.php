@@ -18,7 +18,7 @@ $definitionJson = json_encode($definition, JSON_PRETTY_PRINT | JSON_UNESCAPED_SL
 
 <div class="uif-flex uif-flex-wrap uif-justify-between uif-items-center uif-gap-2 uif-mb-3">
     <div>
-        <h1 class="rad-h4 uif-mb-1"><?php echo htmlspecialchars($this->runData['route']['h1']); ?></h1>
+        <h2 class="rad-h4 uif-mb-1"><?php echo htmlspecialchars($this->runData['route']['h1']); ?></h2>
         <div class="uif-flex uif-flex-wrap uif-items-center uif-gap-2 uif-mb-1">
             <span class="uif-badge <?php echo htmlspecialchars($statusBadge['class']); ?>"><?php echo htmlspecialchars($statusBadge['label']); ?></span>
             <span class="uif-text-muted uif-text-sm">Slug: <?php echo htmlspecialchars($space['s_slug'] ?? '—'); ?></span>

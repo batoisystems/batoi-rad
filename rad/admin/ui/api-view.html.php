@@ -77,7 +77,7 @@ if ($numOfApis > 0) {
 
     <div class="rad-table-tools uif-input-group rad-input-group-sm uif-mt-3 uif-mb-2 rad-ms-auto">
         <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
-        <input type="search" class="uif-input" placeholder="Search API keys" data-uif-table-filter="#apiTable">
+        <input type="search" class="uif-input" placeholder="Search API keys" aria-label="Search API keys" data-uif-table-filter="#apiTable">
     </div>
 
     <!-- API table -->

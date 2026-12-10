@@ -10,5 +10,6 @@ Start with:
 - [Versioning and compatibility](versioning.md)
 - [Routing and microservicelets](routing-and-microservicelets.md)
 - [Machine-checked compatibility contract](compatibility.md)
+- [RAD Admin screen review and enhancement plan](admin-screen-review.md)
 - [Accessibility release gate](accessibility.md)
 - [Performance budgets](performance.md)

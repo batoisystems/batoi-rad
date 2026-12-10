@@ -1,0 +1,207 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "dist/index.d.ts",
+      "digest": {
+        "sha256": "2999903f1210e4580a884238e95bdc78138f590032efdd46cbaab9ddaae3156e"
+      }
+    },
+    {
+      "name": "dist/index.global.js",
+      "digest": {
+        "sha256": "0b43dcf8fd9656190ef8228e6f5796d8599cb6442d0d39681a303dcd2dd087ac"
+      }
+    },
+    {
+      "name": "dist/index.js",
+      "digest": {
+        "sha256": "d45581d2e5d3bd711609d2436a5690256ce081ec9138c182b4740ae3de54af3c"
+      }
+    },
+    {
+      "name": "dist/uif.css",
+      "digest": {
+        "sha256": "802b231857e76503d713b37b4de9cc453e82f0f1da46356a8b216644ffae4d64"
+      }
+    },
+    {
+      "name": "dist/uif.esm.js",
+      "digest": {
+        "sha256": "d45581d2e5d3bd711609d2436a5690256ce081ec9138c182b4740ae3de54af3c"
+      }
+    },
+    {
+      "name": "dist/uif.iife.js",
+      "digest": {
+        "sha256": "0b43dcf8fd9656190ef8228e6f5796d8599cb6442d0d39681a303dcd2dd087ac"
+      }
+    },
+    {
+      "name": "dist/v4/desktop.css",
+      "digest": {
+        "sha256": "d881f0e4005df176f6abc1fd101862d140266db023784066e90bfb9a6de29015"
+      }
+    },
+    {
+      "name": "dist/v4/desktop.js",
+      "digest": {
+        "sha256": "b014a816bbd51514d878ea9212fde06fffa791f3324f0dc3454aab046f117700"
+      }
+    },
+    {
+      "name": "dist/v4/essential.css",
+      "digest": {
+        "sha256": "d8fab294362627cbacc99b68563fc43db65a8bac26a04afab0826f9e08ee35ed"
+      }
+    },
+    {
+      "name": "dist/v4/essential.js",
+      "digest": {
+        "sha256": "563516a63949a72aedada4b16bdf9b77b829b6abd69144eb4cb942dd77a2b349"
+      }
+    },
+    {
+      "name": "dist/v4/foundation.css",
+      "digest": {
+        "sha256": "cf7eae15e60e67829cd771c64e81b405a963434cb1e8ebfd20bbbfdfd44a3f88"
+      }
+    },
+    {
+      "name": "dist/v4/full.css",
+      "digest": {
+        "sha256": "e087d3b39dd4aff0b1e072d553b09f73313320758c96aaf94c9c04493e2498b6"
+      }
+    },
+    {
+      "name": "dist/v4/manifest.json",
+      "digest": {
+        "sha256": "6aa551510ffc1f58196bec34552468dc2213b1dd502617ac3b17fb4ddee37311"
+      }
+    },
+    {
+      "name": "dist/v4/mobile.css",
+      "digest": {
+        "sha256": "e28ef1a90b673ba30dc65635a5c1ab91a80b9112913437db5b5cfa9421454c1b"
+      }
+    },
+    {
+      "name": "dist/v4/mobile.js",
+      "digest": {
+        "sha256": "e679a2ebc6f68c132520388cf9910891b02ba1ae183eae7924bbf32e6fdb0908"
+      }
+    },
+    {
+      "name": "dist/v4/rad.css",
+      "digest": {
+        "sha256": "4044d5359eaddd1aef28f4d2d2c71a0084fb3dc1309ffaf71ae8213c8f0f8d35"
+      }
+    },
+    {
+      "name": "dist/v4/rad.js",
+      "digest": {
+        "sha256": "088e2775a205bfd96e8697f633332bff3100176a511724c4c4b7c988a4a65f33"
+      }
+    },
+    {
+      "name": "dist/v4/theme/desktop.html",
+      "digest": {
+        "sha256": "ae589bd55b1ae90dcd96829c2725f6f98114c62010d2ef503baf0bae5af846d6"
+      }
+    },
+    {
+      "name": "dist/v4/theme/foundation.css",
+      "digest": {
+        "sha256": "cf7eae15e60e67829cd771c64e81b405a963434cb1e8ebfd20bbbfdfd44a3f88"
+      }
+    },
+    {
+      "name": "dist/v4/theme/manifest.json",
+      "digest": {
+        "sha256": "48ba0c1f209c3e358fad9f823e4b006a209b0bc10e3790d87e9b90d3c4c6a6ac"
+      }
+    },
+    {
+      "name": "dist/v4/theme/mobile.html",
+      "digest": {
+        "sha256": "f144721b4278e5bfd9c77b4fd8467cd608584498c658862615dfb9868381f177"
+      }
+    },
+    {
+      "name": "dist/v4/theme/preview.css",
+      "digest": {
+        "sha256": "f51bfb366f104dcc4990342332c8366058c953fd599709a37735afbd75a8c58b"
+      }
+    },
+    {
+      "name": "dist/v4/theme/theme.css",
+      "digest": {
+        "sha256": "476c90c5d4c5cb5143b737ac4343247d1ffe03c5617198f0b0d519cd92dd616c"
+      }
+    },
+    {
+      "name": "dist/v4/theme/uif.theme.json",
+      "digest": {
+        "sha256": "aca1a5407e2ff5b9ddcdfa2d9488b9da161784103be040ccb7bb1d238facd140"
+      }
+    },
+    {
+      "name": "dist/v4/theme/web.html",
+      "digest": {
+        "sha256": "cf01b47df4ddd0a8d1cb596c410995e4b7ce230be3bafa7f037c83f479374610"
+      }
+    },
+    {
+      "name": "dist/v4/web.css",
+      "digest": {
+        "sha256": "b6b00697d8220c7366b0b37c03325714f821498da90d7d3c014d12b95a426f11"
+      }
+    },
+    {
+      "name": "dist/v4/web.js",
+      "digest": {
+        "sha256": "c1e61e8bd4aec45016fb54115a288dd21a5c5067c917041a7fcd84c2d3b618e4"
+      }
+    }
+  ],
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://batoi.com/uif/npm-workspace-build/v1",
+      "externalParameters": {
+        "version": "4.2.0",
+        "command": "npm run build"
+      },
+      "internalParameters": {
+        "runtimeDependencies": "workspace-only",
+        "sourceMaps": false,
+        "sourceInputCount": 188,
+        "sourceDigestFormat": "SHA-256 of sorted JSON relative-path to SHA-256 input map"
+      },
+      "resolvedDependencies": [
+        {
+          "uri": "file:package-lock.json",
+          "digest": {
+            "sha256": "5163f2fe24273f4767ccc4fc26a24a382033557c354bef2bd8ef13f37c9d755c"
+          }
+        },
+        {
+          "uri": "uif:workspace-build-inputs",
+          "digest": {
+            "sha256": "f823daa394be950e09fff10aabd9d9945ecff492c47328e87e419dbe4fc8bf24"
+          }
+        }
+      ]
+    },
+    "runDetails": {
+      "builder": {
+        "id": "https://github.com/batoisystems/batoi-uif/.github/workflows/ci.yml"
+      },
+      "metadata": {
+        "invocationId": "batoi-uif-4.2.0",
+        "startedOn": null,
+        "finishedOn": null
+      }
+    }
+  }
+}

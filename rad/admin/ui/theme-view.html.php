@@ -86,7 +86,7 @@ $filters = $this->runData['data']['filters'] ?? ['q' => ''];
                     </div>
                     <form class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end uif-mb-3" method="get">
                         <div class="rad-col-md-6 rad-col-lg-4">
-                            <label class="uif-label uif-text-sm uif-text-muted uif-mb-1">Search by name</label>
+                            <label for="template-filter" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Search by name</label>
                             <div class="uif-input-group rad-input-group-sm">
                                 <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
                                 <input type="text" class="uif-input" id="template-filter" name="q" placeholder="Filter templates" value="<?php echo htmlspecialchars($filters['q']); ?>">

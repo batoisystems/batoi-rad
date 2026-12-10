@@ -130,7 +130,7 @@ $latestLabel = $stats['latest_name'] ? $stats['latest_name'] . ' · ' . \Core\Sy
                     </div>
                     <div class="uif-input-group" style="max-width: 320px;">
                         <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
-                        <input type="text" id="asset-search" class="uif-input" placeholder="Filter files and folders">
+                        <input type="text" aria-label="Filter files and folders" id="asset-search" class="uif-input" placeholder="Filter files and folders">
                     </div>
                 </div>
                 <div class="uif-card-body rad-tab-panels">

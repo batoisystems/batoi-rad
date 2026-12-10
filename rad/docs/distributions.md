@@ -10,7 +10,8 @@ packages separately and deliberately preserves the pinned AIF tree.
 
 Batoi UIF is a browser library. Its public distribution is
 `public_html/assets/uif`. Applications and RAD Admin share that distribution in
-the standard ZIP. Admin adds the checksum from the UIF integrity manifest to
+the standard ZIP. RAD uses the root browser build from the official UIF 4.2.0
+release and verifies the shipped assets against the pinned manifest. Admin adds the checksum from the UIF integrity manifest to
 its CSS and JavaScript URLs. The archive test verifies the Admin asset digest
 and checks that the ZIP contains a single UIF distribution. The standard ZIP
 omits the retired Bootstrap, jQuery, and Bootstrap Icons Admin bundles.

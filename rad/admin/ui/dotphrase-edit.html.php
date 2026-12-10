@@ -8,7 +8,7 @@ $actionUrl = $this->runData['route']['url'];
 
 <div class="uif-flex uif-justify-between uif-items-center uif-mb-3">
     <div>
-        <h1 class="rad-h4 rad-mb-0"><?php echo htmlspecialchars($this->runData['route']['h1']); ?></h1>
+        <h2 class="rad-h4 rad-mb-0"><?php echo htmlspecialchars($this->runData['route']['h1']); ?></h2>
         <p class="uif-text-muted rad-mb-0">Create reusable snippets for platform or SaaS scopes.</p>
     </div>
     <a href="<?php echo $radAdminUrl; ?>/dotphrase/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">

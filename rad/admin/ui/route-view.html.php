@@ -330,7 +330,7 @@ if ($totalRoutes > 0) {
 <?php } else { ?>
 <div class="rad-my-5 rad-py-5 uif-text-center">
     <img src="<?php echo $this->runData['route']['rad_assets_url']; ?>/img/no-route.svg" alt="No route created." height="200">
-    <h1 class="rad-h4 uif-mt-3 uif-text-center">There is no route available.</h1>
+    <h2 class="rad-h4 uif-mt-3 uif-text-center">There is no route available.</h2>
     <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/add/<?php echo $microservice['uid']; ?>" class="uif-btn rad-btn-primary uif-mt-3"><span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span> Add Route</a>
     <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/route/addmultiple/<?php echo $microservice['uid']; ?>" class="uif-btn uif-btn-outline-primary uif-mt-3 rad-ms-2"><span class="rad-me-1" data-uif-icon="list-check" aria-hidden="true"></span> Add Multiple Routes</a>
 </div>
