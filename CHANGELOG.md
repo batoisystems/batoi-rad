@@ -4,6 +4,19 @@ All notable changes to Batoi RAD will be documented here.
 
 ## [Unreleased]
 
+## [3.0.8] - 2026-12-10
+
+- Improve RAD Admin Lite navigation with task shortcuts and a keyboard-accessible,
+  permission-filtered page finder.
+- Update the shared browser bundle to Batoi UIF 4.2.0. Add expandable records
+  tables with keyboard-accessible column resizing and preserve server-side
+  paging.
+- Fix API key forms, Theme editor initialization, Tenant and Vendor errors, and
+  layout overflow on narrow screens. Developer tools stay opt-in.
+- Verify the signed 3.0.7 baseline against the updated Admin using desktop and
+  mobile browsers. All four release routes stayed within their performance
+  budgets. See the [Admin screen review](rad/docs/admin-screen-review.md).
+
 ## [3.0.7] - 2026-12-07
 
 - Use Batoi UIF in RAD Admin Lite and Developer. The standard ZIP
