@@ -122,8 +122,8 @@ $uid = htmlspecialchars($user['uid'] ?? '');
                 <form method="post" action="<?php echo $radAdminUrl; ?>/user/manageWorkspaceRole/<?php echo $uid; ?>" class="rad-vstack uif-gap-3">
                     <input type="hidden" name="action" value="change">
                     <div>
-                        <label class="uif-label">Workspace</label>
-                        <select class="uif-input" name="space_id" required>
+                        <label for="user-manageWorkspaceRole-space_id" class="uif-label">Workspace</label>
+                        <select id="user-manageWorkspaceRole-space_id" class="uif-input" name="space_id" required>
                             <option value="">Choose workspace</option>
                             <?php foreach ($assignments as $space): ?>
                                 <option value="<?php echo (int)($space['id'] ?? 0); ?>"><?php echo htmlspecialchars($space['name'] ?? 'Workspace'); ?></option>
@@ -131,8 +131,8 @@ $uid = htmlspecialchars($user['uid'] ?? '');
                         </select>
                     </div>
                     <div>
-                        <label class="uif-label">Role</label>
-                        <select class="uif-input role-select" name="role_id" required>
+                        <label for="user-manageWorkspaceRole-role_id" class="uif-label">Role</label>
+                        <select id="user-manageWorkspaceRole-role_id" class="uif-input role-select" name="role_id" required>
                             <option value="">Choose role</option>
                             <?php foreach ($roles as $role): ?>
                                 <option value="<?php echo (int)$role['id']; ?>" data-scope="<?php echo htmlspecialchars($role['s_scope']); ?>">
@@ -142,8 +142,8 @@ $uid = htmlspecialchars($user['uid'] ?? '');
                         </select>
                     </div>
                     <div class="ms-select" style="display:none;">
-                        <label class="uif-label">Microservice (required for ms scope)</label>
-                        <select class="uif-input" name="ms_id">
+                        <label for="user-manageWorkspaceRole-ms_id" class="uif-label">Microservice (required for ms scope)</label>
+                        <select id="user-manageWorkspaceRole-ms_id" class="uif-input" name="ms_id">
                             <option value="">Choose microservice</option>
                             <?php foreach ($microservices as $ms): ?>
                                 <option value="<?php echo (int)$ms['id']; ?>"><?php echo htmlspecialchars($ms['s_name'] ?? 'Microservice'); ?></option>
@@ -164,8 +164,8 @@ $uid = htmlspecialchars($user['uid'] ?? '');
                 <form method="post" action="<?php echo $radAdminUrl; ?>/user/manageWorkspaceRole/<?php echo $uid; ?>" class="rad-vstack uif-gap-3">
                     <input type="hidden" name="action" value="add">
                     <div>
-                        <label class="uif-label">Workspace</label>
-                        <select class="uif-input" name="space_id" required>
+                        <label for="user-addWorkspaceRole-space_id" class="uif-label">Workspace</label>
+                        <select id="user-addWorkspaceRole-space_id" class="uif-input" name="space_id" required>
                             <option value="">Choose workspace</option>
                             <?php foreach ($availableSpaces as $space): ?>
                                 <?php
@@ -182,8 +182,8 @@ $uid = htmlspecialchars($user['uid'] ?? '');
                         <div class="uif-text-muted uif-text-sm uif-mt-2">Workspace-scoped roles are limited to one per workspace. MS roles can be added per microservice.</div>
                     </div>
                     <div>
-                        <label class="uif-label">Role</label>
-                        <select class="uif-input role-select" name="role_id" required>
+                        <label for="user-addWorkspaceRole-role_id" class="uif-label">Role</label>
+                        <select id="user-addWorkspaceRole-role_id" class="uif-input role-select" name="role_id" required>
                             <option value="">Choose role</option>
                             <?php foreach ($roles as $role): ?>
                                 <option value="<?php echo (int)$role['id']; ?>" data-scope="<?php echo htmlspecialchars($role['s_scope']); ?>">
@@ -193,8 +193,8 @@ $uid = htmlspecialchars($user['uid'] ?? '');
                         </select>
                     </div>
                     <div class="ms-select" style="display:none;">
-                        <label class="uif-label">Microservice (required for ms scope)</label>
-                        <select class="uif-input" name="ms_id">
+                        <label for="user-addWorkspaceRole-ms_id" class="uif-label">Microservice (required for ms scope)</label>
+                        <select id="user-addWorkspaceRole-ms_id" class="uif-input" name="ms_id">
                             <option value="">Choose microservice</option>
                             <?php foreach ($microservices as $ms): ?>
                                 <option value="<?php echo (int)$ms['id']; ?>"><?php echo htmlspecialchars($ms['s_name'] ?? 'Microservice'); ?></option>

@@ -22,20 +22,20 @@ include $this->runData['config']['dir']['admin'] . '/ui/profile-nav.partial.php'
         </div>
         <form method="get" action="<?php echo $radAdminUrl; ?>/profile/sessions" class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end uif-mb-3">
             <div class="rad-col-md-6">
-                <label class="uif-label">Search</label>
-                <input type="text" name="q" class="uif-input" value="<?php echo htmlspecialchars($search); ?>" placeholder="Browser, OS, device, IP">
+                <label for="profile-sessions-q" class="uif-label">Search</label>
+                <input id="profile-sessions-q" type="text" name="q" class="uif-input" value="<?php echo htmlspecialchars($search); ?>" placeholder="Browser, OS, device, IP">
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label">From</label>
-                <input type="date" name="start" class="uif-input" value="<?php echo htmlspecialchars($start); ?>">
+                <label for="profile-sessions-start" class="uif-label">From</label>
+                <input id="profile-sessions-start" type="date" name="start" class="uif-input" value="<?php echo htmlspecialchars($start); ?>">
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label">To</label>
-                <input type="date" name="end" class="uif-input" value="<?php echo htmlspecialchars($end); ?>">
+                <label for="profile-sessions-end" class="uif-label">To</label>
+                <input id="profile-sessions-end" type="date" name="end" class="uif-input" value="<?php echo htmlspecialchars($end); ?>">
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label">Per page</label>
-                <select name="per_page" class="uif-input">
+                <label for="profile-sessions-per_page" class="uif-label">Per page</label>
+                <select id="profile-sessions-per_page" name="per_page" class="uif-input">
                     <?php foreach ([10, 25, 50, 100, 200] as $value) { ?>
                         <option value="<?php echo $value; ?>" <?php echo $limit === $value ? 'selected' : ''; ?>>
                             <?php echo $value; ?>

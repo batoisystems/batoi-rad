@@ -34,7 +34,7 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
     <div class="rad-col-lg-8">
         <div class="uif-card rad-border-0 uif-shadow-sm">
             <div class="uif-card-body">
-                <form action="<?php echo htmlspecialchars($radAdminUrl . '/space/adduser/' . ($space['uid'] ?? '')); ?>" method="post">
+                <form action="<?php echo htmlspecialchars($radAdminUrl . '/space/adduser/' . ($space['uid'] ?? '')); ?>" method="post" data-rad-validation>
                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token ?? '', ENT_QUOTES); ?>">
                     <div class="uif-mb-3">
                         <label for="space_user_search" class="uif-label">Search User</label>

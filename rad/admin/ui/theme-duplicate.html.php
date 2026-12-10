@@ -22,7 +22,7 @@ $backUrl = $this->runData['route']['backlink'] ?? ($radAdminUrl . '/theme/viewon
             <div class="uif-card uif-mb-4">
                 <div class="uif-card-body">
                     <h5 class="uif-card-title uif-mb-3">New Template Details</h5>
-                    <form method="post" class="needs-validation" novalidate>
+                    <form method="post" class="needs-validation">
                         <div class="uif-mb-3">
                             <label for="template_name" class="uif-label">Template name</label>
                             <div class="uif-input-group">

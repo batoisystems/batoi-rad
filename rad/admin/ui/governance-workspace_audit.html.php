@@ -57,32 +57,32 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'];
     <div class="uif-card-body">
         <form method="get" action="<?php echo $radAdminUrl; ?>/governance/workspace-audit" class="uif-form-grid-12 rad-grid rad-g-2 uif-items-end uif-mb-3">
             <div class="uif-col-12 rad-col-lg-3">
-                <label class="uif-label">Search</label>
-                <input type="text" class="uif-input" name="q" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>" placeholder="File, snippet, route">
+                <label for="governance-workspace_audit-q" class="uif-label">Search</label>
+                <input id="governance-workspace_audit-q" type="text" class="uif-input" name="q" value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>" placeholder="File, snippet, route">
             </div>
             <div class="uif-col-12 rad-col-lg-3">
-                <label class="uif-label">Microservicelet</label>
-                <input type="text" class="uif-input" name="ms" value="<?php echo htmlspecialchars($filters['ms'] ?? ''); ?>" placeholder="ms name">
+                <label for="governance-workspace_audit-ms" class="uif-label">Microservicelet</label>
+                <input id="governance-workspace_audit-ms" type="text" class="uif-input" name="ms" value="<?php echo htmlspecialchars($filters['ms'] ?? ''); ?>" placeholder="ms name">
             </div>
             <div class="uif-col-6 rad-col-lg-2">
-                <label class="uif-label">Route ID</label>
-                <input type="text" class="uif-input" name="route_id" value="<?php echo htmlspecialchars($filters['route_id'] ?? ''); ?>">
+                <label for="governance-workspace_audit-route_id" class="uif-label">Route ID</label>
+                <input id="governance-workspace_audit-route_id" type="text" class="uif-input" name="route_id" value="<?php echo htmlspecialchars($filters['route_id'] ?? ''); ?>">
             </div>
             <div class="uif-col-6 rad-col-lg-2">
-                <label class="uif-label">Route UID</label>
-                <input type="text" class="uif-input" name="route_uid" value="<?php echo htmlspecialchars($filters['route_uid'] ?? ''); ?>">
+                <label for="governance-workspace_audit-route_uid" class="uif-label">Route UID</label>
+                <input id="governance-workspace_audit-route_uid" type="text" class="uif-input" name="route_uid" value="<?php echo htmlspecialchars($filters['route_uid'] ?? ''); ?>">
             </div>
             <div class="uif-col-6 rad-col-lg-2">
-                <label class="uif-label">Source</label>
-                <select name="source" class="uif-input">
+                <label for="governance-workspace_audit-source" class="uif-label">Source</label>
+                <select id="governance-workspace_audit-source" name="source" class="uif-input">
                     <option value="">All</option>
                     <option value="route" <?php echo ($filters['source'] === 'route') ? 'selected' : ''; ?>>Route</option>
                     <option value="template" <?php echo ($filters['source'] === 'template') ? 'selected' : ''; ?>>Template</option>
                 </select>
             </div>
             <div class="uif-col-6 rad-col-lg-1">
-                <label class="uif-label">Per page</label>
-                <select name="per_page" class="uif-input">
+                <label for="governance-workspace_audit-per_page" class="uif-label">Per page</label>
+                <select id="governance-workspace_audit-per_page" name="per_page" class="uif-input">
                     <?php foreach ([10,25,50,100,200] as $opt): ?>
                         <option value="<?php echo $opt; ?>" <?php echo ($pagination['per_page'] == $opt) ? 'selected' : ''; ?>><?php echo $opt; ?></option>
                     <?php endforeach; ?>

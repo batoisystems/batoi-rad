@@ -35,8 +35,8 @@ function tpScopeLabel($plan, $maps) {
         </div>
         <form class="uif-form-grid-12 rad-grid rad-row-cols-1 rad-row-cols-lg-4 rad-g-2 uif-items-end uif-mt-3" method="post" action="<?php echo $this->runData['route']['rad_admin_url']; ?>/testplan/generate">
             <div class="rad-col">
-                <label class="uif-label uif-text-sm uif-text-muted uif-mb-1">Auto-generate scope</label>
-                <select class="uif-input rad-form-select-sm" name="target_key" required>
+                <label for="testplan-view-target_key" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Auto-generate scope</label>
+                <select id="testplan-view-target_key" class="uif-input rad-form-select-sm" name="target_key" required>
                     <option value="">Select target</option>
                     <?php if (!empty($maps['ms'])) { ?>
                         <optgroup label="Microservicelets">
@@ -62,12 +62,12 @@ function tpScopeLabel($plan, $maps) {
                 </select>
             </div>
             <div class="rad-col">
-                <label class="uif-label uif-text-sm uif-text-muted uif-mb-1">Plan name (optional)</label>
-                <input type="text" class="uif-input rad-form-control-sm" name="override_name" placeholder="Auto: My plan name">
+                <label for="testplan-view-override_name" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Plan name (optional)</label>
+                <input id="testplan-view-override_name" type="text" class="uif-input rad-form-control-sm" name="override_name" placeholder="Auto: My plan name">
             </div>
             <div class="rad-col">
-                <label class="uif-label uif-text-sm uif-text-muted uif-mb-1">Description (optional)</label>
-                <input type="text" class="uif-input rad-form-control-sm" name="override_desc" placeholder="Smoke coverage, happy path">
+                <label for="testplan-view-override_desc" class="uif-label uif-text-sm uif-text-muted uif-mb-1">Description (optional)</label>
+                <input id="testplan-view-override_desc" type="text" class="uif-input rad-form-control-sm" name="override_desc" placeholder="Smoke coverage, happy path">
             </div>
             <div class="rad-col rad-display-grid">
                 <button type="submit" class="uif-btn uif-btn-sm uif-btn-outline-primary">

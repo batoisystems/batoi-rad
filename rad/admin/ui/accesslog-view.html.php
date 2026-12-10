@@ -295,7 +295,7 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                         <td class="uif-text-sm rad-text-nowrap">
                             <button class="uif-btn rad-btn-link uif-btn-sm uif-p-0 rad-me-2 log-toggle rad-collapsed" type="button"
                                     data-rad-toggle="disclosure" data-rad-target="#<?php echo $detailId; ?>"
-                                    aria-expanded="false" aria-controls="<?php echo $detailId; ?>">
+                                    aria-expanded="false" aria-label="Request details at <?php echo htmlspecialchars($primary['timestamp'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" aria-controls="<?php echo $detailId; ?>">
                                 <span data-uif-icon="chevron-down" aria-hidden="true"></span>
                             </button>
                             <div class="rad-fw-semibold"><?php echo htmlspecialchars($primary['timestamp'] ?? ''); ?></div>

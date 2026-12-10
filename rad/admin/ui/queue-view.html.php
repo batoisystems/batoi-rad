@@ -108,7 +108,7 @@ $maxDuration = $maxDuration ?: 1;
                                 <td><?php echo htmlspecialchars($queue['s_execution_frequency'] ?? ''); ?></td>
                                 <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($queue['s_next_execution'] ?? ''); ?></td>
                                 <td>
-                                    <span class="uif-badge <?php echo $status === 'failure' ? 'rad-text-bg-danger' : ($status === 'success' ? 'rad-text-bg-success' : 'rad-text-bg-secondary'); ?>">
+                                    <span class="uif-badge <?php echo $status === 'failure' ? 'uif-badge-danger' : ($status === 'success' ? 'uif-badge-success' : ''); ?>">
                                         <?php echo htmlspecialchars($queue['s_queue_status'] ?? '—'); ?>
                                     </span>
                                 </td>

@@ -54,8 +54,8 @@ include $this->runData['config']['dir']['admin'] . '/ui/profile-nav.partial.php'
                         <input class="rad-form-check-input" type="checkbox" id="channelSms" name="channel_sms" value="1" <?php echo !empty($channels['sms']) ? 'checked' : ''; ?>>
                         <label class="rad-form-check-label" for="channelSms">SMS</label>
                     </div>
-                    <label class="uif-label">Frequency</label>
-                    <select name="frequency" class="uif-input">
+                    <label for="profile-notifications-frequency" class="uif-label">Frequency</label>
+                    <select id="profile-notifications-frequency" name="frequency" class="uif-input">
                         <option value="instant" <?php echo $frequency === 'instant' ? 'selected' : ''; ?>>Instant</option>
                         <option value="daily" <?php echo $frequency === 'daily' ? 'selected' : ''; ?>>Daily summary</option>
                         <option value="weekly" <?php echo $frequency === 'weekly' ? 'selected' : ''; ?>>Weekly summary</option>

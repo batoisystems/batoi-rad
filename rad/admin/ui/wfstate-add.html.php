@@ -7,17 +7,17 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
         <form method="post" action="<?php echo $radAdminUrl; ?>/wfstate/add">
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
             <div class="uif-mb-3">
-                <label class="uif-label">Name <span class="uif-text-danger">*</span></label>
-                <input type="text" name="s_name" class="uif-input" required>
+                <label for="wfstate-add-s_name" class="uif-label">Name <span class="uif-text-danger">*</span></label>
+                <input id="wfstate-add-s_name" type="text" name="s_name" class="uif-input" required>
             </div>
             <div class="uif-mb-3">
-                <label class="uif-label">Flow order</label>
-                <input type="number" name="s_flow_order" class="uif-input" min="0" step="1">
+                <label for="wfstate-add-s_flow_order" class="uif-label">Flow order</label>
+                <input id="wfstate-add-s_flow_order" type="number" name="s_flow_order" class="uif-input" min="0" step="1">
                 <div class="rad-field-help">Optional ordering for visualisation.</div>
             </div>
             <div class="uif-mb-3">
-                <label class="uif-label">Definition (JSON)</label>
-                <textarea name="s_definition" class="uif-input" rows="4" placeholder='{ "initial": true }'></textarea>
+                <label for="wfstate-add-s_definition" class="uif-label">Definition (JSON)</label>
+                <textarea id="wfstate-add-s_definition" name="s_definition" class="uif-input" rows="4" placeholder='{ "initial": true }'></textarea>
                 <div class="rad-field-help">Store any workflow metadata (e.g., initial/terminal flags) as JSON.</div>
             </div>
             <div class="uif-flex uif-gap-2">

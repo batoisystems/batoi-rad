@@ -18,11 +18,11 @@ include __DIR__ . '/mfa-nav.partial.php';
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
             <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <div class="rad-col-md-4">
-                    <label class="uif-label">Account SID</label>
-                    <input type="text" class="uif-input" name="twilio[account_sid]" value="<?php echo htmlspecialchars($twilio['account_sid'] ?? ''); ?>">
+                    <label for="mfa-providers-twilio-account_sid" class="uif-label">Account SID</label>
+                    <input id="mfa-providers-twilio-account_sid" type="text" class="uif-input" name="twilio[account_sid]" value="<?php echo htmlspecialchars($twilio['account_sid'] ?? ''); ?>">
                 </div>
                 <div class="rad-col-md-4">
-                    <label class="uif-label">Auth Token</label>
+                    <label for="twilio_auth_token" class="uif-label">Auth Token</label>
                     <div class="uif-input-group">
                         <input type="password" class="uif-input" name="twilio[auth_token]" id="twilio_auth_token" placeholder="<?php echo !empty($twilio['auth_token']) ? '••••••••' : ''; ?>">
                         <button class="uif-btn uif-btn-outline-neutral" type="button" data-toggle="token" data-target="twilio_auth_token">Show</button>
@@ -30,8 +30,8 @@ include __DIR__ . '/mfa-nav.partial.php';
                     <div class="rad-field-help">Leave blank to keep the current token.</div>
                 </div>
                 <div class="rad-col-md-4">
-                    <label class="uif-label">From</label>
-                    <input type="text" class="uif-input" name="twilio[from]" value="<?php echo htmlspecialchars($twilio['from'] ?? ''); ?>" placeholder="+1234567890">
+                    <label for="mfa-providers-twilio-from" class="uif-label">From</label>
+                    <input id="mfa-providers-twilio-from" type="text" class="uif-input" name="twilio[from]" value="<?php echo htmlspecialchars($twilio['from'] ?? ''); ?>" placeholder="+1234567890">
                 </div>
             </div>
             <div class="uif-mt-4">

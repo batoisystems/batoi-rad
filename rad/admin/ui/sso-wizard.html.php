@@ -60,7 +60,7 @@ $videoUrl = (string)($resources['video_url'] ?? '');
 </div>
 <?php } ?>
 
-<form method="post" action="<?php echo $radAdminUrl; ?>/sso/wizard">
+<form data-rad-validation method="post" action="<?php echo $radAdminUrl; ?>/sso/wizard">
     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
     <input type="hidden" name="provider" value="<?php echo htmlspecialchars((string)$providerKey); ?>">
 
@@ -69,12 +69,12 @@ $videoUrl = (string)($resources['video_url'] ?? '');
             <h3 class="rad-h6 uif-mb-3">Provider Context</h3>
             <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Provider Name</label>
-                    <input class="uif-input" type="text" name="s_provider_name" value="<?php echo htmlspecialchars((string)($form['s_provider_name'] ?? '')); ?>" required>
+                    <label for="sso-wizard-s_provider_name" class="uif-label">Provider Name</label>
+                    <input id="sso-wizard-s_provider_name" class="uif-input" type="text" name="s_provider_name" value="<?php echo htmlspecialchars((string)($form['s_provider_name'] ?? '')); ?>" required>
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Status after save</label>
-                    <select class="uif-input" name="s_status">
+                    <label for="sso-wizard-s_status" class="uif-label">Status after save</label>
+                    <select id="sso-wizard-s_status" class="uif-input" name="s_status">
                         <?php $st = (string)($form['s_status'] ?? 'inactive'); ?>
                         <option value="inactive" <?php echo $st === 'inactive' ? 'selected' : ''; ?>>Inactive (recommended until test)</option>
                         <option value="active" <?php echo $st === 'active' ? 'selected' : ''; ?>>Active</option>
@@ -82,13 +82,13 @@ $videoUrl = (string)($resources['video_url'] ?? '');
                 </div>
                 <?php if ($tenantLabel !== '') { ?>
                     <div class="rad-col-md-6">
-                        <label class="uif-label"><?php echo htmlspecialchars((string)$tenantLabel); ?></label>
-                        <input class="uif-input" type="text" name="wizard_tenant_value" value="<?php echo htmlspecialchars((string)($form['wizard_tenant_value'] ?? '')); ?>" placeholder="<?php echo htmlspecialchars((string)$tenantPlaceholder); ?>">
+                        <label for="sso-wizard-wizard_tenant_value" class="uif-label"><?php echo htmlspecialchars((string)$tenantLabel); ?></label>
+                        <input id="sso-wizard-wizard_tenant_value" class="uif-input" type="text" name="wizard_tenant_value" value="<?php echo htmlspecialchars((string)($form['wizard_tenant_value'] ?? '')); ?>" placeholder="<?php echo htmlspecialchars((string)$tenantPlaceholder); ?>">
                         <?php if (!empty($fieldHelp['wizard_tenant_value'])) { ?><div class="rad-field-help"><?php echo htmlspecialchars((string)$fieldHelp['wizard_tenant_value']); ?></div><?php } ?>
                     </div>
                 <?php } ?>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Issuer URL</label>
+                    <label for="sso_issuer" class="uif-label">Issuer URL</label>
                     <div class="uif-input-group">
                         <input id="sso_issuer" class="uif-input" type="url" name="s_issuer" value="<?php echo htmlspecialchars((string)($form['s_issuer'] ?? '')); ?>" placeholder="https://issuer.example.com">
                         <button class="uif-btn uif-btn-outline-neutral" type="button" data-copy-target="sso_issuer">Copy</button>
@@ -105,23 +105,23 @@ $videoUrl = (string)($resources['video_url'] ?? '');
             <h3 class="rad-h6 uif-mb-3">App Credentials</h3>
             <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Client ID</label>
-                    <input class="uif-input" type="text" name="s_client_id" value="<?php echo htmlspecialchars((string)($form['s_client_id'] ?? '')); ?>">
+                    <label for="sso-wizard-s_client_id" class="uif-label">Client ID</label>
+                    <input id="sso-wizard-s_client_id" class="uif-input" type="text" name="s_client_id" value="<?php echo htmlspecialchars((string)($form['s_client_id'] ?? '')); ?>">
                     <?php if (!empty($fieldHelp['s_client_id'])) { ?><div class="rad-field-help"><?php echo htmlspecialchars((string)$fieldHelp['s_client_id']); ?></div><?php } ?>
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Client Secret</label>
-                    <input class="uif-input" type="password" name="s_client_secret" value="<?php echo htmlspecialchars((string)($form['s_client_secret'] ?? '')); ?>" autocomplete="new-password">
+                    <label for="sso-wizard-s_client_secret" class="uif-label">Client Secret</label>
+                    <input id="sso-wizard-s_client_secret" class="uif-input" type="password" name="s_client_secret" value="<?php echo htmlspecialchars((string)($form['s_client_secret'] ?? '')); ?>" autocomplete="new-password">
                     <?php if (!empty($fieldHelp['s_client_secret'])) { ?><div class="rad-field-help"><?php echo htmlspecialchars((string)$fieldHelp['s_client_secret']); ?></div><?php } ?>
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Scopes</label>
-                    <input class="uif-input" type="text" name="s_scopes" value="<?php echo htmlspecialchars((string)($form['s_scopes'] ?? 'openid profile email')); ?>">
+                    <label for="sso-wizard-s_scopes" class="uif-label">Scopes</label>
+                    <input id="sso-wizard-s_scopes" class="uif-input" type="text" name="s_scopes" value="<?php echo htmlspecialchars((string)($form['s_scopes'] ?? 'openid profile email')); ?>">
                     <div class="rad-field-help">Default is usually enough. Change only if your identity team asked for extra scopes.</div>
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Redirect Path</label>
-                    <input class="uif-input" type="text" name="s_redirect_path" value="<?php echo htmlspecialchars((string)($form['s_redirect_path'] ?? '/login/sso-callback')); ?>">
+                    <label for="sso-wizard-s_redirect_path" class="uif-label">Redirect Path</label>
+                    <input id="sso-wizard-s_redirect_path" class="uif-input" type="text" name="s_redirect_path" value="<?php echo htmlspecialchars((string)($form['s_redirect_path'] ?? '/login/sso-callback')); ?>">
                     <div class="rad-field-help">
                         Callback URL:
                         <code id="sso_callback_text"><?php echo htmlspecialchars((string)$callbackUrl); ?></code>
@@ -140,22 +140,22 @@ $videoUrl = (string)($resources['video_url'] ?? '');
             </div>
             <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Auth URL</label>
-                    <input class="uif-input" type="url" name="s_auth_url" value="<?php echo htmlspecialchars((string)($form['s_auth_url'] ?? '')); ?>">
+                    <label for="sso-wizard-s_auth_url" class="uif-label">Auth URL</label>
+                    <input id="sso-wizard-s_auth_url" class="uif-input" type="url" name="s_auth_url" value="<?php echo htmlspecialchars((string)($form['s_auth_url'] ?? '')); ?>">
                     <?php if (!empty($fieldHelp['s_auth_url'])) { ?><div class="rad-field-help"><?php echo htmlspecialchars((string)$fieldHelp['s_auth_url']); ?></div><?php } ?>
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Token URL</label>
-                    <input class="uif-input" type="url" name="s_token_url" value="<?php echo htmlspecialchars((string)($form['s_token_url'] ?? '')); ?>">
+                    <label for="sso-wizard-s_token_url" class="uif-label">Token URL</label>
+                    <input id="sso-wizard-s_token_url" class="uif-input" type="url" name="s_token_url" value="<?php echo htmlspecialchars((string)($form['s_token_url'] ?? '')); ?>">
                     <?php if (!empty($fieldHelp['s_token_url'])) { ?><div class="rad-field-help"><?php echo htmlspecialchars((string)$fieldHelp['s_token_url']); ?></div><?php } ?>
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Userinfo URL</label>
-                    <input class="uif-input" type="url" name="s_userinfo_url" value="<?php echo htmlspecialchars((string)($form['s_userinfo_url'] ?? '')); ?>">
+                    <label for="sso-wizard-s_userinfo_url" class="uif-label">Userinfo URL</label>
+                    <input id="sso-wizard-s_userinfo_url" class="uif-input" type="url" name="s_userinfo_url" value="<?php echo htmlspecialchars((string)($form['s_userinfo_url'] ?? '')); ?>">
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">JWKS URL</label>
-                    <input class="uif-input" type="url" name="s_jwks_url" value="<?php echo htmlspecialchars((string)($form['s_jwks_url'] ?? '')); ?>">
+                    <label for="sso-wizard-s_jwks_url" class="uif-label">JWKS URL</label>
+                    <input id="sso-wizard-s_jwks_url" class="uif-input" type="url" name="s_jwks_url" value="<?php echo htmlspecialchars((string)($form['s_jwks_url'] ?? '')); ?>">
                     <?php if (!empty($fieldHelp['s_jwks_url'])) { ?><div class="rad-field-help"><?php echo htmlspecialchars((string)$fieldHelp['s_jwks_url']); ?></div><?php } ?>
                 </div>
             </div>
@@ -167,14 +167,14 @@ $videoUrl = (string)($resources['video_url'] ?? '');
             <h3 class="rad-h6 uif-mb-3">Claims</h3>
             <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Claim Map (JSON)</label>
-                    <textarea class="uif-input rad-font-monospace" rows="5" name="s_claim_map"><?php echo htmlspecialchars((string)($form['s_claim_map'] ?? '')); ?></textarea>
+                    <label for="sso-wizard-s_claim_map" class="uif-label">Claim Map (JSON)</label>
+                    <textarea id="sso-wizard-s_claim_map" class="uif-input rad-font-monospace" rows="5" name="s_claim_map"><?php echo htmlspecialchars((string)($form['s_claim_map'] ?? '')); ?></textarea>
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Notes</label>
-                    <input class="uif-input" type="text" name="s_notes" value="<?php echo htmlspecialchars((string)($form['s_notes'] ?? '')); ?>">
-                    <label class="uif-label uif-mt-3">Raw Configuration (JSON)</label>
-                    <textarea class="uif-input rad-font-monospace" rows="3" name="s_sso_configuration"><?php echo htmlspecialchars((string)($form['s_sso_configuration'] ?? '')); ?></textarea>
+                    <label for="sso-wizard-s_notes" class="uif-label">Notes</label>
+                    <input id="sso-wizard-s_notes" class="uif-input" type="text" name="s_notes" value="<?php echo htmlspecialchars((string)($form['s_notes'] ?? '')); ?>">
+                    <label for="sso-wizard-s_sso_configuration" class="uif-label uif-mt-3">Raw Configuration (JSON)</label>
+                    <textarea id="sso-wizard-s_sso_configuration" class="uif-input rad-font-monospace" rows="3" name="s_sso_configuration"><?php echo htmlspecialchars((string)($form['s_sso_configuration'] ?? '')); ?></textarea>
                 </div>
             </div>
         </div>

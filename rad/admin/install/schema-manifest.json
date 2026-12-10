@@ -3,8 +3,8 @@
   "database": "mysql",
   "supported_versions": ["8.0", "8.4"],
   "files": {
-    "schema.sql": "1c34f52697428f991c6cccdfa2e06e2dc6ba9b3601f3b3592b54699792aa0c2e",
+    "schema.sql": "d535dffc9df0854fe1c76789c2117fafd0274aa28dfd8413e4a46085ade49a05",
     "seed.community.sql": "4ffd36c0cb0c1c9901dba57ec5cfd5c8bc0303ad8ffb110a4a717cace1789ce3",
-    "sys_core.sql": "98839b066286b80ea915a89bfe2c4d45240a83489c9bc7cf1bcec40a8eae1b03"
+    "sys_core.sql": "0345825539ee537e947fb4b6d87c81e44a0f0c5dabe0983986bd59e4b31e04e0"
   }
 }

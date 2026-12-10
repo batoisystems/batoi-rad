@@ -30,7 +30,7 @@ function render_entity_badges(array $ids, array $nameMap): string {
             <form class="uif-flex uif-gap-2" method="get">
                 <div class="uif-input-group rad-input-group-sm">
                     <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
-                    <input type="text" name="q" class="uif-input" placeholder="Filter entities" value="<?php echo htmlspecialchars($filters['q']); ?>">
+                    <input aria-label="Search Privileges" type="text" name="q" class="uif-input" placeholder="Filter entities" value="<?php echo htmlspecialchars($filters['q']); ?>">
                 </div>
                 <?php if ($filters['q'] !== '') { ?>
                     <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/privilege/view" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Reset</a>
@@ -218,7 +218,7 @@ function render_entity_badges(array $ids, array $nameMap): string {
       </div>
       <div class="uif-modal-body">
         <div class="uif-mb-3">
-            <label class="uif-label">Search</label>
+            <label for="entity-search" class="uif-label">Search</label>
             <input type="text" class="uif-input" id="entity-search" placeholder="Type to filter by name or ID">
         </div>
         <div class="uif-form-grid-12 rad-grid rad-row-cols-1 rad-row-cols-md-2 rad-g-2" id="entity-list" data-entities='<?php echo json_encode(array_map(function ($row) {

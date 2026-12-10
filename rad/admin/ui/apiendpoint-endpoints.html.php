@@ -95,24 +95,24 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                         <input type="hidden" name="uid" value="<?php echo htmlspecialchars($editing['uid']); ?>">
                     <?php } ?>
                     <div class="uif-mb-3">
-                        <label class="uif-label">Name</label>
-                        <input type="text" class="uif-input" name="s_name" value="<?php echo htmlspecialchars($editing['s_name'] ?? ''); ?>" required>
+                        <label for="apiendpoint-endpoints-s_name" class="uif-label">Name</label>
+                        <input id="apiendpoint-endpoints-s_name" type="text" class="uif-input" name="s_name" value="<?php echo htmlspecialchars($editing['s_name'] ?? ''); ?>" required>
                     </div>
                     <div class="uif-mb-3">
-                        <label class="uif-label">Slug</label>
-                        <input type="text" class="uif-input" name="s_slug" value="<?php echo htmlspecialchars($editing['s_slug'] ?? ''); ?>" required>
+                        <label for="apiendpoint-endpoints-s_slug" class="uif-label">Slug</label>
+                        <input id="apiendpoint-endpoints-s_slug" type="text" class="uif-input" name="s_slug" value="<?php echo htmlspecialchars($editing['s_slug'] ?? ''); ?>" required>
                         <small class="uif-text-muted">Used in payload as <code>endpoint</code>.</small>
                     </div>
                     <div class="uif-mb-3">
-                        <label class="uif-label">Type</label>
-                        <select class="uif-input" name="s_type" required>
+                        <label for="apiendpoint-endpoints-s_type" class="uif-label">Type</label>
+                        <select id="apiendpoint-endpoints-s_type" class="uif-input" name="s_type" required>
                             <?php foreach ($types as $value => $label) { ?>
                                 <option value="<?php echo $value; ?>" <?php echo (($editing['s_type'] ?? '') === $value) ? 'selected' : ''; ?>><?php echo $label; ?></option>
                             <?php } ?>
                         </select>
                     </div>
                     <div class="uif-mb-3">
-                        <label class="uif-label">Target</label>
+                        <label for="target_preset" class="uif-label">Target</label>
                         <div class="uif-input-group">
                             <select class="uif-input" id="target_preset">
                                 <option value="">Select preset</option>
@@ -125,25 +125,25 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
                                 } ?>
                                 <option value="_custom">Custom…</option>
                             </select>
-                            <input type="text" class="uif-input" id="target_input" name="s_target" value="<?php echo htmlspecialchars($editing['s_target'] ?? ''); ?>" required>
+                            <input type="text" class="uif-input" id="target_input" aria-label="Custom endpoint target" name="s_target" value="<?php echo htmlspecialchars($editing['s_target'] ?? ''); ?>" required>
                         </div>
                         <small class="uif-text-muted">Table name, service key, callable alias, vendor profile, or AI preset.</small>
                     </div>
                     <div class="uif-mb-3">
-                        <label class="uif-label">Description</label>
-                        <textarea class="uif-input" name="s_description" rows="2"><?php echo htmlspecialchars($editing['s_description'] ?? ''); ?></textarea>
+                        <label for="apiendpoint-endpoints-s_description" class="uif-label">Description</label>
+                        <textarea id="apiendpoint-endpoints-s_description" class="uif-input" name="s_description" rows="2"><?php echo htmlspecialchars($editing['s_description'] ?? ''); ?></textarea>
                     </div>
                     <div class="uif-mb-3">
-                        <label class="uif-label">Definition (JSON)</label>
-                        <textarea class="uif-input" name="s_definition" rows="4" placeholder='{"method":"POST"}'><?php echo htmlspecialchars($editing['s_definition'] ?? ''); ?></textarea>
+                        <label for="apiendpoint-endpoints-s_definition" class="uif-label">Definition (JSON)</label>
+                        <textarea id="apiendpoint-endpoints-s_definition" class="uif-input" name="s_definition" rows="4" placeholder='{"method":"POST"}'><?php echo htmlspecialchars($editing['s_definition'] ?? ''); ?></textarea>
                     </div>
                     <div class="uif-mb-3">
-                        <label class="uif-label">Rate Limit (JSON)</label>
-                        <textarea class="uif-input" name="s_rate_limit" rows="2" placeholder='{"per_minute":60}'><?php echo htmlspecialchars($editing['s_rate_limit'] ?? ''); ?></textarea>
+                        <label for="apiendpoint-endpoints-s_rate_limit" class="uif-label">Rate Limit (JSON)</label>
+                        <textarea id="apiendpoint-endpoints-s_rate_limit" class="uif-input" name="s_rate_limit" rows="2" placeholder='{"per_minute":60}'><?php echo htmlspecialchars($editing['s_rate_limit'] ?? ''); ?></textarea>
                     </div>
                 <div class="uif-mb-3">
-                    <label class="uif-label">Access Role IDs (comma-separated)</label>
-                    <input type="text" class="uif-input" name="s_access_role_ids" value="<?php echo htmlspecialchars($editing['s_access_role_ids'] ?? ''); ?>" disabled>
+                    <label for="apiendpoint-endpoints-s_access_role_ids" class="uif-label">Access Role IDs (comma-separated)</label>
+                    <input id="apiendpoint-endpoints-s_access_role_ids" type="text" class="uif-input" name="s_access_role_ids" value="<?php echo htmlspecialchars($editing['s_access_role_ids'] ?? ''); ?>" disabled>
                     <small class="rad-field-help uif-text-muted">Deprecated. Govern access via roles/permission bindings.</small>
                 </div>
                 <button type="submit" class="uif-btn rad-btn-primary uif-w-full"><?php echo $editing ? 'Update Endpoint' : 'Create Endpoint'; ?></button>

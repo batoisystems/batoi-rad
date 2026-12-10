@@ -10,8 +10,8 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
     <div class="uif-card-body">
         <form class="uif-form-grid-12 rad-grid rad-g-3">
             <div class="rad-col-md-3">
-                <label class="uif-label">Channel</label>
-                <select name="channel" class="uif-input">
+                <label for="version-view-channel" class="uif-label">Channel</label>
+                <select id="version-view-channel" name="channel" class="uif-input">
                     <option value="">All Channels</option>
                     <?php foreach ($channels as $channel) { ?>
                         <option value="<?php echo htmlspecialchars($channel); ?>" <?php echo $filters['channel'] === $channel ? 'selected' : ''; ?>>
@@ -21,12 +21,12 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                 </select>
             </div>
             <div class="rad-col-md-4">
-                <label class="uif-label">Search Item</label>
-                <input type="text" name="q" class="uif-input" value="<?php echo htmlspecialchars($filters['search']); ?>" placeholder="Template ID, Route, etc.">
+                <label for="version-view-q" class="uif-label">Search Item</label>
+                <input id="version-view-q" type="text" name="q" class="uif-input" value="<?php echo htmlspecialchars($filters['search']); ?>" placeholder="Template ID, Route, etc.">
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label">Type</label>
-                <select name="type" class="uif-input">
+                <label for="version-view-type" class="uif-label">Type</label>
+                <select id="version-view-type" name="type" class="uif-input">
                     <option value="">All Types</option>
                     <?php foreach ($types as $typeLabel) { ?>
                         <option value="<?php echo htmlspecialchars($typeLabel); ?>" <?php echo $filters['type'] === $typeLabel ? 'selected' : ''; ?>>
@@ -66,7 +66,7 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                 <table class="uif-table rad-table-sm rad-align-middle">
                     <thead>
                         <tr>
-                            <th><input type="checkbox" id="version-select-all"></th>
+                            <th><input type="checkbox" id="version-select-all" aria-label="Select all displayed versions"></th>
                             <th>Channel</th>
                             <th>Item</th>
                             <th>Type</th>
@@ -82,7 +82,7 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                         <?php foreach ($snapshots as $snapshot) { ?>
                             <tr>
                                 <td>
-                                    <input type="checkbox" name="snapshots[]" value="<?php echo htmlspecialchars(($snapshot['channel'] ?? '') . '|' . ($snapshot['item'] ?? '') . '|' . ($snapshot['id'] ?? '')); ?>">
+                                    <input type="checkbox" name="snapshots[]" aria-label="Select version <?php echo htmlspecialchars(($snapshot['item'] ?? '') . ' ' . ($snapshot['id'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>" value="<?php echo htmlspecialchars(($snapshot['channel'] ?? '') . '|' . ($snapshot['item'] ?? '') . '|' . ($snapshot['id'] ?? '')); ?>">
                                 </td>
                                 <td><?php echo htmlspecialchars(ucfirst($snapshot['channel'] ?? '')); ?></td>
                                 <td><code><?php echo htmlspecialchars($snapshot['item'] ?? ''); ?></code></td>

@@ -4,10 +4,10 @@
 $formSubmissionUrl = $this->runData['route']['url'];
 // print '<pre>';print_r($formSubmissionUrl);print '</pre>';
 ?>
-<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation" novalidate>
+<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation">
         <!-- Parameter Name -->
         <div class="uif-field">
-            <label for="s_config_handle">Application Parameter Name</label>
+            <label for="s_name">Application Parameter Name</label>
             <input type="text" class="uif-input" name="s_config_handle" id="s_name" aria-required="true" required autocomplete="nope">
             <div class="rad-invalid-feedback">
                 Please provide a name for the Parameter - must not use space or special characters Underscore is accepted.

@@ -245,7 +245,7 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                                 <span class="rad-text-truncate" style="max-width: 75%;" title="<?php echo htmlspecialchars($file['file']); ?>">
                                     <?php echo htmlspecialchars($file['file']); ?>
                                 </span>
-                                <span class="uif-badge rad-bg-secondary"><?php echo $file['count']; ?></span>
+                                <span class="uif-badge"><?php echo $file['count']; ?></span>
                             </li>
                         <?php } ?>
                     </ul>
@@ -267,7 +267,7 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                                     <span class="rad-text-truncate rad-me-3" style="max-width: 80%;" title="<?php echo htmlspecialchars($message['message']); ?>">
                                         <?php echo htmlspecialchars($message['message']); ?>
                                     </span>
-                                    <span class="uif-badge rad-bg-secondary"><?php echo $message['count']; ?></span>
+                                    <span class="uif-badge"><?php echo $message['count']; ?></span>
                                 </div>
                             </li>
                         <?php } ?>
@@ -319,15 +319,15 @@ $hasFilters = ($filters['date'] ?? $selectedDate) !== $maxDate
                                 <?php
                                     $status = $entry['status_code'] ?? $entry['response_code'] ?? $entry['error_code'] ?? null;
                                     if ($status) {
-                                        $badgeClass = 'rad-bg-secondary';
+                                        $badgeClass = '';
                                         if ($status >= 500) {
-                                            $badgeClass = 'rad-bg-danger';
+                                            $badgeClass = 'uif-badge-danger';
                                         } elseif ($status >= 400) {
-                                            $badgeClass = 'bg-warning text-dark';
+                                            $badgeClass = 'uif-badge-warning';
                                         } elseif ($status >= 300) {
-                                            $badgeClass = 'bg-info text-dark';
+                                            $badgeClass = 'uif-badge-info';
                                         } elseif ($status >= 200) {
-                                            $badgeClass = 'rad-bg-success';
+                                            $badgeClass = 'uif-badge-success';
                                         }
                                         echo '<span class="uif-badge '.$badgeClass.'">'.htmlspecialchars($status).'</span>';
                                     } else {

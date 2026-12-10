@@ -141,9 +141,9 @@ class LoginController {
                 if (password_verify($password, $userDetails[0]['s_identity_secret'])) {
                     $this->loginThrottle->success($username, $clientIp);
                     if ($this->shouldEnforceMfa($userAuthInfo)) {
-                        if (!$this->canDispatchMfa($userAuthInfo, $userDetails[0])) {
+                        if (!$this->canVerifyMfa($userAuthInfo, $userDetails[0])) {
                             $this->setLoginFailure(
-                                'MFA is required but no delivery channel is configured for this account. Please add email or mobile.',
+                                'MFA is required. Set up an authenticator app or configure a verification code delivery channel.',
                                 $isAdminLogin,
                                 ['redirect' => $redirectHint]
                             );
@@ -907,7 +907,7 @@ class LoginController {
             }
             // If TOTP secret available, accept valid TOTP even if SMS code mismatched
             $secret = $pending['auth']['mfa_secret'] ?? '';
-            if ($secret && $this->mfaService && $this->mfaService->totpVerify($secret, $code)) {
+            if ($this->canVerifyTotp($pending['auth']) && $this->mfaService && $this->mfaService->totpVerify($secret, $code)) {
                 $this->completePendingMfa($pending);
                 return;
             }
@@ -2378,7 +2378,14 @@ EOT;
         }
     }
 
-    private function canDispatchMfa(array $auth, array $userRow): bool {
+    private function canVerifyTotp(array $auth): bool {
+        return !empty($auth['mfa_secret']) && ($this->mfaSettings?->channels()['totp'] ?? true);
+    }
+
+    private function canVerifyMfa(array $auth, array $userRow): bool {
+        if ($this->canVerifyTotp($auth)) {
+            return true;
+        }
         $channels = $this->mfaSettings ? $this->mfaSettings->channels() : ['sms' => true];
         $priority = $this->mfaSettings ? $this->mfaSettings->deliveryPriority() : ['sms', 'email'];
         $priority = array_values(array_unique(array_filter($priority)));

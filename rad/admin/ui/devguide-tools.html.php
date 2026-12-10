@@ -8,7 +8,7 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
 <?php } else { ?>
     <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
         <div class="uif-text-muted uif-text-sm"><?php echo count($tools); ?> tools</div>
-        <input type="search" id="toolsFilter" class="uif-input rad-form-control-sm" placeholder="Filter tools by name or path" style="max-width:280px;">
+        <input aria-label="Search Developer guide" type="search" id="toolsFilter" class="uif-input rad-form-control-sm" placeholder="Filter tools by name or path" style="max-width:280px;">
     </div>
     <div class="rad-list-group" id="toolsList">
         <?php foreach ($tools as $tool): ?>

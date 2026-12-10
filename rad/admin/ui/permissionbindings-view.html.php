@@ -79,7 +79,7 @@ foreach ($objects['route'] ?? [] as $route) {
         </div>
         <form method="get" class="uif-form-grid-12 rad-grid rad-g-3">
             <div class="rad-col-md-3">
-                <label class="uif-label">Object Type</label>
+                <label for="pb-object-type" class="uif-label">Object Type</label>
                 <select name="object_type" class="uif-input" id="pb-object-type">
                     <?php foreach ($objectTypes as $key => $label) { ?>
                         <option value="<?php echo $key; ?>" <?php echo $key === $objectType ? 'selected' : ''; ?>><?php echo $label; ?></option>
@@ -87,7 +87,7 @@ foreach ($objects['route'] ?? [] as $route) {
                 </select>
             </div>
             <div class="rad-col-md-5">
-                <label class="uif-label">Object</label>
+                <label for="pb-object-id" class="uif-label">Object</label>
                 <select name="object_id" class="uif-input" id="pb-object-id">
                     <option value="0">Select</option>
                     <?php foreach ($objects[$objectType] as $object) { ?>
@@ -360,8 +360,8 @@ if ($selectedObject) {
                     <input type="hidden" name="object_id" value="<?php echo (int)$objectId; ?>">
 
                     <div class="rad-col-md-5">
-                        <label class="uif-label">Role</label>
-                        <select name="role_id" class="uif-input" required>
+                        <label for="permissionbindings-view-role_id" class="uif-label">Role</label>
+                        <select id="permissionbindings-view-role_id" name="role_id" class="uif-input" required>
                             <option value="">Select a role</option>
                             <?php foreach ($availableRoles as $role) { ?>
                                 <?php

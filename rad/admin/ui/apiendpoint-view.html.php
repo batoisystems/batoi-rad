@@ -52,12 +52,12 @@ include __DIR__ . '/apiendpoint-nav.partial.php';
     <div class="uif-card-body">
         <form class="uif-form-grid-12 rad-grid rad-g-3" method="get">
             <div class="rad-col-md-6">
-                <label class="uif-label uif-text-sm uif-text-muted">Search</label>
-                <input type="text" name="q" class="uif-input rad-form-control-sm" placeholder="Endpoint slug or description" value="<?php echo htmlspecialchars($filters['q']); ?>">
+                <label for="apiendpoint-view-q" class="uif-label uif-text-sm uif-text-muted">Search</label>
+                <input id="apiendpoint-view-q" type="text" name="q" class="uif-input rad-form-control-sm" placeholder="Endpoint slug or description" value="<?php echo htmlspecialchars($filters['q']); ?>">
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label uif-text-sm uif-text-muted">Status</label>
-                <select name="status" class="uif-input rad-form-select-sm">
+                <label for="apiendpoint-view-status" class="uif-label uif-text-sm uif-text-muted">Status</label>
+                <select id="apiendpoint-view-status" name="status" class="uif-input rad-form-select-sm">
                     <option value="">All</option>
                     <option value="1" <?php echo $filters['status'] === '1' ? 'selected' : ''; ?>>Active</option>
                     <option value="2" <?php echo $filters['status'] === '2' ? 'selected' : ''; ?>>Archived</option>

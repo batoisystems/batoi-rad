@@ -17,14 +17,14 @@ $navsets = $this->runData['data']['navsets'] ?? [];
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
             <input type="hidden" name="action" value="generate">
             <div class="uif-mb-3">
-                <label class="uif-label rad-fw-semibold">Natural language spec</label>
-                <textarea class="uif-input" name="spec" rows="5" placeholder="Example: A Tasks microservicelet with CRUD routes, task list page, assign users, due dates, statuses. Needs data model (title, description, due_date, status, assignee). Nav entry under Project."></textarea>
+                <label for="microservice-aiwizard-spec" class="uif-label rad-fw-semibold">Natural language spec</label>
+                <textarea id="microservice-aiwizard-spec" class="uif-input" name="spec" rows="5" placeholder="Example: A Tasks microservicelet with CRUD routes, task list page, assign users, due dates, statuses. Needs data model (title, description, due_date, status, assignee). Nav entry under Project."></textarea>
                 <div class="rad-field-help">Mention routes, data, and nav placement if relevant. AI returns JSON you can edit.</div>
             </div>
             <div class="uif-flex uif-flex-wrap uif-gap-2 uif-items-end">
                 <div>
-                    <label class="uif-label rad-fw-semibold uif-mb-1">Response size</label>
-                    <select class="uif-input" name="response_size">
+                    <label for="microservice-aiwizard-response_size" class="uif-label rad-fw-semibold uif-mb-1">Response size</label>
+                    <select id="microservice-aiwizard-response_size" class="uif-input" name="response_size">
                         <option value="small">Small</option>
                         <option value="medium" selected>Medium</option>
                         <option value="large">Large</option>

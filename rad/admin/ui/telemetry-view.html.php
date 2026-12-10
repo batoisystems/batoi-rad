@@ -217,12 +217,12 @@ document.addEventListener('DOMContentLoaded', function() {
                         </div>
                     </div>
                     <div class="rad-col-md-3">
-                        <label class="uif-label">Sampling Rate (%)</label>
-                        <input type="number" name="sampling_rate" class="uif-input" value="<?php echo htmlspecialchars($config['sampling_rate'] ?? 100); ?>" min="0" max="100">
+                        <label for="telemetry-view-sampling_rate" class="uif-label">Sampling Rate (%)</label>
+                        <input id="telemetry-view-sampling_rate" type="number" name="sampling_rate" class="uif-input" value="<?php echo htmlspecialchars($config['sampling_rate'] ?? 100); ?>" min="0" max="100">
                     </div>
                     <div class="rad-col-md-3">
-                        <label class="uif-label">Retention (days)</label>
-                        <input type="number" name="retention_days" class="uif-input" value="<?php echo htmlspecialchars($config['retention_days'] ?? 30); ?>" min="1" max="365">
+                        <label for="telemetry-view-retention_days" class="uif-label">Retention (days)</label>
+                        <input id="telemetry-view-retention_days" type="number" name="retention_days" class="uif-input" value="<?php echo htmlspecialchars($config['retention_days'] ?? 30); ?>" min="1" max="365">
                     </div>
                     <div class="rad-col-md-4">
                         <label class="uif-label">Collectors</label>
@@ -278,8 +278,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </div>
                 <div class="rad-col-md-3">
-                    <label class="uif-label">Expires At (optional)</label>
-                    <input type="datetime-local" name="expires_at" class="uif-input">
+                    <label for="telemetry-view-expires_at" class="uif-label">Expires At (optional)</label>
+                    <input id="telemetry-view-expires_at" type="datetime-local" name="expires_at" class="uif-input">
                 </div>
                 <div class="rad-col-md-3 uif-text-right">
                     <button type="submit" class="uif-btn uif-btn-outline-primary uif-btn-sm">Create Token</button>

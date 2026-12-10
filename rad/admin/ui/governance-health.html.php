@@ -211,8 +211,8 @@ $workspaceAuditLastRunDisplay = $workspaceAuditLastRun ? \Core\Sys\TimeHelper::f
         <form method="post" action="<?php echo $radAdminUrl; ?>/governance/health" class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
             <input type="hidden" name="action" value="purge_logs">
             <div class="uif-col-12 rad-col-md-6">
-                <label class="uif-label">Purge logs older than</label>
-                <select name="purge_days" class="uif-input" required>
+                <label for="governance-health-purge_days" class="uif-label">Purge logs older than</label>
+                <select id="governance-health-purge_days" name="purge_days" class="uif-input" required>
                     <option value="">Select retention window</option>
                     <option value="30">30 days</option>
                     <option value="60">60 days</option>

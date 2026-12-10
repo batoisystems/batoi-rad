@@ -35,32 +35,32 @@ $generated = (string)($this->runData['data']['generated_client_secret'] ?? '');
 
 <div class="uif-card uif-shadow-sm">
     <div class="uif-card-body">
-        <form method="post" action="<?php echo $radAdminUrl; ?>/ssoclient/add">
+        <form data-rad-validation method="post" action="<?php echo $radAdminUrl; ?>/ssoclient/add">
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
 
             <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Client Name</label>
-                    <input type="text" class="uif-input" name="client_name" value="<?php echo htmlspecialchars((string)($form['client_name'] ?? '')); ?>" required>
+                    <label for="ssoclient-add-client_name" class="uif-label">Client Name</label>
+                    <input id="ssoclient-add-client_name" type="text" class="uif-input" name="client_name" value="<?php echo htmlspecialchars((string)($form['client_name'] ?? '')); ?>" required>
                     <div class="rad-field-help">Human-friendly label for admins, for example: <em>Batoi Subdomain Login</em>.</div>
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Client ID</label>
-                    <input type="text" class="uif-input" name="client_id" value="<?php echo htmlspecialchars((string)($form['client_id'] ?? '')); ?>" required>
+                    <label for="ssoclient-add-client_id" class="uif-label">Client ID</label>
+                    <input id="ssoclient-add-client_id" type="text" class="uif-input" name="client_id" value="<?php echo htmlspecialchars((string)($form['client_id'] ?? '')); ?>" required>
                     <div class="rad-field-help">Stable technical identifier. Allowed characters: letters, numbers, dot, dash, underscore.</div>
                 </div>
 
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Access Level</label>
-                    <select class="uif-input" name="allowed_level">
+                    <label for="ssoclient-add-allowed_level" class="uif-label">Access Level</label>
+                    <select id="ssoclient-add-allowed_level" class="uif-input" name="allowed_level">
                         <option value="verify_only" <?php echo (($form['allowed_level'] ?? 'verify_only') === 'verify_only') ? 'selected' : ''; ?>>Verify Only (credential validation)</option>
                         <option value="full_integration" <?php echo (($form['allowed_level'] ?? '') === 'full_integration') ? 'selected' : ''; ?>>Full Integration (all user claims)</option>
                     </select>
                     <div class="rad-field-help">Use <strong>Verify Only</strong> for external domains. Use <strong>Full Integration</strong> for trusted internal apps.</div>
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Initial Status</label>
-                    <select class="uif-input" name="status">
+                    <label for="ssoclient-add-status" class="uif-label">Initial Status</label>
+                    <select id="ssoclient-add-status" class="uif-input" name="status">
                         <option value="active" <?php echo (($form['status'] ?? 'active') === 'active') ? 'selected' : ''; ?>>Active</option>
                         <option value="inactive" <?php echo (($form['status'] ?? '') === 'inactive') ? 'selected' : ''; ?>>Inactive</option>
                     </select>
@@ -68,19 +68,19 @@ $generated = (string)($this->runData['data']['generated_client_secret'] ?? '');
                 </div>
 
                 <div class="uif-col-12">
-                    <label class="uif-label">Redirect URI(s)</label>
-                    <textarea class="uif-input" name="redirect_uris_text" rows="4" required><?php echo htmlspecialchars((string)($form['redirect_uris_text'] ?? '')); ?></textarea>
+                    <label for="ssoclient-add-redirect_uris_text" class="uif-label">Redirect URI(s)</label>
+                    <textarea id="ssoclient-add-redirect_uris_text" class="uif-input" name="redirect_uris_text" rows="4" required><?php echo htmlspecialchars((string)($form['redirect_uris_text'] ?? '')); ?></textarea>
                     <div class="rad-field-help">Enter one exact HTTPS callback URL per line. The server rejects redirects not listed here.</div>
                 </div>
 
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Client Secret (optional)</label>
-                    <input type="text" class="uif-input" name="client_secret" value="">
+                    <label for="ssoclient-add-client_secret" class="uif-label">Client Secret (optional)</label>
+                    <input id="ssoclient-add-client_secret" type="text" class="uif-input" name="client_secret" value="">
                     <div class="rad-field-help">Leave blank to auto-generate a strong secret.</div>
                 </div>
                 <div class="rad-col-md-6">
-                    <label class="uif-label">Notes</label>
-                    <input type="text" class="uif-input" name="notes" value="<?php echo htmlspecialchars((string)($form['notes'] ?? '')); ?>">
+                    <label for="ssoclient-add-notes" class="uif-label">Notes</label>
+                    <input id="ssoclient-add-notes" type="text" class="uif-input" name="notes" value="<?php echo htmlspecialchars((string)($form['notes'] ?? '')); ?>">
                     <div class="rad-field-help">Optional context such as owner/team or environment.</div>
                 </div>
             </div>

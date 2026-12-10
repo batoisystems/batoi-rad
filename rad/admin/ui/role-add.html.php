@@ -4,7 +4,7 @@
 $formSubmissionUrl = $this->runData['route']['url'];
 // print '<pre>';print_r($formSubmissionUrl);print '</pre>';
 ?>
-<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation" novalidate>
+<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation">
     <!-- Role Name -->
     <?php
     // if there is post data, then use that to populate the form

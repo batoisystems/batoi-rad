@@ -32,7 +32,7 @@ $userName = htmlspecialchars($user['name'] ?? 'User');
             <div class="uif-card-body">
                 <form action="<?php echo $radAdminUrl; ?>/user/resetPassword/<?php echo $uid; ?>" method="post" autocomplete="off">
                     <div class="uif-mb-3">
-                        <label class="uif-label">New password</label>
+                        <label for="reset-password-input" class="uif-label">New password</label>
                         <div class="uif-input-group">
                             <input type="password" class="uif-input" name="s_password" id="reset-password-input" placeholder="Leave blank to auto-generate">
                             <button class="uif-btn uif-btn-outline-neutral" type="button" data-toggle-password="reset-password-input">
@@ -71,7 +71,7 @@ $userName = htmlspecialchars($user['name'] ?? 'User');
                         <input type="text" class="uif-input" value="<?php echo $username; ?>" readonly>
                     </div>
                     <div class="uif-mb-3">
-                        <label class="uif-label">Password</label>
+                        <label for="reset-password-result" class="uif-label">Password</label>
                         <div class="uif-input-group">
                             <input type="password" class="uif-input" id="reset-password-result" value="<?php echo $password; ?>" readonly>
                             <button class="uif-btn uif-btn-outline-neutral" type="button" data-toggle-password="reset-password-result">

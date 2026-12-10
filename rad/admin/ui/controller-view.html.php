@@ -98,11 +98,11 @@ if ($totalControllers > 0) {
     <div class="uif-card-body">
         <div class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
             <div class="rad-col-lg-4">
-                <label class="uif-label">Search</label>
+                <label for="controller-filter-search" class="uif-label">Search</label>
                 <input type="text" class="uif-input" id="controller-filter-search" placeholder="Name, UID, description...">
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Status</label>
+                <label for="controller-filter-status" class="uif-label">Status</label>
                 <select class="uif-input" id="controller-filter-status">
                     <option value="">All</option>
                     <option value="active">Active</option>
@@ -112,7 +112,7 @@ if ($totalControllers > 0) {
                 </select>
             </div>
             <div class="rad-col-md-2">
-                <label class="uif-label">Type</label>
+                <label for="controller-filter-type" class="uif-label">Type</label>
                 <select class="uif-input" id="controller-filter-type">
                     <option value="">All</option>
                     <option value="bl">Business Class</option>

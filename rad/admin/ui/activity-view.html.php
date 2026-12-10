@@ -90,8 +90,8 @@ if (!function_exists('rad_activity_space_label')) {
         </div>
         <form class="uif-form-grid-12 rad-grid rad-g-3 uif-mt-3" method="get">
             <div class="rad-col-md-3">
-                <label class="uif-label uif-text-sm uif-text-muted">Scope</label>
-                <select name="scope" class="uif-input rad-form-select-sm">
+                <label for="activity-view-scope" class="uif-label uif-text-sm uif-text-muted">Scope</label>
+                <select id="activity-view-scope" name="scope" class="uif-input rad-form-select-sm">
                     <?php foreach ($scopeOptions as $value => $label) { ?>
                         <option value="<?php echo htmlspecialchars($value); ?>" <?php echo $filters['scope'] === $value ? 'selected' : ''; ?>>
                             <?php echo htmlspecialchars($label); ?>
@@ -100,8 +100,8 @@ if (!function_exists('rad_activity_space_label')) {
                 </select>
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label uif-text-sm uif-text-muted">Workspace</label>
-                <select name="space_id" class="uif-input rad-form-select-sm">
+                <label for="activity-view-space_id" class="uif-label uif-text-sm uif-text-muted">Workspace</label>
+                <select id="activity-view-space_id" name="space_id" class="uif-input rad-form-select-sm">
                     <option value="0">All</option>
                     <?php foreach ($spaceOptions as $spaceId => $name) { ?>
                         <option value="<?php echo $spaceId; ?>" <?php echo ($filters['space_id'] == $spaceId) ? 'selected' : ''; ?>>
@@ -111,26 +111,26 @@ if (!function_exists('rad_activity_space_label')) {
                 </select>
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label uif-text-sm uif-text-muted">Event Type</label>
-                <input type="text" name="event_type" class="uif-input rad-form-control-sm" placeholder="e.g. membership_role_assign" value="<?php echo htmlspecialchars($filters['event_type']); ?>">
+                <label for="activity-view-event_type" class="uif-label uif-text-sm uif-text-muted">Event Type</label>
+                <input id="activity-view-event_type" type="text" name="event_type" class="uif-input rad-form-control-sm" placeholder="e.g. membership_role_assign" value="<?php echo htmlspecialchars($filters['event_type']); ?>">
             </div>
             <?php if ($isSuperAdmin) { ?>
                 <div class="rad-col-md-3">
-                    <label class="uif-label uif-text-sm uif-text-muted">Actor (User ID)</label>
-                    <input type="number" name="actor_id" class="uif-input rad-form-control-sm" value="<?php echo (int)$filters['actor_id']; ?>" min="0">
+                    <label for="activity-view-actor_id" class="uif-label uif-text-sm uif-text-muted">Actor (User ID)</label>
+                    <input id="activity-view-actor_id" type="number" name="actor_id" class="uif-input rad-form-control-sm" value="<?php echo (int)$filters['actor_id']; ?>" min="0">
                 </div>
             <?php } ?>
             <div class="rad-col-md-3">
-                <label class="uif-label uif-text-sm uif-text-muted">From</label>
-                <input type="date" name="from" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['from'] ?? ''); ?>">
+                <label for="activity-view-from" class="uif-label uif-text-sm uif-text-muted">From</label>
+                <input id="activity-view-from" type="date" name="from" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['from'] ?? ''); ?>">
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label uif-text-sm uif-text-muted">To</label>
-                <input type="date" name="to" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['to'] ?? ''); ?>">
+                <label for="activity-view-to" class="uif-label uif-text-sm uif-text-muted">To</label>
+                <input id="activity-view-to" type="date" name="to" class="uif-input rad-form-control-sm" value="<?php echo htmlspecialchars($filters['to'] ?? ''); ?>">
             </div>
             <div class="rad-col-md-3">
-                <label class="uif-label uif-text-sm uif-text-muted">Search</label>
-                <input type="text" name="q" class="uif-input rad-form-control-sm" placeholder="Message, event, object..." value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>">
+                <label for="activity-view-q" class="uif-label uif-text-sm uif-text-muted">Search</label>
+                <input id="activity-view-q" type="text" name="q" class="uif-input rad-form-control-sm" placeholder="Message, event, object..." value="<?php echo htmlspecialchars($filters['q'] ?? ''); ?>">
             </div>
             <div class="rad-col-md-3 uif-flex uif-items-end uif-gap-2">
                 <button type="submit" class="uif-btn rad-btn-primary uif-btn-sm rad-flex-grow-1">Apply</button>
@@ -223,7 +223,7 @@ if (!function_exists('rad_activity_space_label')) {
                     <?php foreach ($queryBase as $key => $value) { ?>
                         <input type="hidden" name="<?php echo htmlspecialchars($key); ?>" value="<?php echo htmlspecialchars((string)$value); ?>">
                     <?php } ?>
-                    <select name="per_page" class="uif-input rad-form-select-sm rad-w-auto" onchange="this.form.submit()">
+                    <select aria-label="Results per page" name="per_page" class="uif-input rad-form-select-sm rad-w-auto" onchange="this.form.submit()">
                         <?php foreach ([25, 50, 100, 200] as $size) { ?>
                             <option value="<?php echo $size; ?>" <?php echo $perPage === $size ? 'selected' : ''; ?>><?php echo $size; ?></option>
                         <?php } ?>

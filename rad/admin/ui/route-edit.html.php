@@ -51,7 +51,7 @@ $routeListUrl = $this->runData['route']['rad_admin_url'] . '/route/view/' . $ms[
                 <strong>Edit Route</strong>
             </div>
             <div class="uif-card-body">
-                <form action="<?php print $formSubmissionUrl; ?>" method="post" class="needs-validation" novalidate>
+                <form action="<?php print $formSubmissionUrl; ?>" method="post" class="needs-validation">
                     <input type="hidden" name="ms_id" value="<?php echo htmlspecialchars($this->runData['route']['pathparts'][4]); ?>">
                     <input type="hidden" name="route_id" value="<?php echo htmlspecialchars($this->runData['route']['pathparts'][3]); ?>">
 

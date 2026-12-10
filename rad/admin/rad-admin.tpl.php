@@ -410,7 +410,7 @@ $batoiIntelUrl = $this->runData['route']['rad_admin_url'] . '/aiassist';
                     </div>
 
                     <?php if ( isset($this->runData['route']['alert']) && ($this->runData['route']['alert'] != '') ): ?>
-                        <div class="uif-alert rad-alert-<?php echo $this->runData['route']['alert'];?> uif-flex uif-items-start uif-py-2 uif-px-3 uif-mb-3" role="status" aria-live="polite">
+                        <div class="uif-alert rad-alert-<?php echo $this->runData['route']['alert'];?> uif-flex uif-items-start uif-py-2 uif-px-3 uif-mb-3" role="<?php echo $this->runData['route']['alert'] === 'danger' ? 'alert' : 'status'; ?>">
                             <div class="icon rad-me-2 rad-pt-1">
                                 <?php
                                 switch ($this->runData['route']['alert']) {

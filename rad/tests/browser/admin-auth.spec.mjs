@@ -1,9 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-test('administrator session and mutation boundaries', async ({ page }) => {
+test('administrator session and mutation boundaries', async ({ page, baseURL }) => {
   const username = process.env.RAD_TEST_ADMIN_USERNAME || 'admin';
   const password = process.env.RAD_TEST_ADMIN_PASSWORD;
   if (!password) throw new Error('RAD_TEST_ADMIN_PASSWORD is required');
+
+  const origin = new URL(baseURL).origin;
+  await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
 
   const monacoRequests = [];
   const retiredAssets = [];
@@ -107,6 +110,25 @@ test('administrator session and mutation boundaries', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(purgeDialog).toBeHidden();
   await expect(openPurgeDialog).toBeFocused();
+
+  await page.goto('/rad-admin/config/add');
+  const parameterName = page.getByLabel('Application Parameter Name');
+  await expect(parameterName).toHaveAttribute('aria-invalid', 'false');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.locator('.uif-error-summary')).toBeVisible();
+  await expect(parameterName).toBeFocused();
+  await expect(parameterName).toHaveAttribute('aria-invalid', 'true');
+  await parameterName.fill('browser_validation');
+  await expect(parameterName).toHaveAttribute('aria-invalid', 'false');
+
+  await page.goto('/rad-admin/queue/history');
+  const runsTab = page.getByRole('tab', { name: 'Runs' });
+  await expect(runsTab).toHaveAttribute('aria-selected', 'true');
+  await runsTab.press('ArrowRight');
+  const analyticsTab = page.getByRole('tab', { name: 'Analytics' });
+  await expect(analyticsTab).toBeFocused();
+  await expect(analyticsTab).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tabpanel', { name: 'Analytics' })).toBeVisible();
 
   const response = await page.goto('/rad-admin/config/archive/not-a-real-id');
   expect(response?.status()).toBe(405);

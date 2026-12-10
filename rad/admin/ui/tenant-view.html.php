@@ -26,7 +26,7 @@ if (empty($this->runData['data']['tenant_available'])) { ?>
 
     <div class="rad-table-tools uif-input-group rad-input-group-sm uif-mt-3 uif-mb-2 rad-ms-auto">
         <span class="uif-input-group-addon"><span data-uif-icon="search" aria-hidden="true"></span></span>
-        <input type="search" class="uif-input" placeholder="Search tenants" data-uif-table-filter="#dataTable">
+        <input type="search" class="uif-input" aria-label="Search tenants" data-uif-table-filter="#dataTable">
     </div>
 
     <!-- Tenant table -->
@@ -47,13 +47,13 @@ if (empty($this->runData['data']['tenant_available'])) { ?>
             <?php
             foreach($this->runData['data']['tenant'] as $tenant) { ?>
                 <tr>
-                    <td><?php print $tenant['id'];?></td>
-                    <td><?php print $tenant['uid'];?></td>
-                    <td><?php print $tenant['s_name'];?></td>
+                    <td><?php echo (int)$tenant['id']; ?></td>
+                    <td><?php echo htmlspecialchars($tenant['uid'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars($tenant['s_name'], ENT_QUOTES, 'UTF-8'); ?></td>
                     <td>
                         <div class="rad-btn-group">
-                            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/tenant/edit/'.$tenant['uid'];?>" class="uif-btn uif-btn-outline-primary"><span data-uif-icon="edit" aria-hidden="true"></span></a>
-                            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/tenant/archive/'.$tenant['uid'];?>" class="uif-btn uif-btn-outline-danger"><span data-uif-icon="archive" aria-hidden="true"></span></a>
+                            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/tenant/edit/'.rawurlencode($tenant['uid']);?>" class="uif-btn uif-btn-outline-primary" aria-label="Edit tenant <?php echo htmlspecialchars($tenant['s_name'], ENT_QUOTES, 'UTF-8'); ?>"><span data-uif-icon="edit" aria-hidden="true"></span></a>
+                            <a href="<?php print $this->runData['route']['rad_admin_url'] . '/tenant/archive/'.rawurlencode($tenant['uid']);?>" class="uif-btn uif-btn-outline-danger" aria-label="Archive tenant <?php echo htmlspecialchars($tenant['s_name'], ENT_QUOTES, 'UTF-8'); ?>"><span data-uif-icon="archive" aria-hidden="true"></span></a>
                         </div>
                     </td>
                 </tr>

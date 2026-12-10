@@ -2,7 +2,7 @@
 $formSubmissionUrl = $this->runData['route']['url'];
 $routeNamesInput = (string)($this->runData['data']['route_names_input'] ?? '');
 ?>
-<form action="<?php print $formSubmissionUrl; ?>" method="post" class="needs-validation" novalidate>
+<form action="<?php print $formSubmissionUrl; ?>" method="post" class="needs-validation">
     <div class="uif-field">
         <label for="route_names">Route Names</label>
         <textarea

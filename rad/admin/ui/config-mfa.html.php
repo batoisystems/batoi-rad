@@ -23,12 +23,12 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
                     </div>
                 </div>
                 <div class="rad-col-md-4">
-                    <label class="uif-label">Trusted device TTL (days)</label>
-                    <input type="number" class="uif-input" name="trusted_device_ttl_days" value="<?php echo (int)($settings['trusted_device_ttl_days'] ?? 30); ?>" min="1">
+                    <label for="config-mfa-trusted_device_ttl_days" class="uif-label">Trusted device TTL (days)</label>
+                    <input id="config-mfa-trusted_device_ttl_days" type="number" class="uif-input" name="trusted_device_ttl_days" value="<?php echo (int)($settings['trusted_device_ttl_days'] ?? 30); ?>" min="1">
                 </div>
                 <div class="rad-col-md-4">
-                    <label class="uif-label">OTP TTL (seconds)</label>
-                    <input type="number" class="uif-input" name="otp_ttl_seconds" value="<?php echo (int)($settings['otp_ttl_seconds'] ?? 300); ?>" min="60">
+                    <label for="config-mfa-otp_ttl_seconds" class="uif-label">OTP TTL (seconds)</label>
+                    <input id="config-mfa-otp_ttl_seconds" type="number" class="uif-input" name="otp_ttl_seconds" value="<?php echo (int)($settings['otp_ttl_seconds'] ?? 300); ?>" min="60">
                 </div>
             </div>
 
@@ -49,12 +49,12 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
             <h6>Rate limits</h6>
             <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <div class="rad-col-md-3">
-                    <label class="uif-label">Max attempts</label>
-                    <input type="number" class="uif-input" name="rate_limit[max_attempts]" value="<?php echo (int)($rate['max_attempts'] ?? 5); ?>" min="1">
+                    <label for="config-mfa-rate_limit-max_attempts" class="uif-label">Max attempts</label>
+                    <input id="config-mfa-rate_limit-max_attempts" type="number" class="uif-input" name="rate_limit[max_attempts]" value="<?php echo (int)($rate['max_attempts'] ?? 5); ?>" min="1">
                 </div>
                 <div class="rad-col-md-3">
-                    <label class="uif-label">Lockout (minutes)</label>
-                    <input type="number" class="uif-input" name="rate_limit[lockout_minutes]" value="<?php echo (int)($rate['lockout_minutes'] ?? 15); ?>" min="1">
+                    <label for="config-mfa-rate_limit-lockout_minutes" class="uif-label">Lockout (minutes)</label>
+                    <input id="config-mfa-rate_limit-lockout_minutes" type="number" class="uif-input" name="rate_limit[lockout_minutes]" value="<?php echo (int)($rate['lockout_minutes'] ?? 15); ?>" min="1">
                 </div>
             </div>
 
@@ -62,16 +62,16 @@ $radAdminUrl = $this->runData['route']['rad_admin_url'] ?? '';
             <h6>Twilio (SMS/WhatsApp)</h6>
             <div class="uif-form-grid-12 rad-grid rad-g-3">
                 <div class="rad-col-md-4">
-                    <label class="uif-label">Account SID</label>
-                    <input type="text" class="uif-input" name="twilio[account_sid]" value="<?php echo htmlspecialchars($twilio['account_sid'] ?? ''); ?>">
+                    <label for="config-mfa-twilio-account_sid" class="uif-label">Account SID</label>
+                    <input id="config-mfa-twilio-account_sid" type="text" class="uif-input" name="twilio[account_sid]" value="<?php echo htmlspecialchars($twilio['account_sid'] ?? ''); ?>">
                 </div>
                 <div class="rad-col-md-4">
-                    <label class="uif-label">Auth Token</label>
-                    <input type="text" class="uif-input" name="twilio[auth_token]" value="<?php echo htmlspecialchars($twilio['auth_token'] ?? ''); ?>">
+                    <label for="config-mfa-twilio-auth_token" class="uif-label">Auth Token</label>
+                    <input id="config-mfa-twilio-auth_token" type="text" class="uif-input" name="twilio[auth_token]" value="<?php echo htmlspecialchars($twilio['auth_token'] ?? ''); ?>">
                 </div>
                 <div class="rad-col-md-4">
-                    <label class="uif-label">From</label>
-                    <input type="text" class="uif-input" name="twilio[from]" value="<?php echo htmlspecialchars($twilio['from'] ?? ''); ?>" placeholder="+1234567890">
+                    <label for="config-mfa-twilio-from" class="uif-label">From</label>
+                    <input id="config-mfa-twilio-from" type="text" class="uif-input" name="twilio[from]" value="<?php echo htmlspecialchars($twilio['from'] ?? ''); ?>" placeholder="+1234567890">
                 </div>
             </div>
 

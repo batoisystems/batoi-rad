@@ -39,8 +39,8 @@ $formatDuration = static function ($ms) {
     <div class="uif-card-body">
         <form method="get" class="uif-form-grid-12 rad-grid rad-g-3 uif-items-end">
             <div class="uif-col-12 rad-col-lg-6">
-                <label class="uif-label uif-text-sm uif-text-muted">Search query</label>
-                <input type="text" name="q" class="uif-input" placeholder="e.g. workspace_slug_prefix, data-binding, .uif-alert" value="<?php echo htmlspecialchars($query, ENT_QUOTES, 'UTF-8'); ?>">
+                <label for="observability-findcode-q" class="uif-label uif-text-sm uif-text-muted">Search query</label>
+                <input id="observability-findcode-q" type="text" name="q" class="uif-input" placeholder="e.g. workspace_slug_prefix, data-binding, .uif-alert" value="<?php echo htmlspecialchars($query, ENT_QUOTES, 'UTF-8'); ?>">
             </div>
             <div class="uif-col-12 rad-col-lg-6">
                 <label class="uif-label uif-text-sm uif-text-muted">Scope</label>

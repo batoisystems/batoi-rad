@@ -87,6 +87,74 @@
         });
     }
 
+    function initFormValidation() {
+        const forms = document.querySelectorAll('main form.needs-validation, main form[data-rad-validation]');
+        forms.forEach(form => {
+            // Native navigation, server validation, and CSRF handling still apply.
+            form.noValidate = false;
+            const isValidatable = field => field.form === form && field.willValidate && field.name;
+            const controls = () => Array.from(form.elements).filter(isValidatable);
+            controls().forEach(field => {
+                if (!field.hasAttribute('aria-invalid')) field.setAttribute('aria-invalid', 'false');
+            });
+            let frame;
+            form.addEventListener('invalid', event => {
+                const field = event.target;
+                if (!isValidatable(field)) return;
+                field.setAttribute('aria-invalid', 'true');
+                const feedback = field.parentElement.querySelector('.rad-invalid-feedback');
+                if (feedback) {
+                    feedback.id ||= field.id ? field.id + '-feedback' : '';
+                    if (feedback.id) {
+                        const descriptions = new Set((field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+                        descriptions.add(feedback.id);
+                        field.setAttribute('aria-describedby', Array.from(descriptions).join(' '));
+                    }
+                }
+                cancelAnimationFrame(frame);
+                frame = requestAnimationFrame(() => {
+                    form.querySelector('.uif-error-summary')?.remove();
+                    const errors = Object.fromEntries(controls().filter(input => !input.validity.valid).map(input => {
+                        const label = input.labels?.[0]?.textContent.trim().replace(/\s*\*$/, '') || input.getAttribute('aria-label');
+                        return [input.name, [label ? label + ' — ' + input.validationMessage : input.validationMessage]];
+                    }));
+                    if (Object.keys(errors).length) uif.showErrorSummary(form, errors);
+                });
+            }, true);
+            const clear = event => {
+                const field = event.target;
+                if (!isValidatable(field) || !field.validity.valid || field.getAttribute('aria-invalid') !== 'true') return;
+                field.setAttribute('aria-invalid', 'false');
+                const next = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== field.id + '-feedback');
+                if (next.length) field.setAttribute('aria-describedby', next.join(' '));
+                else field.removeAttribute('aria-describedby');
+                form.querySelector('.uif-error-summary')?.remove();
+            };
+            form.addEventListener('input', clear);
+            form.addEventListener('change', clear);
+        });
+    }
+
+    function initScopedLists() {
+        document.querySelectorAll('[data-rad-table-scope]').forEach(scope => {
+            const table = scope.querySelector('table');
+            const status = scope.querySelector('[data-rad-table-status]');
+            const search = scope.querySelector('[data-uif-table-filter]');
+            if (!(table instanceof HTMLTableElement) || !status || !search || !table.tBodies.length) return;
+            const rows = Array.from(table.tBodies[0].rows);
+            let timer;
+            const announce = () => {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    const count = rows.filter(row => !row.hidden && row.style.display !== 'none').length;
+                    status.textContent = count ? count + (count === 1 ? ' result' : ' results') : 'No matching records.';
+                }, 180);
+            };
+            uif.initScopedTable(table, scope);
+            search.addEventListener('input', announce);
+        });
+    }
+
     function initSidebar() {
         const toggle = document.getElementById('sidebarToggle');
         const sidebar = document.getElementById('rad-sidebar');
@@ -146,6 +214,8 @@
     function initialize() {
         uif.start();
         initSidebar();
+        initFormValidation();
+        initScopedLists();
         initPageFilters();
         initTableScrolling();
         const finder = document.getElementById('rad-page-finder');

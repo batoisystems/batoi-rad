@@ -54,8 +54,8 @@ $workspaceUrl = static function ($base, $relative) {
         </div>
         <form class="uif-form-grid-12 rad-grid rad-g-2 uif-mb-3 uif-items-end" method="get">
             <div class="rad-col-md-8">
-                <label class="uif-label uif-text-sm uif-text-muted">Search</label>
-                <input type="text" name="q" class="uif-input rad-form-control-sm" placeholder="Workspace name or UID" value="<?php echo htmlspecialchars($filters['q']); ?>">
+                <label for="dataexplorer-view-q" class="uif-label uif-text-sm uif-text-muted">Search</label>
+                <input id="dataexplorer-view-q" type="text" name="q" class="uif-input rad-form-control-sm" placeholder="Workspace name or UID" value="<?php echo htmlspecialchars($filters['q']); ?>">
             </div>
             <div class="rad-col-md-4 uif-flex uif-gap-2">
                 <button type="submit" class="uif-btn rad-btn-primary uif-btn-sm rad-flex-fill"><span class="rad-me-1" data-uif-icon="filter" aria-hidden="true"></span>Apply</button>

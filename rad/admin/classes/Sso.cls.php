@@ -429,7 +429,8 @@ class Sso {
     }
 
     private function saveError(string $message) {
-        $this->runData['request']->setAlert($message, 'danger');
+        $this->runData['route']['alert'] = 'danger';
+        $this->runData['route']['alert_message'] = $message;
         $this->runData['data']['provider'] = $this->runData['request']->post;
         return $this->runData;
     }

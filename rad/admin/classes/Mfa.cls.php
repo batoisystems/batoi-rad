@@ -45,7 +45,7 @@ class Mfa {
             $settings['enforce_admin_mfa'] = !empty($this->runData['request']->post['enforce_admin_mfa']);
             $settings['enforce_member_mfa'] = !empty($this->runData['request']->post['enforce_member_mfa']);
             $this->saveSettings($settings);
-            $this->runData['request']->setAlert('MFA policy saved.', 'success');
+            $this->setFormAlert('MFA policy saved.', 'success');
         }
         $this->setPageMeta('Policy', 'mfa-policy');
         $this->runData['data']['mfa_settings'] = $settings;
@@ -64,7 +64,7 @@ class Mfa {
             $smsRequested = !empty($this->runData['request']->post['channels']['sms']);
             $whatsappRequested = !empty($this->runData['request']->post['channels']['whatsapp']);
             if (!$twilioReady && ($smsRequested || $whatsappRequested)) {
-                $this->runData['request']->setAlert('Twilio is not configured. SMS/WhatsApp channels remain disabled.', 'warning');
+                $this->setFormAlert('Twilio is not configured. SMS/WhatsApp channels remain disabled.', 'warning');
                 $channels['sms'] = false;
                 $channels['whatsapp'] = false;
             } else {
@@ -80,7 +80,7 @@ class Mfa {
             }
             $this->saveSettings($settings);
             if (empty($this->runData['route']['alert'])) {
-                $this->runData['request']->setAlert('MFA channels saved.', 'success');
+                $this->setFormAlert('MFA channels saved.', 'success');
             }
         }
         $this->setPageMeta('Channels', 'mfa-channels');
@@ -102,7 +102,7 @@ class Mfa {
             }
             $settings['twilio'] = $twilio;
             $this->saveSettings($settings);
-            $this->runData['request']->setAlert('Provider settings saved.', 'success');
+            $this->setFormAlert('Provider settings saved.', 'success');
         }
         $this->setPageMeta('Providers', 'mfa-providers');
         $this->runData['data']['mfa_settings'] = $settings;
@@ -121,7 +121,7 @@ class Mfa {
                 'lockout_minutes' => (int)($this->runData['request']->post['rate_limit']['lockout_minutes'] ?? 15),
             ];
             $this->saveSettings($settings);
-            $this->runData['request']->setAlert('Security settings saved.', 'success');
+            $this->setFormAlert('Security settings saved.', 'success');
         }
         $this->setPageMeta('Security', 'mfa-security');
         $this->runData['data']['mfa_settings'] = $settings;
@@ -136,11 +136,17 @@ class Mfa {
                 'show_hint' => !empty($this->runData['request']->post['ui']['show_hint']),
             ];
             $this->saveSettings($settings);
-            $this->runData['request']->setAlert('UX settings saved.', 'success');
+            $this->setFormAlert('UX settings saved.', 'success');
         }
         $this->setPageMeta('UX', 'mfa-ux');
         $this->runData['data']['mfa_settings'] = $settings;
         return $this->runData;
+    }
+
+    private function setFormAlert(string $message, string $type): void
+    {
+        $this->runData['route']['alert'] = $type;
+        $this->runData['route']['alert_message'] = $message;
     }
 
     private function guard(): void {

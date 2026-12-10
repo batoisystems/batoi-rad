@@ -75,7 +75,7 @@ foreach ($routes as $route) {
                 <strong>Edit Microservicelet</strong>
             </div>
             <div class="uif-card-body">
-                <form action="<?php print $formSubmissionUrl; ?>" method="post" class="needs-validation" novalidate>
+                <form action="<?php print $formSubmissionUrl; ?>" method="post" class="needs-validation">
                     <input type="hidden" name="ms_id" value="<?php echo (int)$ms['id']; ?>">
 
                     <div class="uif-mb-3">

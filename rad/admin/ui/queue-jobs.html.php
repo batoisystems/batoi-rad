@@ -57,25 +57,25 @@ $jobRoot = $this->runData['data']['job_root'] ?? '';
                             <div class="rad-fw-semibold"><?php echo htmlspecialchars($queue['s_queue_title'] ?? 'Job'); ?></div>
                             <div class="uif-text-muted uif-text-sm text-monospace"><?php echo htmlspecialchars($queue['s_queue_script_name'] ?? ''); ?></div>
                             <?php if (!empty($queue['is_builtin'])) { ?>
-                                <span class="uif-badge rad-text-bg-info uif-mt-1">Built-in</span>
+                                <span class="uif-badge uif-badge-info uif-mt-1">Built-in</span>
                             <?php } ?>
                         </td>
                         <td><?php echo htmlspecialchars($queue['s_execution_frequency'] ?? ''); ?></td>
                         <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($queue['s_last_executed'] ?? ''); ?></td>
                         <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($queue['s_next_execution'] ?? ''); ?></td>
                         <td>
-                            <span class="uif-badge <?php echo $status === 'failure' ? 'rad-text-bg-danger' : ($status === 'success' ? 'rad-text-bg-success' : 'rad-text-bg-secondary'); ?>">
+                            <span class="uif-badge <?php echo $status === 'failure' ? 'uif-badge-danger' : ($status === 'success' ? 'uif-badge-success' : ''); ?>">
                                 <?php echo htmlspecialchars($queue['s_queue_status'] ?? '—'); ?>
                             </span>
                         </td>
                         <td>
                             <?php if (!empty($queue['script_exists'])) { ?>
-                                <span class="uif-badge rad-text-bg-success"><?php echo !empty($queue['is_builtin']) ? 'System' : 'Ready'; ?></span>
+                                <span class="uif-badge uif-badge-success"><?php echo !empty($queue['is_builtin']) ? 'System' : 'Ready'; ?></span>
                             <?php } else { ?>
                                 <?php if (!empty($queue['is_builtin'])) { ?>
-                                    <span class="uif-badge rad-text-bg-info">System</span>
+                                    <span class="uif-badge uif-badge-info">System</span>
                                 <?php } else { ?>
-                                    <span class="uif-badge rad-text-bg-warning">Missing</span>
+                                    <span class="uif-badge uif-badge-warning">Missing</span>
                                 <?php } ?>
                             <?php } ?>
                             <div class="uif-text-sm uif-text-muted">

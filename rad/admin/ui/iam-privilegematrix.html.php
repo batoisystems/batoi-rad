@@ -35,7 +35,7 @@ if (!function_exists('iam_role_label')) {
             <p class="uif-text-muted rad-mb-0">Routes grouped by microservicelet with role bindings by scope.</p>
         </div>
         <div class="uif-flex uif-flex-wrap uif-gap-2 uif-items-center">
-            <input type="search" class="uif-input rad-form-control-sm" id="pm-search" placeholder="Search by role, route, or microservicelet ID/name">
+            <input aria-label="Search Privilege matrix" type="search" class="uif-input rad-form-control-sm" id="pm-search" placeholder="Search by role, route, or microservicelet ID/name">
             <select class="uif-input rad-form-select-sm rad-w-auto" id="pm-limit">
                 <option value="25" <?php echo $perMsLimit === 25 ? 'selected' : ''; ?>>25 routes per MS</option>
                 <option value="50" <?php echo $perMsLimit === 50 ? 'selected' : ''; ?>>50 routes per MS</option>

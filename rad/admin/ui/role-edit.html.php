@@ -5,7 +5,7 @@
     // print '<pre>';print_r($formSubmissionUrl);print '</pre>';
 ?>
 <?php $routeOptions = $this->runData['data']['route_options'] ?? []; ?>
-<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation" novalidate>
+<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation">
     <input type="hidden" name="role_id" value="<?php echo $this->runData['data']['role']['id']; ?>">
     <!-- Role Name -->
     <div class="uif-field">

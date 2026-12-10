@@ -2,7 +2,7 @@
 // form submission URL is the self URL
 $formSubmissionUrl = $this->runData['route']['url'];
 ?>
-<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation" novalidate>
+<form action="<?php print $formSubmissionUrl;?>" method="post" class="needs-validation">
     
     <!-- Route Name -->
     <div class="uif-field">

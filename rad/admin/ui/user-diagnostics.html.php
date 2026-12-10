@@ -43,27 +43,27 @@ $nextQuery = http_build_query(array_merge($queryBase, ['page' => min($totalPages
             </div>
         </div>
         <form class="uif-flex uif-flex-wrap uif-items-center uif-gap-2" method="get" action="<?php echo $radAdminUrl; ?>/user/diagnostics">
-            <label class="uif-text-sm uif-text-muted">Per page</label>
-            <select class="uif-input rad-form-select-sm rad-w-auto" name="per_page">
+            <label for="user-diagnostics-per_page" class="uif-text-sm uif-text-muted">Per page</label>
+            <select id="user-diagnostics-per_page" class="uif-input rad-form-select-sm rad-w-auto" name="per_page">
                 <?php foreach ([25, 50, 100, 200] as $size) { ?>
                     <option value="<?php echo $size; ?>" <?php echo $perPage === $size ? 'selected' : ''; ?>><?php echo $size; ?></option>
                 <?php } ?>
             </select>
-            <label class="uif-text-sm uif-text-muted">Show</label>
-            <select class="uif-input rad-form-select-sm rad-w-auto" name="only_issues">
+            <label for="user-diagnostics-only_issues" class="uif-text-sm uif-text-muted">Show</label>
+            <select id="user-diagnostics-only_issues" class="uif-input rad-form-select-sm rad-w-auto" name="only_issues">
                 <option value="Y" <?php echo $onlyIssues ? 'selected' : ''; ?>>Only users with issues</option>
                 <option value="N" <?php echo !$onlyIssues ? 'selected' : ''; ?>>All users</option>
             </select>
-            <label class="uif-text-sm uif-text-muted">Issue type</label>
-            <select class="uif-input rad-form-select-sm rad-w-auto" name="issue_type">
+            <label for="user-diagnostics-issue_type" class="uif-text-sm uif-text-muted">Issue type</label>
+            <select id="user-diagnostics-issue_type" class="uif-input rad-form-select-sm rad-w-auto" name="issue_type">
                 <option value="" <?php echo $issueType === '' ? 'selected' : ''; ?>>All issues</option>
                 <option value="workspace_conflict" <?php echo $issueType === 'workspace_conflict' ? 'selected' : ''; ?>>Workspace role conflicts</option>
                 <option value="ms_conflict" <?php echo $issueType === 'ms_conflict' ? 'selected' : ''; ?>>Microservice role conflicts</option>
             </select>
-            <label class="uif-text-sm uif-text-muted">User UID</label>
-            <input type="text" class="uif-input rad-form-control-sm rad-w-auto" name="user_uid" value="<?php echo htmlspecialchars($filterUid); ?>" placeholder="Optional">
-            <label class="uif-text-sm uif-text-muted">Mode</label>
-            <select class="uif-input rad-form-select-sm rad-w-auto" name="dry_run">
+            <label for="user-diagnostics-user_uid" class="uif-text-sm uif-text-muted">User UID</label>
+            <input id="user-diagnostics-user_uid" type="text" class="uif-input rad-form-control-sm rad-w-auto" name="user_uid" value="<?php echo htmlspecialchars($filterUid); ?>" placeholder="Optional">
+            <label for="user-diagnostics-dry_run" class="uif-text-sm uif-text-muted">Mode</label>
+            <select id="user-diagnostics-dry_run" class="uif-input rad-form-select-sm rad-w-auto" name="dry_run">
                 <option value="N" <?php echo !$dryRun ? 'selected' : ''; ?>>Apply</option>
                 <option value="Y" <?php echo $dryRun ? 'selected' : ''; ?>>Dry run</option>
             </select>
@@ -197,8 +197,8 @@ $nextQuery = http_build_query(array_merge($queryBase, ['page' => min($totalPages
                         <input type="hidden" name="page" value="<?php echo (int)$currentPage; ?>">
 
                         <div class="uif-mb-3">
-                            <label class="uif-label">Non-SaaS Role (keep one)</label>
-                            <select name="non_saas_role" class="uif-input">
+                            <label for="user-diagnostics-non_saas_role-<?php echo (int)$user['id']; ?>" class="uif-label">Non-SaaS Role (keep one)</label>
+                            <select id="user-diagnostics-non_saas_role-<?php echo (int)$user['id']; ?>" name="non_saas_role" class="uif-input">
                                 <option value="">-- Keep current or skip --</option>
                                 <?php foreach ($roles as $rid => $role) {
                                     if (($role['s_scope'] ?? 'platform') === 'workspace') { continue; }
