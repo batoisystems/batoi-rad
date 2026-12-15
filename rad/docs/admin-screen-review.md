@@ -1,6 +1,6 @@
 # RAD Admin screen review
 
-Reviewed 10 December 2026 against signed RAD 3.0.7 and an isolated candidate on the local Apache, PHP and MySQL stack. Lite is the default profile for settings, application data, accounts and operations. Developer remains opt-in for non-AI development tools. Admin routing keeps AI tools disabled. Applications can opt into Batoi AIF independently.
+Reviewed 10 December 2026 against signed RAD 3.0.7 and an isolated candidate on the local Apache, PHP and MySQL stack. At that release, Lite was the default profile for settings, application data, accounts and operations. The development tools used an opt-in profile. Admin routing keeps AI tools disabled. Applications can opt into Batoi AIF independently.
 
 ## Implemented enhancements
 
@@ -74,6 +74,44 @@ The standard browser suite and all four release route budgets passed on the loca
 | Database records | 193.9 ms | 79 ms |
 
 VoiceOver started, but its local automation interface timed out before spoken output could be verified. The browser checks covered keyboard focus and the accessibility tree. Manual VoiceOver confirmation of speech and announcement timing remains open. SSO used RAD's local OIDC server and a disposable client. No external identity or notification account was used.
+
+### Dashboard follow-up against signed RAD 3.0.9
+
+Lite showed shortcuts only. Developer labelled the most recent recorded day as “Today” and listed upgrade files without checking the migration ledger. Both needed a summary that puts current operational signals before navigation.
+
+1. Put items needing attention first. Show snapshot freshness, logged errors, the latest failure status of active queue jobs, and migration status. Link to the corresponding Admin page for each item.
+2. Show six recent items with their category and timestamp. Use audit events and error logs, and fill remaining spots with request activity when available. Keep messages and payloads on the corresponding detail pages.
+3. Show request, error, and SQL totals for the latest recorded date. Use UIF bar charts for up to seven recorded days, with a keyboard-accessible daily totals table. Keep existing shortcuts and Developer workspace and access control details.
+
+System-wide activity is available to the system administrator in either profile. The web request reads the snapshot from disk. The [background refresh](configuration.md#developer-dashboard-summaries) builds the snapshot and reads the migration ledger, queue, and logs.
+
+Chromium verified both Admin profiles, a restricted access administrator, action links, missing and stale snapshots, healthy and actionable states, snapshot redaction, and reflow at 390 px. The dashboard passed the selected axe checks in regular and forced colors. In WebKit the daily totals table remained usable with JavaScript disabled.
+
+All four release routes met their budgets in 20 measured requests per route per build on local Apache HTTPS. Dashboard browser p95 was 74.7 ms on v3.0.9 and 60.5 ms with the changes. PHP p95 was 13 ms and 12 ms, respectively. The dashboard remained at seven database queries, and median transfer increased from 733,248 to 742,351 bytes.
+
+### Unified RAD Admin
+
+RAD Admin now exposes its operational pages and development tools through the
+same permission-filtered sidebar and page finder. The **Application database**
+link opens the paginated records catalog. **Data Models** retains model and
+schema management. Monaco loads when a code editor opens. Privileged source
+writes and diagnostic tools still require their existing capability and setting.
+
+### Notifications follow-up
+
+The old Notifications table needed horizontal scrolling at 390 px. It could display a direct notification as global and read severity from the wrong level of its stored metadata. Its bulk-read control sent a value the endpoint did not support, and archived unread rows could still count in the header.
+
+1. Use a responsive list with visible scope, severity, and unread labels. Put commonly used filters first and keep workspace, event type, and page size in an expandable section.
+2. Keep list filters and pagination when users mark notifications read, archive them, or restore them. Use form submissions and the standard Admin status message so the actions also work with JavaScript disabled.
+3. Derive audience from the recipient and workspace, and keep direct notifications out of other accounts' inboxes. Shared notifications retain administrator-managed read and archive state. Exclude archived rows from the header's unread count.
+
+### Admin directory follow-up
+
+The directory's 50 links opened on the local fixture. The page used a separate menu list from the sidebar, showed internal paths as descriptions, and depended on JavaScript for search.
+
+1. Use one permission-filtered catalog for the directory, sidebar, account menu, and keyboard finder. Include queue views, system inventory, and personal settings in the directory.
+2. Organize destinations by the same categories as the sidebar. Add category links and identify each page by its task or purpose.
+3. Search by page name or task. Keep fast filtering and provide a bookmarkable server search for use without JavaScript. Keep the authorization rules on the target pages.
 
 ## Complete screen inventory
 

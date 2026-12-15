@@ -60,6 +60,10 @@ class PrivilegeService {
         return in_array($role, $allowedRoles, true);
     }
 
+    public function canAccessCodeTools(): bool {
+        return $this->can('source_read') && $this->can('code_edit');
+    }
+
     public function allowedActions(): array {
         $role = $this->role();
         if ($role === 'system_admin') {

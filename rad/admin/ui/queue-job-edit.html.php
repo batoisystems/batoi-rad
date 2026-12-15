@@ -30,12 +30,9 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
             </div>
             <div class="uif-flex uif-gap-2">
                 <a href="<?php echo $radAdminUrl; ?>/queue/jobs" class="uif-btn uif-btn-outline-neutral uif-btn-sm">Back to Jobs</a>
-                <?php if (!empty($scriptName)) { ?>
-                    <form method="post" action="<?php echo $radAdminUrl; ?>/queue/run" class="rad-d-inline">
-                        <input type="hidden" name="job" value="<?php echo htmlspecialchars($scriptName); ?>">
-                        <button type="submit" class="uif-btn uif-btn-outline-primary uif-btn-sm">Run now</button>
-                    </form>
-                <?php } ?>
+                <?php if ($mode === 'edit' && !empty($form['id'])): ?>
+                    <a href="<?php echo $radAdminUrl; ?>/queue/schedule/<?php echo (int)$form['id']; ?>" class="uif-btn uif-btn-outline-primary uif-btn-sm">Schedule</a>
+                <?php endif; ?>
             </div>
         </div>
         <form method="post" action="<?php echo $radAdminUrl; ?>/queue/save" data-rad-validation>
@@ -49,6 +46,7 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                     <label for="queue-job-edit-s_queue_title" class="uif-label">Job title</label>
                     <input id="queue-job-edit-s_queue_title" type="text" class="uif-input" name="s_queue_title" required value="<?php echo htmlspecialchars($form['s_queue_title'] ?? ''); ?>" placeholder="Human-friendly job name" <?php echo $isBuiltin ? 'readonly' : ''; ?>>
                 </div>
+                <?php if ($mode === 'create'): ?>
                 <div class="rad-col-md-3">
                     <label for="queue-job-edit-s_execution_frequency" class="uif-label">Frequency</label>
                     <select id="queue-job-edit-s_execution_frequency" class="uif-input" name="s_execution_frequency" <?php echo $isBuiltin ? 'disabled' : ''; ?>>
@@ -64,6 +62,7 @@ $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['s
                         <option value="0" <?php echo ($form['livestatus'] ?? '') === '0' ? 'selected' : ''; ?>>Inactive</option>
                     </select>
                 </div>
+                <?php endif; ?>
                 <div class="rad-col-md-6">
                     <label for="queue-job-edit-s_queue_script_name" class="uif-label">Script name</label>
                     <input id="queue-job-edit-s_queue_script_name" type="text" class="uif-input" name="s_queue_script_name" required value="<?php echo htmlspecialchars($scriptName); ?>" <?php echo $mode === 'edit' ? 'readonly' : ''; ?> placeholder="letters-numbers-dashes">

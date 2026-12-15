@@ -71,29 +71,31 @@ try {
         RuntimeException::class
     );
 
-    putenv('RAD_ADMIN_PROFILE');
     $actor = ['id' => 1];
     $settings = ['sys' => ['developer_tools_enabled' => 'Y', 'ai_code_assist_enabled' => 'Y']];
-    $liteTools = new DeveloperToolPolicy($settings, $actor);
-    assertSecuritySame(false, $liteTools->allowsTool('source_write'), 'Lite developer tool policy');
-    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('config', 'view', 'GET', $settings, $actor), 'Lite settings access');
-    assertSecuritySame(405, \RadAdmin\RadAdminCommunity::accessStatus('config', 'archive', 'GET', $settings, $actor), 'Lite settings method');
+    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('config', 'view', 'GET', $settings, $actor), 'Admin settings access');
+    assertSecuritySame(405, \RadAdmin\RadAdminCommunity::accessStatus('config', 'archive', 'GET', $settings, $actor), 'Admin settings method');
     assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('space', 'setowner', 'GET', $settings, $actor), 'Workspace owner form');
     assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('space', 'setowner', 'POST', $settings, $actor), 'Workspace owner submission');
     assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('sso', 'issue', 'POST', $settings, $actor), 'SSO issue submission');
     assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('sso', 'configassistant', 'POST', $settings, $actor), 'SSO assistant submission');
     assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('ssoclient', 'view', 'POST', $settings, $actor), 'SSO client submission');
-    assertSecuritySame(404, \RadAdmin\RadAdminCommunity::accessStatus('controller', 'viewall', 'GET', $settings, $actor), 'Lite source route policy');
-
-    putenv('RAD_ADMIN_PROFILE=developer');
+    $member = ['id' => 999];
+    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('microservice', 'view', 'GET', $settings, $actor), 'Microservicelets available by default');
+    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('controller', 'code', 'GET', $settings, $actor), 'Monaco code route available by default');
+    assertSecuritySame(403, \RadAdmin\RadAdminCommunity::accessStatus('controller', 'code', 'GET', $settings, $member), 'Monaco privilege required');
+    assertSecuritySame(405, \RadAdmin\RadAdminCommunity::accessStatus('appdata', 'tables', 'POST', $settings, $actor), 'application table method');
+    assertSecuritySame(403, \RadAdmin\RadAdminCommunity::accessStatus('appdata', 'tables', 'GET', $settings, $member), 'application table privilege required');
+    assertSecuritySame(405, \RadAdmin\RadAdminCommunity::accessStatus('notifications', 'restore', 'GET', $settings, $actor), 'notification restore requires POST');
+    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('notifications', 'restore', 'POST', $settings, $actor), 'notification restore route');
     $disabledTools = new DeveloperToolPolicy(['sys' => ['developer_tools_enabled' => 'N']], $actor);
     assertSecuritySame(false, $disabledTools->allowsTool('source_write'), 'disabled developer tool policy');
     $enabledAdminTools = new DeveloperToolPolicy($settings, $actor);
     assertSecuritySame(true, $enabledAdminTools->allowsTool('source_write'), 'system administrator tool policy');
     $unprivilegedTools = new DeveloperToolPolicy(['sys' => ['developer_tools_enabled' => 'Y']], ['id' => 999]);
     assertSecuritySame(false, $unprivilegedTools->allowsTool('source_write'), 'unprivileged developer tool policy');
-    assertSecuritySame(false, $enabledAdminTools->allowsAi('code_assist_chat'), 'Admin AI disabled across profiles');
-    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('controller', 'viewall', 'GET', $settings, $actor), 'developer source route policy');
+    assertSecuritySame(false, $enabledAdminTools->allowsAi('code_assist_chat'), 'Admin AI disabled');
+    assertSecuritySame(200, \RadAdmin\RadAdminCommunity::accessStatus('controller', 'viewall', 'GET', $settings, $actor), 'Admin code-tools route policy');
     assertSecuritySame(404, \RadAdmin\RadAdminCommunity::accessStatus('route', 'help-generate', 'POST', $settings, $actor), 'developer AI route policy');
     assertSecuritySame(403, \RadAdmin\RadAdminCommunity::accessStatus('appdata', 'browse', 'GET', $settings, ['id' => 999]), 'database browser permission');
     assertSecuritySame('/login/forgotpassword', \Core\Sys\Logger::safeRequestPath('/login/forgotpassword/fixture'), 'reset log redaction');

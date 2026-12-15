@@ -15,22 +15,9 @@ class Appdata{
         // print '<pre>';print_r($this->runData['data']);print '</pre>';die('here');
     }
     public function view() {
-        if (!\Core\Sys\DeveloperToolPolicy::isDeveloperProfile()) {
-            $after = $this->runData['request']->get['after'] ?? '';
-            if (!is_string($after) || ($after !== '' && !preg_match('/^a_[a-z0-9_]{1,62}$/iD', $after))) {
-                throw new \Exception('Invalid table cursor.', 400);
-            }
-            $tables = $this->db->query(
-                "SELECT TABLE_NAME AS name FROM information_schema.TABLES
-                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'
-                   AND LEFT(TABLE_NAME, 2) = 'a_' AND TABLE_NAME > :after
-                 ORDER BY TABLE_NAME LIMIT 26",
-                [':after' => $after]
-            );
-            $this->runData['route']['h1'] = 'Application Database';
-            $this->runData['data']['lite_tables'] = array_slice(array_column($tables, 'name'), 0, 25);
-            $this->runData['data']['more_tables'] = count($tables) > 25;
-            return $this->runData;
+        $privileges = new \Core\Sys\PrivilegeService($this->runData['config'], $this->runData['entity']);
+        if (!$privileges->canAccessCodeTools() || isset($this->runData['request']->get['after'])) {
+            return $this->tables();
         }
         if(!$this->runData['route']['alert_from_request']) {
             $this->runData['route']['alert'] = 'info';
@@ -44,7 +31,7 @@ class Appdata{
             'quick' => trim((string)($this->runData['request']->get['quick'] ?? '')),
         ];
 
-        $this->runData['route']['h1'] = 'Application Data';
+        $this->runData['route']['h1'] = 'Data Models';
         // Controllers (raw + filtered for visibility)
         $allControllers = $this->runData['db']->select('s_mscontroller', ['s_type' => 'DM'], true);
         $this->runData['data']['appdata'] = $this->filterControllersByMs($allControllers);
@@ -177,6 +164,24 @@ class Appdata{
 
         $this->runData['data']['list_mode'] = $listMode;
         $this->runData['data']['filters'] = $filters;
+        return $this->runData;
+    }
+
+    public function tables(): array {
+        $after = $this->runData['request']->get['after'] ?? '';
+        if (!is_string($after) || ($after !== '' && !preg_match('/^a_[a-z0-9_]{1,62}$/iD', $after))) {
+            throw new \Exception('Invalid table cursor.', 400);
+        }
+        $tables = $this->db->query(
+            "SELECT TABLE_NAME AS name FROM information_schema.TABLES
+             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'
+               AND LEFT(TABLE_NAME, 2) = 'a_' AND TABLE_NAME > :after
+             ORDER BY TABLE_NAME LIMIT 26",
+            [':after' => $after]
+        );
+        $this->runData['route']['h1'] = 'Application Database';
+        $this->runData['data']['application_tables'] = array_slice(array_column($tables, 'name'), 0, 25);
+        $this->runData['data']['more_tables'] = count($tables) > 25;
         return $this->runData;
     }
 

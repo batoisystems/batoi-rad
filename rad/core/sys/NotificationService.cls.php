@@ -194,7 +194,7 @@ class NotificationService {
      * Counts unread notifications for a given audience.
      */
     public function countUnread(int $userId, array $spaceIds = [], bool $isSuperAdmin = false): int {
-        $sql = "SELECT COUNT(*) AS total FROM s_notification WHERE livestatus != '0' AND s_is_read = 0";
+        $sql = "SELECT COUNT(*) AS total FROM s_notification WHERE livestatus = '1' AND COALESCE(s_is_read, 0) = 0";
         $params = [];
 
         if ($isSuperAdmin) {

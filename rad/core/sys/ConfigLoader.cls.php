@@ -131,8 +131,8 @@ class ConfigLoader {
         );
     }
 
-    public function fetchDbConfig($db) {
-        if ($db instanceof Database) {
+    public function fetchDbConfig($db, bool $useCache = true) {
+        if ($useCache && $db instanceof Database) {
             return $db->readConfiguration($this->configurationCache(), fn (): array => $this->readDbConfig($db));
         }
         return $this->readDbConfig($db);

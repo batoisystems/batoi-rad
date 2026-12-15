@@ -1,19 +1,18 @@
 <?php
 namespace RadAdmin;
 
-use Core\Sys\DeveloperToolPolicy;
 use Core\Sys\PrivilegeService;
 
 final class RadAdminCommunity
 {
-    // Capability, GET actions, POST actions. Missing entries require the developer profile.
-    private const LITE_ROUTES = [
+    // Capability, GET actions, POST actions for common Admin routes.
+    private const ADMIN_ROUTES = [
         'login' => [null, ['view'], []],
         'home' => [null, ['view'], []],
         'all' => [null, ['view'], []],
         'profile' => [null, ['overview', 'changepwd', 'mfa', 'sessions', 'preferences', 'notifications'], ['changepwd', 'mfa', 'sessions', 'preferences', 'notifications']],
         'config' => ['settings', ['view', 'add', 'edit', 'history', 'systemtables', 'mfa'], ['add', 'edit', 'archive', 'activate']],
-        'appdata' => ['data_view', ['view', 'browse'], ['browse']],
+        'appdata' => ['data_view', ['view', 'tables', 'browse'], ['browse']],
         'user' => ['idm_view', ['view', 'viewone', 'add', 'edit', 'manageplatformrole', 'manageworkspacerole'], ['save', 'add', 'edit', 'manageplatformrole', 'manageworkspacerole', 'addrole', 'deleterole', 'resetpassword', 'archive', 'deactivate', 'suspend', 'activate']],
         'role' => ['role_manage', ['view', 'viewone', 'add', 'edit', 'getroutes'], ['add', 'edit', 'archive']],
         'iam' => ['idm_view', ['privilegematrix'], []],
@@ -30,10 +29,10 @@ final class RadAdminCommunity
         'errorlog' => ['ops_view', ['view', 'exportcsv'], []],
         'activity' => ['ops_view', ['view'], []],
         'governance' => ['ops_view', ['health', 'changelog'], []],
-        'queue' => ['ops_view', ['view', 'overview', 'history', 'cron', 'jobs', 'viewone'], []],
+        'queue' => ['ops_view', ['view', 'overview', 'history', 'cron', 'jobs', 'viewone', 'schedule'], ['schedule', 'run']],
         'upgrade' => ['ops_view', ['view'], []],
         'techdocs' => [null, ['view'], []],
-        'notifications' => [null, ['view', 'settings'], ['settings', 'markread', 'archive']],
+        'notifications' => [null, ['view', 'settings'], ['settings', 'markread', 'archive', 'restore']],
     ];
 
     private const AI_MODULES = ['aiconfig', 'aiassist', 'codex', 'codeassistapi'];
@@ -54,7 +53,7 @@ final class RadAdminCommunity
             return 404;
         }
 
-        $route = self::LITE_ROUTES[$module] ?? [null, [], []];
+        $route = self::ADMIN_ROUTES[$module] ?? [null, [], []];
         [$capability, $reads, $writes] = $route;
         if (in_array($action, $reads, true) || in_array($action, $writes, true)) {
             if ($capability !== null && !(new PrivilegeService($config, $entity))->can($capability)) {
@@ -68,12 +67,12 @@ final class RadAdminCommunity
             return in_array($action, $allowed, true) ? 200 : 405;
         }
 
-        if (!DeveloperToolPolicy::isDeveloperProfile() || $module === 'login'
-            || (!isset(self::LITE_ROUTES[$module]) && !in_array($module, self::DEVELOPER_MODULES, true))) {
+        if ($module === 'login'
+            || (!isset(self::ADMIN_ROUTES[$module]) && !in_array($module, self::DEVELOPER_MODULES, true))) {
             return 404;
         }
         $privileges = new PrivilegeService($config, $entity);
-        return $privileges->can('source_read') && $privileges->can('code_edit') ? 200 : 403;
+        return $privileges->canAccessCodeTools() ? 200 : 403;
     }
 
     public static function pathAllowed(string $path, array $config, array $entity): bool

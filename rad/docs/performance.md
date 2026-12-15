@@ -116,12 +116,12 @@ RAD access log record.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Public home | 150 / 350 ms | 75 ms | 2 | 6 MiB | 768 KiB |
 | System API | 50 / 125 ms | 50 ms | 5 | 4 MiB | 2 KiB |
-| Lite dashboard | 175 / 400 ms | 100 ms | 8 | 8 MiB | 1,280 KiB |
+| Admin dashboard | 175 / 400 ms | 100 ms | 8 | 8 MiB | 1,280 KiB |
 | Database list | 200 / 450 ms | 125 ms | 10 | 8 MiB | 1,280 KiB |
 
 To reproduce the benchmark locally, use a fresh RAD install with a disposable
 local database named `rad_route_perf_<12 lowercase hexadecimal characters>`.
-Use the Lite profile and the default configuration cache setting of zero. Set `RAD_TEST_BASE_URL` to that install, use its administrator credentials in
+Use the default configuration cache setting of zero. Set `RAD_TEST_BASE_URL` to that install, use its administrator credentials in
 `RAD_TEST_ADMIN_USERNAME` and `RAD_TEST_ADMIN_PASSWORD`, and run from this
 checkout with Chromium installed.
 

@@ -66,6 +66,10 @@
                 element, text: element.dataset.radFilterItem.toLowerCase(),
             }));
             const groups = root.querySelectorAll('[data-rad-filter-group]');
+            const index = root.querySelector('[data-rad-filter-index]');
+            const sectionLinks = index ? [...index.querySelectorAll('[data-rad-filter-jump]')] : [];
+            const empty = root.querySelector('[data-rad-filter-empty]');
+            const clear = root.querySelector('[data-rad-filter-clear]');
             let timer;
             const apply = () => {
                 const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -77,6 +81,13 @@
                 groups.forEach(group => {
                     group.hidden = !group.querySelector('[data-rad-filter-item]:not([hidden])');
                 });
+                sectionLinks.forEach(link => {
+                    const target = document.getElementById(link.hash.slice(1));
+                    link.hidden = !target || target.hidden;
+                });
+                if (index) index.hidden = matches === 0;
+                if (empty) empty.hidden = matches > 0;
+                if (clear) clear.hidden = terms.length === 0;
                 window.clearTimeout(timer);
                 timer = window.setTimeout(() => {
                     status.textContent = matches ? matches + (matches === 1 ? ' result' : ' results') : 'No matching pages.';
@@ -157,12 +168,26 @@
 
     function initSidebar() {
         const toggle = document.getElementById('sidebarToggle');
+        const mobileToggle = document.getElementById('rad-mobile-nav-toggle');
         const sidebar = document.getElementById('rad-sidebar');
         if (!toggle || !sidebar) return;
+        const desktop = matchMedia('(min-width: 992px)');
         const sync = () => {
+            const focusedInside = sidebar.contains(document.activeElement);
+            const docked = desktop.matches;
             const collapsed = document.body.classList.contains('sidebar-collapsed');
+            document.body.classList.toggle('rad-sidebar-docked', docked);
+            if (docked) {
+                sidebar.removeAttribute('popover');
+            } else if (!sidebar.hasAttribute('popover')) {
+                sidebar.setAttribute('popover', 'auto');
+            }
             toggle.setAttribute('aria-expanded', String(!collapsed));
-            sidebar.inert = collapsed;
+            sidebar.inert = docked && collapsed;
+            if (focusedInside && (!docked || collapsed)) {
+                if (docked) toggle.focus();
+                else mobileToggle?.focus();
+            }
         };
         toggle.addEventListener('click', () => {
             const collapsed = document.body.classList.toggle('sidebar-collapsed');
@@ -173,6 +198,7 @@
                 // The sidebar works when storage is unavailable.
             }
         });
+        desktop.addEventListener('change', sync);
         sync();
     }
 

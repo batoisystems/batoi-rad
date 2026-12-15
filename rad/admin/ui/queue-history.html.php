@@ -177,6 +177,13 @@ $successRate = ($summary['total'] ?? 0) ? round((($summary['success'] ?? 0) / ($
                                             <span class="uif-badge <?php echo $status === 'failure' ? 'uif-badge-danger' : ($status === 'success' ? 'uif-badge-success' : ''); ?>">
                                                 <?php echo htmlspecialchars($ctx['status'] ?? '—'); ?>
                                             </span>
+                                            <?php if (!empty($ctx['trigger'])): ?>
+                                                <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars(ucfirst($ctx['trigger'])); ?> · attempt <?php echo (int)$ctx['attempt']; ?></div>
+                                                <div class="uif-text-muted uif-text-sm">Slot <?php echo htmlspecialchars($ctx['scheduled_at'] ?? ''); ?></div>
+                                                <?php if (!empty($ctx['retry_at'])): ?>
+                                                    <div class="uif-text-muted uif-text-sm">Retry <?php echo htmlspecialchars($ctx['retry_at']); ?></div>
+                                                <?php endif; ?>
+                                            <?php endif; ?>
                                         </td>
                                         <td class="uif-text-sm uif-text-muted"><?php echo !empty($ctx['duration']) ? htmlspecialchars((string)$ctx['duration']) . 's' : '—'; ?></td>
                                         <td class="uif-text-sm uif-text-muted">

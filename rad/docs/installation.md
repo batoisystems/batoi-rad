@@ -84,12 +84,12 @@ The canonical install inputs are `schema.sql` and `seed.community.sql`.
 `sys_core.sql` is a generated compatibility artifact. CI verifies its content
 and the hashes recorded in `schema-manifest.json`.
 
-## RAD Admin Profiles
+## RAD Admin
 
-Batoi RAD installs with RAD Admin Lite. Set `RAD_ADMIN_PROFILE=developer` on
-development or staging hosts to make the non-AI developer tools available to
-authorized users. Application AIF use has its own switch,
-`RAD_APP_AIF_ENABLED=1`. See [Configuration](configuration.md).
+RAD Admin includes operations, configuration, records, and development tools in
+one interface. The account's privileges control which pages are available.
+Applications opt into Batoi AIF with `RAD_APP_AIF_ENABLED=1`. See
+[Configuration](configuration.md).
 
 ### Versioned Admin assets
 
@@ -109,7 +109,7 @@ still being served.
 
 Admin and applications share the UIF distribution under `/assets/uif/`. Admin
 adds the file checksum to its UIF URLs so browsers fetch updated files after an
-upgrade. Both Admin profiles use UIF components and SVG icons. The previous
+upgrade. RAD Admin uses UIF components and SVG icons. The previous
 `RAD_ADMIN_UIF_ENABLED` environment variable and `rad_admin_uif_enabled`
 database setting no longer affect the Admin interface. Application themes
 still control their own UIF setting. Admin loads Monaco on editor screens.

@@ -8,7 +8,7 @@ This repository contains the reusable framework source. It is not intended to be
 
 - PHP application runtime with a public entry point under `public_html/`.
 - Microservice-style module and route definitions.
-- RAD Admin Lite for configuration, application data, identity, and operations, with an opt-in developer profile.
+- RAD Admin for configuration, application data, identity, operations, and permission-controlled development tools.
 - API gateway for application and system-level requests.
 - PDO-based database access helpers.
 - Configuration loading from filesystem and database-backed sources.
@@ -99,8 +99,8 @@ RAD includes two first-party distributions by default:
   Applications can then use AIF with explicitly configured providers.
 
 Application inference, embeddings, and AI API endpoints pass through Batoi AIF.
-RAD Admin has no AI actions in either profile. The existing non-AI development
-tools are available when `RAD_ADMIN_PROFILE=developer`. See
+RAD Admin includes Microservicelet management and Monaco editors for users with
+the required privileges. Applications opt into Batoi AIF independently. See
 [Configuration](rad/docs/configuration.md) and
 [Batoi AIF Integration](rad/docs/aif-integration.md).
 

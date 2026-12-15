@@ -10,10 +10,10 @@ final class MigrationService
         private array $config,
         private Database $db,
         private Logger $logger,
+        private bool $initializeLedger = true,
     ) {
         $this->upgradeDir = rtrim((string)$config['dir']['rad'], '/') . '/upgrades';
-        $created = $this->ensureLedger();
-        if ($created) {
+        if ($this->initializeLedger && $this->ensureLedger()) {
             $this->adoptVerifiedLegacyBaseline();
         }
     }
@@ -21,7 +21,9 @@ final class MigrationService
     public function status(): array
     {
         $definitions = $this->definitions();
-        $rows = $this->db->query('SELECT * FROM s_migration');
+        $rows = $this->initializeLedger || $this->ledgerExists()
+            ? $this->db->query('SELECT migration_id, checksum, status, finished_at FROM s_migration')
+            : [];
         $ledger = [];
         foreach ($rows as $row) {
             $ledger[(string)$row['migration_id']] = $row;
@@ -167,12 +169,17 @@ final class MigrationService
             : '0.0.0-dev';
     }
 
-    private function ensureLedger(): bool
+    private function ledgerExists(): bool
     {
         $exists = $this->db->query(
             "SELECT COUNT(*) AS total FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 's_migration'"
         );
-        if ((int)($exists[0]['total'] ?? 0) === 1) {
+        return (int)($exists[0]['total'] ?? 0) === 1;
+    }
+
+    private function ensureLedger(): bool
+    {
+        if ($this->ledgerExists()) {
             return false;
         }
         $this->db->query("CREATE TABLE `s_migration` (

@@ -1,62 +1,52 @@
 <?php
 namespace RadAdmin;
 
+use Batoi\Rad\Http\JsonResponse;
 use Core\Sys\NotificationService;
 use Core\Sys\TimeHelper;
 
 class Notifications {
+    private const PAGE_SIZES = [10, 25, 50, 100, 200];
     private $runData = [];
     private $db;
-    private $notificationService;
-    private $cachedSpaces;
+    private NotificationService $notificationService;
 
     public function __construct(array $runData) {
         $this->runData = $runData;
         $this->db = $runData['db'];
-        $this->notificationService = $runData['notificationService'] ?? null;
-        if (!$this->notificationService instanceof NotificationService) {
-            // Fallback so listings work even if service was not injected.
-            $this->notificationService = new NotificationService($this->db);
-        }
+        $service = $runData['notificationService'] ?? null;
+        $this->notificationService = $service instanceof NotificationService ? $service : new NotificationService($this->db);
     }
 
     public function view() {
         $this->runData['route']['h1'] = 'Notifications';
         $this->runData['route']['meta_title'] = 'Notifications';
-        $this->runData['route']['breadcrumb'] = ['Engagement' => $this->runData['route']['rad_admin_url'] . '/home/view'];
+        $this->runData['route']['breadcrumb'] = ['Notifications' => ''];
 
         $entityId = (int)($this->runData['entity']['id'] ?? 0);
         $superAdmin = $this->isSuperAdmin();
-
         $filters = $this->resolveFilters($superAdmin);
         $prefs = $this->loadProfilePrefs($entityId);
-        $perPage = (int)($prefs['per_page'] ?? 25);
-        $perPageOverride = (int)($this->runData['request']->get['per_page'] ?? 0);
-        if (in_array($perPageOverride, [10, 25, 50, 100, 200], true)) {
-            $perPage = $perPageOverride;
-            if ($perPage !== (int)($prefs['per_page'] ?? 25)) {
-                $prefs['per_page'] = $perPage;
-                $this->saveProfilePrefs($entityId, $prefs);
-            }
-        } elseif (!in_array($perPage, [10, 25, 50, 100, 200], true)) {
+        $query = $this->runData['request']->get;
+        $perPage = self::positiveInteger($query['per_page'] ?? $prefs['per_page'] ?? 25);
+        if (!in_array($perPage, self::PAGE_SIZES, true)) {
             $perPage = 25;
         }
-        $page = max(1, (int)($this->runData['request']->get['page'] ?? 1));
-        $spaceOptions = $this->loadSpaces($superAdmin, $entityId);
-        $scopeSpaces = $this->deriveScopeSpaces($filters, $spaceOptions, $superAdmin);
-        $list = $this->fetchNotifications($entityId, $filters, $scopeSpaces, $superAdmin, $perPage, $page);
+        $page = max(1, self::positiveInteger($query['page'] ?? null));
+        $spaces = $this->loadSpaces($superAdmin, $entityId);
+        if (!in_array($filters['scope'], ['inbox', 'workspace', 'all'], true) || !isset($spaces[$filters['space_id']])) {
+            $filters['space_id'] = 0;
+        }
+        $list = $this->fetchNotifications($entityId, $filters, $spaces, $superAdmin, $perPage, $page);
 
-        $this->runData['data']['filters'] = $filters;
-        $this->runData['data']['scope_options'] = $this->getScopeOptions($superAdmin);
-        $this->runData['data']['space_options'] = $spaceOptions;
-        $this->runData['data']['notifications'] = $list['rows'];
-        $this->runData['data']['metrics'] = $list['metrics'];
-        $this->runData['data']['is_super_admin'] = $superAdmin;
-        $this->runData['data']['can_mark_all'] = !$superAdmin; // only user-facing inbox can mark-all
-        $this->runData['data']['page'] = $page;
-        $this->runData['data']['pages'] = $list['pages'];
-        $this->runData['data']['per_page'] = $perPage;
-        $this->runData['data']['total'] = $list['total'];
+        $this->runData['data'] = array_merge($this->runData['data'] ?? [], $list, [
+            'filters' => $filters,
+            'scope_options' => $this->getScopeOptions($superAdmin),
+            'space_options' => $spaces,
+            'page_sizes' => self::PAGE_SIZES,
+            'per_page' => $perPage,
+            'is_super_admin' => $superAdmin,
+        ]);
 
         return $this->runData;
     }
@@ -120,34 +110,39 @@ class Notifications {
     }
 
     private function resolveFilters(bool $superAdmin): array {
-        $allowedScopes = array_keys($this->getScopeOptions($superAdmin));
-        $scope = $this->runData['request']->get['scope'] ?? 'inbox';
-        $scope = in_array($scope, $allowedScopes, true) ? $scope : 'inbox';
-
-        $spaceId = (int)($this->runData['request']->get['space_id'] ?? 0);
-        $search = trim((string)($this->runData['request']->get['q'] ?? ''));
-        $severity = strtolower(trim((string)($this->runData['request']->get['severity'] ?? '')));
-        $eventType = trim((string)($this->runData['request']->get['event_type'] ?? ''));
+        $query = $this->runData['request']->get;
+        $text = static fn (string $key, int $limit): string => isset($query[$key]) && is_string($query[$key])
+            ? mb_substr(trim($query[$key]), 0, $limit) : '';
+        $scope = $text('scope', 24);
+        $status = $text('status', 24);
+        $severity = strtolower($text('severity', 24));
 
         return [
-            'scope' => $scope,
-            'space_id' => $spaceId,
-            'q' => $search,
-            'severity' => $severity,
-            'event_type' => $eventType,
+            'scope' => isset($this->getScopeOptions($superAdmin)[$scope]) ? $scope : 'inbox',
+            'space_id' => self::positiveInteger($query['space_id'] ?? null),
+            'q' => $text('q', 200),
+            'status' => in_array($status, ['unread', 'read', 'archived'], true) ? $status : 'active',
+            'severity' => in_array($severity, ['info', 'warn', 'critical'], true) ? $severity : '',
+            'event_type' => $text('event_type', 80),
         ];
+    }
+
+    private static function positiveInteger(mixed $value): int {
+        return (is_string($value) || is_int($value))
+            ? (int)filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) : 0;
     }
 
     private function loadSpaces(bool $superAdmin, int $entityId): array {
         if ($superAdmin) {
-            $rows = $this->db->select('s_space', ['livestatus' => '1'], true, ['s_name' => 'ASC']);
+            $rows = $this->db->query("SELECT id, s_name FROM s_space WHERE livestatus = '1' ORDER BY s_name");
         } else {
-            $sql = "SELECT DISTINCT s.id, s.s_name
-                    FROM s_space_membership m
-                    INNER JOIN s_space s ON s.id = m.space_id
-                    WHERE m.livestatus != '0' AND m.s_entity_id = :entity AND s.livestatus != '0'
-                    ORDER BY s.s_name";
-            $rows = $this->db->query($sql, [':entity' => $entityId]);
+            $rows = $this->db->query(
+                "SELECT DISTINCT s.id, s.s_name
+                 FROM s_space_membership m INNER JOIN s_space s ON s.id = m.space_id
+                 WHERE m.livestatus = '1' AND m.s_entity_id = :entity AND s.livestatus = '1'
+                 ORDER BY s.s_name",
+                [':entity' => $entityId]
+            );
         }
 
         $spaces = [];
@@ -157,129 +152,126 @@ class Notifications {
         return $spaces;
     }
 
-    private function deriveScopeSpaces(array $filters, array $spaceOptions, bool $superAdmin): array {
-        if ($superAdmin && $filters['space_id'] > 0) {
-            return [$filters['space_id']];
-        }
+    private function fetchNotifications(int $entityId, array $filters, array $spaces, bool $superAdmin, int $perPage, int $page): array {
+        [$where, $params] = $this->notificationCriteria($entityId, $filters, $spaces);
+        $stats = $this->db->query(
+            'SELECT COUNT(*) AS total, COALESCE(SUM(COALESCE(s_is_read, 0) = 0), 0) AS unread ' . $where,
+            $params
+        );
+        $total = (int)($stats[0]['total'] ?? 0);
+        $pages = max(1, (int)ceil($total / $perPage));
+        $page = min($page, $pages);
+        $offset = ($page - 1) * $perPage;
+        $rows = $this->db->query(
+            'SELECT id, s_user_id, space_id, s_message, s_definition, s_is_read, createstamp ' . $where
+            . " ORDER BY createstamp DESC, id DESC LIMIT $perPage OFFSET $offset",
+            $params
+        );
 
-        if (!$superAdmin && !empty($spaceOptions)) {
-            if ($filters['space_id'] > 0 && isset($spaceOptions[$filters['space_id']])) {
-                return [$filters['space_id']];
-            }
-            return array_keys($spaceOptions);
-        }
-
-        return array_keys($spaceOptions);
-    }
-
-    private function fetchNotifications(int $entityId, array $filters, array $spaceIds, bool $superAdmin, int $perPage, int $page): array {
-        $offset = max(0, ($page - 1) * $perPage);
-        $query = $this->buildNotificationQuery($entityId, $filters, $spaceIds, $superAdmin);
-        $sql = $query['sql'] . " ORDER BY createstamp DESC LIMIT " . (int)$perPage . " OFFSET " . (int)$offset;
-        $rows = $this->db->query($sql, $query['params']);
-
-        $total = $this->countNotifications($entityId, $filters, $spaceIds, $superAdmin);
-        $unread = $this->countNotifications($entityId, $filters, $spaceIds, $superAdmin, true);
-
+        $timezone = TimeHelper::resolveTimezone(
+            $this->runData['entity']['timezone'] ?? null,
+            $this->runData['config']['sys']['timezone_default'] ?? null
+        );
         foreach ($rows as &$row) {
-            $row['metadata'] = $this->decodeDefinition($row['s_definition'] ?? null);
+            $definition = $this->decodeDefinition($row['s_definition'] ?? null);
+            $metadata = array_replace($definition, is_array($definition['metadata'] ?? null) ? $definition['metadata'] : []);
+            $userId = (int)($row['s_user_id'] ?? 0);
+            $spaceId = (int)$row['space_id'];
+            $row['scope_label'] = $userId > 0 ? 'Direct' : ($spaceId > 0 ? 'Workspace' : 'Global');
             $row['is_read'] = (int)($row['s_is_read'] ?? 0) === 1;
-            $row['scope_label'] = $this->formatScopeLabel($row);
-            $row['relative_time'] = $this->formatRelativeTime($row['createstamp'] ?? null);
-            $row['severity'] = strtolower((string)($row['metadata']['activity_severity'] ?? $row['metadata']['severity'] ?? 'info'));
-            $row['link'] = $row['metadata']['link'] ?? null;
+            $row['can_update'] = $superAdmin || ($entityId > 0 && $userId === $entityId);
+            $rawSeverity = $metadata['activity_severity'] ?? $metadata['severity'] ?? 'info';
+            $severity = is_string($rawSeverity) ? strtolower($rawSeverity) : 'info';
+            $row['severity'] = match ($severity) {
+                'warn', 'warning' => 'warn',
+                'critical' => 'critical',
+                default => 'info',
+            };
+            $row['event_type'] = is_string($metadata['event_type'] ?? null) ? $metadata['event_type'] : '';
+            $row['link'] = self::safeNotificationLink($definition['link'] ?? $metadata['link'] ?? null);
+            $row['time_label'] = TimeHelper::formatUtc($row['createstamp'], $timezone, 'j M Y, H:i T');
+            $row['datetime'] = TimeHelper::formatUtc($row['createstamp'], $timezone, DATE_ATOM);
         }
         unset($row);
 
         return [
             'rows' => $rows,
-            'metrics' => [
-                'total' => $total,
-                'unread' => $unread,
-            ],
             'total' => $total,
-            'pages' => max(1, (int)ceil($total / max(1, $perPage))),
+            'unread' => (int)($stats[0]['unread'] ?? 0),
+            'page' => $page,
+            'pages' => $pages,
         ];
     }
 
-    private function buildNotificationQuery(int $entityId, array $filters, array $spaceIds, bool $superAdmin): array {
-        $sql = "SELECT * FROM s_notification WHERE livestatus = '1'";
-        $params = [];
-
-        $scope = $filters['scope'] ?? 'inbox';
-        $audienceSql = '';
-
-        if ($superAdmin && in_array($scope, ['all', 'inbox'], true)) {
-            $audienceSql = '';
-        } else {
-            $clauses = [];
-            if ($scope === 'user' || $scope === 'inbox') {
-                if ($entityId > 0) {
-                    $clauses[] = 's_user_id = :aud_user';
-                    $params[':aud_user'] = $entityId;
-                }
-            }
-            if (in_array($scope, ['workspace', 'inbox'], true)) {
-                if (!empty($spaceIds)) {
-                    $spacePlaceholders = [];
-                    foreach ($spaceIds as $index => $spaceId) {
-                        $placeholder = ':space' . $index;
-                        $spacePlaceholders[] = $placeholder;
-                        $params[$placeholder] = $spaceId;
-                    }
-                    $clauses[] = sprintf(
-                        "(space_id IN (%s) AND (s_user_id IS NULL OR s_user_id = 0))",
-                        implode(',', $spacePlaceholders)
-                    );
-                } elseif ($scope === 'workspace') {
-                    $clauses[] = '1=0';
-                }
-            }
-            if (in_array($scope, ['global', 'inbox'], true)) {
-                $clauses[] = "(space_id = 0 AND (s_user_id IS NULL OR s_user_id = 0))";
-            }
-            if ($scope === 'all') {
-                $clauses = [];
-            }
-            if (!empty($clauses)) {
-                $audienceSql = ' AND (' . implode(' OR ', $clauses) . ')';
-            }
+    private function notificationCriteria(int $entityId, array $filters, array $spaces): array {
+        $sql = 'FROM s_notification WHERE livestatus = :lifecycle';
+        $params = [':lifecycle' => $filters['status'] === 'archived' ? '2' : '1'];
+        $scope = $filters['scope'];
+        $shared = '(s_user_id IS NULL OR s_user_id = 0)';
+        $audiences = [];
+        if (in_array($scope, ['inbox', 'user'], true) && $entityId > 0) {
+            $audiences[] = 's_user_id = :recipient';
+            $params[':recipient'] = $entityId;
         }
-
-        if ($audienceSql !== '') {
-            $sql .= $audienceSql;
+        if (in_array($scope, ['inbox', 'workspace'], true) && $spaces) {
+            $spaceParams = [];
+            foreach (array_keys($spaces) as $index => $id) {
+                $key = ':space' . $index;
+                $params[$key] = $id;
+                $spaceParams[] = $key;
+            }
+            $audiences[] = '(' . $shared . ' AND space_id IN (' . implode(', ', $spaceParams) . '))';
         }
-
-        if ($filters['space_id'] > 0 && ($scope === 'workspace' || ($superAdmin && $scope === 'inbox'))) {
-            $sql .= " AND space_id = :filter_space";
-            $params[':filter_space'] = $filters['space_id'];
+        if (in_array($scope, ['inbox', 'global'], true)) {
+            $audiences[] = '(' . $shared . ' AND space_id = 0)';
         }
-
+        if ($scope !== 'all') {
+            $sql .= ' AND (' . ($audiences ? implode(' OR ', $audiences) : '1=0') . ')';
+        }
+        if ($filters['space_id'] > 0) {
+            $sql .= ' AND space_id = :workspace';
+            $params[':workspace'] = $filters['space_id'];
+        }
+        if ($filters['status'] === 'unread' || $filters['status'] === 'read') {
+            $sql .= ' AND COALESCE(s_is_read, 0) = :read_state';
+            $params[':read_state'] = $filters['status'] === 'read' ? 1 : 0;
+        }
         if ($filters['q'] !== '') {
-            $sql .= " AND (s_message LIKE :q OR s_definition LIKE :q)";
-            $params[':q'] = '%' . $filters['q'] . '%';
+            $sql .= " AND (s_message LIKE :message ESCAPE '!' OR s_definition LIKE :metadata ESCAPE '!')";
+            $params[':message'] = '%' . strtr($filters['q'], ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
+            $params[':metadata'] = $params[':message'];
         }
         if ($filters['severity'] !== '') {
-            $sql .= " AND (JSON_UNQUOTE(JSON_EXTRACT(COALESCE(s_definition,'{}'),'$.metadata.activity_severity')) = :severity
-                      OR JSON_UNQUOTE(JSON_EXTRACT(COALESCE(s_definition,'{}'),'$.metadata.severity')) = :severity)";
+            $value = 'LOWER(COALESCE(' . self::notificationMetadataSql('activity_severity') . ', '
+                . self::notificationMetadataSql('severity') . ", 'info'))";
+            $sql .= " AND (CASE $value WHEN 'warning' THEN 'warn' WHEN 'warn' THEN 'warn'"
+                . " WHEN 'critical' THEN 'critical' ELSE 'info' END) = :severity";
             $params[':severity'] = $filters['severity'];
         }
         if ($filters['event_type'] !== '') {
-            $sql .= " AND JSON_UNQUOTE(JSON_EXTRACT(COALESCE(s_definition,'{}'),'$.metadata.event_type')) = :event_type";
+            $sql .= ' AND ' . self::notificationMetadataSql('event_type') . ' = :event_type';
             $params[':event_type'] = $filters['event_type'];
         }
 
-        return ['sql' => $sql, 'params' => $params];
+        return [$sql, $params];
     }
 
-    private function countNotifications(int $entityId, array $filters, array $spaceIds, bool $superAdmin, bool $onlyUnread = false): int {
-        $query = $this->buildNotificationQuery($entityId, $filters, $spaceIds, $superAdmin);
-        $sql = str_replace('SELECT *', 'SELECT COUNT(*) AS total', $query['sql']);
-        if ($onlyUnread) {
-            $sql .= " AND s_is_read = 0";
+    private static function notificationMetadataSql(string $field): string {
+        $json = "CASE WHEN JSON_VALID(s_definition) THEN s_definition ELSE '{}' END";
+        return "COALESCE(NULLIF(JSON_UNQUOTE(JSON_EXTRACT($json, '$.metadata.$field')), 'null'), "
+            . "NULLIF(JSON_UNQUOTE(JSON_EXTRACT($json, '$.$field')), 'null'))";
+    }
+
+    private static function safeNotificationLink(mixed $value): ?string {
+        if (!is_string($value) || $value === '' || preg_match('/[\x00-\x20\x7f]|\\\\/', $value)) {
+            return null;
         }
-        $rows = $this->db->query($sql, $query['params']);
-        return !empty($rows[0]['total']) ? (int)$rows[0]['total'] : 0;
+        if (str_starts_with($value, '/') && !str_starts_with($value, '//')) {
+            return $value;
+        }
+        $parts = parse_url($value);
+        return is_array($parts) && in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)
+            && !empty($parts['host']) && !isset($parts['user']) && !isset($parts['pass']) ? $value : null;
     }
 
     private function decodeDefinition($value): array {
@@ -310,78 +302,6 @@ class Notifications {
         return $prefs;
     }
 
-    private function saveProfilePrefs(int $entityId, array $prefs): void {
-        $rows = $this->db->select('s_entity', ['id' => $entityId], true);
-        if (empty($rows)) {
-            return;
-        }
-        $definition = $this->decodeDefinition($rows[0]['s_definition'] ?? null);
-        $definition['profile_prefs'] = $prefs;
-        $this->db->update('s_entity', [
-            's_definition' => json_encode($definition, JSON_UNESCAPED_SLASHES),
-        ], ['id' => $entityId]);
-    }
-
-    private function formatScopeLabel(array $row): string {
-        switch ($row['scope'] ?? '') {
-            case 'user':
-                return 'Direct';
-            case 'workspace':
-                return 'Workspace';
-            default:
-                return 'Global';
-        }
-    }
-
-    private function formatRelativeTime(?string $date): string {
-        if (!$date) {
-            return '';
-        }
-        try {
-            $dt = new \DateTime($date, new \DateTimeZone('UTC'));
-            $timestamp = $dt->getTimestamp();
-        } catch (\Throwable $e) {
-            return $date;
-        }
-        $diff = time() - $timestamp;
-        if ($diff < 60) {
-            return $diff . 's ago';
-        }
-        if ($diff < 3600) {
-            return floor($diff / 60) . 'm ago';
-        }
-        if ($diff < 86400) {
-            return floor($diff / 3600) . 'h ago';
-        }
-        $timezone = TimeHelper::resolveTimezone(
-            $this->runData['entity']['timezone'] ?? null,
-            $this->runData['config']['sys']['timezone_default'] ?? null
-        );
-        return TimeHelper::formatUtc($timestamp, $timezone, 'M j, Y H:i') ?? $date;
-    }
-
-    private function sanitizeIds($input): array {
-        if (!is_array($input)) {
-            $input = [$input];
-        }
-        $clean = [];
-        foreach ($input as $value) {
-            if (ctype_digit((string)$value)) {
-                $clean[] = (int)$value;
-            }
-        }
-        return array_values(array_unique($clean));
-    }
-
-    private function buildFilterUrl(array $filters): string {
-        $params = http_build_query([
-            'scope' => $filters['scope'],
-            'space_id' => $filters['space_id'],
-            'q' => $filters['q'],
-        ]);
-        return $this->runData['route']['rad_admin_url'] . '/notifications/view?' . $params;
-    }
-
     private function getScopeOptions(bool $superAdmin): array {
         $scopes = [
             'inbox' => 'Inbox',
@@ -390,7 +310,7 @@ class Notifications {
             'user' => 'Direct',
         ];
         if ($superAdmin) {
-            $scopes['all'] = 'All';
+            $scopes['all'] = 'All audiences';
         }
         return $scopes;
     }
@@ -463,115 +383,92 @@ class Notifications {
         ]);
     }
 
-    public function markread() {
-        $this->handleAjaxAction('read');
+    public function markread(): never {
+        $this->updateNotifications('read');
     }
 
-    public function archive() {
-        $this->handleAjaxAction('archive');
+    public function archive(): never {
+        $this->updateNotifications('archive');
     }
 
-    private function handleAjaxAction(string $action): void {
-        header('Content-Type: application/json');
-        if (!$this->notificationService instanceof NotificationService) {
-            http_response_code(500);
-            echo json_encode(['error' => 'Notification service unavailable']);
-            return;
+    public function restore(): never {
+        $this->updateNotifications('restore');
+    }
+
+    private function updateNotifications(string $action): never {
+        $request = $this->runData['request'];
+        $json = str_starts_with(strtolower((string)($_SERVER['CONTENT_TYPE'] ?? '')), 'application/json');
+        $payload = $json ? json_decode((string)file_get_contents('php://input'), true) : $request->post;
+        $payload = is_array($payload) ? $payload : [];
+        $submitted = match (true) {
+            isset($payload['notification_id']) => [$payload['notification_id']],
+            isset($payload['read_page']) && $action === 'read' => $payload['page_unread'] ?? [],
+            default => $payload[$json ? 'ids' : 'selected'] ?? [],
+        };
+        $ids = [];
+        foreach (array_slice(is_array($submitted) ? $submitted : [$submitted], 0, 200) as $value) {
+            $id = self::positiveInteger($value);
+            if ($id > 0) {
+                $ids[$id] = $id;
+            }
         }
 
-        $payload = json_decode(file_get_contents('php://input'), true);
-        $ids = $this->sanitizeIds($payload['ids'] ?? []);
-        if (empty($ids)) {
-            http_response_code(422);
-            echo json_encode(['error' => 'No notifications selected.']);
-            return;
-        }
-
-        $entityId = (int)($this->runData['entity']['id'] ?? 0);
-        $superAdmin = $this->isSuperAdmin();
-        $allowed = $this->filterAccessibleNotificationIds($ids, $entityId, $superAdmin);
-        if (empty($allowed)) {
-            http_response_code(403);
-            echo json_encode(['error' => 'Unable to modify the selected notifications.']);
-            return;
-        }
-
-        if ($action === 'archive') {
-            $updated = $this->notificationService->archive($allowed, $entityId);
+        $actor = (int)($this->runData['entity']['id'] ?? 0);
+        $count = 0;
+        $error = '';
+        if ($actor <= 0) {
+            $error = 'You do not have access to update notifications.';
+        } elseif (!$ids) {
+            $error = 'Select at least one notification.';
         } else {
-            $updated = $this->notificationService->markRead($allowed, $entityId, true);
+            $params = [':actor' => $actor, ':current_state' => $action === 'restore' ? '2' : '1'];
+            $keys = [];
+            foreach (array_values($ids) as $index => $id) {
+                $key = ':notification' . $index;
+                $keys[] = $key;
+                $params[$key] = $id;
+            }
+            $set = match ($action) {
+                'archive' => "livestatus = '2'",
+                'restore' => "livestatus = '1'",
+                default => 's_is_read = 1',
+            };
+            $sql = "UPDATE s_notification SET $set, updatedby = :actor, updatestamp = NOW()"
+                . ' WHERE livestatus = :current_state AND id IN (' . implode(', ', $keys) . ')';
+            if (!$this->isSuperAdmin()) {
+                $sql .= ' AND s_user_id = :owner';
+                $params[':owner'] = $actor;
+            }
+            if ($action === 'read') {
+                $sql .= ' AND COALESCE(s_is_read, 0) = 0';
+            }
+            $count = (int)$this->db->query($sql, $params);
         }
 
-        echo json_encode(['updated' => $updated]);
-    }
-
-    private function filterAccessibleNotificationIds(array $ids, int $entityId, bool $superAdmin): array {
-        if (empty($ids)) {
-            return [];
+        if ($json) {
+            if ($error !== '') {
+                JsonResponse::send(['error' => $error], $actor <= 0 ? 403 : 422);
+            }
+            JsonResponse::send(['updated' => $count]);
         }
 
-        $params = [];
-        $placeholders = [];
-        foreach ($ids as $index => $id) {
-            $placeholder = ':nid' . $index;
-            $placeholders[] = $placeholder;
-            $params[$placeholder] = $id;
-        }
-
-        $sql = sprintf(
-            "SELECT id, s_user_id, space_id FROM s_notification WHERE id IN (%s)",
-            implode(',', $placeholders)
+        $message = match ($action) {
+            'archive' => 'archived',
+            'restore' => 'restored',
+            default => 'marked as read',
+        };
+        $request->setAlert(
+            $error !== '' ? $error : ($count > 0
+                ? sprintf('%d %s %s.', $count, $count === 1 ? 'notification' : 'notifications', $message)
+                : 'No notifications were updated.'),
+            $error !== '' ? 'warning' : ($count > 0 ? 'success' : 'info')
         );
-        $rows = $this->db->query($sql, $params);
-
-        $spaceIds = $this->getUserSpaceIds($entityId);
-        $allowed = [];
-        foreach ($rows as $row) {
-            $rowId = (int)$row['id'];
-            if ($superAdmin) {
-                $allowed[] = $rowId;
-                continue;
-            }
-
-            if ((int)$row['s_user_id'] === $entityId) {
-                $allowed[] = $rowId;
-                continue;
-            }
-
-            if ((int)$row['space_id'] > 0 && in_array((int)$row['space_id'], $spaceIds, true)) {
-                $allowed[] = $rowId;
-                continue;
-            }
-
-            if ((int)$row['space_id'] === 0) {
-                $allowed[] = $rowId;
-            }
-        }
-
-        return array_values(array_unique($allowed));
-    }
-
-    private function getUserSpaceIds(int $entityId): array {
-        if ($this->cachedSpaces !== null) {
-            return $this->cachedSpaces;
-        }
-
-        $spaces = [];
-        if (!empty($this->runData['entity']['spaces'])) {
-            $spaces = array_map('intval', array_keys($this->runData['entity']['spaces']));
-        }
-
-        if (empty($spaces) && $entityId > 0) {
-            $rows = $this->db->query(
-                "SELECT DISTINCT space_id FROM s_space_membership WHERE livestatus != '0' AND s_entity_id = :uid",
-                [':uid' => $entityId]
-            );
-            foreach ($rows as $row) {
-                $spaces[] = (int)$row['space_id'];
-            }
-        }
-
-        return $this->cachedSpaces = array_values(array_unique(array_filter($spaces)));
+        $filters = $this->resolveFilters($this->isSuperAdmin());
+        $filters['per_page'] = self::positiveInteger($request->get['per_page'] ?? null);
+        $filters['page'] = self::positiveInteger($request->get['page'] ?? null);
+        header('Location: ' . $this->runData['route']['rad_admin_url'] . '/notifications/view?'
+            . http_build_query(array_filter($filters)), true, 303);
+        exit;
     }
 
     private function isSuperAdmin(): bool {

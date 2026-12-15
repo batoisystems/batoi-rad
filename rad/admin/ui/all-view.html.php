@@ -1,56 +1,75 @@
 <?php
-$sections = $this->runData['data']['sections'] ?? [];
+$sections = $this->runData['data']['admin_navigation'] ?? [];
+unset($sections['Dashboard']);
 $radAdminUrl = $this->runData['route']['rad_admin_url'];
+$query = $this->runData['data']['directory_query'] ?? '';
+$escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$terms = preg_split('/\s+/u', mb_strtolower($query), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+$matches = 0;
+foreach ($sections as $label => &$cards) {
+    foreach ($cards as &$card) {
+        $card['matches'] = true;
+        $index = mb_strtolower($card['search']);
+        foreach ($terms as $term) {
+            if (!str_contains($index, $term)) {
+                $card['matches'] = false;
+                break;
+            }
+        }
+        $matches += (int)$card['matches'];
+    }
+    unset($card);
+}
+unset($cards);
+$categoryId = static fn (string $label): string => 'rad-directory-' . trim((string)preg_replace('/[^a-z0-9]+/', '-', strtolower($label)), '-');
+$visible = static fn (array $cards): bool => in_array(true, array_column($cards, 'matches'), true);
 ?>
 
-<style>
-    .all-admin-card {
-        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-    .all-admin-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.08);
-        border-color: rgba(13, 110, 253, 0.35) !important;
-    }
-    .all-admin-category {
-        border-left: 4px solid rgba(13, 110, 253, 0.35);
-        padding-left: 0.75rem;
-    }
-</style>
-
-<div data-rad-filter>
-    <div class="uif-mb-4 rad-module-filter">
-        <label class="uif-label" for="all-admin-search">Search modules</label>
-        <input type="search" class="uif-input" id="all-admin-search" data-rad-filter-input>
-        <p class="uif-text-sm uif-text-muted uif-mt-2" data-rad-filter-status role="status"></p>
+<div class="rad-admin-directory" data-rad-filter>
+    <div class="uif-card rad-directory-search">
+        <form action="<?php echo $escape($radAdminUrl . '/all/view'); ?>" method="get" role="search" aria-label="Admin directory">
+            <label class="uif-label" for="all-admin-search">Search Admin pages</label>
+            <div class="rad-directory-actions">
+                <input type="search" class="uif-input" id="all-admin-search" name="q" maxlength="120"
+                       placeholder="Try API keys, Monaco, or cron" value="<?php echo $escape($query); ?>" data-rad-filter-input>
+                <button class="uif-btn rad-btn-primary" type="submit">Search</button>
+                <a class="uif-btn uif-btn-outline-neutral" href="<?php echo $escape($radAdminUrl . '/all/view'); ?>"
+                   data-rad-filter-clear<?php if ($query === '') { ?> hidden<?php } ?>>Clear search</a>
+            </div>
+            <p class="rad-directory-count uif-text-muted uif-text-sm" data-rad-filter-status role="status">
+                <?php echo $matches ? number_format($matches) . ($matches === 1 ? ' result' : ' results') : 'No matching pages.'; ?>
+            </p>
+        </form>
+        <nav class="rad-directory-index" aria-label="Directory categories" data-rad-filter-index<?php if (!$matches) { ?> hidden<?php } ?>>
+            <?php foreach ($sections as $label => $cards) { ?>
+                <a href="#<?php echo $escape($categoryId($label)); ?>" data-rad-filter-jump<?php if (!$visible($cards)) { ?> hidden<?php } ?>><?php echo $escape($label); ?></a>
+            <?php } ?>
+        </nav>
     </div>
-    <?php foreach ($sections as $sectionLabel => $cardsList) { ?>
-        <div class="uif-mb-4" data-rad-filter-group>
-            <div class="uif-flex uif-items-center uif-justify-between uif-flex-wrap uif-gap-2 uif-mb-3 all-admin-category">
-                <h2 class="uif-label rad-mb-0"><?php echo htmlspecialchars($sectionLabel); ?></h2>
-            </div>
-            <div class="uif-form-grid-12 rad-grid rad-g-3">
-                <?php foreach ($cardsList as [$label, $icon, $path]) { ?>
-                    <?php
-                    $plainLabel = strip_tags($label);
-                    $searchKey = strtolower($plainLabel . ' ' . $path . ' ' . $sectionLabel);
-                    $pathLabel = ltrim($path, '/');
-                    ?>
-                    <div class="uif-col-12 rad-col-sm-6 rad-col-xl-4" data-rad-filter-item="<?php echo htmlspecialchars($searchKey); ?>">
-                        <a href="<?php echo $radAdminUrl . $path; ?>" class="uif-card rad-border-0 uif-shadow-sm rad-h-full rad-text-decoration-none all-admin-card">
-                            <div class="uif-card-body uif-flex uif-gap-3 uif-items-start">
-                                <div class="rad-rounded-circle uif-bg-surface uif-text-primary rad-d-inline-flex uif-items-center uif-justify-center" style="width:44px;height:44px;">
-                                    <span data-uif-icon="<?php echo htmlspecialchars($icon, ENT_QUOTES, 'UTF-8'); ?>" class="rad-fs-4" aria-hidden="true"></span>
-                                </div>
-                                <div class="rad-flex-grow-1">
-                                    <div class="rad-fw-semibold rad-text-dark"><?php echo htmlspecialchars($plainLabel); ?></div>
-                                    <div class="uif-text-sm uif-text-muted">RAD Admin → <?php echo htmlspecialchars($pathLabel); ?></div>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+
+    <div class="uif-card rad-directory-empty" data-rad-filter-empty<?php if ($matches) { ?> hidden<?php } ?>>
+        <p>Try searching for a page name or task.</p>
+    </div>
+
+    <?php foreach ($sections as $label => $cards) { ?>
+        <section class="uif-card rad-directory-section" id="<?php echo $escape($categoryId($label)); ?>"
+                 data-rad-filter-group<?php if (!$visible($cards)) { ?> hidden<?php } ?>>
+            <h2><?php echo $escape($label); ?></h2>
+            <ul class="rad-list-unstyled rad-directory-links" role="list">
+                <?php foreach ($cards as $card) {
+                    $id = $categoryId($card['path']);
+                ?>
+                    <li class="rad-directory-card" data-rad-filter-item="<?php echo $escape($card['search']); ?>"<?php if (!$card['matches']) { ?> hidden<?php } ?>>
+                        <span class="rad-directory-icon" data-uif-icon="<?php echo $escape($card['icon']); ?>" aria-hidden="true"></span>
+                        <div>
+                            <a class="rad-directory-link" href="<?php echo $escape($radAdminUrl . $card['path']); ?>"
+                               aria-describedby="<?php echo $escape($id . '-description'); ?>"><?php echo $escape($card['label']); ?></a>
+                            <p class="rad-directory-description" id="<?php echo $escape($id . '-description'); ?>"><?php echo $escape($card['description']); ?></p>
+                        </div>
+                        <span class="rad-directory-arrow" data-uif-icon="arrow-right" aria-hidden="true"></span>
+                    </li>
                 <?php } ?>
-            </div>
-        </div>
+            </ul>
+        </section>
     <?php } ?>
 </div>

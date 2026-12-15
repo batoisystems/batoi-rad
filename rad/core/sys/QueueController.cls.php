@@ -40,7 +40,7 @@ class QueueController {
             \Batoi\Rad\Http\JsonResponse::error('Unauthorized.', 403);
         }
         $job = $this->runData['request']->post['job'] ?? null;
-        if ($job !== null && (!is_string($job) || !preg_match('/^[A-Za-z0-9_-]+$/D', $job))) {
+        if ($job !== null && (!is_string($job) || !QueueScheduler::validName($job))) {
             \Batoi\Rad\Http\JsonResponse::error('Invalid queue job.', 400);
         }
         $service = new QueueService($this->db, $this->logger, $this->runData['config']);

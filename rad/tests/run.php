@@ -9,6 +9,7 @@ $tests = [
     __DIR__ . '/ConfigSnapshotCacheTest.php',
     __DIR__ . '/PerformanceBudgetTest.php',
     __DIR__ . '/QueryProfilerTest.php',
+    __DIR__ . '/QueueScheduleTest.php',
     __DIR__ . '/HttpBoundaryTest.php',
     __DIR__ . '/DynOnlyMicroserviceTest.php',
 ];

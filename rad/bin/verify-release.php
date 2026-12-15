@@ -7,6 +7,8 @@ $errors = [];
 $required = [
     'LICENSE', 'NOTICE', 'README.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'VERSION',
     'public_html/index.php', 'public_html/assets/uif/uif.esm.js',
+    'rad/bin/queue.php', 'rad/bin/queue_jobs_master.php', 'rad/core/sys/QueueScheduler.cls.php',
+    'rad/admin/ui/queue-schedule.html.php',
     'rad/bin/install.php', 'rad/bin/doctor.php', 'rad/composer.json', 'rad/composer.lock',
     'rad/config/sys.inc.php.example', 'rad/vendor/batoi/aif/autoload.php',
     'rad/vendor/batoi/distributions.json',

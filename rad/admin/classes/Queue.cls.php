@@ -1,6 +1,9 @@
 <?php
 namespace RadAdmin;
 use DateTime;
+use Core\Sys\QueueSchedule;
+use Core\Sys\QueueScheduler;
+use Core\Sys\QueueService;
 
 class Queue {
     private $runData = [];
@@ -27,13 +30,11 @@ class Queue {
             throw new \Exception('Access denied.', 403);
         }
 
-        $svc = new \Core\Sys\QueueService($this->db, $this->runData['logger'], $this->runData['config']);
-        $svc->ensureBuiltinJobs();
-        $queues = $this->loadQueues();
+        $scheduler = $this->scheduler();
+        $queues = $scheduler->jobs();
         $date = $this->sanitizeDate($this->runData['request']->get['date'] ?? date('Y-m-d'));
         $history = $this->readQueueLog($date);
         $stats = $this->buildStats($history);
-        $cronInfo = $this->buildCronInfo();
 
         $this->runData['route']['h1'] = 'Queue Overview';
         $this->runData['route']['meta_title'] = 'Queue Overview';
@@ -43,11 +44,12 @@ class Queue {
         ];
 
         $this->runData['data']['queues'] = $queues;
+        $this->runData['data']['can_run'] = $this->canRunQueue();
         $this->runData['data']['history'] = $history;
         $this->runData['data']['date'] = $date;
         $this->runData['data']['date_options'] = $this->getAvailableLogDates();
         $this->runData['data']['stats'] = $stats;
-        $this->runData['data']['cron'] = $cronInfo;
+        $this->runData['data']['scheduler'] = $scheduler->masterStatus();
         return $this->runData;
     }
 
@@ -55,8 +57,7 @@ class Queue {
         if (!$this->canViewQueue()) {
             throw new \Exception('Access denied.', 403);
         }
-        $svc = new \Core\Sys\QueueService($this->db, $this->runData['logger'], $this->runData['config']);
-        $svc->ensureBuiltinJobs();
+        $svc = new QueueService($this->db, $this->runData['logger'], $this->runData['config']);
 
         $this->runData['route']['h1'] = 'Queue Jobs';
         $this->runData['route']['meta_title'] = 'Queue Jobs';
@@ -68,6 +69,9 @@ class Queue {
         $queues = $this->loadQueues();
         $builtins = $svc->builtinJobs();
         $this->runData['data']['queues'] = $this->decorateQueues($queues, $builtins);
+        $this->runData['data']['can_schedule'] = $this->canManageSchedule();
+        $this->runData['data']['can_run'] = $this->canRunQueue();
+        $this->runData['data']['can_edit_code'] = $this->privileges()->canAccessCodeTools() && $this->canManageQueue();
         $this->runData['data']['job_root'] = $this->resolveJobRoot();
         $this->runData['data']['builtin_jobs'] = $builtins;
         return $this->runData;
@@ -98,7 +102,7 @@ class Queue {
                 return isset($ctx['job']) && $ctx['job'] === $jobFilter;
             }));
         }
-        $svc = new \Core\Sys\QueueService($this->db, $this->runData['logger'], $this->runData['config']);
+        $svc = new QueueService($this->db, $this->runData['logger'], $this->runData['config']);
         $builtins = $svc->builtinJobs();
         $total = count($history);
         $pages = max(1, (int)ceil($total / $perPage));
@@ -169,7 +173,7 @@ class Queue {
             throw new \Exception('Job not found', 404);
         }
         $job = $rows[0];
-        $svc = new \Core\Sys\QueueService($this->db, $this->runData['logger'], $this->runData['config']);
+        $svc = new QueueService($this->db, $this->runData['logger'], $this->runData['config']);
         $builtins = $svc->builtinJobs();
         $isBuiltin = in_array($scriptName, $builtins, true);
         if ($isBuiltin) {
@@ -211,7 +215,7 @@ class Queue {
             throw new \Exception('Job not found', 404);
         }
         $job = $rows[0];
-        $svc = new \Core\Sys\QueueService($this->db, $this->runData['logger'], $this->runData['config']);
+        $svc = new QueueService($this->db, $this->runData['logger'], $this->runData['config']);
         $builtins = $svc->builtinJobs();
         $isBuiltin = in_array($scriptName, $builtins, true);
         $code = $isBuiltin ? $this->loadBuiltinPreview($scriptName) : $this->readJobCode($scriptName);
@@ -251,65 +255,51 @@ class Queue {
             header('Location: ' . $this->runData['route']['rad_admin_url'] . '/queue/add');
             exit;
         }
-        $svc = new \Core\Sys\QueueService($this->db, $this->runData['logger'], $this->runData['config']);
+        $svc = new QueueService($this->db, $this->runData['logger'], $this->runData['config']);
         if (in_array($scriptName, $svc->builtinJobs(), true)) {
             $this->runData['request']->setAlert('Built-in jobs cannot be edited.', 'warning');
             header('Location: ' . $this->runData['route']['rad_admin_url'] . '/queue/edit/' . $scriptName);
             exit;
         }
 
-        if (!in_array($frequency, $this->getFrequencyOptions(), true)) {
-            $this->runData['request']->setAlert('Invalid execution frequency.', 'danger');
-            header('Location: ' . $this->runData['route']['rad_admin_url'] . '/queue/edit/' . $scriptName);
-            exit;
+        try {
+            $this->scheduler()->edit(function () use ($scriptName, $title, $frequency, $livestatus, $code, $note): void {
+                $existing = $this->db->select('s_queue', ['s_queue_script_name' => $scriptName], true);
+                if (count($existing) > 1) {
+                    throw new \RuntimeException('Resolve the duplicate queue registrations before editing this script.');
+                }
+                if ($existing === [] && !in_array($frequency, $this->getFrequencyOptions(), true)) {
+                    throw new \RuntimeException('Invalid execution frequency.');
+                }
+                if ($existing !== [] && isset($this->scheduler()->settings((int)$existing[0]['id'])['state']['claim'])) {
+                    throw new \RuntimeException('This job is still running. Try again after it finishes.');
+                }
+                $entityId = (int)($this->runData['entity']['id'] ?? 1);
+                $this->ensureJobDirectory();
+                if (!$this->writeJobCode($scriptName, $code)) {
+                    throw new \RuntimeException('Unable to save job code to filesystem.');
+                }
+                $snapshotMeta = ['note' => $note];
+                if ($note !== '') {
+                    $snapshotMeta['force'] = true;
+                }
+                $this->versionService->snapshot('queuejob', $scriptName, $code, $snapshotMeta);
+                if ($existing === []) {
+                    $this->db->query("INSERT INTO s_queue (uid, livestatus, createdby, createstamp, s_queue_title,
+                        s_queue_script_name, s_execution_frequency, s_next_execution)
+                        VALUES (UUID(), :status, :actor, CURRENT_TIMESTAMP, :title, :name, :frequency, FROM_UNIXTIME(:next))",
+                        ['status' => $livestatus, 'actor' => $entityId, 'title' => $title !== '' ? $title : $scriptName,
+                         'name' => $scriptName, 'frequency' => $frequency, 'next' => time() + QueueSchedule::MINUTES[$frequency] * 60]);
+                } else {
+                    $row = $existing[0];
+                    $this->db->update('s_queue', ['s_queue_title' => $title !== '' ? $title : $row['s_queue_title']],
+                        ['id' => (int)$row['id']], ['updatedby' => $entityId]);
+                }
+                $this->runData['request']->setAlert('Queue job saved.', 'success');
+            });
+        } catch (\RuntimeException $error) {
+            $this->runData['request']->setAlert($error->getMessage(), 'danger');
         }
-
-        $existing = $this->db->select('s_queue', ['s_queue_script_name' => $scriptName], true);
-        $now = date('Y-m-d H:i:s');
-        $entityId = (int)($this->runData['entity']['id'] ?? 1);
-
-        $this->ensureJobDirectory();
-        if ($this->writeJobCode($scriptName, $code) === false) {
-            $this->runData['request']->setAlert('Unable to save job code to filesystem.', 'danger');
-            header('Location: ' . $this->runData['route']['rad_admin_url'] . '/queue/edit/' . $scriptName);
-            exit;
-        }
-
-        $snapshotMeta = ['note' => $note];
-        if ($note !== '') {
-            $snapshotMeta['force'] = true;
-        }
-        $this->versionService->snapshot('queuejob', $scriptName, $code, $snapshotMeta);
-
-        if (empty($existing)) {
-            $next = $this->computeNextExecution($frequency, null);
-            $this->db->insert('s_queue', [
-                's_queue_title' => $title !== '' ? $title : $scriptName,
-                's_queue_script_name' => $scriptName,
-                's_execution_frequency' => $frequency,
-                's_next_execution' => $next,
-                's_queue_status' => null,
-                's_error_message' => null,
-            ], [
-                'livestatus' => $livestatus,
-                'createdby' => $entityId,
-            ]);
-            $this->runData['request']->setAlert('Queue job created.', 'success');
-        } else {
-            $row = $existing[0];
-            $data = [
-                's_queue_title' => $title !== '' ? $title : ($row['s_queue_title'] ?? $scriptName),
-                's_execution_frequency' => $frequency,
-                's_error_message' => $row['s_error_message'] ?? null,
-                'livestatus' => $livestatus,
-            ];
-            if (($row['s_execution_frequency'] ?? '') !== $frequency) {
-                $data['s_next_execution'] = $this->computeNextExecution($frequency, $now);
-            }
-            $this->db->update('s_queue', $data, ['id' => (int)$row['id']], ['updatedby' => $entityId]);
-            $this->runData['request']->setAlert('Queue job updated.', 'success');
-        }
-
         header('Location: ' . $this->runData['route']['rad_admin_url'] . '/queue/edit/' . $scriptName);
         exit;
     }
@@ -379,13 +369,21 @@ class Queue {
             header('Location: ' . $redirect);
             exit;
         }
-        if ($this->writeJobCode($scriptName, $version['content'] ?? '') === false) {
-            $this->runData['request']->setAlert('Failed to restore version.', 'danger');
-            header('Location: ' . $redirect);
-            exit;
+        try {
+            $this->scheduler()->edit(function () use ($scriptName, $version, $versionId): void {
+                $rows = $this->db->selectColumns('s_queue', ['id'], ['s_queue_script_name' => $scriptName]);
+                if (count($rows) !== 1 || isset($this->scheduler()->settings((int)$rows[0]['id'])['state']['claim'])) {
+                    throw new \RuntimeException('This job is running or its registration is ambiguous.');
+                }
+                if (!$this->writeJobCode($scriptName, $version['content'] ?? '')) {
+                    throw new \RuntimeException('Failed to restore version.');
+                }
+                $this->versionService->snapshot('queuejob', $scriptName, $version['content'] ?? '', ['note' => 'Restored version ' . $versionId]);
+                $this->runData['request']->setAlert('Version restored successfully.', 'success');
+            });
+        } catch (\RuntimeException $error) {
+            $this->runData['request']->setAlert($error->getMessage(), 'danger');
         }
-        $this->versionService->snapshot('queuejob', $scriptName, $version['content'] ?? '', ['note' => 'Restored version ' . $versionId]);
-        $this->runData['request']->setAlert('Version restored successfully.', 'success');
         header('Location: ' . $redirect);
         exit;
     }
@@ -394,10 +392,7 @@ class Queue {
         if (!$this->canViewQueue()) {
             throw new \Exception('Access denied.', 403);
         }
-        $queues = $this->loadQueues();
-        $svc = new \Core\Sys\QueueService($this->db, $this->runData['logger'], $this->runData['config']);
-        $builtins = $svc->builtinJobs();
-        $cronInfo = $this->buildCronInfo();
+        $scheduler = $this->scheduler();
         $this->runData['route']['h1'] = 'Cron Setup';
         $this->runData['route']['meta_title'] = 'Cron Setup';
         $this->runData['route']['breadcrumb'] = [
@@ -405,8 +400,56 @@ class Queue {
             'Queue Overview' => $this->runData['route']['rad_admin_url'] . '/queue/overview',
             'Cron Setup' => '',
         ];
-        $this->runData['data']['cron'] = $cronInfo;
-        $this->runData['data']['cron_jobs'] = $this->buildCronJobs($queues, $builtins, $cronInfo);
+        $this->runData['data']['cron_command'] = $scheduler->cronCommand();
+        $this->runData['data']['scheduler'] = $scheduler->masterStatus();
+        return $this->runData;
+    }
+
+    public function schedule() {
+        if (!$this->canManageSchedule()) {
+            throw new \Exception('Access denied.', 403);
+        }
+        $id = (int)($this->runData['route']['pathparts'][3] ?? 0);
+        $scheduler = $this->scheduler();
+        $job = $scheduler->settings($id);
+        if ($this->runData['request']->method === 'POST') {
+            $post = $this->runData['request']->post;
+            $actor = (int)($this->runData['entity']['id'] ?? 0);
+            try {
+                switch ($post['action'] ?? '') {
+                    case 'save':
+                        $scheduler->setSchedule($id, $post, $actor);
+                        $message = 'Queue schedule saved.';
+                        break;
+                    case 'pause':
+                        $scheduler->setActive($id, false, $actor);
+                        $message = 'Queue job paused.';
+                        break;
+                    case 'activate':
+                        $scheduler->setActive($id, true, $actor);
+                        $message = 'Queue job active.';
+                        break;
+                    default:
+                        throw new \InvalidArgumentException('Select a queue action.');
+                }
+                $this->runData['request']->setAlert($message, 'success');
+            } catch (\RuntimeException | \InvalidArgumentException $error) {
+                $this->runData['request']->setAlert($error->getMessage(), 'danger');
+            }
+            header('Location: ' . $this->runData['route']['rad_admin_url'] . '/queue/schedule/' . $id, true, 303);
+            exit;
+        }
+
+        $this->runData['route']['h1'] = 'Job Schedule';
+        $this->runData['route']['meta_title'] = 'Job Schedule';
+        $this->runData['route']['breadcrumb'] = [
+            'Queue Jobs' => $this->runData['route']['rad_admin_url'] . '/queue/jobs',
+            $job['s_queue_title'] => '',
+        ];
+        $this->runData['data']['job'] = $job;
+        $this->runData['data']['frequencies'] = $this->getFrequencyOptions();
+        $this->runData['data']['timezone'] = $scheduler->timezone();
+        $this->runData['data']['can_run'] = $this->canRunQueue();
         return $this->runData;
     }
 
@@ -414,25 +457,59 @@ class Queue {
         if ($this->runData['request']->method !== 'POST') {
             throw new \Exception('This operation requires POST.', 405);
         }
-        $priv = new \Core\Sys\PrivilegeService($this->runData['config'] ?? [], $this->runData['entity'] ?? []);
-        if (!$priv->can('idm_manage')) {
+        if (!$this->canRunQueue()) {
             throw new \Exception('Access denied.', 403);
         }
-        $job = $this->runData['request']->post['job'] ?? '';
-        if ($job === '') {
-            $this->runData['request']->setAlert('Missing job name.', 'danger');
-            header('Location: ' . $this->runData['route']['rad_admin_url'] . '/queue/view');
-            exit;
+        try {
+            $scheduler = $this->scheduler();
+            $id = (int)($this->runData['request']->post['job_id'] ?? 0);
+            if ($id === 0) {
+                // Accept the previous Admin form field during an upgrade.
+                $name = (string)($this->runData['request']->post['job'] ?? '');
+                foreach ($scheduler->jobs() as $candidate) {
+                    if ($candidate['s_queue_script_name'] === $name) {
+                        $id = (int)$candidate['id'];
+                        break;
+                    }
+                }
+            }
+            $scheduler->requestManual($id);
+            $message = 'Manual execution requested. Check Queue History for the outcome.';
+            $severity = 'success';
+            if (empty($scheduler->masterStatus()['enabled'])) {
+                $job = $scheduler->settings($id);
+                $result = $scheduler->tick(false, $job['s_queue_script_name'])[0] ?? null;
+                if ($result !== null) {
+                    $severity = $result['status'] === 'Success' ? 'success' : 'danger';
+                    $message = $severity === 'success' ? 'Queue job executed.' : 'Queue job failed. Check Queue History for details.';
+                }
+            }
+            $this->runData['request']->setAlert($message, $severity);
+        } catch (\RuntimeException $error) {
+            $this->runData['request']->setAlert($error->getMessage(), 'danger');
         }
-        $svc = new \Core\Sys\QueueService($this->db, $this->runData['logger'], $this->runData['config']);
-        $svc->runDueJobs($job);
-        $this->runData['request']->setAlert('Queue job executed.', 'success');
-        header('Location: ' . $this->runData['route']['rad_admin_url'] . '/queue/view');
+        header('Location: ' . $this->runData['route']['rad_admin_url'] . '/queue/jobs', true, 303);
         exit;
     }
 
+    private function scheduler(): QueueScheduler {
+        return (new QueueService($this->db, $this->runData['logger'], $this->runData['config']))->scheduler();
+    }
+
     private function loadQueues(): array {
-        return $this->db->select('s_queue', [], true, ['s_next_execution' => 'ASC']);
+        return $this->scheduler()->jobs();
+    }
+
+    private function privileges(): \Core\Sys\PrivilegeService {
+        return new \Core\Sys\PrivilegeService($this->runData['config'] ?? [], $this->runData['entity'] ?? []);
+    }
+
+    private function canManageSchedule(): bool {
+        return $this->privileges()->can('idm_manage') || ($this->canManageQueue() && $this->privileges()->canAccessCodeTools());
+    }
+
+    private function canRunQueue(): bool {
+        return $this->privileges()->can('idm_manage') && $this->privileges()->canAccessCodeTools();
     }
 
     private function loadJobOptions(): array {
@@ -548,54 +625,6 @@ class Queue {
             'values' => array_values($topJobs),
         ];
         return $summary;
-    }
-
-    private function buildCronInfo(): array {
-        $root = $this->runData['config']['dir']['rad'];
-        $command = 'php ' . escapeshellarg($root . '/bin/queue.php');
-        return [
-            'run_all' => $command,
-            'run_activity' => $command . ' activity_ingest',
-        ];
-    }
-
-    private function buildCronJobs(array $queues, array $builtins, array $cronInfo): array {
-        $jobs = [];
-        foreach ($queues as $queue) {
-            $script = $queue['s_queue_script_name'] ?? '';
-            if ($script === '') {
-                continue;
-            }
-            $jobs[] = [
-                'title' => $queue['s_queue_title'] ?? $script,
-                'script' => $script,
-                'frequency' => $queue['s_execution_frequency'] ?? '',
-                'cron' => $this->frequencyToCron($queue['s_execution_frequency'] ?? ''),
-                'status' => $queue['s_queue_status'] ?? '',
-                'livestatus' => $queue['livestatus'] ?? '',
-                'is_builtin' => in_array($script, $builtins, true),
-                'run' => $cronInfo['run_all'] . ' ' . escapeshellarg($script),
-            ];
-        }
-        return $jobs;
-    }
-
-    private function frequencyToCron(string $frequency): string {
-        $freq = strtolower(trim($frequency));
-        $map = [
-            '1 min' => '* * * * *',
-            '2 min' => '*/2 * * * *',
-            '5 min' => '*/5 * * * *',
-            '10 min' => '*/10 * * * *',
-            '15 min' => '*/15 * * * *',
-            '30 min' => '*/30 * * * *',
-            '1 hour' => '0 * * * *',
-            '6 hour' => '0 */6 * * *',
-            '12 hour' => '0 */12 * * *',
-            '1 day' => '0 0 * * *',
-            'daily' => '0 0 * * *',
-        ];
-        return $map[$freq] ?? '';
     }
 
     private function canManageQueue(): bool {
@@ -742,53 +771,12 @@ class Queue {
     }
 
     private function getFrequencyOptions(): array {
-        return ['1 min', '5 min', '15 min', '30 min', '1 h', '2h', '4h', '6h', '8h', '12h', '1d', '1w', '2w', '1m', '2m', '3m', '4m', '6m', '1y'];
-    }
-
-    private function computeNextExecution(?string $frequency, ?string $last): ?string {
-        $freq = trim((string)$frequency);
-        if ($freq === '') {
-            return null;
-        }
-        $base = $last ? new \DateTime($last) : new \DateTime();
-        $minutesMap = [
-            '1 min' => 1,
-            '5 min' => 5,
-            '15 min' => 15,
-            '30 min' => 30,
-            '1 h' => 60,
-            '2h' => 120,
-            '4h' => 240,
-            '6h' => 360,
-            '8h' => 480,
-            '12h' => 720,
-            '1d' => 1440,
-            '1w' => 10080,
-            '2w' => 20160,
-            '1m' => 43200,
-            '2m' => 86400,
-            '3m' => 129600,
-            '4m' => 172800,
-            '6m' => 259200,
-            '1y' => 525600,
-        ];
-        $minutes = $minutesMap[$freq] ?? null;
-        if ($minutes === null) {
-            return null;
-        }
-        $base->modify('+' . $minutes . ' minutes');
-        return $base->format('Y-m-d H:i:s');
+        return array_keys(QueueSchedule::MINUTES);
     }
 
     private function sanitizeScriptName(string $name): string {
         $name = trim($name);
-        if ($name === '') {
-            return '';
-        }
-        if (!preg_match('/^[A-Za-z0-9_-]+$/', $name)) {
-            return '';
-        }
-        return $name;
+        return QueueScheduler::validName($name) ? $name : '';
     }
 
     private function sanitizeVersionId(string $versionId): string {
@@ -820,25 +808,35 @@ class Queue {
         if (!is_file($path)) {
             return '';
         }
-        $raw = (string)file_get_contents($path);
-        $normalized = $this->normalizeJobCode($raw);
-        if ($normalized !== $raw) {
-            // Normalize HTML-escaped content back to PHP source.
-            file_put_contents($path, $normalized);
-        }
-        return $normalized;
+        return $this->normalizeJobCode((string)file_get_contents($path));
     }
 
     private function writeJobCode(string $scriptName, string $code): bool {
         $path = $this->resolveJobPath($scriptName);
-        $normalized = $this->normalizeJobCode($code);
-        return file_put_contents($path, $normalized) !== false;
+        $directory = $this->resolveJobRoot();
+        if ($directory === '' || is_link($path)) {
+            return false;
+        }
+        $temporary = tempnam($directory, '.queue-');
+        if ($temporary === false) {
+            return false;
+        }
+        try {
+            $permissions = is_file($path) ? (fileperms($path) & 0777) : (0666 & ~umask());
+            return file_put_contents($temporary, $this->normalizeJobCode($code)) !== false
+                && chmod($temporary, $permissions)
+                && rename($temporary, $path);
+        } finally {
+            if (is_file($temporary)) {
+                unlink($temporary);
+            }
+        }
     }
 
     private function decorateQueues(array $queues, array $builtins = []): array {
         foreach ($queues as &$queue) {
             $script = $queue['s_queue_script_name'] ?? '';
-            $queue['script_exists'] = false;
+            $queue['script_exists'] = $queue['issue'] === null;
             $queue['version_count'] = 0;
             $queue['is_builtin'] = in_array($script, $builtins, true);
             if ($script !== '') {
@@ -846,8 +844,9 @@ class Queue {
                     $queue['script_exists'] = true;
                     $queue['version_count'] = 0;
                 } else {
-                    $queue['script_exists'] = is_file($this->resolveJobPath($script));
-                    $queue['version_count'] = count($this->versionService->listVersions('queuejob', $script));
+                    if (QueueScheduler::validName($script)) {
+                        $queue['version_count'] = count($this->versionService->listVersions('queuejob', $script));
+                    }
                 }
             }
         }

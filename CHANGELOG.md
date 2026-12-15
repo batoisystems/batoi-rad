@@ -4,6 +4,25 @@ All notable changes to Batoi RAD will be documented here.
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-15
+
+- Add a database-driven queue scheduler with one CLI cron entry, bounded
+  workers, and RAD Admin scheduling, recovery, and heartbeat controls.
+  Existing installations start in legacy mode. Follow the [cutover and
+  rollback guide](https://github.com/batoisystems/batoi-rad/blob/v3.1.0/rad/docs/operations.md#master-queue-scheduler)
+  before enabling the master. Its PHP CLI requires proc_open, PCNTL and POSIX.
+- Use one RAD Admin interface with permission-controlled Microservicelet
+  management, Monaco editors, and development tools. Keep application records and
+  data model management separately accessible.
+- Add dashboard alerts, recent activity, and accessible activity charts.
+- Improve the Admin header and responsive navigation, and link Help to the
+  current RAD documentation.
+- Improve notification filters and pagination, add archive restoration, and
+  correct audience labels and the unread count.
+- Share the Admin navigation catalog and add searchable directory categories,
+  task descriptions, and server-side search.
+- Update league/commonmark to 2.10.12 to address three dependency advisories.
+
 ## [3.0.9] - 2026-12-10
 
 - Improve RAD Admin form labels and validation, scoped API key filtering,

@@ -5,7 +5,7 @@ $url = $this->runData['route']['rad_admin_url'] . '/appdata/browse/' . rawurlenc
 $query = static fn (array $values): string => http_build_query(array_filter($values));
 $current = $query(['workspace' => $table['workspace'], 'after' => $table['after']]);
 ?>
-<a href="<?php echo $escape($this->runData['route']['rad_admin_url']); ?>/appdata/view">Application database</a>
+<a href="<?php echo $escape($this->runData['route']['rad_admin_url']); ?>/appdata/tables">Application database</a>
 
 <details class="rad-my-3">
     <summary>Table schema</summary>

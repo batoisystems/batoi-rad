@@ -14,131 +14,57 @@ class QueueService {
     }
 
     public function ensureBuiltinJobs(): void {
-        $this->ensureActivityIngestJob();
-        $this->ensureChangelogFsIngestJob();
-    }
-
-    private function ensureActivityIngestJob(): void {
-        $existing = $this->db->select('s_queue', ['s_queue_script_name' => 'activity_ingest'], true);
-        if (!empty($existing)) {
-            if (($existing[0]['livestatus'] ?? '0') !== '1') {
-                $this->db->update('s_queue', ['livestatus' => '1'], ['id' => (int)$existing[0]['id']]);
+        $builtins = [
+            'activity_ingest' => ['Activity Ingest', '5 min'],
+            'changelog_fs_ingest' => ['Changelog Filesystem Ingest', '1 h'],
+        ];
+        foreach ($builtins as $name => [$title, $frequency]) {
+            if ($this->db->selectColumns('s_queue', ['id'], ['s_queue_script_name' => $name]) !== []) {
+                continue;
             }
-            return;
+            $this->db->query("INSERT INTO s_queue (uid, livestatus, s_queue_title, s_queue_script_name,
+                s_execution_frequency, s_next_execution) VALUES (UUID(), '1', :title, :name, :frequency, FROM_UNIXTIME(:next))",
+                ['title' => $title, 'name' => $name, 'frequency' => $frequency, 'next' => time() + QueueSchedule::MINUTES[$frequency] * 60]);
         }
-        $next = $this->nextExecutionDate('5 min', null);
-        $this->db->insert('s_queue', [
-            's_queue_title' => 'Activity Ingest',
-            's_queue_script_name' => 'activity_ingest',
-            's_execution_frequency' => '5 min',
-            's_next_execution' => $next,
-            's_queue_status' => null,
-        ], ['livestatus' => '1']);
-    }
-
-    private function ensureChangelogFsIngestJob(): void {
-        $existing = $this->db->select('s_queue', ['s_queue_script_name' => 'changelog_fs_ingest'], true);
-        if (!empty($existing)) {
-            if (($existing[0]['livestatus'] ?? '0') !== '1') {
-                $this->db->update('s_queue', ['livestatus' => '1'], ['id' => (int)$existing[0]['id']]);
-            }
-            return;
-        }
-        $next = $this->nextExecutionDate('1 h', null);
-        $this->db->insert('s_queue', [
-            's_queue_title' => 'Changelog Filesystem Ingest',
-            's_queue_script_name' => 'changelog_fs_ingest',
-            's_execution_frequency' => '1 h',
-            's_next_execution' => $next,
-            's_queue_status' => null,
-        ], ['livestatus' => '1']);
     }
 
     public function builtinJobs(): array {
         return self::BUILTIN_JOBS;
     }
 
+    public function scheduler(): QueueScheduler {
+        return new QueueScheduler($this->db, $this->logger, $this->config, $this);
+    }
+
     public function runDueJobs(?string $jobName = null): array {
-        $lock = "CONCAT('rad.queue.', SHA1(DATABASE()))";
-        $rows = $this->db->query("SELECT GET_LOCK($lock, 0) AS acquired");
-        if ((int)($rows[0]['acquired'] ?? 0) !== 1) {
-            return [];
+        return $this->scheduler()->tick(false, $jobName);
+    }
+
+    public function jobExists(string $name): bool {
+        return in_array($name, self::BUILTIN_JOBS, true) || $this->resolveJobScriptPath($name) !== null;
+    }
+
+    public function refreshDashboard(): bool {
+        return (new HomeDashboardService($this->config, new WorkspaceService($this->db), $this->db))->refreshSnapshot();
+    }
+
+    public function executeJob(string $name, int $scheduledAt, string $key, bool $legacy = false): array {
+        if (PHP_SAPI !== 'cli' && !$legacy) {
+            throw new \RuntimeException('Queue workers require PHP CLI.');
         }
         try {
-            return $this->runDueJobsWithLock($jobName);
-        } finally {
-            $this->db->query("SELECT RELEASE_LOCK($lock)");
+            $payload = match ($name) {
+                'activity_ingest' => $this->runActivityIngest(),
+                'changelog_fs_ingest' => $this->runChangelogFsIngest(),
+                default => $this->runCustomJob($name, $scheduledAt, $key),
+            };
+            return ['status' => 'Success', 'payload' => $payload];
+        } catch (\Throwable $error) {
+            return ['status' => 'Failure', 'error' => substr($error->getMessage(), 0, 2048)];
         }
     }
 
-    private function runDueJobsWithLock(?string $jobName): array {
-        $this->ensureBuiltinJobs();
-        $now = date('Y-m-d H:i:s');
-        $params = [];
-        $sql = "SELECT * FROM s_queue WHERE livestatus = '1'";
-        if ($jobName) {
-            $sql .= " AND s_queue_script_name = :job";
-            $params[':job'] = $jobName;
-        } else {
-            $sql .= " AND (s_next_execution IS NULL OR s_next_execution <= :now)";
-            $params[':now'] = $now;
-        }
-        $sql .= " ORDER BY s_next_execution ASC";
-        $jobs = $this->db->query($sql, $params);
-        $results = [];
-        foreach ($jobs as $job) {
-            $results[] = $this->runJob($job);
-        }
-        return $results;
-    }
-
-    private function runJob(array $job): array {
-        $jobName = $job['s_queue_script_name'] ?? '';
-        $start = microtime(true);
-        $status = 'Success';
-        $error = null;
-        $payload = [];
-
-        try {
-            if ($jobName === 'activity_ingest') {
-                $payload = $this->runActivityIngest();
-            } elseif ($jobName === 'changelog_fs_ingest') {
-                $payload = $this->runChangelogFsIngest();
-            } else {
-                $payload = $this->runCustomJob($jobName);
-            }
-        } catch (\Throwable $e) {
-            $status = 'Failure';
-            $error = $e->getMessage();
-        }
-
-        $duration = round(microtime(true) - $start, 3);
-        $next = $this->nextExecutionDate($job['s_execution_frequency'] ?? null, $job['s_last_executed'] ?? null);
-        $this->db->update('s_queue', [
-            's_last_executed' => date('Y-m-d H:i:s'),
-            's_next_execution' => $next,
-            's_queue_status' => $status,
-            's_error_message' => $error,
-        ], ['id' => (int)$job['id']]);
-
-        $this->logger->logQueue('queue_run', [
-            'job' => $jobName,
-            'status' => $status,
-            'duration' => $duration,
-            'error' => $error,
-            'payload' => $payload,
-        ]);
-
-        return [
-            'job' => $jobName,
-            'status' => $status,
-            'duration' => $duration,
-            'error' => $error,
-            'payload' => $payload,
-        ];
-    }
-
-    private function runCustomJob(string $jobName): array {
+    private function runCustomJob(string $jobName, int $scheduledAt, string $key): array {
         $path = $this->resolveJobScriptPath($jobName);
         if ($path === null || !is_file($path)) {
             throw new \RuntimeException('Queue job script not found.');
@@ -150,6 +76,8 @@ class QueueService {
             'config' => $this->config,
             'job' => $jobName,
             'started_at' => date('Y-m-d H:i:s'),
+            'scheduled_at' => gmdate(DATE_ATOM, $scheduledAt),
+            'execution_key' => $key,
         ];
 
         $result = include $path;
@@ -165,14 +93,12 @@ class QueueService {
     }
 
     private function resolveJobScriptPath(string $jobName): ?string {
-        if (!preg_match('/^[A-Za-z0-9_-]+$/', $jobName)) {
+        if (!QueueScheduler::validName($jobName) || empty($this->config['dir']['rad'])) {
             return null;
         }
-        $radDir = rtrim($this->config['dir']['rad'] ?? '', '/');
-        if ($radDir === '') {
-            return null;
-        }
-        return $radDir . '/data/queue/jobs/' . $jobName . '.php';
+        $root = realpath($this->config['dir']['rad'] . '/data/queue/jobs');
+        $path = $root === false ? false : realpath($root . '/' . $jobName . '.php');
+        return $path !== false && dirname($path) === $root && is_file($path) && is_readable($path) ? $path : null;
     }
 
     private function runActivityIngest(): array {
@@ -354,41 +280,6 @@ class QueueService {
             'extensions' => $extensions,
             'partial' => $partial,
         ];
-    }
-
-    private function nextExecutionDate(?string $frequency, ?string $last): ?string {
-        $freq = trim((string)$frequency);
-        if ($freq === '') {
-            return null;
-        }
-        $base = $last ? new \DateTime($last) : new \DateTime();
-        $minutesMap = [
-            '1 min' => 1,
-            '5 min' => 5,
-            '15 min' => 15,
-            '30 min' => 30,
-            '1 h' => 60,
-            '2h' => 120,
-            '4h' => 240,
-            '6h' => 360,
-            '8h' => 480,
-            '12h' => 720,
-            '1d' => 1440,
-            '1w' => 10080,
-            '2w' => 20160,
-            '1m' => 43200,
-            '2m' => 86400,
-            '3m' => 129600,
-            '4m' => 172800,
-            '6m' => 259200,
-            '1y' => 525600,
-        ];
-        $minutes = $minutesMap[$freq] ?? null;
-        if ($minutes === null) {
-            return null;
-        }
-        $base->modify('+' . $minutes . ' minutes');
-        return $base->format('Y-m-d H:i:s');
     }
 
     private function getConfigValue(string $handle): ?string {

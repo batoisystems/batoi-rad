@@ -10,11 +10,13 @@ class Home{
         $this->runData['route']['h1'] = 'RAD Admin Dashboard';
         $this->runData['route']['meta_title'] = 'RAD Admin Dashboard';
         $privileges = new \Core\Sys\PrivilegeService($this->runData['config'], $this->runData['entity']);
-        if (!\Core\Sys\DeveloperToolPolicy::isDeveloperProfile() || !$privileges->can('source_read')) {
-            $this->runData['data']['lite_dashboard'] = true;
-            return $this->runData;
+        $showOperations = $privileges->role() === 'system_admin';
+        $showCodeTools = $privileges->canAccessCodeTools();
+        $this->runData['data']['show_operations'] = $showOperations;
+        $this->runData['data']['show_code_tools'] = $showCodeTools;
+        if ($showOperations || $showCodeTools) {
+            $this->runData['data']['dashboard'] = HomeDashboardService::readSnapshot($this->runData['config']);
         }
-        $this->runData['data']['dashboard'] = HomeDashboardService::readSnapshot($this->runData['config']);
         return $this->runData;
     }
     

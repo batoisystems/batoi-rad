@@ -2,14 +2,16 @@
 $queues = $this->runData['data']['queues'] ?? [];
 $history = $this->runData['data']['history'] ?? [];
 $stats = $this->runData['data']['stats'] ?? [];
-$cron = $this->runData['data']['cron'] ?? [];
+$scheduler = $this->runData['data']['scheduler'] ?? [];
+$canRun = $this->runData['data']['can_run'] ?? false;
+$overdue = array_filter($queues, static fn (array $job): bool => $job['overdue']);
 $radAdminUrl = $this->runData['route']['rad_admin_url'];
 $timezone = $this->runData['entity']['timezone'] ?? ($this->runData['config']['sys']['timezone_default'] ?? 'UTC');
 $today = (new DateTime('now', new DateTimeZone($timezone)))->format('Y-m-d');
 $date = $this->runData['data']['date'] ?? $today;
 $dateOptions = $this->runData['data']['date_options'] ?? [$date];
 
-$successRate = $stats['total'] ? round(($stats['success'] / $stats['total']) * 100) : 0;
+$successRate = !empty($stats['total']) ? round(($stats['success'] / $stats['total']) * 100) : 0;
 $trend = $stats['trend'] ?? [];
 $maxDuration = 0;
 foreach ($trend as $point) {
@@ -32,6 +34,25 @@ $maxDuration = $maxDuration ?: 1;
                 <span class="rad-me-1" data-uif-icon="heart-pulse" aria-hidden="true"></span>System Health
             </a>
         </div>
+    </div>
+</div>
+
+<div class="uif-alert <?php echo !empty($scheduler['stale']) || $overdue !== [] ? 'uif-alert-warning' : 'uif-alert-info'; ?> uif-mb-4">
+    <strong><?php echo empty($scheduler['enabled']) ? 'Legacy queue mode' : (!empty($scheduler['stale']) ? 'Scheduler heartbeat overdue' : 'Master scheduler active'); ?></strong>
+    <div>
+        <?php if (!empty($scheduler['heartbeat'])): ?>
+            Last heartbeat <time datetime="<?php echo gmdate(DATE_ATOM, $scheduler['heartbeat']); ?>"><?php echo htmlspecialchars(date('Y-m-d H:i:s T', $scheduler['heartbeat'])); ?></time>.
+        <?php elseif (!empty($scheduler['enabled'])): ?>
+            Waiting for the first cron tick.
+        <?php else: ?>
+            Open <a href="<?php echo $radAdminUrl; ?>/queue/cron">Cron Setup</a> to switch to one cron entry.
+        <?php endif; ?>
+        <?php if (!empty($scheduler['outcome'])): ?>
+            Last tick <?php echo htmlspecialchars($scheduler['outcome']); ?>.
+        <?php endif; ?>
+        <?php if ($overdue !== []): ?>
+            <a href="<?php echo $radAdminUrl; ?>/queue/jobs"><?php echo count($overdue); ?> overdue <?php echo count($overdue) === 1 ? 'job' : 'jobs'; ?></a>
+        <?php endif; ?>
     </div>
 </div>
 
@@ -86,10 +107,10 @@ $maxDuration = $maxDuration ?: 1;
                     <thead class="rad-table-head">
                         <tr>
                             <th>Job</th>
-                            <th>Frequency</th>
+                            <th>Schedule</th>
                             <th>Next run</th>
                             <th>Status</th>
-                            <th></th>
+                            <th scope="col">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -105,18 +126,23 @@ $maxDuration = $maxDuration ?: 1;
                                     <div class="rad-fw-semibold"><?php echo htmlspecialchars($queue['s_queue_title'] ?? 'Job'); ?></div>
                                     <div class="uif-text-muted uif-text-sm text-monospace"><?php echo htmlspecialchars($queue['s_queue_script_name'] ?? ''); ?></div>
                                 </td>
-                                <td><?php echo htmlspecialchars($queue['s_execution_frequency'] ?? ''); ?></td>
+                                <td><?php echo htmlspecialchars($queue['schedule_label']); ?></td>
                                 <td class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($queue['s_next_execution'] ?? ''); ?></td>
                                 <td>
+                                    <?php if ($queue['overdue']): ?><span class="uif-badge uif-badge-warning">Overdue</span><?php endif; ?>
+                                    <?php if ($queue['livestatus'] !== '1'): ?><span class="uif-badge">Inactive</span><?php endif; ?>
                                     <span class="uif-badge <?php echo $status === 'failure' ? 'uif-badge-danger' : ($status === 'success' ? 'uif-badge-success' : ''); ?>">
                                         <?php echo htmlspecialchars($queue['s_queue_status'] ?? '—'); ?>
                                     </span>
                                 </td>
                                 <td class="uif-text-right">
-                                    <form method="post" action="<?php echo $radAdminUrl; ?>/queue/run" class="rad-d-inline">
-                                        <input type="hidden" name="job" value="<?php echo htmlspecialchars($queue['s_queue_script_name'] ?? ''); ?>">
-                                        <button type="submit" class="uif-btn uif-btn-sm uif-btn-outline-primary">Run now</button>
-                                    </form>
+                                    <?php if ($canRun && $queue['livestatus'] === '1' && $queue['issue'] === null && !isset($queue['state']['claim']) && !isset($queue['state']['manual'])): ?>
+                                        <form method="post" action="<?php echo $radAdminUrl; ?>/queue/run" class="rad-d-inline">
+                                            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($this->runData['request']->csrf_token); ?>">
+                                            <input type="hidden" name="job_id" value="<?php echo (int)$queue['id']; ?>">
+                                            <button type="submit" class="uif-btn uif-btn-sm uif-btn-outline-primary">Request run</button>
+                                        </form>
+                                    <?php endif; ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -125,31 +151,6 @@ $maxDuration = $maxDuration ?: 1;
             </div>
         </div>
 
-        <div class="uif-card uif-shadow-sm">
-            <div class="rad-card-header uif-bg-elevated">
-                <h3 class="rad-h6 rad-mb-0">Cron Setup</h3>
-            </div>
-            <div class="uif-card-body">
-                <p class="uif-text-muted uif-text-sm">Run the queue from the server scheduler.</p>
-                <div class="uif-mb-3">
-                    <div class="uif-text-sm uif-text-muted uif-mb-1">Run all due jobs</div>
-                    <div class="uif-flex uif-flex-wrap uif-items-start uif-gap-2">
-                        <pre class="uif-bg-surface uif-border uif-rounded uif-p-2 uif-text-sm rad-mb-0 rad-flex-grow-1"><code id="cron-all"><?php echo htmlspecialchars($cron['run_all'] ?? ''); ?></code></pre>
-                        <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" data-copy="#cron-all">Copy</button>
-                    </div>
-                </div>
-                <div class="uif-mb-3">
-                    <div class="uif-text-sm uif-text-muted uif-mb-1">Run activity ingest only</div>
-                    <div class="uif-flex uif-flex-wrap uif-items-start uif-gap-2">
-                        <pre class="uif-bg-surface uif-border uif-rounded uif-p-2 uif-text-sm rad-mb-0 rad-flex-grow-1"><code id="cron-activity"><?php echo htmlspecialchars($cron['run_activity'] ?? ''); ?></code></pre>
-                        <button type="button" class="uif-btn uif-btn-outline-neutral uif-btn-sm" data-copy="#cron-activity">Copy</button>
-                    </div>
-                </div>
-                <div class="uif-mt-3 uif-text-sm uif-text-muted">
-                    Need step-by-step help? <a href="<?php echo $radAdminUrl; ?>/queue/cron">Open Cron Setup guide</a>.
-                </div>
-            </div>
-        </div>
     </div>
 
     <div class="rad-col-xl-5">
@@ -216,64 +217,3 @@ $maxDuration = $maxDuration ?: 1;
         </div>
     </div>
 </div>
-
-<script>
-(() => {
-    const toast = document.createElement('div');
-    toast.className = 'rad-copy-toast';
-    toast.setAttribute('role', 'status');
-    toast.setAttribute('aria-live', 'polite');
-    document.body.appendChild(toast);
-
-    const showToast = (message, isError = false) => {
-        toast.textContent = message;
-        toast.classList.toggle('is-error', isError);
-        toast.classList.add('show');
-        clearTimeout(showToast.timer);
-        showToast.timer = setTimeout(() => {
-            toast.classList.remove('show');
-        }, 1800);
-    };
-
-    const buttons = document.querySelectorAll('[data-copy]');
-    if (!buttons.length) return;
-    buttons.forEach((btn) => {
-        btn.addEventListener('click', async () => {
-            const target = document.querySelector(btn.getAttribute('data-copy'));
-            if (!target) return;
-            const text = target.textContent || '';
-            try {
-                await navigator.clipboard.writeText(text.trim());
-                showToast('Copied to clipboard');
-            } catch (err) {
-                showToast('Copy failed', true);
-            }
-        });
-    });
-})();
-</script>
-
-<style>
-.rad-copy-toast {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    background: #111827;
-    color: #fff;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    z-index: 1080;
-}
-.rad-copy-toast.is-error {
-    background: #b42318;
-}
-.rad-copy-toast.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-</style>

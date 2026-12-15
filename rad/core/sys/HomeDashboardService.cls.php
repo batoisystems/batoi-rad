@@ -2,15 +2,14 @@
 namespace Core\Sys;
 
 class HomeDashboardService {
+    private const LOG_TIMESTAMP = '/^\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\]:/';
     private $config;
     private $workspaceService;
-    private $upgradeDir;
     private $db;
 
     public function __construct(array $config, WorkspaceService $workspaceService, $db = null) {
         $this->config = $config;
         $this->workspaceService = $workspaceService;
-        $this->upgradeDir = rtrim($config['dir']['rad'] ?? '', '/') . '/upgrades';
         $this->db = $db;
     }
 
@@ -71,11 +70,13 @@ class HomeDashboardService {
 
     private function buildSnapshot(): array {
         $latestDay = $this->findLatestLogDay();
-        $logs = $latestDay ? $this->loadDailyLogs($latestDay) : ['access' => [], 'error' => [], 'sql' => []];
-        $metrics = $this->buildMetrics($latestDay);
-        $recentActivity = $this->buildRecentActivity($logs);
         $dailySeries = $this->buildDailySeries();
-        $pendingUpgrades = $this->loadPendingUpgrades();
+        $latest = $dailySeries[0] ?? [];
+        $metrics = [
+            'counts' => array_intersect_key($latest, array_flip(['access', 'error', 'sql'])),
+            'date' => $latest['date'] ?? null,
+        ];
+        $operations = $this->buildOperationalSummary($latestDay);
         $acSummary = $this->buildAccessControlSummary();
         $bindingIntegrity = $this->buildBindingIntegrity();
         $logHealth = $this->buildLogHealth($latestDay);
@@ -86,11 +87,10 @@ class HomeDashboardService {
 
         return [
             'metrics' => $metrics,
-            'recent_activity' => $recentActivity,
             'top_workspaces' => $topWorkspaces,
             'log_date' => $latestDay,
             'daily_series' => $dailySeries,
-            'pending_upgrades' => $pendingUpgrades,
+            'operations' => $operations,
             'ac_summary' => $acSummary,
             'binding_integrity' => $bindingIntegrity,
             'log_health' => $logHealth,
@@ -103,13 +103,13 @@ class HomeDashboardService {
         if ($base === '' || !is_dir($base)) {
             return null;
         }
-        $years = glob($base . '/*', GLOB_ONLYDIR);
+        $years = glob($base . '/*', GLOB_ONLYDIR) ?: [];
         rsort($years);
         foreach ($years as $yearPath) {
-            $months = glob($yearPath . '/*', GLOB_ONLYDIR);
+            $months = glob($yearPath . '/*', GLOB_ONLYDIR) ?: [];
             rsort($months);
             foreach ($months as $monthPath) {
-                $days = glob($monthPath . '/*', GLOB_ONLYDIR);
+                $days = glob($monthPath . '/*', GLOB_ONLYDIR) ?: [];
                 rsort($days);
                 foreach ($days as $dayPath) {
                     if (!$this->dayHasLogs($dayPath)) {
@@ -174,76 +174,6 @@ class HomeDashboardService {
         return $health;
     }
 
-    private function loadDailyLogs(array $day, int $maxLines = 500): array {
-        $kinds = ['access', 'error', 'sql'];
-        $result = [];
-        foreach ($kinds as $kind) {
-            $files = $this->getLogFilesForDay($day['path'], $kind);
-            $maxPerFile = max(50, (int)ceil($maxLines / max(1, count($files))));
-            $lines = [];
-            foreach ($files as $file) {
-                $lines = array_merge($lines, $this->readLogTail($file, $maxPerFile));
-            }
-            $result[$kind] = $lines;
-        }
-        return $result;
-    }
-
-    private function buildMetrics(?array $day): array {
-        if (!$day) {
-            return [
-                'counts' => ['access' => 0, 'error' => 0, 'sql' => 0],
-                'date' => null,
-            ];
-        }
-
-        $counts = [
-            'access' => $this->countLogLinesForDay($day['path'], 'access'),
-            'error' => $this->countLogLinesForDay($day['path'], 'error'),
-            'sql' => $this->countLogLinesForDay($day['path'], 'sql'),
-        ];
-
-        $readableDate = sprintf('%s-%s-%s', $day['year'], $day['month'], $day['day']);
-
-        return [
-            'counts' => $counts,
-            'date' => $readableDate,
-        ];
-    }
-
-    private function buildRecentActivity(array $logs): array {
-        $recentErrors = array_slice(array_reverse($logs['error']), 0, 5);
-        $recentErrorEntries = array_map([$this, 'parseLogLine'], $recentErrors);
-        $recentRequests = array_slice(array_reverse($logs['access']), 0, 5);
-        $recentRequestEntries = array_map([$this, 'parseLogLine'], $recentRequests);
-        return [
-            'errors' => array_filter($recentErrorEntries),
-            'access' => array_filter($recentRequestEntries),
-        ];
-    }
-
-    private function parseLogLine(string $line): ?array {
-        if (!preg_match('/^\[(.*?)\]:\s*(.*)$/', trim($line), $matches)) {
-            return null;
-        }
-        $payload = $matches[2];
-        $separator = strrpos($payload, ' || ');
-        $contextOffset = $separator === false ? 0 : $separator + 4;
-        $context = json_decode(substr($payload, $contextOffset), true);
-        if (is_array($context)) {
-            foreach (['uri', 'referer'] as $field) {
-                if (isset($context[$field])) {
-                    $context[$field] = Logger::safeRequestPath((string)$context[$field]);
-                }
-            }
-            $payload = substr($payload, 0, $contextOffset) . \Batoi\Rad\Http\JsonResponse::encode($context);
-        }
-        return [
-            'timestamp' => $matches[1],
-            'payload' => $payload,
-        ];
-    }
-
     private function dayHasLogs(string $dayPath): bool {
         foreach (['access', 'error', 'sql'] as $kind) {
             if ($this->dayHasLogKind($dayPath, $kind)) {
@@ -278,21 +208,24 @@ class HomeDashboardService {
         }
         return $count;
     }
-    private function buildDailySeries(int $limit = 14): array {
+    private function buildDailySeries(int $limit = 7): array {
         $base = rtrim($this->config['dir']['log'] ?? '', '/');
         if ($base === '' || !is_dir($base)) {
             return [];
         }
         $series = [];
-        $years = glob($base . '/*', GLOB_ONLYDIR);
+        $years = glob($base . '/*', GLOB_ONLYDIR) ?: [];
         rsort($years);
         foreach ($years as $yearPath) {
-            $months = glob($yearPath . '/*', GLOB_ONLYDIR);
+            $months = glob($yearPath . '/*', GLOB_ONLYDIR) ?: [];
             rsort($months);
             foreach ($months as $monthPath) {
-                $days = glob($monthPath . '/*', GLOB_ONLYDIR);
+                $days = glob($monthPath . '/*', GLOB_ONLYDIR) ?: [];
                 rsort($days);
                 foreach ($days as $dayPath) {
+                    if (!$this->dayHasLogs($dayPath)) {
+                        continue;
+                    }
                     $dateLabel = sprintf('%s-%s-%s',
                         basename($yearPath),
                         basename($monthPath),
@@ -317,27 +250,71 @@ class HomeDashboardService {
         return $series;
     }
 
-    private function loadPendingUpgrades(): array {
-        if (!is_dir($this->upgradeDir)) {
-            return [];
+    private function buildOperationalSummary(?array $latestDay): ?array {
+        if (!$this->db) {
+            return null;
         }
-        $files = glob($this->upgradeDir . '/*.php');
-        sort($files);
-        $pending = [];
-        foreach ($files as $filePath) {
-            $meta = include $filePath;
-            if (!is_array($meta) || empty($meta['id'])) {
-                continue;
-            }
-            $pending[] = [
-                'id' => $meta['id'],
-                'description' => $meta['description'] ?? '',
+
+        // Keep only display categories and timestamps. Messages and payloads stay on their dedicated screens.
+        $rows = $this->db->query(
+            "SELECT createstamp, s_action FROM s_activity
+             WHERE livestatus != '0' AND s_action != 'access' AND createstamp IS NOT NULL
+             ORDER BY createstamp DESC, id DESC LIMIT 6"
+        );
+        $activity = [];
+        foreach ($rows as $row) {
+            $activity[] = [
+                'timestamp' => $row['createstamp'],
+                'type' => match ($row['s_action']) {
+                    'create', 'insert', 'add' => 'created',
+                    'update', 'edit', 'save' => 'updated',
+                    'archive' => 'archived',
+                    default => 'event',
+                },
             ];
-            if (count($pending) >= 3) {
-                break;
+        }
+        $byNewest = static fn (array $a, array $b): int => strcmp($b['timestamp'], $a['timestamp']);
+        if ($latestDay) {
+            $activity = array_merge($activity, $this->readLogEvents($latestDay['path'], 'error'));
+        }
+        usort($activity, $byNewest);
+        $activity = array_slice($activity, 0, 6);
+        if ($latestDay && count($activity) < 6) {
+            // Fill the list from the access log even when the activity ingestion job is behind.
+            $requests = $this->readLogEvents($latestDay['path'], 'access');
+            usort($requests, $byNewest);
+            $activity = array_merge($activity, array_slice($requests, 0, 6 - count($activity)));
+            usort($activity, $byNewest);
+        }
+
+        $failedJobs = $this->db->query(
+            "SELECT COUNT(*) AS total FROM s_queue WHERE livestatus = '1' AND s_queue_status = 'Failure'"
+        );
+        $migrationService = new MigrationService(
+            $this->config, $this->db, new Logger($this->config['dir']['log']), initializeLedger: false
+        );
+        $upgrades = array_filter(
+            $migrationService->status(),
+            static fn (array $row): bool => !in_array($row['status'], ['applied', 'baseline'], true) || !$row['checksum_valid']
+        );
+
+        return [
+            'activity' => $activity,
+            'failed_jobs' => (int)($failedJobs[0]['total'] ?? 0),
+            'upgrades_requiring_review' => count($upgrades),
+        ];
+    }
+
+    private function readLogEvents(string $dayPath, string $kind): array {
+        $events = [];
+        foreach ($this->getLogFilesForDay($dayPath, $kind) as $file) {
+            foreach ($this->readLogTail($file, 6) as $line) {
+                if (preg_match(self::LOG_TIMESTAMP, $line, $matches)) {
+                    $events[] = ['timestamp' => $matches[1], 'type' => $kind];
+                }
             }
         }
-        return $pending;
+        return $events;
     }
 
     private function buildAccessControlSummary(): array {
@@ -500,12 +477,13 @@ class HomeDashboardService {
 
         $count = 0;
         while (!$log->eof()) {
-            $log->current();
+            if (preg_match(self::LOG_TIMESTAMP, (string)$log->current())) {
+                $count++;
+            }
             $log->next();
-            $count++;
         }
 
-        return max($count - 1, 0);
+        return $count;
     }
 
     private function attachOwnerInfo(array $workspaces): array {

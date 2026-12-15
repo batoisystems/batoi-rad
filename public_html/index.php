@@ -31,6 +31,13 @@ $_SERVER['REQUEST_URI'] = Request::applicationUri(
     $_SERVER['SCRIPT_NAME'] ?? ''
 );
 
+// Reserve installation-private queue paths even when a catch-all route is configured.
+$requestedPath = rawurldecode((string)parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+if (preg_match('#^/rad/(?:bin/queue(?:_jobs_master)?\.php|data/queue)(?:/|$)#iD', $requestedPath)) {
+    http_response_code(404);
+    exit;
+}
+
 if (preg_match('#^/(?:rad-admin/assets|assets/rad-admin)/#', $_SERVER['REQUEST_URI'] ?? '')) { // Admin asset fast path
     RadAdminController::serveAssetRequest(dirname(__DIR__));
 } // End Admin asset fast path

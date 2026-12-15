@@ -1,165 +1,273 @@
 <?php
 $adminUrl = $this->runData['route']['rad_admin_url'];
 $dashboard = $this->runData['data']['dashboard'] ?? null;
-$liteDashboard = !empty($this->runData['data']['lite_dashboard']);
-if ($liteDashboard || $dashboard === null) {
-    $tasks = [
-        ['Application settings', 'Manage configuration parameters.', 'settings', '/config/view'],
-        ['Application database', 'Browse tables and records.', 'database', '/appdata/view'],
-        ['Users', 'Manage accounts and access.', 'users', '/user/view'],
-        ['Roles', 'Review roles and their permissions.', 'shield-lock', '/role/view'],
-        ['System health', 'Check the application runtime.', 'heart-pulse', '/governance/health'],
-        ['Upgrade status', 'Review available framework updates.', 'package', '/upgrade/view'],
-    ];
-    $tasks = array_filter($tasks, fn(array $task): bool => \RadAdmin\RadAdminCommunity::pathAllowed(
-        $task[3], $this->runData['config'], $this->runData['entity']
-    ));
-    if (!$liteDashboard) { ?>
-        <div class="uif-alert uif-alert-info uif-mb-4">
-            Dashboard summaries will appear after the first scheduled refresh.
-            To refresh now, run <code>php rad/bin/queue.php --refresh-dashboard</code>.
-        </div>
-    <?php }
-    if ($tasks) { ?>
-        <ul class="uif-grid-3 rad-list-unstyled uif-m-0 rad-admin-task-grid" role="list">
-            <?php foreach ($tasks as [$label, $description, $icon, $path]) { ?>
-                <li>
-                    <a class="uif-card rad-admin-task" href="<?php echo htmlspecialchars($adminUrl . $path, ENT_QUOTES, 'UTF-8'); ?>">
-                        <span data-uif-icon="<?php echo htmlspecialchars($icon, ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></span>
-                        <span>
-                            <span class="rad-admin-task-label"><?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?></span>
-                            <span class="uif-text-sm uif-text-muted"><?php echo htmlspecialchars($description, ENT_QUOTES, 'UTF-8'); ?></span>
-                        </span>
-                    </a>
-                </li>
-            <?php } ?>
-        </ul>
-    <?php }
-    return;
+$showOperations = !empty($this->runData['data']['show_operations']);
+$showCodeTools = !empty($this->runData['data']['show_code_tools']);
+$escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$canOpen = fn (string $path): bool => \RadAdmin\RadAdminCommunity::pathAllowed(
+    $path, $this->runData['config'], $this->runData['entity']
+);
+$tasks = [
+    ['Application settings', 'Manage configuration parameters.', 'settings', '/config/view'],
+    ['Application database', 'Browse tables and records.', 'database', '/appdata/tables'],
+    ['Users', 'Manage accounts and access.', 'users', '/user/view'],
+    ['Roles', 'Review roles and permissions.', 'shield-lock', '/role/view'],
+    ['System health', 'Check the application runtime.', 'heart-pulse', '/governance/health'],
+    ['Upgrade status', 'Review database migrations.', 'package', '/upgrade/view'],
+];
+if ($showCodeTools) {
+    array_unshift($tasks, ['Microservicelets', 'Manage routes and business classes.', 'box', '/microservice']);
+    $tasks = array_merge($tasks, [
+        ['New workspace', 'Set up a workspace.', 'plus-circle', '/space/add'],
+        ['Memberships', 'Manage workspace members.', 'users', '/membership/view'],
+        ['Permission bindings', 'Review access to resources.', 'key', '/permissionbindings/view'],
+        ['All RAD Admin', 'Find a page or tool.', 'grid', '/all/view'],
+    ]);
 }
-$metrics = $dashboard['metrics']['counts'] ?? ['access' => 0, 'error' => 0, 'sql' => 0];
-$logDate = $dashboard['metrics']['date'] ?? '';
-$recentErrors = $dashboard['recent_activity']['errors'] ?? [];
-$recentAccess = $dashboard['recent_activity']['access'] ?? [];
-$topWorkspaces = $dashboard['top_workspaces'] ?? [];
-$dailySeries = $dashboard['daily_series'] ?? [];
-$pendingUpgrades = $dashboard['pending_upgrades'] ?? [];
-$acSummary = $dashboard['ac_summary'] ?? ['users_missing_primary' => 0, 'private_ms_unbound' => 0, 'private_route_unbound' => 0];
-$bindingIntegrity = $dashboard['binding_integrity'] ?? ['routes_unbound' => 0, 'controllers_unbound' => 0];
-$generatedAt = $dashboard['generated_at'] ?? null;
-$logHealth = $dashboard['log_health'] ?? [];
-$latestSeries = $dailySeries[0] ?? null;
-$prevSeries = $dailySeries[1] ?? null;
-$deltaAccess = ($latestSeries && $prevSeries) ? ((int)$latestSeries['access'] - (int)$prevSeries['access']) : null;
-$deltaError = ($latestSeries && $prevSeries) ? ((int)$latestSeries['error'] - (int)$prevSeries['error']) : null;
-$deltaSql = ($latestSeries && $prevSeries) ? ((int)$latestSeries['sql'] - (int)$prevSeries['sql']) : null;
-$logStatusLabel = (!empty($logHealth['log_dir_exists']) && !empty($logHealth['latest_day_found'])) ? 'Logs OK' : 'Logs missing';
-$logStatusClass = (!empty($logHealth['log_dir_exists']) && !empty($logHealth['latest_day_found'])) ? 'uif-badge-success' : 'uif-badge-warning';
-$sparkSeries = array_reverse($dailySeries);
-$sparkData = [
-    'access' => array_map(fn($point) => ['label' => (string)($point['date'] ?? ''), 'value' => (int)($point['access'] ?? 0)], $sparkSeries),
-    'error' => array_map(fn($point) => ['label' => (string)($point['date'] ?? ''), 'value' => (int)($point['error'] ?? 0)], $sparkSeries),
-    'sql' => array_map(fn($point) => ['label' => (string)($point['date'] ?? ''), 'value' => (int)($point['sql'] ?? 0)], $sparkSeries),
-];
-$sparkOptions = [
-    'access' => ['type' => 'sparkline', 'height' => 50, 'palette' => ['#0d6efd'], 'table' => 'none'],
-    'error' => ['type' => 'sparkline', 'height' => 50, 'palette' => ['#dc3545'], 'table' => 'none'],
-    'sql' => ['type' => 'sparkline', 'height' => 50, 'palette' => ['#198754'], 'table' => 'none'],
-];
+$tasks = array_filter($tasks, static fn (array $task): bool => $canOpen($task[3]));
 ?>
 
-<div class="uif-card rad-border-0 uif-shadow-sm uif-mb-3">
-    <div class="uif-card-body uif-flex uif-flex-wrap uif-items-center uif-justify-between uif-gap-2">
-        <div class="uif-text-muted uif-text-sm">
+<div class="rad-dashboard">
+<?php if ($showOperations) {
+    $operations = $dashboard['operations'] ?? null;
+    $generatedAt = $dashboard['generated_at'] ?? null;
+    $metrics = $dashboard['metrics']['counts'] ?? [];
+    $logDate = $dashboard['metrics']['date'] ?? null;
+    $stale = !empty($dashboard['stale']);
+    $series = array_reverse(array_slice($dashboard['daily_series'] ?? [], 0, 7));
+    $formatDate = static function (string $value, string $format): string {
+        $date = \DateTimeImmutable::createFromFormat(strlen($value) === 10 ? '!Y-m-d' : '!Y-m-d H:i:s', $value);
+        return $date === false ? $value : $date->format($format);
+    };
+    $snapshotDate = $generatedAt ? substr($generatedAt, 0, 10) : null;
+    $attention = [];
+    if ($operations === null || $stale) {
+        $attention[] = [
+            'warning',
+            $operations === null ? 'Waiting for a dashboard refresh' : 'Dashboard refresh overdue',
+            $operations === null ? 'Queue and migration summaries will appear after the scheduled refresh.'
+                : 'The dashboard shows the last saved results.',
+            'Check the scheduler',
+            '/queue/cron',
+        ];
+    }
+    if ($dashboard !== null && empty($dashboard['log_health']['log_dir_exists'])) {
+        $attention[] = ['warning', 'Log directory unavailable', 'Application logs could not be found.', 'Check system health', '/governance/health'];
+    }
+    if ($logDate && !empty($metrics['error'])) {
+        $errors = (int)$metrics['error'];
+        $description = sprintf('%s %s on %s.', number_format($errors), $errors === 1 ? 'log entry' : 'log entries', $formatDate($logDate, 'j M Y'));
+        $attention[] = ['danger', 'Errors recorded', $description, 'Review error log', '/errorlog/view?date=' . rawurlencode($logDate)];
+    }
+    if (!empty($operations['failed_jobs'])) {
+        $jobs = (int)$operations['failed_jobs'];
+        $description = number_format($jobs) . ($jobs === 1 ? ' active job failed on its latest run.' : ' active jobs failed on their latest run.');
+        $attention[] = ['danger', 'Queue job failures', $description, 'Review queue jobs', '/queue/jobs'];
+    }
+    if (!empty($operations['upgrades_requiring_review'])) {
+        $upgrades = (int)$operations['upgrades_requiring_review'];
+        $description = number_format($upgrades) . ($upgrades === 1 ? ' migration needs review.' : ' migrations need review.');
+        $attention[] = ['warning', 'Database upgrades to review', $description, 'Review database upgrades', '/upgrade/view'];
+    }
+    $eventTypes = [
+        'access' => ['activity', 'Application request logged', 'accesslog/view'],
+        'created' => ['plus-circle', 'Record created', 'activity/view?scope=system'],
+        'updated' => ['activity', 'Record updated', 'activity/view?scope=system'],
+        'archived' => ['package', 'Record archived', 'activity/view?scope=system'],
+        'event' => ['activity', 'Application event recorded', 'activity/view?scope=system'],
+        'error' => ['circle-alert', 'Application error logged', 'errorlog/view'],
+    ];
+    $events = [];
+    foreach ($operations['activity'] ?? [] as $entry) {
+        $type = $entry['type'];
+        $timestamp = (string)$entry['timestamp'];
+        $key = $type . ' ' . $timestamp;
+        $events[$key] ??= ['type' => $type, 'timestamp' => $timestamp, 'count' => 0];
+        $events[$key]['count']++;
+    }
+    $stats = [
+        'access' => ['Requests', 'activity'],
+        'error' => ['Logged errors', 'circle-alert'],
+        'sql' => ['SQL log entries', 'database'],
+    ];
+?>
+    <section class="uif-card rad-dashboard-panel rad-dashboard-attention" aria-labelledby="rad-dashboard-attention">
+        <header class="rad-dashboard-panel-heading">
+            <h2 id="rad-dashboard-attention">Needs attention</h2>
             <?php if ($generatedAt) { ?>
-                Last updated <time datetime="<?php echo htmlspecialchars($generatedAt, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($generatedAt, ENT_QUOTES, 'UTF-8'); ?></time>
+                <p class="rad-dashboard-meta" <?php if ($stale) { ?>data-stale<?php } ?>>
+                    <span data-uif-icon="clock" aria-hidden="true"></span>
+                    <span>Snapshot updated <time datetime="<?php echo $escape(str_replace(' ', 'T', $generatedAt)); ?>"><?php echo $escape($formatDate($generatedAt, 'j M, H:i:s')); ?></time></span>
+                </p>
             <?php } ?>
-            <?php if ($dashboard['stale']) { ?>
-                <span class="uif-badge rad-bg-warning-subtle uif-text-warning rad-ms-1">Refresh overdue</span>
-            <?php } ?>
-        </div>
-        <span class="uif-badge <?php echo $logStatusClass; ?>"><?php echo $logStatusLabel; ?></span>
-    </div>
-</div>
-<?php if (!empty($logHealth) && (empty($logHealth['log_dir_exists']) || empty($logHealth['latest_day_found']))) { ?>
-    <div class="uif-alert uif-alert-warning uif-py-2 uif-text-sm uif-mb-3">
-        <span class="rad-me-1" data-uif-icon="warning" aria-hidden="true"></span>
-        Log health: <?php echo empty($logHealth['log_dir_exists']) ? 'Log directory missing.' : 'No log day found yet.'; ?>
-        <a class="rad-ms-2" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/techdocs/view">Review setup</a>
-    </div>
+        </header>
+        <?php if ($attention === []) { ?>
+            <p class="rad-dashboard-clear">
+                <span class="rad-dashboard-icon" data-uif-icon="check-circle" aria-hidden="true"></span>
+                <span>The latest snapshot flagged no items.</span>
+            </p>
+        <?php } else { ?>
+            <ul class="rad-list-unstyled rad-dashboard-alerts" role="list">
+                <?php foreach ($attention as [$severity, $title, $description, $label, $path]) { ?>
+                    <li class="rad-dashboard-alert" data-tone="<?php echo $escape($severity); ?>">
+                        <span class="rad-dashboard-icon" data-uif-icon="<?php echo $severity === 'danger' ? 'circle-alert' : 'warning'; ?>" aria-hidden="true"></span>
+                        <div>
+                            <p class="rad-dashboard-alert-title">
+                                <strong><?php echo $escape($title); ?></strong>
+                                <span class="uif-badge uif-badge-<?php echo $escape($severity); ?>"><?php echo $severity === 'danger' ? 'Investigate' : 'Review'; ?></span>
+                            </p>
+                            <p class="rad-dashboard-meta"><?php echo $escape($description); ?></p>
+                        </div>
+                        <a class="rad-dashboard-link rad-dashboard-alert-action" href="<?php echo $escape($adminUrl . $path); ?>">
+                            <?php echo $escape($label); ?>
+                            <span data-uif-icon="arrow-right" aria-hidden="true"></span>
+                        </a>
+                    </li>
+                <?php } ?>
+            </ul>
+        <?php } ?>
+    </section>
+
+    <section class="rad-dashboard-trends" aria-labelledby="rad-dashboard-trends">
+        <header class="rad-dashboard-panel-heading">
+            <div>
+                <h2 id="rad-dashboard-trends">Activity trends</h2>
+                <?php if ($logDate && $series !== []) { ?>
+                    <p class="rad-dashboard-meta">Totals for <time datetime="<?php echo $escape($logDate); ?>"><?php echo $escape($formatDate($logDate, 'j M Y')); ?></time></p>
+                <?php } ?>
+            </div>
+            <a class="rad-dashboard-link" href="<?php echo $escape($adminUrl . '/accesslog/view' . ($logDate ? '?date=' . rawurlencode($logDate) : '')); ?>">
+                Open access log <span data-uif-icon="arrow-right" aria-hidden="true"></span>
+            </a>
+        </header>
+        <?php if ($logDate && $series !== []) { ?>
+            <div class="rad-dashboard-stats">
+                <?php foreach ($stats as $kind => [$label, $icon]) {
+                    $points = array_map(static fn (array $day): array => [
+                        'label' => $day['date'],
+                        'value' => (int)($day[$kind] ?? 0),
+                    ], $series);
+                ?>
+                    <div class="uif-card rad-dashboard-panel rad-dashboard-stat" data-metric="<?php echo $escape($kind); ?>">
+                        <div class="rad-dashboard-stat-heading">
+                            <span class="rad-dashboard-icon" data-uif-icon="<?php echo $escape($icon); ?>" aria-hidden="true"></span>
+                            <h3><?php echo $escape($label); ?></h3>
+                        </div>
+                        <p class="rad-dashboard-total"><?php echo number_format((int)($metrics[$kind] ?? 0)); ?></p>
+                        <div class="rad-dashboard-chart" aria-hidden="true">
+                            <div data-uif="chart" data-uif-chart="bar" data-uif-data="<?php echo $escape((string)json_encode($points)); ?>"
+                                data-uif-options='{"height":60,"margin":{"left":0,"right":0,"top":2,"bottom":0},"axes":false,"grid":false,"table":false,"tooltip":false,"focusable":false}'></div>
+                            <div class="rad-dashboard-chart-dates">
+                                <span><?php echo $escape($formatDate($series[0]['date'], 'j M')); ?></span>
+                                <?php if (count($series) > 1) { ?><span><?php echo $escape($formatDate($series[array_key_last($series)]['date'], 'j M')); ?></span><?php } ?>
+                            </div>
+                        </div>
+                    </div>
+                <?php } ?>
+            </div>
+            <details class="rad-dashboard-details">
+                <summary>Show daily totals</summary>
+                <p class="rad-dashboard-meta">Charts cover up to seven recorded days. Each has its own scale.</p>
+                <div class="uif-table-scroll">
+                    <table class="uif-table rad-table-sm">
+                        <caption>Application log totals by recorded date</caption>
+                        <thead><tr><th scope="col">Date</th><?php foreach ($stats as [$label]) { ?><th scope="col"><?php echo $escape($label); ?></th><?php } ?></tr></thead>
+                        <tbody>
+                            <?php foreach (array_reverse($series) as $point) { ?>
+                                <tr>
+                                    <th scope="row"><time datetime="<?php echo $escape($point['date']); ?>"><?php echo $escape($point['date']); ?></time></th>
+                                    <?php foreach (array_keys($stats) as $kind) { ?><td><?php echo number_format((int)($point[$kind] ?? 0)); ?></td><?php } ?>
+                                </tr>
+                            <?php } ?>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        <?php } else { ?>
+            <p class="uif-card rad-dashboard-panel rad-dashboard-empty">Charts and totals will appear when a snapshot contains application logs.</p>
+        <?php } ?>
+    </section>
 <?php } ?>
 
-<div class="uif-mb-4">
-    <div class="uif-form-grid-12 rad-grid rad-g-3">
-        <div class="uif-col-12 rad-col-md-4">
-            <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
-                <div class="uif-card-body">
-                    <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2 uif-flex uif-items-center uif-gap-1">
-                        Requests Today <span class="uif-text-muted" data-uif-icon="info" data-uif="tooltip" title="Total access log entries for the latest day." aria-hidden="true"></span>
-                    </div>
-                    <div class="rad-display-6 rad-fw-semibold"><?php echo number_format($metrics['access']); ?></div>
-                    <div class="uif-text-muted uif-text-sm">
-                        <?php echo $logDate ? 'Based on latest access log (' . htmlspecialchars($logDate) . ')' : 'No access log snapshot available.'; ?>
-                    </div>
-                    <?php if ($deltaAccess !== null) { ?>
-                        <div class="uif-text-sm <?php echo $deltaAccess >= 0 ? 'uif-text-success' : 'uif-text-danger'; ?>">
-                            <?php echo $deltaAccess >= 0 ? '+' : ''; ?><?php echo number_format($deltaAccess); ?> vs previous day
-                        </div>
+<?php if ($showOperations || $tasks) { ?>
+    <div class="rad-dashboard-work<?php echo $showOperations && $tasks ? ' rad-dashboard-work-columns' : ''; ?>">
+        <?php if ($showOperations) { ?>
+            <section class="uif-card rad-dashboard-panel rad-dashboard-activity" aria-labelledby="rad-dashboard-recent">
+                <header class="rad-dashboard-panel-heading">
+                    <h2 id="rad-dashboard-recent">Recent activity</h2>
+                    <a class="rad-dashboard-link" href="<?php echo $escape($adminUrl . '/activity/view?scope=system'); ?>">
+                        Open activity feed <span data-uif-icon="arrow-right" aria-hidden="true"></span>
+                    </a>
+                </header>
+                <?php if ($events) { ?>
+                    <ol class="rad-list-unstyled rad-dashboard-events" role="list">
+                        <?php foreach ($events as $event) {
+                            [$icon, $label, $path] = $eventTypes[$event['type']] ?? $eventTypes['event'];
+                            $timestamp = $event['timestamp'];
+                            $date = substr($timestamp, 0, 10);
+                            if (in_array($event['type'], ['error', 'access'], true)) {
+                                $path .= '?date=' . rawurlencode($date);
+                            }
+                            $timeLabel = $formatDate($timestamp, $date === $snapshotDate ? 'H:i:s' : 'j M Y, H:i:s');
+                        ?>
+                            <li>
+                                <a class="rad-dashboard-event" href="<?php echo $escape($adminUrl . '/' . $path); ?>" <?php if ($event['type'] === 'error') { ?>data-tone="danger"<?php } ?>>
+                                    <span class="rad-dashboard-icon" data-uif-icon="<?php echo $escape($icon); ?>" aria-hidden="true"></span>
+                                    <span class="rad-dashboard-event-title">
+                                        <span><?php echo $escape($label); ?></span>
+                                        <?php if ($event['count'] > 1) { ?><span class="uif-badge"><?php echo (int)$event['count']; ?> events</span><?php } ?>
+                                    </span>
+                                    <time class="rad-dashboard-meta" datetime="<?php echo $escape(str_replace(' ', 'T', $timestamp)); ?>" title="<?php echo $escape($formatDate($timestamp, 'j M Y, H:i:s')); ?>"><?php echo $escape($timeLabel); ?></time>
+                                </a>
+                            </li>
+                        <?php } ?>
+                    </ol>
+                <?php } else { ?>
+                    <p class="rad-dashboard-empty"><?php echo $operations === null ? 'Activity will appear after the scheduled refresh.' : 'The snapshot contains no recent activity.'; ?></p>
+                <?php } ?>
+            </section>
+        <?php } ?>
+
+        <?php if ($tasks) { ?>
+            <section class="uif-card rad-dashboard-panel rad-dashboard-actions" aria-labelledby="rad-dashboard-actions">
+                <header class="rad-dashboard-panel-heading">
+                    <h2 id="rad-dashboard-actions">Quick actions</h2>
+                </header>
+                <ul class="rad-list-unstyled rad-admin-task-grid" role="list">
+                    <?php foreach ($tasks as [$label, $description, $icon, $path]) { ?>
+                        <li>
+                            <a class="rad-admin-task" href="<?php echo $escape($adminUrl . $path); ?>">
+                                <span class="rad-dashboard-icon" data-uif-icon="<?php echo $escape($icon); ?>" aria-hidden="true"></span>
+                                <span>
+                                    <span class="rad-admin-task-label"><?php echo $escape($label); ?></span>
+                                    <span class="rad-dashboard-meta"><?php echo $escape($description); ?></span>
+                                </span>
+                                <span class="rad-dashboard-task-arrow" data-uif-icon="arrow-right" aria-hidden="true"></span>
+                            </a>
+                        </li>
                     <?php } ?>
-                    <div class="sparkline" data-uif="chart" data-uif-chart="sparkline" data-uif-data="<?php echo htmlspecialchars(json_encode($sparkData['access']), ENT_QUOTES, 'UTF-8'); ?>" data-uif-options="<?php echo htmlspecialchars(json_encode($sparkOptions['access']), ENT_QUOTES, 'UTF-8'); ?>"></div>
-                </div>
-            </div>
-        </div>
-        <div class="uif-col-12 rad-col-md-4">
-            <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
-                <div class="uif-card-body">
-                    <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2 uif-flex uif-items-center uif-gap-1">
-                        Errors Today <span class="uif-text-muted" data-uif-icon="info" data-uif="tooltip" title="Total error log entries for the latest day." aria-hidden="true"></span>
-                    </div>
-                    <div class="rad-display-6 rad-fw-semibold uif-text-danger"><?php echo number_format($metrics['error']); ?></div>
-                    <div class="uif-text-muted uif-text-sm">
-                        <?php echo $logDate ? 'Latest error log snapshot' : 'No error log snapshot available.'; ?>
-                    </div>
-                    <?php if ($deltaError !== null) { ?>
-                        <div class="uif-text-sm <?php echo $deltaError >= 0 ? 'uif-text-danger' : 'uif-text-success'; ?>">
-                            <?php echo $deltaError >= 0 ? '+' : ''; ?><?php echo number_format($deltaError); ?> vs previous day
-                        </div>
-                    <?php } ?>
-                    <div class="sparkline" data-uif="chart" data-uif-chart="sparkline" data-uif-data="<?php echo htmlspecialchars(json_encode($sparkData['error']), ENT_QUOTES, 'UTF-8'); ?>" data-uif-options="<?php echo htmlspecialchars(json_encode($sparkOptions['error']), ENT_QUOTES, 'UTF-8'); ?>"></div>
-                </div>
-            </div>
-        </div>
-        <div class="uif-col-12 rad-col-md-4">
-            <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
-                <div class="uif-card-body">
-                    <div class="uif-text-muted rad-text-uppercase uif-text-sm uif-mb-2 uif-flex uif-items-center uif-gap-1">
-                        SQL Statements <span class="uif-text-muted" data-uif-icon="info" data-uif="tooltip" title="Total sql.log entries for the latest day." aria-hidden="true"></span>
-                    </div>
-                    <div class="rad-display-6 rad-fw-semibold uif-text-primary"><?php echo number_format($metrics['sql']); ?></div>
-                    <div class="uif-text-muted uif-text-sm">
-                        <?php echo $logDate ? 'Latest sql.log snapshot' : 'No sql.log snapshot available.'; ?>
-                    </div>
-                    <?php if ($deltaSql !== null) { ?>
-                        <div class="uif-text-sm <?php echo $deltaSql >= 0 ? 'uif-text-primary' : 'uif-text-danger'; ?>">
-                            <?php echo $deltaSql >= 0 ? '+' : ''; ?><?php echo number_format($deltaSql); ?> vs previous day
-                        </div>
-                    <?php } ?>
-                    <div class="sparkline" data-uif="chart" data-uif-chart="sparkline" data-uif-data="<?php echo htmlspecialchars(json_encode($sparkData['sql']), ENT_QUOTES, 'UTF-8'); ?>" data-uif-options="<?php echo htmlspecialchars(json_encode($sparkOptions['sql']), ENT_QUOTES, 'UTF-8'); ?>"></div>
-                </div>
-            </div>
-        </div>
+                </ul>
+            </section>
+        <?php } ?>
     </div>
-    <?php if (empty($dailySeries)) { ?>
-        <div class="uif-text-muted uif-text-sm uif-mt-2">No historical log series available yet.</div>
-    <?php } ?>
+<?php } ?>
 </div>
+
+<?php
+if (!$showCodeTools || !$dashboard) {
+    return;
+}
+$topWorkspaces = $dashboard['top_workspaces'] ?? [];
+$acSummary = $dashboard['ac_summary'] ?? [];
+$bindingIntegrity = $dashboard['binding_integrity'] ?? [];
+?>
 
 <div class="uif-form-grid-12 rad-grid rad-g-3 uif-mb-4">
     <div class="uif-col-12">
         <div class="uif-card uif-shadow-sm rad-border-0">
             <div class="uif-card-body">
                 <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
-                    <h5 class="uif-card-title rad-mb-0">Access Control Snapshot</h5>
+                    <h2 class="uif-card-title rad-mb-0">Access control snapshot</h2>
                     <a class="uif-btn uif-btn-sm uif-btn-outline-neutral" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/permissionbindings/view">
                         <span class="rad-me-1" data-uif-icon="key" aria-hidden="true"></span>Bindings
                     </a>
@@ -288,101 +396,12 @@ $sparkOptions = [
     </div>
 </div>
 
-<div class="uif-card uif-shadow-sm rad-border-0 uif-mb-4">
-    <div class="uif-card-body">
-        <div class="uif-flex uif-justify-between uif-items-center uif-mb-2">
-            <h5 class="uif-card-title rad-mb-0">Quick Actions</h5>
-            <a class="uif-btn uif-btn-sm uif-btn-outline-neutral" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/user/view">
-                Users & Roles
-            </a>
-        </div>
-        <div class="uif-form-grid-12 rad-grid rad-g-2">
-            <div class="uif-col-6 rad-col-lg-3">
-                <a class="uif-btn uif-btn-outline-primary uif-btn-sm uif-w-full" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/space/add"><span class="rad-me-1" data-uif-icon="plus-circle" aria-hidden="true"></span>New Workspace</a>
-            </div>
-            <div class="uif-col-6 rad-col-lg-3">
-                <a class="uif-btn uif-btn-outline-primary uif-btn-sm uif-w-full" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/membership/view"><span class="rad-me-1" data-uif-icon="users" aria-hidden="true"></span>Manage Members</a>
-            </div>
-            <div class="uif-col-6 rad-col-lg-3">
-                <a class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/permissionbindings/view"><span class="rad-me-1" data-uif-icon="key" aria-hidden="true"></span>Bindings</a>
-            </div>
-            <div class="uif-col-6 rad-col-lg-3">
-                <a class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/accesslog/view"><span class="rad-me-1" data-uif-icon="activity" aria-hidden="true"></span>View Logs</a>
-            </div>
-            <div class="uif-col-6 rad-col-lg-3">
-                <a class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/microservice/view"><span class="rad-me-1" data-uif-icon="box" aria-hidden="true"></span>Microservicelets</a>
-            </div>
-            <div class="uif-col-6 rad-col-lg-3">
-                <a class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/upgrade/view"><span class="rad-me-1" data-uif-icon="repeat" aria-hidden="true"></span>Upgrades</a>
-            </div>
-            <div class="uif-col-12 rad-col-lg-6">
-                <a class="uif-btn uif-btn-outline-neutral uif-btn-sm uif-w-full" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/all/view"><span class="rad-me-1" data-uif-icon="grid" aria-hidden="true"></span>All RAD Admin</a>
-            </div>
-        </div>
-    </div>
-</div>
-
 <div class="uif-form-grid-12 rad-grid rad-g-4 uif-mb-4">
-    <div class="rad-col-lg-12">
-        <div class="uif-card uif-shadow-sm rad-border-0">
-            <div class="uif-card-body">
-                <ul class="rad-navigation rad-tab-list uif-mb-3" role="tablist" data-rad-tabs>
-                    <li class="rad-nav-item" role="presentation">
-                        <button class="rad-nav-link active" role="tab" data-rad-target="#tab-errors" type="button">Recent Errors</button>
-                    </li>
-                    <li class="rad-nav-item" role="presentation">
-                        <button class="rad-nav-link" role="tab" data-rad-target="#tab-requests" type="button">Recent Requests</button>
-                    </li>
-                </ul>
-                <div class="rad-tab-panels">
-                    <div class="rad-tab-panel fade show active" id="tab-errors" role="tabpanel">
-                        <div class="uif-flex uif-justify-between uif-items-center uif-mb-3">
-                            <h5 class="uif-card-title rad-mb-0">Recent Errors</h5>
-                            <a class="uif-btn uif-btn-sm uif-btn-outline-neutral" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/errorlog/view">View log</a>
-                        </div>
-                        <?php if (!empty($recentErrors)) { ?>
-                            <div class="rad-list-group rad-list-group-flush">
-                                <?php foreach ($recentErrors as $entry) { ?>
-                                <div class="rad-list-group-item">
-                                    <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($entry['timestamp']); ?></div>
-                                    <pre class="rad-mb-0 rad-text-break recent-payload"><?php echo htmlspecialchars($entry['payload']); ?></pre>
-                                </div>
-                                <?php } ?>
-                            </div>
-                        <?php } else { ?>
-                            <p class="uif-text-muted rad-mb-0">No errors recorded for the latest day.</p>
-                        <?php } ?>
-                    </div>
-                    <div class="rad-tab-panel fade" id="tab-requests" role="tabpanel">
-                        <div class="uif-flex uif-justify-between uif-items-center uif-mb-3">
-                            <h5 class="uif-card-title rad-mb-0">Recent Requests</h5>
-                            <a class="uif-btn uif-btn-sm uif-btn-outline-neutral" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/accesslog/view">View log</a>
-                        </div>
-                        <?php if (!empty($recentAccess)) { ?>
-                            <div class="rad-list-group rad-list-group-flush">
-                                <?php foreach ($recentAccess as $entry) { ?>
-                                <div class="rad-list-group-item">
-                                    <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($entry['timestamp']); ?></div>
-                                    <pre class="rad-mb-0 rad-text-break recent-payload"><?php echo htmlspecialchars($entry['payload']); ?></pre>
-                                </div>
-                                <?php } ?>
-                            </div>
-                        <?php } else { ?>
-                            <p class="uif-text-muted rad-mb-0">No request records for the latest day.</p>
-                        <?php } ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="uif-form-grid-12 rad-grid rad-g-4 uif-mb-4">
-    <div class="rad-col-lg-8">
+    <div class="uif-col-12">
         <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
             <div class="uif-card-body">
                 <div class="uif-flex uif-justify-between uif-items-center uif-mb-3">
-                    <h5 class="uif-card-title rad-mb-0">Top Workspaces</h5>
+                    <h2 class="uif-card-title rad-mb-0">Top workspaces</h2>
                     <a class="uif-btn uif-btn-sm uif-btn-outline-neutral" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/space/view">Manage workspaces</a>
                 </div>
                 <?php if (!empty($topWorkspaces)) { ?>
@@ -432,82 +451,4 @@ $sparkOptions = [
             </div>
         </div>
     </div>
-    <div class="rad-col-lg-4">
-        <div class="uif-card uif-shadow-sm rad-border-0 rad-h-full">
-            <div class="uif-card-body uif-flex uif-flex-col">
-                <div class="uif-flex uif-justify-between uif-items-center uif-mb-3">
-                    <h5 class="uif-card-title rad-mb-0">Pending Upgrades</h5>
-                    <a class="uif-btn uif-btn-sm uif-btn-outline-neutral" href="<?php echo $this->runData['route']['rad_admin_url']; ?>/upgrade/view">Upgrade center</a>
-                </div>
-                <?php if (!empty($pendingUpgrades)) { ?>
-                    <ul class="rad-list-group rad-list-group-flush uif-mb-3">
-                        <?php foreach ($pendingUpgrades as $upgrade) { ?>
-                        <li class="rad-list-group-item">
-                            <div class="rad-fw-semibold"><?php echo htmlspecialchars($upgrade['id']); ?></div>
-                            <div class="uif-text-muted uif-text-sm"><?php echo htmlspecialchars($upgrade['description']); ?></div>
-                        </li>
-                        <?php } ?>
-                    </ul>
-                <?php } else { ?>
-                    <p class="uif-text-muted">No pending upgrade scripts detected.</p>
-                <?php } ?>
-                <a href="<?php echo $this->runData['route']['rad_admin_url']; ?>/membership/view" class="uif-btn uif-btn-outline-primary uif-btn-sm rad-mt-auto">
-                    <span class="rad-me-1" data-uif-icon="users" aria-hidden="true"></span>Review memberships
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-
-<style>
-.sparkline {
-    height: 50px;
-    margin-top: 0.5rem;
-}
-.sparkline .uif-chart-svg {
-    width: 100% !important;
-    height: 50px !important;
-}
-.dashboard-link {
-    color: #0d6efd;
-    transition: color 0.15s ease;
-}
-.dashboard-link:hover,
-.dashboard-link:focus {
-    color: #0a58ca;
-    text-decoration: none;
-}
-.recent-payload {
-    max-height: 120px;
-    overflow: hidden;
-}
-.recent-payload.is-expanded {
-    max-height: none;
-}
-</style>
-<script>
-(function () {
-    document.querySelectorAll('[data-uif="tooltip"]').forEach(function (el) {
-        if (window.RadAdminUI && window.RadAdminUI.initTooltips) {
-            window.RadAdminUI.initTooltips(el.parentNode || document);
-        }
-    });
-    document.querySelectorAll('.recent-payload').forEach(function (el) {
-        el.addEventListener('click', function () {
-            el.classList.toggle('is-expanded');
-        });
-    });
-
-    if (window.BatoiUIF && window.BatoiUIF.chart && typeof window.BatoiUIF.chart.init === 'function') {
-        document.querySelectorAll('[data-uif="chart"]').forEach(function (el) {
-            if (!el.querySelector('.uif-chart-svg')) {
-                window.BatoiUIF.chart.init(el);
-            }
-        });
-    }
-})();
-</script>
-    
 </div>

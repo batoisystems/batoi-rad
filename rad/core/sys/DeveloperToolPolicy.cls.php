@@ -17,14 +17,7 @@ final class DeveloperToolPolicy
 
     public function allowsTool(string $capability): bool
     {
-        return self::isDeveloperProfile()
-            && $this->flag('developer_tools_enabled')
-            && $this->privileges->can($capability);
-    }
-
-    public static function isDeveloperProfile(): bool
-    {
-        return strtolower(trim((string)getenv('RAD_ADMIN_PROFILE'))) === 'developer';
+        return $this->flag('developer_tools_enabled') && $this->privileges->can($capability);
     }
 
     private function flag(string $name): bool

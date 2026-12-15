@@ -31,11 +31,12 @@ that cannot invalidate a configured snapshot fail before committing.
 
 ## RAD Admin
 
-Lite is the default. It provides settings, an application table catalog and
-paginated record browser, identity and access management, and operational
-screens. Access depends on the administrator's privileges. System settings
-require the system administrator. Credential-shaped parameters are masked in
-settings and managed through deployment configuration.
+RAD Admin includes settings, application tables and records, identity and
+access management, operations, and development tools. The account's privileges
+control sidebar links and page access. In **Build & Code**, use **Application
+database** to browse table records and **Data Models** to manage schema models.
+Credential-shaped parameters are masked in settings and managed through
+deployment configuration.
 
 The record browser lists base tables that have the `a_` prefix. Row browsing
 requires a single integer primary key named `id`. Row editing is off until
@@ -44,10 +45,10 @@ columns such as `{"a_example":["a_label"]}`. Only application columns are
 editable. Tables with `space_id` require an explicit workspace filter for edits.
 Writes use RAD record versioning.
 
-Set `RAD_ADMIN_PROFILE=developer` for trusted development deployments to expose
-the existing code, schema, template, and test tools to users with source access.
-The existing system setting `developer_tools_enabled` additionally controls
-privileged tooling such as file actions, raw read-only queries, and schema sync.
+Accounts with `source_read` and `code_edit` can access Microservicelets, routes,
+business classes, templates, and test tools. Existing `RAD_ADMIN_PROFILE`
+values are ignored. The system setting `developer_tools_enabled` controls
+privileged actions such as saving source files, schema sync, and diagnostic SQL.
 The SQL console requires a separate MySQL account configured with
 `RAD_DEV_DB_DSN`, `RAD_DEV_DB_USER`, and `RAD_DEV_DB_PASSWORD`. Grant that
 account SELECT only on the tables it may inspect. Use `RAD_DEV_DB_SSL_CA` when
@@ -59,24 +60,28 @@ Server-controlled `RAD_DISPLAY_ERRORS=1` permits error display only when the
 database `display_errors` setting also parses as true. Keep this off in
 production.
 
-Schedule `php rad/bin/queue.php` to run due jobs, or append a configured job
-name to run one job. For HTTP scheduling over HTTPS, set
-`RAD_QUEUE_HTTP_ENABLED=1` and provide `RAD_QUEUE_TOKEN` in deployment
-configuration. The runner accepts POST with the token in an
-`Authorization: Bearer` header and an optional form field named `job`.
+Set up the [master queue scheduler](operations.md#master-queue-scheduler) with
+one cron entry per installation. Job schedules, activation and manual run
+requests are managed from **Queue → Jobs**. The legacy CLI and optional
+token-authenticated POST runner are retained for installations in legacy mode.
+To enable legacy HTTP triggering over HTTPS, set `RAD_QUEUE_HTTP_ENABLED=1`
+and `RAD_QUEUE_TOKEN`. Send the token through the Authorization Bearer header
+and supply the optional form field `job`.
 
 ### Developer dashboard summaries
 
-Run `php rad/bin/queue.php --refresh-dashboard` once when enabling the
-Developer dashboard, then schedule it every minute with the same user and
-environment as the PHP web workers. The command refreshes log, workspace,
-access control, and upgrade summaries. Schedule it for each installation
-that has its own directory and logs.
+The master also refreshes dashboard snapshots when
+`home_dashboard_cache_ttl` is positive. In legacy mode the standalone
+`php rad/bin/queue.php --refresh-dashboard` command remains available.
+System administrators see log totals, recent activity, queue failures,
+and database upgrade status. Accounts with code access see workspace and
+access control details.
 
 The dashboard shows when the last snapshot was generated. The existing
 `home_dashboard_cache_ttl` system setting controls when it is marked overdue
 (default 120 seconds, minimum 30). The last snapshot remains visible during
-a missed refresh. The Lite dashboard shows navigation links.
+a missed refresh. The activity and attention panels link to the underlying
+Admin pages. The dashboard reads the saved snapshot during web requests.
 
 ## Batoi AIF
 

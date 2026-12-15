@@ -109,7 +109,6 @@ jobs:
         if: matrix.php == '8.4' && matrix.mysql == '8.4'
         env:
           RAD_TEST_ADMIN_PASSWORD: CiReleaseTest123!
-          RAD_ADMIN_PROFILE: lite
         run: |
           umask 077
           performance_dir=$(mktemp -d "$RUNNER_TEMP/rad-route-performance.XXXXXX")
